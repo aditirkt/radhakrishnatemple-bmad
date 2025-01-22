@@ -118,6 +118,7 @@ export const DonationForm = () => {
       consentToContact,
       paymentService,
       coverFees: !!coverFees,
+      senderEmail: 'info@radhakrishnatemple.net',
     };
 
     try {

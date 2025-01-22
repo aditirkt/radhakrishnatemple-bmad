@@ -21,7 +21,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(({ error, button, 
       <input
         ref={ref}
         className={cn(
-          'placeholder:text-primary-light w-full font-satoshi-regular cursor-pointer outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none',
+          'placeholder:text-primary-light w-full text-heading font-satoshi-regular cursor-pointer outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none',
           props.disabled && 'text-opacity-50',
           props.className,
         )}
