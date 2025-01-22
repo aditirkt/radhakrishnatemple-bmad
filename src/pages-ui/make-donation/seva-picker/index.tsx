@@ -82,7 +82,7 @@ export const SevaPicker: FC<Pick<AmountProps, 'amount' | 'handleFormValues' | 'c
       <p className="mb-5 font-satoshi-medium text-base text-heading">
         Your contribution can make a significant impact. <br /> Choose a suggested donation or customize your gift:
       </p>
-      <div className="flex gap-4">
+      <div className="flex flex-wrap gap-4">
         {sevas?.map(({ id, attributes }) => {
           const price = (currentCurrency === CurrencyCode.USD ? attributes.amount : attributes.amountINR) || 0;
 
