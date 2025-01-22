@@ -9,7 +9,7 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 
 const phoneInputStyles = {
   default: '',
-  ltp: 'text-base font-bold focus-within:border-dashed p-3.5 placeholder:text-primary-light bg-transparent w-full font-satoshi-regular outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none text-white',
+  ltp: 'text-base font-bold focus-within:border-dashed p-3.5 placeholder:text-primary-light text-heading bg-transparent w-full font-satoshi-regular outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none text-white',
 };
 
 const PhoneInput = React.forwardRef<HTMLInputElement, InputProps>(({ className, type, ...props }, ref) => {

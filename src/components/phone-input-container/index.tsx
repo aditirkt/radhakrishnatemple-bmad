@@ -58,7 +58,7 @@ const InputComponent = React.forwardRef<HTMLInputElement, InputProps>(({ classNa
   return (
     <PhoneInput
       className={cn(
-        'placeholder:text-primary-light w-full cursor-pointer outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none',
+        'placeholder:text-primary-light w-full text-heading cursor-pointer outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none',
         className,
       )}
       {...props}
@@ -111,7 +111,7 @@ const CountrySelect = ({ disabled, value, onChange, options, variants }: Country
                   .filter((x) => x.value)
                   .map((option) => (
                     <CommandItem
-                      className={variants === PhoneInputVariants.LTP ? 'gap-2' : 'font-satoshi-regular gap-2'}
+                      className={variants === PhoneInputVariants.LTP ? 'gap-2' : 'gap-2 font-satoshi-regular'}
                       key={option.value}
                       onSelect={() => handleSelect(option.value)}
                     >

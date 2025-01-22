@@ -8,7 +8,7 @@ const ShadInput = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<H
       <input
         type={type}
         className={cn(
-          'flex justify-between rounded-[56px] border border-dark-beige bg-white py-3 pl-5 pr-2 font-satoshi-regular placeholder:text-primary-light w-full cursor-pointer outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none',
+          'flex justify-between rounded-[56px] border border-dark-beige bg-white py-3 pl-5 pr-2 font-satoshi-regular placeholder:text-primary-light text-heading w-full cursor-pointer outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none',
           className,
         )}
         ref={ref}

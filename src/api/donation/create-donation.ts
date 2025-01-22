@@ -15,6 +15,7 @@ export type DonationParams = {
   paymentService: PaymentService;
   comment?: string;
   consentToContact?: boolean;
+  senderEmail?: string;
 };
 
 export const createDonation = async (params: DonationParams, token: string | null) => {

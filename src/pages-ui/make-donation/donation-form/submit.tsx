@@ -29,7 +29,7 @@ export const Submit: FC<SubmitProps> = ({ amount, donateType, billingPeriod, loa
             ? 'One time donation'
             : `Recurring ${transformedBillingOptions[billingPeriod].toLowerCase()}`}
         </span>
-        <span className="font-satoshi-bold text-[32px] leading-10">
+        <span className="font-satoshi-bold text-[32px] leading-10 text-heading">
           {formatPrice(isNaN(Number(amount)) ? 0 : Number(amount), currentCurrency)}
         </span>
       </div>
@@ -43,7 +43,7 @@ export const Submit: FC<SubmitProps> = ({ amount, donateType, billingPeriod, loa
         full
         disabled={loading}
       />
-      <p className="font-satoshi-medium mt-3 text-center text-xs text-primary-light">
+      <p className="mt-3 text-center font-satoshi-medium text-xs text-primary-light">
         By clicking the donation button, I agree to the{' '}
         <Link
           className="text-primary underline underline-offset-[3px] hover:text-primary-light"
