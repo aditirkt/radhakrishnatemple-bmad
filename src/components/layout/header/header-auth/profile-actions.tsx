@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 
+import Link from 'next/link';
+
 import { cn } from '@/utils/tailwind';
 import { useAuthStore } from '@/zustand/auth-store';
 import { useUserStore } from '@/zustand/user-store';
@@ -23,6 +25,11 @@ export const ProfileActions = () => {
 
   const profileActions = [
     {
+      id: 1,
+      element: <Link href="/profile">My Profile</Link>,
+    },
+
+    {
       id: 3,
       element: <div onClick={signOut}>Sign Out</div>,
     },
@@ -45,13 +52,13 @@ export const ProfileActions = () => {
         <Avatar url={avatarUrl} letter={firstName?.[0]} />
         {firstName && !isMobile ? (
           <div className="font-satoshi-medium text-base leading-5 text-heading">
-            <div className="flex w-fit justify-center">
+            <div className="flex w-fit justify-center text-white">
               <span>{firstName}</span>&nbsp;<span>{lastName}</span>
             </div>
           </div>
         ) : null}
         <div className={cn('transition', handleOpen ? 'rotate-180' : '')}>
-          <ArrowDownIcon variant="default" />
+          <ArrowDownIcon variant="secondary" />
         </div>
       </div>
       <ul
