@@ -1,25 +1,8 @@
-import { Metadata } from 'next';
-
-import { Suspense } from 'react';
-
-import { DonationForm } from '@/pages-ui/make-donation/donation-form';
-
-export const metadata: Metadata = {
-  title: 'Donations | JKYog',
-  description:
-    "Support JKYog's mission with your donation today to spread joy, knowledge, and yoga teachings globally, empowering positive change worldwide.",
-  openGraph: {
-    title: 'Donations | JKYog',
-    description:
-      "Support JKYog's mission with your donation today to spread joy, knowledge, and yoga teachings globally, empowering positive change worldwide.",
-  },
-};
+import { Heading } from '@/components/heading/heading';
 
 const Page = () => (
-  <main className="bg-milky">
-    <Suspense>
-      <DonationForm />
-    </Suspense>
+  <main className="h-screen w-full bg-milky pt-40">
+    <Heading variant="h1" title="Welcome to Radha Krishna Temple Donation Page!" />
   </main>
 );
 export default Page;
