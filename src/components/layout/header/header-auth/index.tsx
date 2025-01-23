@@ -13,7 +13,7 @@ export const HeaderAuth = () => {
       <ProfileActions />
     ) : (
       <button
-        className="cursor-pointer text-nowrap py-3 font-satoshi-medium text-base hover:bg-white/[.08] md:px-3 lg:px-4"
+        className="cursor-pointer text-nowrap py-3 font-satoshi-medium text-base text-white hover:bg-white/[.08] md:px-3 lg:px-4"
         onClick={() => {
           handleModalOpen(true);
         }}
