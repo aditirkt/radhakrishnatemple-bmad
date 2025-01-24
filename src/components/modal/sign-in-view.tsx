@@ -1,6 +1,5 @@
 import * as yup from 'yup';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { Controller, useForm } from 'react-hook-form';
 import { ErrorMessage } from '@hookform/error-message';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -23,8 +22,6 @@ export const SignInView: FC = () => {
   const [loading, setLoading] = useState(false);
 
   const [otpSent, setOtpSent] = useState(false);
-
-  const pathname = usePathname();
 
   const signInForm = useForm<{ email: string }>({
     resolver: yupResolver(yup.object({ email: yup.string().email().required('Field is required') })),
@@ -102,7 +99,7 @@ export const SignInView: FC = () => {
     await supabase.auth.signInWithOAuth({
       provider,
       options: {
-        redirectTo: `${location.origin}/auth/callback?next=${pathname}`,
+        redirectTo: window.location.origin,
       },
     });
   };
