@@ -1,7 +1,11 @@
 'use client';
 
-import { FC, ReactNode } from 'react';
+import { FC, ReactNode, useEffect } from 'react';
 import { PT_Serif } from 'next/font/google';
+
+import { usePathname, useRouter } from 'next/navigation';
+
+import { useAuthStore } from '@/zustand/auth-store';
 
 import { AuthLayout } from './auth-layout/auth-layout';
 import { Header } from './header';
@@ -14,7 +18,24 @@ const ptSerif = PT_Serif({
   variable: '--font-ptserif',
 });
 
+const protectedRoutes = ['/profile'];
+
 export const Layout: FC<{ children: ReactNode }> = ({ children }) => {
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const { isAuth, isLoading } = useAuthStore();
+
+  useEffect(() => {
+    if (!isLoading && !isAuth && protectedRoutes.includes(pathname)) {
+      void router.push('/');
+    }
+  }, [isAuth, isLoading]);
+
+  if (!isLoading && !isAuth && protectedRoutes.includes(pathname)) {
+    return <></>;
+  }
+
   return (
     <div className={`${ptSerif.className} ${ptSerif.variable} relative flex min-h-screen flex-col font-sans`}>
       <AuthLayout>
