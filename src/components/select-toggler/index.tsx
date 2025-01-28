@@ -21,7 +21,13 @@ export const SelectToggler: FC<SelectTogglerProps> = (props) => {
           props.className,
         )}
       >
-        <Image src="/icons/tick.svg" alt="tick" fill sizes="100%" className="p-0.5" />
+        <Image
+          src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/icons/tick.svg`}
+          alt="tick"
+          fill
+          sizes="100%"
+          className="p-0.5"
+        />
       </div>
       <input {...props} className="hidden" />
       {props.text}

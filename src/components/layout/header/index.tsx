@@ -11,10 +11,6 @@ const menuItems = [
     href: 'https://www.radhakrishnatemple.net/',
     target: '_blank',
   },
-  {
-    label: 'Donate',
-    href: '/donate',
-  },
 ];
 
 export const Header: FC = () => {

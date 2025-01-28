@@ -26,7 +26,7 @@ export const ProfileActions = () => {
   const profileActions = [
     {
       id: 1,
-      element: <Link href="/profile">My Profile</Link>,
+      element: <Link href="/donation/profile">My Profile</Link>,
     },
 
     {
@@ -50,13 +50,13 @@ export const ProfileActions = () => {
     >
       <div className="flex items-center gap-2" onClick={() => setHandleOpen(!handleOpen)}>
         <Avatar url={avatarUrl} letter={firstName?.[0]} />
-        {firstName && !isMobile ? (
+        {firstName && (
           <div className="font-satoshi-medium text-base leading-5 text-heading">
             <div className="flex w-fit justify-center text-white">
               <span>{firstName}</span>&nbsp;<span>{lastName}</span>
             </div>
           </div>
-        ) : null}
+        )}
         <div className={cn('transition', handleOpen ? 'rotate-180' : '')}>
           <ArrowDownIcon variant="secondary" />
         </div>

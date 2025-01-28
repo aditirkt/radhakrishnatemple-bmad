@@ -1,8 +1,12 @@
-import { Heading } from '@/components/heading/heading';
+import { Suspense } from 'react';
+
+import { DonationForm } from '@/pages-ui/make-donation/donation-form';
 
 const Page = () => (
-  <main className="h-screen w-full bg-milky pt-40">
-    <Heading variant="h1" title="Welcome to Radha Krishna Temple Donation Page!" />
+  <main className="bg-milky">
+    <Suspense>
+      <DonationForm />
+    </Suspense>
   </main>
 );
 export default Page;

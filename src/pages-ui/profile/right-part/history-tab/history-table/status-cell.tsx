@@ -19,7 +19,7 @@ export const StatusCell: FC<{ status: Statuses }> = ({ status }) => {
 const DownloadButton: FC = () => {
   return (
     <button>
-      <Image src="/icons/download.svg" alt="download" width={34} height={34} />
+      <Image src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/icons/download.svg`} alt="download" width={34} height={34} />
     </button>
   );
 };

@@ -30,8 +30,11 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'd11n2py6p6cfxh.cloudfront.net',
       },
+      {
+        protocol: 'https',
+        hostname: 'radhakrishnatemple2-0.vercel.app',
+      },
     ],
   },
 };
-
 export default nextConfig;
