@@ -1,5 +1,5 @@
 import { FC, useEffect, useState } from 'react';
-import Image from 'next/image';
+// import Image from 'next/image';
 import axios from 'axios';
 import qs from 'qs';
 
@@ -103,8 +103,8 @@ export const SevaPicker: FC<Pick<AmountProps, 'amount' | 'handleFormValues' | 'c
                 amount === String(price) && 'bg-beige scale-[1.01]',
               )}
             >
-              <Image
-                src={process.env.NEXT_PUBLIC_IMAGE_URL + attributes?.image?.data?.attributes?.url}
+              <img
+                src={attributes?.image?.data?.attributes?.url}
                 alt="logo"
                 width={150}
                 height={130}
