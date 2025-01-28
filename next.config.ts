@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  basePath: '/',
+  assetPrefix: process.env.NEXT_PUBLIC_IMAGE_URL,
   images: {
     remotePatterns: [
       {
