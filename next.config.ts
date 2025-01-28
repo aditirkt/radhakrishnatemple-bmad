@@ -34,7 +34,12 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'radhakrishnatemple2-0.vercel.app',
       },
+      {
+        protocol: 'https',
+        hostname: 'radhakrishnatemple.net',
+      },
     ],
   },
 };
+
 export default nextConfig;
