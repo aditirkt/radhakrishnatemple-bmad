@@ -185,7 +185,6 @@ export const DonationForm = () => {
           setCurrentStep(DonationSteps.SUCCESS);
         })
         .catch((error) => {
-          toast.error((error as AxiosError).message || 'Something went wrong!');
           console.error(error);
         })
         .finally(() => setIsPaymentExecuting(false));
@@ -207,7 +206,6 @@ export const DonationForm = () => {
           email: data.email,
         });
       } catch (error) {
-        toast.error((error as AxiosError).message || 'Something went wrong!');
         console.error(error);
       }
     };

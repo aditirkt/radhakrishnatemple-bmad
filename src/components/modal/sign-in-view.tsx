@@ -121,7 +121,7 @@ export const SignInView: FC = () => {
           <div className="flex size-8 items-center justify-center rounded-full border border-warm-gray bg-white">
             <GoogleIcon />
           </div>
-          <span className="font-satoshi-bold text-base">Sign In with Google</span>
+          <span className="font-satoshi-bold text-base text-heading">Sign In with Google</span>
         </button>
 
         <button
@@ -131,7 +131,7 @@ export const SignInView: FC = () => {
           <div className="flex size-8 items-center justify-center rounded-full bg-white">
             <AppleIcon />
           </div>
-          <span className="font-satoshi-bold text-base">Sign In with Apple</span>
+          <span className="font-satoshi-bold text-base text-heading">Sign In with Apple</span>
         </button>
         <div className="relative flex justify-center before:absolute before:left-2 before:top-1/2 before:h-px before:w-[150px] before:rounded before:bg-dark-beige after:absolute after:right-2 after:top-1/2 after:h-px after:w-[150px] after:rounded after:bg-dark-beige">
           <span className="z-10 font-satoshi-regular text-base text-[#ABA293]">Or</span>

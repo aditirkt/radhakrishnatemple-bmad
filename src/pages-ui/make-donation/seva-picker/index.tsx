@@ -1,9 +1,7 @@
 import { FC, useEffect, useState } from 'react';
 import Image from 'next/image';
-import axios, { AxiosError } from 'axios';
+import axios from 'axios';
 import qs from 'qs';
-
-import { toast } from 'react-toastify';
 
 import { Heading } from '@/components/heading/heading';
 import { cn } from '@/utils/tailwind';
@@ -64,7 +62,6 @@ export const SevaPicker: FC<Pick<AmountProps, 'amount' | 'handleFormValues' | 'c
 
         setSevas(data.data);
       } catch (error) {
-        toast.error((error as AxiosError).message || 'Something went wrong!');
         console.error(error);
       }
     };

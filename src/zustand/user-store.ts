@@ -59,7 +59,6 @@ export const useUserStore = create<UserStore>((set, get) => ({
       const { data: accountDetails } = await getAccountDetails(accessToken, withAvatar);
       set({ accountDetails });
     } catch (error) {
-      toast.error((error as Error).message || 'Something went wrong!');
       console.error(error);
     } finally {
       toggleLoading(false);
@@ -117,7 +116,6 @@ export const useUserStore = create<UserStore>((set, get) => ({
         donationHistoryOffset: nextOffset,
       });
     } catch (error) {
-      toast.error((error as Error).message || 'Something went wrong!');
       console.error(error);
     } finally {
       toggleLoading(false);

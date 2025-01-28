@@ -10,7 +10,7 @@ interface AvatarProps {
 export const Avatar: FC<AvatarProps> = ({ url, letter, size = 32 }) => {
   return url ? (
     <div style={{ height: size, width: size }} className="relative shrink-0 overflow-hidden rounded-full">
-      <Image src={url} alt="avatar" fill sizes="100%" className="object-cover" />
+      <Image src={process.env.NEXT_PUBLIC_IMAGE_URL + url} alt="avatar" fill sizes="100%" className="object-cover" />
     </div>
   ) : letter ? (
     <div
@@ -20,6 +20,11 @@ export const Avatar: FC<AvatarProps> = ({ url, letter, size = 32 }) => {
       {letter?.toUpperCase()}
     </div>
   ) : (
-    <Image src="/icons/avatar-default.svg" alt="avatar" width={size} height={size} />
+    <Image
+      src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/icons/avatar-default.svg`}
+      alt="avatar"
+      width={size}
+      height={size}
+    />
   );
 };
