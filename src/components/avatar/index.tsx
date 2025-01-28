@@ -10,7 +10,7 @@ interface AvatarProps {
 export const Avatar: FC<AvatarProps> = ({ url, letter, size = 32 }) => {
   return url ? (
     <div style={{ height: size, width: size }} className="relative shrink-0 overflow-hidden rounded-full">
-      <Image src={process.env.NEXT_PUBLIC_IMAGE_URL + url} alt="avatar" fill sizes="100%" className="object-cover" />
+      <img src={url} alt="avatar" sizes="100%" className="object-cover" />
     </div>
   ) : letter ? (
     <div
