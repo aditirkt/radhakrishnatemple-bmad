@@ -104,7 +104,7 @@ export const SevaPicker: FC<Pick<AmountProps, 'amount' | 'handleFormValues' | 'c
               )}
             >
               <Image
-                src={attributes?.image?.data?.attributes?.url}
+                src={process.env.NEXT_PUBLIC_IMAGE_URL + attributes?.image?.data?.attributes?.url}
                 alt="logo"
                 width={150}
                 height={130}

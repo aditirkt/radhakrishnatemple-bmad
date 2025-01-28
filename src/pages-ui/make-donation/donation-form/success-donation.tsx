@@ -65,7 +65,7 @@ export const SuccessDonation: FC<SuccessDonationProps> = ({
           className="absolute left-[-38px] top-0"
         />
         <Image
-          src="/icons/leafes-right.svg"
+          src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/icons/leafes-right.svg`}
           alt="leafes"
           width={38}
           height={80}
