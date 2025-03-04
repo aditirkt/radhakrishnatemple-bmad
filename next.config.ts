@@ -41,6 +41,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // eslint-disable-next-line @typescript-eslint/require-await
+  async rewrites() {
+    return [
+      {
+        source: '/test',
+        destination: '/',
+      },
+    ];
+  },
 };
 
 export default nextConfig;

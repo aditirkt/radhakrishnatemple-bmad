@@ -28,7 +28,12 @@ const Option = <T,>(props: OptionProps<T, false>) => {
       <div className="flex cursor-pointer items-center gap-2.5 rounded-2xl px-5 py-3 hover:bg-gray-50">
         <div className="size-5 rounded-full border border-warm-gray">
           {isSelected && (
-            <Image src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/icons/radio-checked.svg`} alt="" width={20} height={20} />
+            <Image
+              src={`${process.env.NEXT_PUBLIC_IMAGE_URL ?? ''}/icons/radio-checked.svg`}
+              alt=""
+              width={20}
+              height={20}
+            />
           )}
         </div>
         <span className="font-satoshi-medium text-base text-heading">{props.label}</span>

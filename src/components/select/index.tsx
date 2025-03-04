@@ -42,7 +42,7 @@ export const Select = <T extends string>({ options, currentOption, handler, tran
           >
             <div className="size-5 rounded-full border border-warm-gray">
               <Image
-                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/icons/radio-checked.svg`}
+                src={`${process.env.NEXT_PUBLIC_IMAGE_URL ?? ''}/icons/radio-checked.svg`}
                 alt=""
                 width={20}
                 height={20}

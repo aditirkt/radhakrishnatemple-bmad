@@ -21,7 +21,7 @@ export const Avatar: FC<AvatarProps> = ({ url, letter, size = 32 }) => {
     </div>
   ) : (
     <Image
-      src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/icons/avatar-default.svg`}
+      src={`${process.env.NEXT_PUBLIC_IMAGE_URL ?? ''}/icons/avatar-default.svg`}
       alt="avatar"
       width={size}
       height={size}

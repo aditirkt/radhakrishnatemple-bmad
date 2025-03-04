@@ -32,7 +32,7 @@ export const SuccessDonation: FC<SuccessDonationProps> = ({
       )}
     >
       <Image
-        src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/icons/thank-you-icon.svg`}
+        src={`${process.env.NEXT_PUBLIC_IMAGE_URL ?? ''}/icons/thank-you-icon.svg`}
         alt="thank you"
         width={72}
         height={72}
@@ -58,14 +58,14 @@ export const SuccessDonation: FC<SuccessDonationProps> = ({
           {description}
         </span>
         <Image
-          src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/icons/leafes.svg`}
+          src={`${process.env.NEXT_PUBLIC_IMAGE_URL ?? ''}/icons/leafes.svg`}
           alt="leafes"
           width={38}
           height={80}
           className="absolute left-[-38px] top-0"
         />
         <Image
-          src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/icons/leafes-right.svg`}
+          src={`${process.env.NEXT_PUBLIC_IMAGE_URL ?? ''}/icons/leafes-right.svg`}
           alt="leafes"
           width={38}
           height={80}

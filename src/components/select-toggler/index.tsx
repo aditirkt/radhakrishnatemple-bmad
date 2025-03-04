@@ -22,7 +22,7 @@ export const SelectToggler: FC<SelectTogglerProps> = (props) => {
         )}
       >
         <Image
-          src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/icons/tick.svg`}
+          src={`${process.env.NEXT_PUBLIC_IMAGE_URL ?? ''}/icons/tick.svg`}
           alt="tick"
           fill
           sizes="100%"
