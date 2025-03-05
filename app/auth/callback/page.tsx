@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { FC, useEffect, useState } from 'react';
 
 import { createClient } from '@/utils/supabase/client';
@@ -8,29 +8,35 @@ import { createClient } from '@/utils/supabase/client';
 const Page: FC = () => {
   const supabase = createClient();
   const router = useRouter();
+  const params = useSearchParams();
+
   const [message, setMessage] = useState('Completing authentication...');
 
   useEffect(() => {
     async function setSession() {
       try {
         // Extract tokens from URL hash
-        const hashParams = new URLSearchParams(
-          window.location.hash.substring(1), // Remove the # character
-        );
+        // const hashParams = new URLSearchParams(
+        //   window.location.hash.substring(1), // Remove the # character
+        // );
 
-        const accessToken = hashParams.get('access_token');
-        const refreshToken = hashParams.get('refresh_token');
+        const accessToken = params.get('access_token');
+        const refreshToken = params.get('refresh_token');
 
         if (!accessToken) {
           setMessage('Please try again.');
           return;
         }
 
+        console.log(accessToken, refreshToken, 'tokens');
+
         // Set the session manually in Supabase
-        const { error } = await supabase.auth.setSession({
+        const { data, error } = await supabase.auth.setSession({
           access_token: accessToken,
           refresh_token: refreshToken!,
         });
+
+        console.log(data, 'auth data');
 
         if (error) throw error;
 
