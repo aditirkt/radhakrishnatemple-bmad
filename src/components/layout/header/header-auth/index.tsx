@@ -15,7 +15,7 @@ export const HeaderAuth = () => {
 
     console.log(callbackUrl, 'callbackUrl');
 
-    window.location.href = `https://jkyog.org/login#redirect=${encodeURIComponent(callbackUrl)}`;
+    window.location.href = `https://jkyog.org/login?redirect=${encodeURIComponent(callbackUrl)}`;
     // window.location.href = `http://localhost:3000/login?redirect=${encodeURIComponent(callbackUrl)}`;
   }
 
