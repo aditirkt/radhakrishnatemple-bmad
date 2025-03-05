@@ -21,6 +21,7 @@ export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
       data: { subscription: authListener },
     } = supabase.auth.onAuthStateChange((_, session) => {
       setAuth(!!session?.user, session?.access_token);
+      console.log(session, 'session');
 
       if (session?.user && view === ModalViews.SIGN_IN) {
         handleModalOpen(false);
