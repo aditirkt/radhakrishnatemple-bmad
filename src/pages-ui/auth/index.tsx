@@ -23,12 +23,12 @@ export const Auth: FC = () => {
         const accessToken = params.get('access_token');
         const refreshToken = params.get('refresh_token');
 
+        console.log(accessToken, refreshToken, 'tokens');
+
         if (!accessToken) {
           setMessage('Please try again.');
           return;
         }
-
-        console.log(accessToken, refreshToken, 'tokens');
 
         // Set the session manually in Supabase
         const { data, error } = await supabase.auth.setSession({
