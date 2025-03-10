@@ -24,7 +24,7 @@ export const TableCell: FC<CustomTableCellProps> = ({
         `items-${align}`,
         `justify-${justify}`,
         component === 'td' && 'bg-white',
-        component === 'th' && 'bg-milky text-primary text-sm font-satoshi-bold',
+        component === 'th' && 'bg-milky text-primary-text text-sm font-satoshi-bold',
         rest.className,
       ),
     },

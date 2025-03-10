@@ -15,6 +15,7 @@ export default {
         'satoshi-medium': ['Satoshi-Medium'],
         'satoshi-bold': ['Satoshi-Bold'],
         'satoshi-black': ['Satoshi-Black'],
+        marcellus: ['Marcellus', 'sans-serif'],
       },
       letterSpacing: {
         space: '0.28px',
@@ -22,8 +23,13 @@ export default {
         'extra-negative': '-1.6px',
       },
       colors: {
-        primary: '#645743',
+        'primary-text': '#645743',
         'primary-light': '#948C80',
+        primaryDark: '#2c2c2c',
+        primary: '#c99b24',
+        primaryLight: '#edf3ed',
+        gold: '#bc9226',
+        brightGold: '#d1ac3e',
         heading: '#291900',
         'warm-gray': '#F0EBE1',
         'dark-beige': '#DAD3C8',

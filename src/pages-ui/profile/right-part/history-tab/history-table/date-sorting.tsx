@@ -38,7 +38,7 @@ export const DateSorting: FC = () => {
         {values.map(({ value, name }) => (
           <li
             key={value}
-            className="px-4 py-3 font-satoshi-medium text-base leading-5 text-primary hover:text-heading"
+            className="px-4 py-3 font-satoshi-medium text-base leading-5 text-primary-text hover:text-heading"
             onClick={() => {
               setSelected(name);
               sortDonationHistory(value);

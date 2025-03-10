@@ -57,5 +57,9 @@ export const Auth: FC = () => {
     void setSession();
   }, [router]);
 
-  return <main className="flex h-screen items-start justify-center pt-80 font-satoshi-regular text-xl">{message}</main>;
+  return (
+    <main className="flex h-screen items-start justify-center bg-milky pt-80 font-satoshi-regular text-xl text-heading">
+      {message}
+    </main>
+  );
 };

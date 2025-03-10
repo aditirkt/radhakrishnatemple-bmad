@@ -56,7 +56,7 @@ export const UserAvatar: FC = () => {
       <div className="flex flex-col items-center gap-6 lg:flex-row">
         <Avatar url={avatarUrl} letter={firstName?.[0]} size={116} />
         <div className="flex flex-col py-1.5">
-          <span className="max-w-[403px] text-center font-satoshi-regular text-base text-primary lg:text-left">
+          <span className="max-w-[403px] text-center font-satoshi-regular text-base text-primary-text lg:text-left">
             This photo is seen by others when they view your profile, messages and reports.
           </span>
           <div className="mt-4 flex justify-center gap-5 lg:justify-start">

@@ -46,7 +46,7 @@ export const Submit: FC<SubmitProps> = ({ amount, donateType, billingPeriod, loa
       <p className="mt-3 text-center font-satoshi-medium text-xs text-primary-light">
         By clicking the donation button, I agree to the{' '}
         <Link
-          className="text-primary underline underline-offset-[3px] hover:text-primary-light"
+          className="text-primary-text underline underline-offset-[3px] hover:text-primary-light"
           href="/terms"
           target="_blank"
         >
@@ -54,7 +54,7 @@ export const Submit: FC<SubmitProps> = ({ amount, donateType, billingPeriod, loa
         </Link>{' '}
         and{' '}
         <Link
-          className="text-primary underline underline-offset-[3px] hover:text-primary-light"
+          className="text-primary-text underline underline-offset-[3px] hover:text-primary-light"
           href="/privacy"
           target="_blank"
         >

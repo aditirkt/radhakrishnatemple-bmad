@@ -1,0 +1,28 @@
+import { api } from './axios';
+
+export enum PaymentService {
+  STRIPE = 'stripe',
+  PAYPAL = 'paypal',
+}
+export type SevaOpportunitiesParams = {
+  contactDetails: {
+    firstName: string;
+    lastName: string;
+    phoneNumber: string;
+    email: string;
+  };
+  selectedSevaOpportunities: {
+    sevaOpportunityId: number;
+    quantity: number;
+  }[];
+  comment?: string;
+  paymentType: PaymentService;
+  slug?: string;
+};
+
+export const createSevaOpportunitiesPayment = async (params: SevaOpportunitiesParams) => {
+  return api.post<{
+    clientSecret: string;
+    approvalUrl: string;
+  }>('/seva-opportunities/payment', params);
+};

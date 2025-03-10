@@ -69,7 +69,7 @@ export const ProfileActions = () => {
         )}
       >
         {profileActions.map(({ id, element }) => (
-          <li className="p-3 font-satoshi-medium text-base leading-5 text-primary hover:text-heading" key={id}>
+          <li className="p-3 font-satoshi-medium text-base leading-5 text-primary-text hover:text-heading" key={id}>
             {element}
           </li>
         ))}

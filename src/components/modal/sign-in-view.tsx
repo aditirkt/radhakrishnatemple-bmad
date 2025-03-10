@@ -108,7 +108,7 @@ export const SignInView: FC = () => {
     <>
       <div className="flex flex-col items-center justify-start gap-3 ">
         <h3 className="text-center font-ptserif text-[40px] font-bold leading-[48px] text-heading">Sign In</h3>
-        <span className="text-center font-satoshi-regular text-lg leading-normal text-primary">
+        <span className="text-center font-satoshi-regular text-lg leading-normal text-primary-text">
           Sign in to register and participate in online retreats and events.
         </span>
       </div>
