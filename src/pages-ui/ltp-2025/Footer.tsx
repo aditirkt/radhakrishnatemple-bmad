@@ -1,7 +1,7 @@
 'use client';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
-import { SetStateAction, useState } from 'react';
+import { SetStateAction, useEffect, useState } from 'react';
 import {
   faFacebookF,
   faInstagram,
@@ -11,10 +11,17 @@ import {
   faWhatsapp,
 } from '@fortawesome/free-brands-svg-icons';
 
+import { useUserStore } from '@/zustand/user-store';
+
 export default function Footer() {
+  const { accountDetails } = useUserStore();
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setEmail(accountDetails?.email || '');
+  }, [accountDetails]);
 
   const handleEmailChange = (e: { target: { value: SetStateAction<string> } }) => {
     setEmail(e.target.value);
