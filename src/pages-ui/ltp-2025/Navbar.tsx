@@ -21,7 +21,7 @@ const Navbar = () => {
   return (
     <>
       {/* Topmost Navbar */}
-      <div className="fixed z-[60] w-full bg-primary px-4 py-2 text-sm text-black">
+      <div className="fixed z-[60] w-full bg-primary px-4 text-sm text-black">
         <div className="container mx-auto flex items-center justify-between">
           {/* Left Links */}
           <div className="flex space-x-6">
@@ -72,7 +72,6 @@ const Navbar = () => {
           {/* Logo in the center */}
           <div className="flex grow justify-start md:justify-center">
             <div className="flex items-center text-lg font-bold text-white">
-              {/* <img src={process.env.NEXT_PUBLIC_IMAGE_URL + '/Logo.svg'} alt="Logo" className="mr-2 h-16" /> */}
               <img src="/Logo.svg" alt="Logo" className="mr-2 h-16" />
             </div>
           </div>
