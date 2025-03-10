@@ -19,6 +19,7 @@ const ptSerif = PT_Serif({
 });
 
 const protectedRoutes = ['/profile'];
+const noHeaderRoutes = ['/ltp'];
 
 export const Layout: FC<{ children: ReactNode }> = ({ children }) => {
   const router = useRouter();
@@ -39,7 +40,7 @@ export const Layout: FC<{ children: ReactNode }> = ({ children }) => {
   return (
     <div className={`${ptSerif.className} ${ptSerif.variable} relative flex min-h-screen flex-col font-sans`}>
       <AuthLayout>
-        <Header />
+        {noHeaderRoutes.includes(pathname) ? null : <Header />}
         {children}
       </AuthLayout>
     </div>

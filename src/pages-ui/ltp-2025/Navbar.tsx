@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 
+import { HeaderAuth } from '@/components/layout/header/header-auth';
+
 const Navbar = () => {
   const [bgTransparent, setBgTransparent] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -19,7 +21,7 @@ const Navbar = () => {
   return (
     <>
       {/* Topmost Navbar */}
-      <div className="fixed z-50 w-full bg-primary px-4 py-2 text-sm text-black">
+      <div className="fixed z-[60] w-full bg-primary px-4 py-2 text-sm text-black">
         <div className="container mx-auto flex items-center justify-between">
           {/* Left Links */}
           <div className="flex space-x-6">
@@ -32,7 +34,8 @@ const Navbar = () => {
           </div>
 
           {/* Right Links */}
-          <div>
+          <div className="flex items-center space-x-6">
+            <HeaderAuth />
             <a href="https://www.jkyog.org/radha-krishna-bhakti-app" className="hover:underline">
               Get our App
             </a>
@@ -45,7 +48,7 @@ const Navbar = () => {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5 }}
-        className={`fixed left-0 top-0 z-50 mt-[78px] w-full transition-all duration-300 ${
+        className={`fixed left-0 top-0 z-50 mt-8 w-full transition-all duration-300 ${
           bgTransparent ? 'bg-transparent' : 'rounded-b-[50px] bg-primary shadow-md'
         }`}
       >

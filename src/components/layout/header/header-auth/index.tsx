@@ -21,12 +21,6 @@ export const HeaderAuth = () => {
 
   return !isLoading && isAuth ? (
     <>
-      {/* <button
-        className="cursor-pointer text-nowrap py-3 font-satoshi-medium text-base text-white hover:bg-white/[.08] md:px-3 lg:px-4"
-        onClick={checkOrigin}
-      >
-        Check origin
-      </button> */}
       <ProfileActions />
     </>
   ) : (
