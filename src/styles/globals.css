@@ -145,3 +145,41 @@ body {
   position: relative;
   overflow: hidden;
 }
+/* Custom animation styles */
+.cta-image {
+  transform-origin: center;
+  will-change: transform;
+}
+
+.cta-image.second {
+  transform: rotate(-10deg);
+}
+
+.cta-image.third {
+  transform: rotate(10deg);
+}
+
+.cta-image.straighten {
+  transform: rotate(0deg) !important;
+}
+
+/* Smooth transitions */
+.cta-image,
+.cta-image.second,
+.cta-image.third {
+  transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  animation: marquee 15s linear infinite;
+}
