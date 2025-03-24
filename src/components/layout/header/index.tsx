@@ -15,11 +15,11 @@ const menuItems = [
 
 export const Header: FC = () => {
   return (
-    <header className="flex w-full justify-between bg-[#882425] px-4 xl:px-10">
+    <header className="flex w-full justify-between bg-white50 px-4 xl:px-10">
       <nav className="container mx-auto flex items-center justify-center">
         <ul className="flex space-x-10">
           {menuItems.map((menu, index) => (
-            <li key={index} className="cursor-pointer font-satoshi-regular text-base text-white ">
+            <li key={index} className="cursor-pointer font-satoshi-regular text-base text-primary ">
               <Link href={menu.href} target={menu.target} className="px-4 py-3 hover:bg-white/[.08]">
                 {menu.label}
               </Link>

@@ -1,5 +1,4 @@
 import type { Config } from 'tailwindcss';
-
 import * as tailwindAnimate from 'tailwindcss-animate';
 
 export default {
@@ -23,6 +22,7 @@ export default {
         'extra-negative': '-1.6px',
       },
       colors: {
+        // Existing colors
         'primary-text': '#645743',
         'primary-light': '#948C80',
         primaryDark: '#2c2c2c',
@@ -31,6 +31,17 @@ export default {
         gold: '#bc9226',
         brightGold: '#d1ac3e',
         heading: '#291900',
+
+        // Newly added colors
+        white: '#ffffff',
+        black: '#000000',
+        white50: '#FDF7EC',
+
+        // Ensure these are added to maintain existing configuration
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
+
+        // Existing color palette continues...
         'warm-gray': '#F0EBE1',
         'dark-beige': '#DAD3C8',
         beige: 'hsla(36, 83.8%, 69.21%, 0.3)',
@@ -53,8 +64,8 @@ export default {
         disabled: '#EBEBE4',
         success: '#28A736',
         error: '#EF1F1F',
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
+
+        // Shadcn/ui color system
         card: {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
@@ -82,6 +93,8 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+
+        // Chart colors
         chart: {
           '1': 'hsl(var(--chart-1))',
           '2': 'hsl(var(--chart-2))',
