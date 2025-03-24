@@ -1,10 +1,12 @@
 'use client';
+import type { SevaOpportunitiesPaymentHistory } from '@/utils/helpers';
+
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { SevaOpportunities } from './sevas-donations/seva-opportunities';
 import qs from 'qs';
+
+import { SevaOpportunities } from './sevas-donations/seva-opportunities';
 import { EventData, Seva } from './sevas-donations/types';
-import type { SevaOpportunitiesPaymentHistory } from '@/utils/helpers'; // Change to type import
 import { api } from './sevas-donations/api/axios';
 
 type SevasData = {
@@ -15,51 +17,68 @@ type SevasData = {
 // Create a component that uses useSearchParams
 function SponsorshipContent() {
   const [sevasData, setSevasData] = useState<SevasData | null>(null);
-  // Fix the useState syntax
   const [paymentHistory, setPaymentHistory] = useState<SevaOpportunitiesPaymentHistory[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   // Get the dynamic slug from the URL query parameter
   const searchParams = useSearchParams();
   const slug = searchParams.get('slug');
 
   const fetchEvent = async (slug: string): Promise<void> => {
-    const query = {
-      filters: {
-        EventURLSlug: {
-          $eq: slug,
+    try {
+      const query = {
+        filters: {
+          EventURLSlug: {
+            $eq: slug,
+          },
         },
-      },
-      fields: ['uuid', 'LiveStreams', 'Schedule'],
-      populate: {
-        LiveStreams: {
-          populate: {
-            EventSevas: {
-              populate: {
-                SponsorsList: '*',
+        fields: ['uuid', 'LiveStreams', 'Schedule'],
+        populate: {
+          LiveStreams: {
+            populate: {
+              EventSevas: {
+                populate: {
+                  SponsorsList: '*',
+                },
               },
-            },
-            Schedule: {
-              populate: '*',
-            },
-            SponsorsInfo: {
-              populate: '*',
+              Schedule: {
+                populate: '*',
+              },
+              SponsorsInfo: {
+                populate: '*',
+              },
             },
           },
         },
-      },
-    };
-    try {
+      };
+
       const response = await fetch(
-        process.env.NEXT_PUBLIC_STRAPI_URL + '/appevents?' + qs.stringify(query, { encodeValuesOnly: true }),
+        `${process.env.NEXT_PUBLIC_STRAPI_URL}/appevents?${qs.stringify(query, { encodeValuesOnly: true })}`,
       );
+
+      if (!response.ok) {
+        throw new Error('Failed to fetch event data');
+      }
+
       const { data } = (await response.json()) as { data: EventData[] };
+
+      if (!data || data.length === 0) {
+        throw new Error('No event data found');
+      }
+
       const uuid = data[0]?.attributes.uuid;
       const liveStream = data[0]?.attributes?.LiveStreams?.data?.attributes;
       const sevas = liveStream.EventSevas;
+
+      // Fetch payment history and set sevas data
       await fetchPaymentHistory(sevas.map(({ id }) => id));
       setSevasData({ uuid, sevas });
+      setIsLoading(false);
     } catch (error) {
-      console.log(error);
+      console.error('Error fetching event:', error);
+      setError(error instanceof Error ? error.message : 'An unknown error occurred');
+      setIsLoading(false);
     }
   };
 
@@ -69,21 +88,29 @@ function SponsorshipContent() {
         sevaIds: ids,
       });
       setPaymentHistory(response.data);
-    } catch {
+    } catch (error) {
+      console.error('Error fetching payment history:', error);
       setPaymentHistory([]);
     }
   };
 
   useEffect(() => {
     if (slug && !sevasData) {
-      fetchEvent(slug);
+      void fetchEvent(slug);
     }
   }, [slug, sevasData]);
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
 
   return (
     <div className="tracking-widest bg-white50">
       <div className="flex items-center justify-center min-h-screen">
-        {/* Donations */}
         <section
           className="py-16 px-8 bg-white50 shadow-xl relative z-10 rounded-tl-3xl rounded-tr-3xl mt-32"
           id="support"
@@ -99,7 +126,7 @@ function SponsorshipContent() {
             </p>
             <div className="flex flex-col items-center">
               <p className="text-base text-black font-sans uppercase max-w-4xl text-center mb-12">
-                Your generous support helps us organize community events and maintain the temple's activities.
+                Your generous support helps us organize community events and maintain the temple&apos;s activities.
               </p>
               {sevasData ? (
                 <SevaOpportunities
@@ -108,7 +135,7 @@ function SponsorshipContent() {
                   sevaOpportunitiesPaymentHistory={paymentHistory}
                 />
               ) : (
-                <p>Loading...</p>
+                <p>No seva opportunities available</p>
               )}
             </div>
           </div>

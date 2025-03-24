@@ -1,10 +1,10 @@
-import Image from "next/image";
-import { FC, InputHTMLAttributes, ReactElement } from "react";
+import { FC, InputHTMLAttributes, ReactElement } from 'react';
 
-import parse from "html-react-parser";
+import Image from 'next/image';
 
-export interface SelectTogglerProps
-  extends InputHTMLAttributes<HTMLInputElement> {
+import parse from 'html-react-parser';
+
+export interface SelectTogglerProps extends InputHTMLAttributes<HTMLInputElement> {
   text: string | ReactElement | ReturnType<typeof parse>;
   checked: boolean;
   className?: string;
@@ -16,12 +16,12 @@ export const SelectToggler: FC<SelectTogglerProps> = (props) => {
       <div
         className={`
           flex shrink-0 size-5 border-neutral-600 mr-2 relative
-          ${props.checked ? "bg-primary border-none" : "bg-white border"}
+          ${props.checked ? 'bg-primary border-none' : 'bg-white border'}
           ${props.className}
         `}
       >
         <Image
-          src={process.env.NEXT_PUBLIC_IMAGE_URL + "/icons/tick.svg"}
+          src={process.env.NEXT_PUBLIC_IMAGE_URL + '/icons/tick.svg'}
           alt="tick"
           fill
           sizes="100%"

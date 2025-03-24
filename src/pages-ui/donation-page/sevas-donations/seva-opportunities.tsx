@@ -1,16 +1,13 @@
-import {
-  additionalSponsors,
-  mergeSevaSponsors,
-  SevaOpportunitiesPaymentHistory,
-} from "@/utils/helpers";
-import { StepContainer } from "./step-container";
-import { Seva } from "./types";
-import { Table } from "./ui/table/table";
-import { TableHead } from "./ui/table/table-head";
-import { TableRow } from "./ui/table/table-row";
-import { TableCell } from "./ui/table/table-cell";
-import { TableBody } from "./ui/table/table-body";
-import { SevaSponsor } from "./ui/seva-sponsor";
+import { additionalSponsors, mergeSevaSponsors, SevaOpportunitiesPaymentHistory } from '@/utils/helpers';
+
+import { StepContainer } from './step-container';
+import { Seva } from './types';
+import { Table } from './ui/table/table';
+import { TableHead } from './ui/table/table-head';
+import { TableRow } from './ui/table/table-row';
+import { TableCell } from './ui/table/table-cell';
+import { TableBody } from './ui/table/table-body';
+import { SevaSponsor } from './ui/seva-sponsor';
 
 export type SevaOpportunitiesFormValues = {
   firstName: string;
@@ -20,24 +17,21 @@ export type SevaOpportunitiesFormValues = {
   comment: string;
 };
 
-export type SevaOpportunitiesValidationErrors = Omit<
-  SevaOpportunitiesFormValues,
-  "comment"
->;
+export type SevaOpportunitiesValidationErrors = Omit<SevaOpportunitiesFormValues, 'comment'>;
 
 export const initialValuesSevas: SevaOpportunitiesFormValues = {
-  firstName: "",
-  lastName: "",
-  phoneNumber: "",
-  email: "",
-  comment: "",
+  firstName: '',
+  lastName: '',
+  phoneNumber: '',
+  email: '',
+  comment: '',
 };
 
 export const initialErrors: SevaOpportunitiesValidationErrors = {
-  firstName: "",
-  lastName: "",
-  phoneNumber: "",
-  email: "",
+  firstName: '',
+  lastName: '',
+  phoneNumber: '',
+  email: '',
 };
 
 export interface SevaOpportunitiesProps {
@@ -46,30 +40,16 @@ export interface SevaOpportunitiesProps {
   slug: string;
 }
 
-export const SevaOpportunities = ({
-  eventSevas,
-  sevaOpportunitiesPaymentHistory,
-  slug,
-}: SevaOpportunitiesProps) => {
+export const SevaOpportunities = ({ eventSevas, sevaOpportunitiesPaymentHistory, slug }: SevaOpportunitiesProps) => {
   const anotherSponsors = additionalSponsors(eventSevas);
-  const allSponsors = mergeSevaSponsors(
-    anotherSponsors,
-    sevaOpportunitiesPaymentHistory
-  );
+  const allSponsors = mergeSevaSponsors(anotherSponsors, sevaOpportunitiesPaymentHistory);
 
   return (
-    <section
-      className="px-4 sm:px-2 md:px-8 md:max-w-full sm:max-w-[470px] text-start"
-      id="sevas"
-    >
+    <section className="px-4 sm:px-2 md:px-8 md:max-w-full sm:max-w-[470px] text-start" id="sevas">
       <div className="centered flex flex-col items-center">
         {eventSevas && eventSevas.length > 0 && (
           <div className="my-6 md:my-8 flex flex-col justify-center">
-            <StepContainer
-              eventSevas={eventSevas}
-              id="eventSevas"
-              slug={slug}
-            />
+            <StepContainer eventSevas={eventSevas} id="eventSevas" slug={slug} />
           </div>
         )}
         {allSponsors.length > 0 && (
@@ -82,35 +62,24 @@ export const SevaOpportunities = ({
                 >
                   Seva Opportunities
                 </TableCell>
-                <TableCell
-                  component="th"
-                  className="px-4 py-2 text-left text-lg md:text-xl font-semibold w-1/2"
-                >
+                <TableCell component="th" className="px-4 py-2 text-left text-lg md:text-xl font-semibold w-1/2">
                   Seva Sponsors
                 </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {allSponsors.map((payment, index) => (
-                <TableRow
-                  key={index}
-                  className="border-b border-accent/20 hover:bg-accent/20"
-                >
+                <TableRow key={index} className="border-b border-accent/20 hover:bg-accent/20">
                   {/* Seva Opportunity */}
                   <TableCell
                     component="td"
                     className="border-r border-accent/20 px-4 py-2 text-base md:text-lg text-left w-1/2"
                   >
-                    <span className="font-cinzel font-bold text-accent">
-                      {payment.sevaOpportunity}
-                    </span>
+                    <span className="font-cinzel font-bold text-accent">{payment.sevaOpportunity}</span>
                   </TableCell>
 
                   {/* Seva Sponsors */}
-                  <TableCell
-                    component="td"
-                    className="px-4 py-2 text-base md:text-lg w-1/2"
-                  >
+                  <TableCell component="td" className="px-4 py-2 text-base md:text-lg w-1/2">
                     <div className="flex flex-wrap items-center gap-2 font-cinzel text-black">
                       {payment.sevaSponsors.map((sponsor, index) => (
                         <SevaSponsor key={index}>{sponsor}</SevaSponsor>

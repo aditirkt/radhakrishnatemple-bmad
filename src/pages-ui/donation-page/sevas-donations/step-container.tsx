@@ -1,7 +1,8 @@
-import { toast } from "react-toastify";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from 'react';
 
-import { SevaTable } from "./Cards";
+import { toast } from 'react-toastify';
+
+import { SevaTable } from './Cards';
 
 import {
   initialErrors,
@@ -9,22 +10,18 @@ import {
   SevaOpportunitiesFormValues,
   SevaOpportunitiesProps,
   SevaOpportunitiesValidationErrors,
-} from "./seva-opportunities";
-import { Heading } from "./ui/heading";
-import {
-  createSevaOpportunitiesPayment,
-  SevaOpportunitiesParams,
-} from "./api/payment";
-import { Stepper } from "./stepper";
-import { PersonalInformation } from "./personal-information";
-import { Payment } from "./payment";
-import { HandleFormValues, PaymentService } from "./types";
-import { SuccessDonation } from "./success-donation";
-import { validatePersonalInformation } from "./validation";
-import { Button } from "./ui/button/button";
+} from './seva-opportunities';
+import { Heading } from './ui/heading';
+import { createSevaOpportunitiesPayment, SevaOpportunitiesParams } from './api/payment';
+import { Stepper } from './stepper';
+import { PersonalInformation } from './personal-information';
+import { Payment } from './payment';
+import { HandleFormValues, PaymentService } from './types';
+import { SuccessDonation } from './success-donation';
+import { validatePersonalInformation } from './validation';
+import { Button } from './ui/button/button';
 
-interface StepContainerProps
-  extends Pick<SevaOpportunitiesProps, "eventSevas" | "slug"> {
+interface StepContainerProps extends Pick<SevaOpportunitiesProps, 'eventSevas' | 'slug'> {
   id: string;
 }
 
@@ -32,18 +29,12 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
   const successRef = useRef<null | HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(1);
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
-  const [userChoiseItems, setUserChoiseItems] = useState<Set<number>>(
-    new Set()
-  );
-  const [paymentService, setPaymentService] = useState<PaymentService>(
-    PaymentService.STRIPE
-  );
+  const [userChoiseItems, setUserChoiseItems] = useState<Set<number>>(new Set());
+  const [paymentService, setPaymentService] = useState<PaymentService>(PaymentService.STRIPE);
   const [loading, setLoading] = useState(false);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
-  const [contactDetailsErrors, setContactDetailsErrors] =
-    useState<SevaOpportunitiesValidationErrors>(initialErrors);
-  const [formValues, setFormValues] =
-    useState<SevaOpportunitiesFormValues>(initialValuesSevas);
+  const [contactDetailsErrors, setContactDetailsErrors] = useState<SevaOpportunitiesValidationErrors>(initialErrors);
+  const [formValues, setFormValues] = useState<SevaOpportunitiesFormValues>(initialValuesSevas);
   const [paypalAmount] = useState(0);
 
   const amount = useMemo(() => {
@@ -107,7 +98,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
         setClientSecret(clientSecret);
         setActiveStep(activeStep + 1);
       } catch (error) {
-        toast.error((error as Error).message || "Something went wrong!");
+        toast.error((error as Error).message || 'Something went wrong!');
         console.error(error);
       } finally {
         setLoading(false);
@@ -135,12 +126,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
       <div className="p-6">
         <Stepper
           activeStep={activeStep}
-          steps={[
-            "Choose a seva",
-            "Fill in information about yourself",
-            "Check information",
-            "Payment",
-          ]}
+          steps={['Choose a seva', 'Fill in information about yourself', 'Check information', 'Payment']}
           id={id}
         />
       </div>
@@ -157,11 +143,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
           )}
           {activeStep === 2 && (
             <>
-              <Heading
-                variant="h4"
-                title="Personal information"
-                classes="mb-5"
-              />
+              <Heading variant="h4" title="Personal information" classes="mb-5" />
               <div className="rounded-2xl bg-white p-6">
                 <PersonalInformation
                   {...formValues}
@@ -177,11 +159,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
           {activeStep === 3 && (
             <>
               <Heading variant="h4" title="Check information" classes="mb-5" />
-              <Heading
-                variant="h5"
-                title="Personal information"
-                classes="mb-2 text-start"
-              />
+              <Heading variant="h5" title="Personal information" classes="mb-2 text-start" />
               <div className="mb-4 rounded-2xl bg-white p-6	">
                 <PersonalInformation
                   {...formValues}
@@ -192,16 +170,10 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
                   }}
                 />
               </div>
-              <Heading
-                variant="h5"
-                title="Your choice"
-                classes="mb-2 text-start"
-              />
+              <Heading variant="h5" title="Your choice" classes="mb-2 text-start" />
               <div className="mb-5">
                 <SevaTable
-                  eventSevas={eventSevas.filter((eventSeva) =>
-                    userChoiseItems.has(eventSeva.id)
-                  )}
+                  eventSevas={eventSevas.filter((eventSeva) => userChoiseItems.has(eventSeva.id))}
                   selectedItems={selectedItems}
                   setSelectedItems={setSelectedItems}
                   amount={amount}
@@ -219,7 +191,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
                 stepForward={() => {
                   setActiveStep(activeStep + 1);
                   if (successRef && successRef.current) {
-                    if ("scrollIntoView" in successRef.current) {
+                    if ('scrollIntoView' in successRef.current) {
                       successRef.current.scrollIntoView();
                     }
                   }
@@ -251,18 +223,10 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
                 onClick={previousStep}
               />
               <Button
-                text={
-                  activeStep === 3
-                    ? loading
-                      ? "Processing..."
-                      : "Go to payment"
-                    : "Pay Now"
-                }
+                text={activeStep === 3 ? (loading ? 'Processing...' : 'Go to payment') : 'Pay Now'}
                 type="button"
                 classes="px-10"
-                disabled={
-                  selectedItems.size === 0 || activeStep === 4 || loading
-                }
+                disabled={selectedItems.size === 0 || activeStep === 4 || loading}
                 onClick={nextStep}
               />
             </div>

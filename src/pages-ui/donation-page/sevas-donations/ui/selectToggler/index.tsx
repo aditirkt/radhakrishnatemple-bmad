@@ -1,11 +1,12 @@
-import Image from "next/image";
-import { FC, InputHTMLAttributes, ReactElement } from "react";
+import { FC, InputHTMLAttributes, ReactElement } from 'react';
 
-import parse from "html-react-parser";
-import { cn } from "@/utils/tailwind";
+import parse from 'html-react-parser';
 
-export interface SelectTogglerProps
-  extends InputHTMLAttributes<HTMLInputElement> {
+import Image from 'next/image';
+
+import { cn } from '@/utils/tailwind';
+
+export interface SelectTogglerProps extends InputHTMLAttributes<HTMLInputElement> {
   text: string | ReactElement | ReturnType<typeof parse>;
   checked: boolean;
   className?: string;
@@ -16,13 +17,13 @@ export const SelectToggler: FC<SelectTogglerProps> = (props) => {
     <label className="flex cursor-pointer items-center font-satoshi-medium text-lg text-heading">
       <div
         className={cn(
-          "flex shrink-0 size-5 border border-neutral-600 bg-white mr-2 relative",
-          props.checked && "bg-button border-none",
-          props.className
+          'flex shrink-0 size-5 border border-neutral-600 bg-white mr-2 relative',
+          props.checked && 'bg-button border-none',
+          props.className,
         )}
       >
         <Image
-          src={process.env.NEXT_PUBLIC_IMAGE_URL + "/icons/tick.svg"}
+          src={process.env.NEXT_PUBLIC_IMAGE_URL + '/icons/tick.svg'}
           alt="tick"
           fill
           sizes="100%"

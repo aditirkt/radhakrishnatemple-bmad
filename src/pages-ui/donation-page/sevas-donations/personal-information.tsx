@@ -1,6 +1,9 @@
-import { invalidCharsRegex } from '@/utils/constants/regex';
 import { ChangeEvent, FC } from 'react';
+
+import { invalidCharsRegex } from '@/utils/constants/regex';
+
 import { DonationFormValues, HandleFormValues } from './types';
+
 import { ValidationErrors } from './validation';
 import { Heading } from './ui/heading';
 import { PhoneInputContainer, PhoneInputVariants } from './ui/phone-input-container';
@@ -102,7 +105,7 @@ export const PersonalInformation: FC<PersonalInformationProps> = ({
             name="contact"
             id="contact"
             checked={formValues.contact}
-            text="It’s okay to contact me in the future"
+            text="It's okay to contact me in the future"
             onChange={(e: ChangeEvent<HTMLInputElement>) => {
               handleFormValues('contact', e.target.checked);
             }}

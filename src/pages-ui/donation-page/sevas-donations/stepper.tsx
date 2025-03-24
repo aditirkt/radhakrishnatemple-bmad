@@ -1,6 +1,8 @@
-import { FC, useEffect, useState } from "react";
-import Image from "next/image";
-import { useBreakpoint } from "./hooks/use-breakpoint";
+import { FC, useEffect, useState } from 'react';
+
+import Image from 'next/image';
+
+import { useBreakpoint } from './hooks/use-breakpoint';
 
 interface StepperProps {
   steps: string[];
@@ -9,12 +11,7 @@ interface StepperProps {
   id?: string;
 }
 
-export const Stepper: FC<StepperProps> = ({
-  steps,
-  activeStep,
-  className,
-  id,
-}) => {
+export const Stepper: FC<StepperProps> = ({ steps, activeStep, className, id }) => {
   const isMobile = useBreakpoint();
   const [isMounted, setIsMounted] = useState(false);
 
@@ -24,15 +21,13 @@ export const Stepper: FC<StepperProps> = ({
 
   useEffect(() => {
     if (isMobile && isMounted) {
-      const stepElement = document.getElementById(
-        `stepper-step-${activeStep}-${id}`
-      );
+      const stepElement = document.getElementById(`stepper-step-${activeStep}-${id}`);
 
       if (stepElement) {
         stepElement.scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-          inline: "nearest",
+          behavior: 'smooth',
+          block: 'center',
+          inline: 'nearest',
         });
       }
     }
@@ -51,13 +46,13 @@ export const Stepper: FC<StepperProps> = ({
               id={`stepper-step-${currentStep}-${id}`}
               key={index}
               className={`flex shrink-0 items-center gap-3 snap-start min-w-fit
-                ${currentStep <= activeStep ? "text-heading" : ""}
+                ${currentStep <= activeStep ? 'text-heading' : ''}
               `}
             >
               <div className="flex grow items-center gap-2">
                 <div
                   className={`flex size-[32px] items-center justify-center rounded-full border border-accent bg-transparent
-                    ${currentStep < activeStep ? "border-button" : ""}
+                    ${currentStep < activeStep ? 'border-button' : ''}
                   `}
                 >
                   {currentStep < activeStep ? (
@@ -73,9 +68,7 @@ export const Stepper: FC<StepperProps> = ({
                 </div>
                 <span className="text-sm md:text-base">{step}</span>
               </div>
-              {index < steps.length - 1 && (
-                <div className="h-px w-7 bg-dark-beige" />
-              )}
+              {index < steps.length - 1 && <div className="h-px w-7 bg-dark-beige" />}
             </li>
           );
         })}

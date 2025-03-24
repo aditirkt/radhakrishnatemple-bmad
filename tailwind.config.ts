@@ -22,7 +22,7 @@ export default {
         'extra-negative': '-1.6px',
       },
       colors: {
-        // Existing colors
+        // Primary color palette
         'primary-text': '#645743',
         'primary-light': '#948C80',
         primaryDark: '#2c2c2c',
@@ -32,16 +32,16 @@ export default {
         brightGold: '#d1ac3e',
         heading: '#291900',
 
-        // Newly added colors
+        // Basic colors
         white: '#ffffff',
         black: '#000000',
         white50: '#FDF7EC',
 
-        // Ensure these are added to maintain existing configuration
+        // Dynamic colors
         background: 'var(--background)',
         foreground: 'var(--foreground)',
 
-        // Existing color palette continues...
+        // Extended color palette
         'warm-gray': '#F0EBE1',
         'dark-beige': '#DAD3C8',
         beige: 'hsla(36, 83.8%, 69.21%, 0.3)',

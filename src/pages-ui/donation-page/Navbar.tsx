@@ -1,8 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+
 import { motion, AnimatePresence } from 'framer-motion';
+
 import { X, ChevronDown, ChevronRight } from 'lucide-react';
+
 import { HeaderAuth } from '@/components/layout/header/header-auth';
 
 // Define types for our navigation items
@@ -203,7 +206,6 @@ const Navbar = () => {
   }, []);
 
   // Handle mobile accordion toggle
-  // Handle mobile accordion toggle
   const toggleMobileAccordion = (index: number) => {
     setMobileAccordion((prev) => {
       const newState = {
@@ -273,11 +275,11 @@ const Navbar = () => {
                 onMouseLeave={handleDropdownLeave}
               >
                 {item.dropdown ? (
-                  <div className="flex items-center hover:text-gray-400 cursor-pointer pr-[20px] pl-0 py-[20px]">
+                  <div className="flex items-center hover:text-gray-400 cursor-pointer pr-5 pl-0 py-5">
                     {item.title} <ChevronDown size={16} className="ml-1" />
                   </div>
                 ) : (
-                  <a href={item.href} className="flex items-center hover:text-gray-400 pr-[20px] pl-0 py-[20px]">
+                  <a href={item.href} className="flex items-center hover:text-gray-400 pr-5 pl-0 py-5">
                     {item.title}
                   </a>
                 )}
@@ -285,7 +287,7 @@ const Navbar = () => {
                 {/* Desktop Dropdown */}
                 {item.dropdown && item.items && (
                   <div
-                    className={`absolute top-full left-0 bg-white text-black shadow-md rounded-md w-[220px] py-[15px] z-50 ${
+                    className={`absolute top-full left-0 bg-white text-black shadow-md rounded-md w-56 py-4 z-50 ${
                       hoveredDropdown === index ? 'block' : 'hidden'
                     }`}
                     style={{ marginTop: '-2px' }}
@@ -300,7 +302,7 @@ const Navbar = () => {
                         className="block px-4 py-2 hover:text-[#c99b24] transition-colors duration-200 relative group"
                       >
                         <div className="flex items-center group gap-2">
-                          <span className="horizontal-line bg-[#c99b24] w-0 h-[2px] transition-all duration-200 group-hover:w-[16px]"></span>
+                          <span className="horizontal-line bg-[#c99b24] w-0 h-0.5 transition-all duration-200 group-hover:w-4"></span>
                           <span className="title-class whitespace-nowrap">{subItem.title}</span>
                         </div>
                       </a>
@@ -328,11 +330,11 @@ const Navbar = () => {
                 onMouseLeave={handleDropdownLeave}
               >
                 {item.dropdown ? (
-                  <div className="flex items-center hover:text-gray-400 cursor-pointer pr-[20px] pl-0 py-[20px]">
+                  <div className="flex items-center hover:text-gray-400 cursor-pointer pr-5 pl-0 py-5">
                     {item.title} <ChevronDown size={16} className="ml-1" />
                   </div>
                 ) : (
-                  <a href={item.href} className="flex items-center hover:text-gray-400 pr-[20px] pl-0 py-[20px]">
+                  <a href={item.href} className="flex items-center hover:text-gray-400 pr-5 pl-0 py-5">
                     {item.title}
                   </a>
                 )}
@@ -340,7 +342,7 @@ const Navbar = () => {
                 {/* Desktop Dropdown for Right Side */}
                 {item.dropdown && item.items && (
                   <div
-                    className={`absolute top-full right-0 bg-white text-black shadow-md rounded-md w-[220px] py-[15px] z-50 ${
+                    className={`absolute top-full right-0 bg-white text-black shadow-md rounded-md w-56 py-4 z-50 ${
                       hoveredDropdown === index + navItems.length ? 'block' : 'hidden'
                     }`}
                     style={{ marginTop: '-2px' }}
@@ -355,7 +357,7 @@ const Navbar = () => {
                         className="block px-4 py-2 hover:text-[#c99b24] transition-colors duration-200"
                       >
                         <div className="flex items-center group gap-2">
-                          <span className="bg-[#c99b24] w-0 h-[2px] transition-all duration-200 group-hover:w-[16px]"></span>
+                          <span className="bg-[#c99b24] w-0 h-0.5 transition-all duration-200 group-hover:w-4"></span>
                           <span className="pl-3">{subItem.title}</span>
                         </div>
                       </a>
@@ -387,7 +389,7 @@ const Navbar = () => {
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 flex justify-start z-50 bg-black bg-opacity-50"
+            className="fixed inset-0 flex justify-start z-50 bg-black/50"
           >
             <motion.div
               initial={{ x: '-100%' }}
@@ -414,7 +416,7 @@ const Navbar = () => {
                       <>
                         <button
                           onClick={() => toggleMobileAccordion(index)}
-                          className={`w-full flex justify-between items-center text-[16px] font-sans ${
+                          className={`w-full flex justify-between items-center text-base font-sans ${
                             activeAccordion === index ? 'text-[#c99b24]' : ''
                           }`}
                         >
@@ -451,7 +453,7 @@ const Navbar = () => {
                     ) : (
                       <a
                         href={item.href}
-                        className="text-[16px] block pt-2 font-sans"
+                        className="text-base block pt-2 font-sans"
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         {item.title}

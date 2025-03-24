@@ -1,23 +1,17 @@
-import {
-  PaymentElement,
-  useElements,
-  useStripe,
-} from "@stripe/react-stripe-js";
-import { toast } from "react-toastify";
+import { FC, useEffect, useState } from 'react';
 
-import { type PaymentIntent } from "@stripe/stripe-js";
+import { PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';
 
-import { FC, useEffect, useState } from "react";
+import { toast } from 'react-toastify';
 
-import { DonationFormValues } from "./types";
-import { PaymentProps } from "./payment";
-import { Button } from "./ui/button/button";
+import { type PaymentIntent } from '@stripe/stripe-js';
 
-type CheckoutFormProps = Omit<
-  DonationFormValues,
-  "consentToContact" | "comment" | "coverFees" | "contact"
-> &
-  Pick<PaymentProps, "stepForward">;
+import { DonationFormValues } from './types';
+import { PaymentProps } from './payment';
+import { Button } from './ui/button/button';
+
+type CheckoutFormProps = Omit<DonationFormValues, 'consentToContact' | 'comment' | 'coverFees' | 'contact'> &
+  Pick<PaymentProps, 'stepForward'>;
 
 export const CheckoutForm: FC<CheckoutFormProps> = ({
   firstName,
@@ -31,36 +25,34 @@ export const CheckoutForm: FC<CheckoutFormProps> = ({
   const elements = useElements();
 
   const [isLoading, setIsLoading] = useState(false);
-  const [paymentIntent, setPaymentIntent] = useState<PaymentIntent | null>(
-    null
-  );
+  const [paymentIntent, setPaymentIntent] = useState<PaymentIntent | null>(null);
 
   useEffect(() => {
     if (paymentIntent) {
       const { status } = paymentIntent;
 
       switch (status) {
-        case "succeeded":
+        case 'succeeded':
           stepForward(); // This will now be re-run if stepForward changes
           break;
-        case "requires_payment_method":
-          toast.error("Your payment was not successful, please try again.");
+        case 'requires_payment_method':
+          toast.error('Your payment was not successful, please try again.');
           break;
         default:
-          toast.info("Something went wrong!");
+          toast.info('Something went wrong!');
           break;
       }
     }
   }, [paymentIntent, stepForward]); // Added stepForward to dependencies
 
   useEffect(() => {
-    const paymentContainer = document.getElementById("payment");
+    const paymentContainer = document.getElementById('payment');
 
     if (paymentContainer) {
       paymentContainer.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-        inline: "center",
+        behavior: 'smooth',
+        block: 'center',
+        inline: 'center',
       });
     }
   }, []);
@@ -74,7 +66,7 @@ export const CheckoutForm: FC<CheckoutFormProps> = ({
 
     const { error, paymentIntent } = await stripe.confirmPayment({
       elements,
-      redirect: "if_required",
+      redirect: 'if_required',
       confirmParams: {
         receipt_email: email,
         payment_method_data: {
@@ -93,20 +85,20 @@ export const CheckoutForm: FC<CheckoutFormProps> = ({
     }
 
     if (error) {
-      toast.error((error.message as string) || "Something went wrong!");
+      toast.error((error.message as string) || 'Something went wrong!');
       setIsLoading(false);
     }
   };
 
   return (
     <div className="flex flex-col gap-8" id="payment">
-      <PaymentElement options={{ layout: "accordion" }} />
+      <PaymentElement options={{ layout: 'accordion' }} />
       <Button
         type="button"
         onClick={confirmPayment}
         variant="contained"
         color="primary"
-        text={isLoading ? "Processing..." : `Pay ${amount}$`}
+        text={isLoading ? 'Processing...' : `Pay ${amount}$`}
         disabled={isLoading || !stripe || !elements}
       />
     </div>

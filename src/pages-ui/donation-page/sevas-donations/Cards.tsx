@@ -1,25 +1,23 @@
-import { SevaOpportunitiesProps } from "./seva-opportunities";
-import { Radio } from "./ui/radio-group/radio";
-import { Table } from "./ui/table/table";
-import { TableBody } from "./ui/table/table-body";
-import { TableCell } from "./ui/table/table-cell";
-import { TableHead } from "./ui/table/table-head";
-import { TableRow } from "./ui/table/table-row";
-import { useEffect, useState, useRef } from "react";
-import gsap from "gsap";
+import { useEffect, useState, useRef } from 'react';
 
-interface SevaTableProps extends Pick<SevaOpportunitiesProps, "eventSevas"> {
+import gsap from 'gsap';
+
+import { SevaOpportunitiesProps } from './seva-opportunities';
+
+import { Radio } from './ui/radio-group/radio';
+import { Table } from './ui/table/table';
+import { TableBody } from './ui/table/table-body';
+import { TableCell } from './ui/table/table-cell';
+import { TableHead } from './ui/table/table-head';
+import { TableRow } from './ui/table/table-row';
+
+interface SevaTableProps extends Pick<SevaOpportunitiesProps, 'eventSevas'> {
   selectedItems: Set<number>;
   setSelectedItems: (items: Set<number>) => void;
   amount: number;
 }
 
-export const SevaTable = ({
-  eventSevas,
-  selectedItems,
-  setSelectedItems,
-  amount,
-}: SevaTableProps) => {
+export const SevaTable = ({ eventSevas, selectedItems, setSelectedItems, amount }: SevaTableProps) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
   const cardsRef = useRef<HTMLDivElement>(null);
@@ -36,16 +34,16 @@ export const SevaTable = ({
     checkDeviceType();
 
     // Add event listener
-    window.addEventListener("resize", checkDeviceType);
+    window.addEventListener('resize', checkDeviceType);
 
     // Clean up
-    return () => window.removeEventListener("resize", checkDeviceType);
+    return () => window.removeEventListener('resize', checkDeviceType);
   }, []);
 
   // Initialize GSAP animations on load
   useEffect(() => {
     if (cardsRef.current && !isMobile && isInitialLoad) {
-      const cards = cardsRef.current.querySelectorAll(".seva-card");
+      const cards = cardsRef.current.querySelectorAll('.seva-card');
 
       gsap.fromTo(
         cards,
@@ -60,9 +58,9 @@ export const SevaTable = ({
           scale: 1,
           duration: 0.8,
           stagger: 0.15,
-          ease: "back.out(1.2)",
+          ease: 'back.out(1.2)',
           onComplete: () => setIsInitialLoad(false),
-        }
+        },
       );
     }
   }, [isMobile, isInitialLoad]);
@@ -70,9 +68,7 @@ export const SevaTable = ({
   // Animate new selections
   useEffect(() => {
     if (cardsRef.current && !isMobile && !isInitialLoad) {
-      const selectedCards = cardsRef.current.querySelectorAll(
-        ".seva-card.selected"
-      );
+      const selectedCards = cardsRef.current.querySelectorAll('.seva-card.selected');
 
       gsap.fromTo(
         selectedCards,
@@ -82,8 +78,8 @@ export const SevaTable = ({
         {
           scale: 1.05,
           duration: 0.3,
-          ease: "power2.out",
-        }
+          ease: 'power2.out',
+        },
       );
     }
   }, [selectedItems, isMobile, isInitialLoad]);
@@ -104,16 +100,12 @@ export const SevaTable = ({
   if (isMobile) {
     return (
       <Table>
-        <TableHead className="bg-white50 text-center">
+        <TableHead className="bg-white/50 text-center">
           <TableRow className="grid grid-cols-[1.6fr_0.4fr]">
             <TableCell component="th" className="border-0 text-start">
               Sponsorship Option
             </TableCell>
-            <TableCell
-              component="th"
-              className="border-0 text-start"
-              align="end"
-            >
+            <TableCell component="th" className="border-0 text-start" align="end">
               Amount
             </TableCell>
           </TableRow>
@@ -129,27 +121,18 @@ export const SevaTable = ({
               }
             };
             return (
-              <TableRow
-                key={eventSeva.id}
-                className="grid grid-cols-[1.6fr_0.4fr]"
-              >
+              <TableRow key={eventSeva.id} className="grid grid-cols-[1.6fr_0.4fr]">
                 <TableCell component="td" className="border-0">
                   <Radio
                     className="border-gold"
-                    text={
-                      <span className="font-cinzel !font-bold text-primaryDark">
-                        {eventSeva?.Title}
-                      </span>
-                    }
+                    text={<span className="font-cinzel !font-bold text-primaryDark">{eventSeva?.Title}</span>}
                     checked={isSelected}
                     onClick={handleSelectItem}
                     onChange={() => {}}
                   />
                 </TableCell>
                 <TableCell component="td" className="border-0" align="end">
-                  <span className="font-cinzel text-lg text-primaryDark">
-                    ${eventSeva.Price}
-                  </span>
+                  <span className="font-cinzel text-lg text-primaryDark">${eventSeva.Price}</span>
                 </TableCell>
               </TableRow>
             );
@@ -165,36 +148,36 @@ export const SevaTable = ({
 
     if (isTablet) {
       // For iPad/tablet view, use 3 columns
-      return "grid grid-cols-2 md:grid-cols-3 gap-4 mb-8";
+      return 'grid grid-cols-2 md:grid-cols-3 gap-4 mb-8';
     } else if (totalCards >= 5) {
       // Desktop with 5+ cards
-      return "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8";
+      return 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8';
     } else {
       // Desktop with fewer than 5 cards
-      return "flex flex-wrap justify-center gap-4 mb-8";
+      return 'flex flex-wrap justify-center gap-4 mb-8';
     }
   };
 
   // Calculate card width for flex layout (when fewer than 5 cards)
   const getCardWidth = () => {
     if (isTablet) {
-      return "w-full"; // Full width within grid cell for tablet
+      return 'w-full'; // Full width within grid cell for tablet
     } else if (eventSevas.length >= 5) {
-      return "w-full"; // Full width within grid cell for desktop
+      return 'w-full'; // Full width within grid cell for desktop
     } else {
       // Fixed width for flex layout to match the 5-column grid appearance
-      return "w-full sm:w-64"; // Smaller on mobile, fixed width on larger screens
+      return 'w-full sm:w-64'; // Smaller on mobile, fixed width on larger screens
     }
   };
 
   // Desktop/Tablet View - Card-based Layout
   return (
-    <div className="bg-white50 p-6 rounded-lg">
+    <div className="bg-white/50 p-6 rounded-lg">
       {/* Card Selection Grid/Flex */}
       <div ref={cardsRef} className={createCardLayout()}>
         {eventSevas.map((eventSeva) => {
           const isSelected = selectedItems.has(eventSeva.id);
-          const handleSelectItem = (e: React.MouseEvent) => {
+          const handleSelectItem = () => {
             if (!isSelected) {
               addItem(eventSeva.id);
             } else {
@@ -206,29 +189,24 @@ export const SevaTable = ({
             <div
               key={eventSeva.id}
               className={`seva-card bg-white rounded-lg shadow-lg overflow-hidden ${
-                isTablet ? "h-64" : "h-auto md:h-64"
+                isTablet ? 'h-64' : 'h-auto md:h-64'
               } ${getCardWidth()} cursor-pointer transition-all duration-300 ${
-                isSelected
-                  ? "ring-2 ring-gold transform selected"
-                  : "hover:shadow-xl"
+                isSelected ? 'ring-2 ring-gold transform selected' : 'hover:shadow-xl'
               }`}
               style={{
-                backgroundColor: isSelected ? "#edf3ed" : "white",
+                backgroundColor: isSelected ? '#edf3ed' : 'white',
               }}
             >
               <div className="p-4 md:p-6 h-full flex flex-col">
                 {/* Title section with fixed height and text handling */}
                 <div className="flex justify-between items-start h-24 overflow-hidden">
-                  <div
-                    className="flex-1 flex items-start"
-                    onClick={(e) => e.stopPropagation()}
-                  >
+                  <div className="flex-1 flex items-start" onClick={(e) => e.stopPropagation()}>
                     <Radio
                       className="border-gold mt-1"
                       checked={isSelected}
                       onClick={handleSelectItem}
                       onChange={() => {}}
-                      text={""}
+                      text={''}
                     />
                     <h3 className="font-cinzel text-sm lg:text-lg text-primaryDark font-bold ml-2 mr-2">
                       {eventSeva?.Title}
@@ -236,13 +214,8 @@ export const SevaTable = ({
                   </div>
                 </div>
                 {/* Price section with consistent spacing */}
-                <div
-                  className="flex-1 flex items-center justify-center cursor-pointer"
-                  onClick={handleSelectItem}
-                >
-                  <p className="font-cinzel text-3xl md:text-4xl text-gold font-medium">
-                    ${eventSeva.Price}
-                  </p>
+                <div className="flex-1 flex items-center justify-center cursor-pointer" onClick={handleSelectItem}>
+                  <p className="font-cinzel text-3xl md:text-4xl text-gold font-medium">${eventSeva.Price}</p>
                 </div>
                 {isSelected && (
                   <div className="mt-auto">
@@ -262,9 +235,7 @@ export const SevaTable = ({
             <div className="font-cinzel text-lg text-primaryDark flex items-center gap-2">
               <span>Total</span>
               <div className="w-12 h-12 border-2 border-gold rounded-full flex items-center justify-center">
-                <span className="font-cinzel text-sm text-primaryDark font-bold">
-                  {selectedItems.size}
-                </span>
+                <span className="font-cinzel text-sm text-primaryDark font-bold">{selectedItems.size}</span>
               </div>
               :<span className="font-bold text-gold">${amount}</span>
             </div>
