@@ -265,7 +265,7 @@ const Navbar = () => {
           bgTransparent ? 'bg-transparent' : 'bg-primary text-primaryDark rounded-b-[50px] shadow-md'
         }`}
       >
-        <div className="container mx-auto flex items-center justify-between p-4">
+        <div className="container mx-auto flex items-center justify-between px-4 py-12 lg:py-4">
           {/* Left Links */}
           <div className="hidden md:flex space-x-6 text-white font-medium font-sans">
             {navItems.map((item, index) => (
