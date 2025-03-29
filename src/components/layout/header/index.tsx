@@ -41,6 +41,7 @@ export const Header: FC = () => {
           <a href="https://www.jkyog.org/radha-krishna-bhakti-app" className="hover:underline">
             Get our App
           </a>
+          <Modal />
         </div>
       </div>
     </div>

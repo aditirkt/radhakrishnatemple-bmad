@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import type {} from 'react'; // Remove RefObject import as it's unused
+
 import Link from 'next/link';
 import Image from 'next/image';
+
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
-import type { RefObject } from 'react';
 
 // Register ScrollTrigger plugin
 if (typeof window !== 'undefined') {
@@ -108,8 +110,8 @@ export const MembershipSection = () => {
   // Function to render details with proper formatting
   const renderDetails = (details: string[]) => {
     // Group details by category
-    const groupedDetails: { [key: string]: string[] } = {};
-    let currentCategory = 'Default';
+    const groupedDetails: Record<string, string[]> = {};
+    let currentCategory = 'Default' as string;
 
     details.forEach((detail) => {
       if (detail.endsWith(':')) {

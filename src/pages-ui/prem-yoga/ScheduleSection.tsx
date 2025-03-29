@@ -340,14 +340,6 @@ const WeeklySchedule: React.FC = () => {
   // Get default image for fallback
   const defaultImage = useMemo(() => `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/default-yoga.webp`, []);
 
-  // Function to get current month and day
-  const getCurrentMonthDay = () => {
-    const currentDate = new Date();
-    const month = currentDate.toLocaleString('en-US', { month: 'long' }).toUpperCase();
-    const day = currentDate.getDate();
-    return `${month} ${day}`;
-  };
-
   return (
     <motion.section
       id="schedule"
@@ -370,7 +362,7 @@ const WeeklySchedule: React.FC = () => {
           Weekly Yoga & Wellness Schedule
         </motion.h2>
         <motion.p className="text-sm md:text-base mb-4 md:mb-6 text-primary" variants={itemVariants}>
-          Join our temple's yoga and wellness sessions for physical and spiritual well-being.
+          Join our temple&apos;s yoga and wellness sessions for physical and spiritual well-being.
         </motion.p>
 
         {/* Tabs Navigation - Mobile-friendly with all days visible */}

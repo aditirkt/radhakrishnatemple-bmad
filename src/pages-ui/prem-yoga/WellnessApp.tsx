@@ -6,10 +6,8 @@ import Script from 'next/script';
 export const YogaScheduleWidget = () => {
   // This effect will run after the component mounts
   useEffect(() => {
-    // WellnessLiving might need to reinitialize if their script loads after our component
-    // This is only needed if you experience issues with the widget not displaying
-    // Use type assertion to access the dynamically added property
-    const wellnessWindow = window as any;
+    // Define window type with optional wlInitSkin function
+    const wellnessWindow = window as typeof window & { wlInitSkin?: () => void };
     if (wellnessWindow.wlInitSkin) {
       wellnessWindow.wlInitSkin();
     }
@@ -75,7 +73,6 @@ export const YogaScheduleWidget = () => {
         src="https://www.wellnessliving.com/rs/skin-widget-static.js"
         strategy="lazyOnload"
         onLoad={() => {
-          // Script has loaded successfully
           console.log('WellnessLiving widget script loaded');
         }}
       />
