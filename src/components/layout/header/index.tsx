@@ -15,7 +15,7 @@ const menuItems = [
 
 export const Header: FC = () => {
   return (
-    <div className="fixed z-[60] w-full bg-primary px-4 text-sm text-black">
+    <div className="fixed z-10 w-full bg-primary px-4 text-sm text-black hidden lg:block">
       <div className="container mx-auto flex items-center justify-between">
         {/* Left Links */}
         <div className="flex space-x-6">

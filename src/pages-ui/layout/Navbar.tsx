@@ -233,7 +233,7 @@ const Navbar = () => {
   return (
     <>
       {/* Topmost Navbar */}
-      <div className="w-full fixed bg-primary text-black text-sm pt-2 px-4 z-50">
+      <div className="w-full fixed bg-primary text-black text-sm px-4 z-30">
         <div className="container mx-auto flex justify-between items-center">
           {/* Left Links */}
           <div className="flex space-x-6">
@@ -248,7 +248,7 @@ const Navbar = () => {
           {/* Right Links */}
           <div>
             <HeaderAuth />
-            <a href="https://www.jkyog.org/radha-krishna-bhakti-app" className="hover:underline">
+            <a href="https://www.jkyog.org/radha-krishna-bhakti-app" className="hover:underline pl-4">
               Get our App
             </a>
           </div>
@@ -370,15 +370,17 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <button onClick={() => setMobileMenuOpen(true)} className="md:hidden text-white">
-            <img
-              src={process.env.NEXT_PUBLIC_IMAGE_URL + '/icons/b_menu-btn-2.svg'}
-              loading="lazy"
-              alt="burger menu"
-              height={16}
-              className="image-burger vertical-mobile"
-            />
-          </button>
+          <div className="absolute right-4 top-1/2 transform -translate-y-1/2 md:hidden">
+            <button onClick={() => setMobileMenuOpen(true)} className="md:hidden text-white">
+              <img
+                src={process.env.NEXT_PUBLIC_IMAGE_URL + '/icons/b_menu-btn-2.svg'}
+                loading="lazy"
+                alt="burger menu"
+                height={16}
+                className="image-burger vertical-mobile"
+              />
+            </button>
+          </div>
         </div>
       </motion.nav>
 
