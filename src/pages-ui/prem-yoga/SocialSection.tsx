@@ -191,9 +191,13 @@ const EnhancedSocialMedia = () => {
 
             <div className="flex justify-between">
               <button
-                onClick={() => {
-                  navigator.clipboard.writeText('#PremYogaJourney @premyogastudio');
-                  setShowChallengeModal(false);
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText('#PremYogaJourney @premyogastudio');
+                    setShowChallengeModal(false);
+                  } catch (error) {
+                    console.error('Failed to copy text:', error);
+                  }
                 }}
                 className="rounded-full border-2 border-primary px-6 py-2 font-medium text-primary transition-colors hover:bg-primary hover:text-white"
               >
