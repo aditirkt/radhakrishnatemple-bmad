@@ -6,6 +6,10 @@ export default {
   content: ['./src/**/*.{js,ts,jsx,tsx,mdx}', './app/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
+      animation: {
+        'spin-slow': 'spin 20s linear infinite',
+        float: 'float 0.8s ease-out forwards',
+      },
       fontFamily: {
         ptserif: ['var(--font-ptserif)'],
         'olga-ctt': ['Olga-Ctt'],
