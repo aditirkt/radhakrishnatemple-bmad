@@ -77,7 +77,7 @@ export function Gallery() {
           <div className="max-w-[420px] text-center lg:text-left">
             <h2 className="font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight">
               Flowing Through Time:
-              <br /> <span className="text-primary md:text-primary underline">Yoga Moments</span> to Cherish
+              <br /> <span className="text-primary md:text-primary underline italic">Yoga Moments</span> to Cherish
             </h2>
           </div>
           <div className="max-w-[630px] text-center lg:text-left">
