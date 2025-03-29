@@ -1,6 +1,5 @@
 'use client';
 import { useState, useEffect, useMemo } from 'react';
-
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface YogaSession {
@@ -13,13 +12,13 @@ interface YogaSession {
 interface DaySchedule {
   id: string;
   label: string;
-  fullName: string; // Added full name
+  fullName: string;
   sessions: YogaSession[];
   dayIndex: number;
   image: string;
 }
 
-// Animation variants - defined outside component to prevent re-creation
+// Animation variants
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -67,7 +66,6 @@ const imageVariants = {
   },
 };
 
-// Enhanced bubble animation variants
 const bubbleVariants = {
   hidden: { opacity: 0 },
   animate: {
@@ -88,7 +86,7 @@ const WeeklySchedule: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('');
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Define schedule data
+  // Define schedule data with properly handled image paths
   const schedule: DaySchedule[] = useMemo(
     () => [
       {
@@ -96,7 +94,7 @@ const WeeklySchedule: React.FC = () => {
         label: 'MON',
         fullName: 'Monday',
         dayIndex: 1,
-        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/monday-yoga.webp`,
+        image: '/prem-yoga-images/monday-yoga.webp', // Simplified path
         sessions: [
           {
             time: '6:00am CDT',
@@ -104,6 +102,7 @@ const WeeklySchedule: React.FC = () => {
             location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
+          // Other sessions remain the same
           {
             time: '9:00am CDT',
             title: 'Yoga Level 2/3 (ONLINE)',
@@ -130,12 +129,13 @@ const WeeklySchedule: React.FC = () => {
           },
         ],
       },
+      // Copy similar pattern for other days
       {
         id: 'tuesday',
         label: 'TUE',
         fullName: 'Tuesday',
         dayIndex: 2,
-        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/tuesday-yoga.webp`,
+        image: '/prem-yoga-images/tuesday-yoga.webp',
         sessions: [
           {
             time: '6:00am CDT',
@@ -157,12 +157,13 @@ const WeeklySchedule: React.FC = () => {
           },
         ],
       },
+      // Additional days follow the same pattern...
       {
         id: 'wednesday',
         label: 'WED',
         fullName: 'Wednesday',
         dayIndex: 3,
-        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/wednesday-yoga.webp`,
+        image: '/prem-yoga-images/wednesday-yoga.webp',
         sessions: [
           {
             time: '6:00am CDT',
@@ -195,7 +196,7 @@ const WeeklySchedule: React.FC = () => {
         label: 'THU',
         fullName: 'Thursday',
         dayIndex: 4,
-        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/thursday-yoga.webp`,
+        image: '/prem-yoga-images/thursday-yoga.webp',
         sessions: [
           {
             time: '6:00am CDT',
@@ -222,7 +223,7 @@ const WeeklySchedule: React.FC = () => {
         label: 'FRI',
         fullName: 'Friday',
         dayIndex: 5,
-        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/friday-yoga.webp`,
+        image: '/prem-yoga-images/friday-yoga.webp',
         sessions: [
           {
             time: '6:00am CDT',
@@ -261,7 +262,7 @@ const WeeklySchedule: React.FC = () => {
         label: 'SAT',
         fullName: 'Saturday',
         dayIndex: 6,
-        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/saturday-yoga.webp`,
+        image: '/prem-yoga-images/saturday-yoga.webp',
         sessions: [
           {
             time: '6:00am CDT',
@@ -288,7 +289,7 @@ const WeeklySchedule: React.FC = () => {
         label: 'SUN',
         fullName: 'Sunday',
         dayIndex: 0,
-        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/sunday-yoga.webp`,
+        image: '/prem-yoga-images/sunday-yoga.webp',
         sessions: [
           {
             time: '6:00am CDT',
@@ -328,7 +329,7 @@ const WeeklySchedule: React.FC = () => {
   const activeTabData = useMemo(() => schedule.find((day) => day.id === activeTab), [schedule, activeTab]);
 
   // Get default image for fallback
-  const defaultImage = useMemo(() => `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/default-yoga.webp`, []);
+  const defaultImage = useMemo(() => '/prem-yoga-images/default-yoga.webp', []);
 
   return (
     <motion.section
@@ -337,15 +338,14 @@ const WeeklySchedule: React.FC = () => {
       initial="hidden"
       animate={isLoaded ? 'visible' : 'hidden'}
       variants={containerVariants}
-      style={{ minHeight: '600px' }}
     >
       <div className="mx-auto max-w-5xl text-center px-1 md:px-0">
         {/* Decorative element */}
         <div className="relative w-24 h-1 bg-primary mb-6 mx-auto">
           <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 w-2 h-2 rounded-full bg-primary"></div>
         </div>
-        {/* Heading & Subtitle */}
 
+        {/* Heading & Subtitle */}
         <motion.h2
           className="font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-center mb-10 text-black"
           variants={itemVariants}
@@ -396,9 +396,8 @@ const WeeklySchedule: React.FC = () => {
           >
             <div className="flex flex-col md:flex-row items-center">
               {/* Left side - Event details */}
-
-              <div className="md:w-1/2 p-8 flex flex-col justify-center">
-                <h2 className="text-4xl text-gray-800 font-serif mb-2">{activeTabData?.fullName}</h2>
+              <div className="md:w-1/2 p-4 md:p-8 flex flex-col justify-center">
+                <h2 className="text-3xl md:text-4xl text-gray-800 font-serif mb-2">{activeTabData?.fullName}</h2>
 
                 <div className="my-4 pt-4">
                   {activeTabData?.sessions && activeTabData.sessions.length > 0 ? (
@@ -432,7 +431,7 @@ const WeeklySchedule: React.FC = () => {
                               </p>
                             </div>
 
-                            <div className="flex items-center">
+                            <div className="flex items-center mt-2 md:mt-0">
                               <div className="flex items-center">
                                 {session.isOnline ? (
                                   <span className="inline-flex items-center px-2 md:px-2.5 py-0.5 rounded-full text-xs font-medium bg-primaryLight text-primaryDark">
@@ -488,46 +487,49 @@ const WeeklySchedule: React.FC = () => {
                   )}
                 </div>
               </div>
-              {/* Right side - Image */}
-              <div className="md:w-1/2 rounded-[30px] relative h-[400px]">
-                <img
-                  src={activeTabData?.image || defaultImage}
-                  alt={`${activeTabData?.fullName} Session`}
-                  width={600}
-                  height={400}
-                  className="w-full h-full absolute right-0 top-0 object-cover rounded-[30px]"
-                />
+
+              {/* Right side - Image - Fixed for mobile */}
+              <div className="w-full md:w-1/2 h-64 md:h-[400px] mt-4 md:mt-0 relative">
+                {/* Using Next.js Image component with proper responsive setup */}
+                <div className="w-full h-full relative rounded-lg md:rounded-3xl overflow-hidden">
+                  <img
+                    src={activeTabData?.image || defaultImage}
+                    alt={`${activeTabData?.fullName} Yoga Session`}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
               </div>
             </div>
           </motion.div>
         </AnimatePresence>
       </div>
 
-      {/* Enhanced decorative background elements - now visible on mobile too */}
+      {/* Decorative background elements - now properly sized for mobile */}
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
-        {/* Top right "Breathe In" bubble */}
+        {/* Top right bubble */}
         <motion.div
-          className="absolute top-10 right-20 w-20 h-20 rounded-full bg-gold/40 flex items-center justify-center z-10"
+          className="absolute top-10 right-10 md:right-20 w-16 md:w-20 h-16 md:h-20 rounded-full bg-gold/40 flex items-center justify-center z-10"
           variants={bubbleVariants}
           initial="hidden"
           animate="animate"
         >
-          <span className="text-primaryDark text-sm font-medium">Breathe</span>
+          <span className="text-primaryDark text-xs md:text-sm font-medium">Breathe</span>
         </motion.div>
 
-        {/* Bottom left "Breathe Out" bubble */}
+        {/* Bottom left bubble */}
         <motion.div
-          className="absolute bottom-10 left-10 w-20 h-20 rounded-full bg-gold/80 flex items-center justify-center z-10"
+          className="absolute bottom-10 left-5 md:left-10 w-16 md:w-20 h-16 md:h-20 rounded-full bg-gold/80 flex items-center justify-center z-10"
           variants={bubbleVariants}
           initial="hidden"
           animate="animate"
         >
-          <span className="text-primaryDark text-sm font-medium -z-1">Relax</span>
+          <span className="text-primaryDark text-xs md:text-sm font-medium -z-1">Relax</span>
         </motion.div>
 
-        {/* Additional bubble for visual interest */}
+        {/* Additional bubbles - properly sized for mobile */}
         <motion.div
-          className="absolute top-32 left-5 w-12 h-12 rounded-full bg-primaryDark flex items-center justify-center z-10"
+          className="absolute top-32 left-3 md:left-5 w-10 md:w-12 h-10 md:h-12 rounded-full bg-primaryDark flex items-center justify-center z-10"
           animate={{
             y: [0, 15, 0],
             scale: [1, 1.2, 1],
@@ -540,11 +542,11 @@ const WeeklySchedule: React.FC = () => {
             delay: 0.5,
           }}
         >
-          <span className="text-primary text-sm font-medium -z-1">Mindful</span>
+          <span className="text-primary text-xs md:text-sm font-medium -z-1">Mindful</span>
         </motion.div>
-        {/* Additional bubble for visual interest */}
+
         <motion.div
-          className="absolute bottom-40 right-5 w-14 h-14 rounded-full bg-primaryDark flex items-center justify-center z-10"
+          className="absolute bottom-40 right-3 md:right-5 w-12 md:w-14 h-12 md:h-14 rounded-full bg-primaryDark flex items-center justify-center z-10"
           animate={{
             y: [0, -10, 0],
             scale: [1, 1.3, 1],
@@ -557,7 +559,7 @@ const WeeklySchedule: React.FC = () => {
             delay: 1.5,
           }}
         >
-          <span className="text-white text-sm font-medium -z-1">Flow</span>
+          <span className="text-white text-xs md:text-sm font-medium -z-1">Flow</span>
         </motion.div>
       </div>
     </motion.section>

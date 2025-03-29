@@ -1,88 +1,97 @@
-// components/YoutubeLinks.jsx
-import React, { useState, useEffect } from 'react';
+'use client';
+import React, { useState, useCallback, useEffect } from 'react';
+import useEmblaCarousel from 'embla-carousel-react';
+import Autoplay from 'embla-carousel-autoplay';
+import Image from 'next/image';
 
 const YoutubeLinks = () => {
-  // Convert YouTube watch URLs to embed URLs
-  const convertToEmbedUrl = (watchUrl: string): string => {
-    const videoId = watchUrl.match(/(?:v=|\/)([\w-]+)(?:\?|&|$)/)?.[1];
-    return videoId ? `https://www.youtube.com/embed/${videoId}?rel=0&controls=1&autoplay=0&mute=0` : watchUrl;
-  };
-
   // Video URLs
   const videos = [
     'https://www.youtube.com/embed/z0LMn7UQhNY?rel=0&controls=1&autoplay=0&mute=0&start=3',
     'https://www.youtube.com/embed/rP-gIuvK3Aw?rel=0&controls=1&autoplay=0&mute=0&start=0',
     'https://www.youtube.com/embed/CG6IRKWFyOM?rel=0&controls=1&autoplay=0&mute=0&start=0',
-    convertToEmbedUrl('https://www.youtube.com/watch?v=Iz-KjqhaX9I&list=PL-bMvOs8WtWlhKCSl9kGywJCIKy2C4tKa&index=16'),
-    convertToEmbedUrl('https://www.youtube.com/watch?v=SEn6qqZxrBk&list=PL-bMvOs8WtWlhKCSl9kGywJCIKy2C4tKa&index=18'),
-    convertToEmbedUrl('https://www.youtube.com/watch?v=3eVXctv6YOY&list=PLPjec_aMDaZtS7kyf-h3jmlgIVSTbgw76&index=25'),
+    'https://www.youtube.com/embed/Iz-KjqhaX9I?rel=0&controls=1&autoplay=0&mute=0&start=3',
+    'https://www.youtube.com/embed/SEn6qqZxrBk?rel=0&controls=1&autoplay=0&mute=0&start=0',
+    'https://www.youtube.com/embed/3eVXctv6YOY?rel=0&controls=1&autoplay=0&mute=0&start=0',
   ];
 
-  // Client-side state only
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
-  const totalSlides = videos.length;
+  // State for tracking current slide
+  const [currentSlide, setCurrentSlide] = useState(0);
 
-  // Use useEffect to ensure client-side only code
+  // Create a ref for the autoplay plugin so we can control it
+  const autoplayRef = React.useRef(
+    Autoplay({
+      delay: 5000,
+      stopOnInteraction: false,
+      stopOnMouseEnter: true,
+      rootNode: (emblaRoot) => emblaRoot.parentElement,
+    }),
+  );
+
+  // Initialize Embla carousel with required options and plugins
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      loop: true,
+      align: 'start',
+      slidesToScroll: 1,
+      breakpoints: {
+        '(min-width: 768px)': { slidesToScroll: 2 },
+        '(min-width: 1024px)': { slidesToScroll: 3 },
+        '(min-width: 1280px)': { slidesToScroll: 4 },
+      },
+    },
+    [autoplayRef.current],
+  );
+
+  // Track selected slide
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setCurrentSlide(emblaApi.selectedScrollSnap());
+  }, [emblaApi]);
+
+  // Configure carousel on initialization
   useEffect(() => {
-    setIsMounted(true);
-  }, []);
+    if (!emblaApi) return;
 
-  // Function to move to the next slide
-  const nextSlide = () => {
-    if (!isTransitioning) {
-      setIsTransitioning(true);
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % totalSlides);
-    }
+    onSelect();
+    emblaApi.on('select', onSelect);
+    emblaApi.on('reInit', onSelect);
+
+    return () => {
+      emblaApi.off('select', onSelect);
+      emblaApi.off('reInit', onSelect);
+    };
+  }, [emblaApi, onSelect]);
+
+  // Navigation functions
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev();
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext();
+  }, [emblaApi]);
+
+  const scrollTo = useCallback(
+    (index: number) => {
+      if (emblaApi) emblaApi.scrollTo(index);
+    },
+    [emblaApi],
+  );
+
+  // Determine visible slides based on viewport size
+  const getNumVisibleSlides = () => {
+    if (typeof window === 'undefined') return 1;
+
+    if (window.innerWidth >= 1280) return 4;
+    if (window.innerWidth >= 1024) return 3;
+    if (window.innerWidth >= 768) return 2;
+    return 1;
   };
-
-  // Function to move to the previous slide
-  const prevSlide = () => {
-    if (!isTransitioning) {
-      setIsTransitioning(true);
-      setCurrentIndex((prevIndex) => (prevIndex - 1 + totalSlides) % totalSlides);
-    }
-  };
-
-  // Reset transition flag after animation completes
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsTransitioning(false);
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [currentIndex]);
-
-  // Calculate visible indices only on the client
-  const getVisibleIndices = () => {
-    if (!isMounted) return [];
-
-    const indices = [];
-    const itemCount = totalSlides;
-
-    // Responsive handling
-    let visibleCount;
-    if (typeof window !== 'undefined') {
-      if (window.innerWidth >= 1024) visibleCount = 3;
-      else if (window.innerWidth >= 768) visibleCount = 2;
-      else visibleCount = 1;
-    } else {
-      visibleCount = 1; // Default for SSR
-    }
-
-    for (let i = 0; i < visibleCount; i++) {
-      indices.push((currentIndex + i) % itemCount);
-    }
-
-    return indices;
-  };
-
-  // Get visible indices
-  const visibleIndices = getVisibleIndices();
 
   return (
     <section id="video_section" className="bg-primaryDark py-16">
-      <div className="w-full max-w-6xl mx-auto px-4">
+      <div className="w-full max-w-7xl mx-auto px-4">
         {/* Rotating text logo container */}
         <div className="relative flex justify-center items-center w-full pb-4">
           <div className="relative w-48 h-48">
@@ -101,13 +110,14 @@ const YoutubeLinks = () => {
             </div>
             {/* Center image */}
             <div className="absolute inset-0 w-full h-full flex items-center justify-center">
-              <div className="w-36 h-36 rounded-full overflow-hidden">
-                <img
-                  src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/namaste.JPG`}
+              <div className="w-36 h-36 rounded-full overflow-hidden relative">
+                <Image
+                  src="/prem-yoga-images/namaste.JPG"
                   alt="Yoga session"
-                  width={144}
-                  height={144}
+                  fill
+                  sizes="144px"
                   className="object-cover"
+                  priority
                 />
               </div>
             </div>
@@ -118,119 +128,81 @@ const YoutubeLinks = () => {
           Discover Your <span className="text-gold underline italic">Practice</span>
         </h2>
 
-        {/* YouTube Videos Carousel - Only render dynamic parts on client */}
-        <div className="relative w-full">
-          {/* Carousel container */}
-          <div className="relative overflow-hidden">
-            {isMounted ? (
-              <div
-                className="flex transition-transform duration-500 ease-in-out"
-                style={{
-                  transform: `translateX(-${
-                    currentIndex *
-                    (100 /
-                      (typeof window !== 'undefined'
-                        ? window.innerWidth >= 1024
-                          ? 3
-                          : window.innerWidth >= 768
-                            ? 2
-                            : 1
-                        : 1))
-                  }%)`,
-                }}
-              >
-                {videos.map((videoUrl, index) => (
-                  <div
-                    key={index}
-                    className="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-2 transition-opacity duration-500"
-                    style={{
-                      opacity: visibleIndices.includes(index) ? '1' : '0.3',
-                      pointerEvents: visibleIndices.includes(index) ? 'auto' : 'none',
-                    }}
-                  >
-                    <div className="h-[350px] shadow-lg rounded-lg overflow-hidden">
-                      <iframe
-                        className="w-full h-full"
-                        src={videoUrl}
-                        title={`Yoga Video ${index + 1}`}
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      ></iframe>
-                    </div>
+        {/* Embla Carousel */}
+        <div className="relative">
+          <div className="overflow-hidden" ref={emblaRef}>
+            <div className="flex">
+              {videos.map((videoUrl, index) => (
+                <div
+                  key={index}
+                  className="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] xl:flex-[0_0_25%] px-2"
+                >
+                  <div className="aspect-video rounded-lg overflow-hidden shadow-lg bg-black">
+                    <iframe
+                      className="w-full h-full"
+                      src={videoUrl}
+                      title={`Yoga Video ${index + 1}`}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      loading="lazy"
+                    ></iframe>
                   </div>
-                ))}
-              </div>
-            ) : (
-              // Static fallback for SSR - show first 3 videos without dynamic styles
-              <div className="flex">
-                {videos.slice(0, 3).map((videoUrl, index) => (
-                  <div key={index} className="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-2">
-                    <div className="h-[350px] shadow-lg rounded-lg overflow-hidden">
-                      <iframe
-                        className="w-full h-full"
-                        src={videoUrl}
-                        title={`Yoga Video ${index + 1}`}
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      ></iframe>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
+                </div>
+              ))}
+            </div>
           </div>
 
-          {isMounted && (
-            <>
-              {/* Navigation buttons - Only show on client */}
-              <button
-                onClick={prevSlide}
-                className="absolute left-0 top-1/2 -translate-y-1/2 -ml-4 bg-white rounded-full p-2 shadow-md z-10 text-primary hover:text-white hover:bg-primary transition-colors"
-                disabled={isTransitioning}
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button
-                onClick={nextSlide}
-                className="absolute right-0 top-1/2 -translate-y-1/2 -mr-4 bg-white rounded-full p-2 shadow-md z-10 text-primary hover:text-white hover:bg-primary transition-colors"
-                disabled={isTransitioning}
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
+          {/* Navigation buttons */}
+          <button
+            onClick={scrollPrev}
+            className="absolute left-0 top-1/2 -translate-y-1/2 -ml-4 bg-white rounded-full p-2 shadow-md z-10 text-primary hover:text-white hover:bg-primary transition-colors"
+            aria-label="Previous slide"
+            type="button"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
 
-              {/* Pagination dots - Only show on client */}
-              <div className="flex justify-center mt-6 space-x-2">
-                {videos.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setCurrentIndex(index)}
-                    className={`h-3 w-3 rounded-full transition-colors ${
-                      index === currentIndex ? 'bg-gold' : 'bg-white bg-opacity-50'
-                    }`}
-                    aria-label={`Go to slide ${index + 1}`}
-                  />
-                ))}
-              </div>
-            </>
-          )}
+          <button
+            onClick={scrollNext}
+            className="absolute right-0 top-1/2 -translate-y-1/2 -mr-4 bg-white rounded-full p-2 shadow-md z-10 text-primary hover:text-white hover:bg-primary transition-colors"
+            aria-label="Next slide"
+            type="button"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          {/* Pagination dots */}
+          <div className="flex justify-center mt-6 space-x-2">
+            {videos.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => scrollTo(index)}
+                className={`
+                  h-3 transition-all duration-300 rounded-full
+                  ${currentSlide === index ? 'w-6 bg-gold' : 'w-3 bg-white bg-opacity-50 hover:bg-opacity-70'}
+                `}
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={currentSlide === index ? 'true' : 'false'}
+                type="button"
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 // components/EnhancedSocialMedia.jsx
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 // Removed unused Image import
 
@@ -13,6 +13,8 @@ const EnhancedSocialMedia = () => {
       }, index * 200); // Staggered animation
     });
   }, []);
+
+  const [showChallengeModal, setShowChallengeModal] = useState(false);
 
   const socialLinks = [
     {
@@ -124,9 +126,14 @@ const EnhancedSocialMedia = () => {
               another, share transformations, and cultivate mindfulness together.
             </p>
             <div className="flex flex-col items-center justify-center gap-6 md:flex-row">
-              <span className="inline-block cursor-pointer rounded-full bg-primary px-8 py-4 font-medium text-white transition-colors duration-300 hover:bg-primary/90">
-                #PremYogaJourney
-              </span>
+              <button
+                onClick={() => setShowChallengeModal(true)}
+                className="inline-block cursor-pointer rounded-full bg-primary px-8 py-4 font-medium text-white transition-all duration-300 hover:bg-primary/90 hover:scale-105 group"
+              >
+                <span className="flex items-center">
+                  <span className="mr-2">#PremYogaJourney</span>
+                </span>
+              </button>
               <Link
                 href="https://www.instagram.com/premyogastudio/"
                 target="_blank"
@@ -139,6 +146,72 @@ const EnhancedSocialMedia = () => {
           </div>
         </div>
       </div>
+
+      {/* Challenge Modal */}
+      {showChallengeModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-black bg-opacity-50" onClick={() => setShowChallengeModal(false)}></div>
+          <div className="relative z-10 max-w-md rounded-2xl bg-white p-6 shadow-xl">
+            <button
+              onClick={() => setShowChallengeModal(false)}
+              className="absolute right-4 top-4 text-gray-500 hover:text-gray-700"
+              aria-label="Close modal"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+
+            <h3 className="font-[Marcellus] mb-4 text-2xl text-primary">Show Your Progress</h3>
+            <div className="mb-4">
+              <h4 className="font-semibold text-gray-800">Share Your Yoga Journey</h4>
+              <p className="text-gray-600">
+                Document your practice, capture your growth moments, and inspire our community with your progress.
+              </p>
+            </div>
+            <div className="mb-6 rounded-lg bg-primaryLight p-4">
+              <p className="font-semibold">How to participate:</p>
+              <ol className="ml-4 mt-2 list-decimal text-gray-700">
+                <li>Practice your yoga with intention and mindfulness</li>
+                <li>Capture moments that reflect your progress</li>
+                <li>
+                  Share on Instagram with <span className="font-bold">#PremYogaJourney</span>
+                </li>
+                <li>
+                  Tag <span className="font-bold">@premyogastudio</span> in your post
+                </li>
+              </ol>
+            </div>
+
+            <div className="flex justify-between">
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText('#PremYogaJourney @premyogastudio');
+                  setShowChallengeModal(false);
+                }}
+                className="rounded-full border-2 border-primary px-6 py-2 font-medium text-primary transition-colors hover:bg-primary hover:text-white"
+              >
+                Copy Hashtag
+              </button>
+              <Link
+                href="https://www.instagram.com/premyogastudio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-primary px-6 py-2 font-medium text-white transition-colors hover:bg-primary/90"
+                onClick={() => setShowChallengeModal(false)}
+              >
+                Go to Instagram
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

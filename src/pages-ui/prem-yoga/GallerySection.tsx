@@ -28,13 +28,13 @@ export function Gallery() {
     {
       loop: true,
       align: 'center',
-      dragFree: true, // Smoother dragging
-      containScroll: 'trimSnaps', // Smooth scrolling
-      inViewThreshold: 0.7, // Partial slide visibility
+      dragFree: true,
+      containScroll: 'trimSnaps',
+      inViewThreshold: 0.7,
     },
     [
       Autoplay({
-        delay: 4000, // Slightly longer delay
+        delay: 4000,
         stopOnInteraction: false,
         stopOnMouseEnter: true,
       }),
@@ -64,10 +64,10 @@ export function Gallery() {
     [emblaApi],
   );
 
-  // Function to generate image source
+  // Function to generate image source - simplified to avoid environment variable issues
   const getImageSrc = (imageName: string) => {
-    const baseUrl = process.env.NEXT_PUBLIC_IMAGE_URL || '';
-    return `${baseUrl}/prem-yoga-images/${imageName}`;
+    // Use direct path reference instead of environment variables
+    return `/prem-yoga-images/${imageName}`;
   };
 
   return (
@@ -91,16 +91,18 @@ export function Gallery() {
         </div>
       </div>
 
+      {/* Fixed wrapper with proper Safari support */}
       <div className="relative max-w-full mx-auto overflow-hidden">
-        {/* Carousel */}
+        {/* Carousel with Safari-specific fixes */}
         <div className="embla max-w-full overflow-hidden" ref={emblaRef}>
-          <div className="embla__container flex transition-transform duration-300">
+          <div className="embla__container flex">
             {galleryImages.map((imageName, index) => (
               <div
                 key={index}
                 className={`
                   embla__slide 
-                  flex-shrink-0 
+                  min-w-0
+                  flex-[0_0_auto]
                   px-2 
                   w-auto
                   transition-all 
@@ -108,25 +110,48 @@ export function Gallery() {
                   ease-in-out
                   ${currentSlide === index ? 'scale-105 opacity-100' : 'scale-95 opacity-70'}
                 `}
+                style={{
+                  // Safari-specific style fixes
+                  WebkitFlexShrink: 0,
+                  flexShrink: 0,
+                  width: 'auto',
+                  WebkitTransform: 'translateZ(0)', // Hardware acceleration fix for Safari
+                }}
               >
-                <img
-                  className="
-                    object-cover 
-                    object-center 
-                    h-48 sm:h-56 md:h-64 lg:h-96 
-                    w-full 
-                    rounded-3xl 
-                    shadow-lg 
-                    transition-all 
-                    duration-300 
-                    ease-in-out
-                  "
-                  src={getImageSrc(imageName)}
-                  alt={`Gallery Image ${index + 1}`}
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = '/placeholder-image.png';
+                {/* Fixed container with explicit dimensions */}
+                <div
+                  className="relative w-full"
+                  style={{
+                    height: '320px', // Fixed height
+                    width: '480px', // Fixed width with aspect ratio 3:2
+                    maxWidth: '100%',
+                    overflow: 'hidden', // Prevent overflow
+                    borderRadius: '1.5rem', // Match rounded-3xl
                   }}
-                />
+                >
+                  <img
+                    className="
+                      absolute 
+                      inset-0 
+                      w-full 
+                      h-full 
+                      object-cover 
+                      object-center
+                      shadow-lg
+                    "
+                    src={getImageSrc(imageName)}
+                    alt={`Gallery Image ${index + 1}`}
+                    loading="lazy"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = '/placeholder-image.png';
+                    }}
+                    style={{
+                      // Enforce consistent sizing in Safari
+                      objectFit: 'cover',
+                      objectPosition: 'center',
+                    }}
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -137,6 +162,8 @@ export function Gallery() {
           {galleryImages.map((_, index) => (
             <button
               key={index}
+              type="button"
+              aria-label={`Go to slide ${index + 1}`}
               onClick={() => scrollTo(index)}
               className={`
                 w-3 h-3 rounded-full transition-all duration-300
