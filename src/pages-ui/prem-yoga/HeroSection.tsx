@@ -16,7 +16,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative min-h-screen pt-16 flex lg:items-center sm:items-end justify-center bg-cover bg-center rounded-b-[50px] px-4 sm:px-12"
+      className="relative min-h-screen flex flex-col justify-end lg:justify-center bg-cover bg-center rounded-b-[50px] px-4 sm:px-12"
       style={{
         backgroundImage: `url(${bgImage})`,
       }}
@@ -25,22 +25,22 @@ export default function HeroSection() {
       <div className="absolute inset-0 bg-black bg-opacity-50 rounded-b-[50px]"></div>
 
       {/* Content Container */}
-      <div className="relative text-white max-w-4xl px-6 sm:px-12 bottom-16 lg:bottom-0 lg:relative sm:bottom-16 text-center">
+      <div className="relative text-white max-w-4xl mx-auto px-6 sm:px-12 pb-20 sm:pb-24 lg:pb-0 text-center">
         {/* Logo */}
-        <div className="flex justify-center ">
+        <div className="flex justify-center">
           <img
             src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/logo.png`}
             alt="Prem Yoga Logo"
             width={240}
             height={240}
+            className="w-40 sm:w-48 lg:w-60"
           />
         </div>
-
         <h1 className="text-3xl sm:text-5xl font-bold mb-4 leading-tight">Prem Yoga</h1>
         <p className="text-lg sm:text-xl mb-6">Wellness • Devotion • Service</p>
 
         {/* Buttons */}
-        <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-4 sm:space-y-0 items-center">
+        <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-4 sm:space-y-0 items-center justify-center">
           <Link
             href="https://www.wellnessliving.com/signup/premyoga"
             target="_blank"
