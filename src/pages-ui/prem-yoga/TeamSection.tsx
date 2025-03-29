@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
+
 import Link from 'next/link';
 
 // Define TypeScript interface for instructor data
@@ -102,10 +102,9 @@ const InstructorCard = ({ instructor }: { instructor: Instructor }) => {
     <div className="relative group" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
       {/* Instructor Image */}
       <div className="relative overflow-hidden aspect-[3/4] mb-4">
-        <Image
+        <img
           src={instructor.image}
           alt={instructor.name}
-          fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />

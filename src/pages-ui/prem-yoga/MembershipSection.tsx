@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react';
 import type {} from 'react'; // Remove RefObject import as it's unused
 
 import Link from 'next/link';
-import Image from 'next/image';
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
@@ -171,13 +170,11 @@ export const MembershipSection = () => {
             >
               {/* Image */}
               <div className="relative h-56 overflow-hidden">
-                <Image
+                <img
                   src={membership.image}
                   alt={membership.title}
-                  fill
                   className="object-cover transition-transform duration-700 hover:scale-105"
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  priority={index === 0}
                 />
               </div>
 

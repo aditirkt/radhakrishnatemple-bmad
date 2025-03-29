@@ -1,6 +1,5 @@
 'use client';
 import Link from 'next/link';
-import Image from 'next/image';
 
 export const YogaWellnessHighlights = () => {
   // Array of community offering events
@@ -50,13 +49,11 @@ export const YogaWellnessHighlights = () => {
             {/* Event Image with consistent height and hover effect */}
             <div className="w-full md:w-1/2 mt-6 md:mt-0 overflow-hidden rounded-lg shadow-md">
               <div className="relative w-full h-64 md:h-80 transform transition-all duration-700 ease-out hover:scale-105">
-                <Image
+                <img
                   src={event.image}
                   alt={event.title}
-                  fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  priority={index === 0}
                 />
               </div>
             </div>

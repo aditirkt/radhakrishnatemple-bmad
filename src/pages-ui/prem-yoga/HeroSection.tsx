@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 
 export default function HeroSection() {
   const [bgImage, setBgImage] = useState(`${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/banner.jpg`);
@@ -29,7 +28,7 @@ export default function HeroSection() {
       <div className="relative text-white max-w-4xl px-6 sm:px-12 bottom-16 lg:bottom-0 lg:relative sm:bottom-16 text-center">
         {/* Logo */}
         <div className="flex justify-center ">
-          <Image
+          <img
             src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/logo.png`}
             alt="Prem Yoga Logo"
             width={240}

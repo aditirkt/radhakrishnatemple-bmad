@@ -1,6 +1,5 @@
 // components/YoutubeLinks.jsx
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
 
 const YoutubeLinks = () => {
   // Convert YouTube watch URLs to embed URLs
@@ -103,7 +102,7 @@ const YoutubeLinks = () => {
             {/* Center image */}
             <div className="absolute inset-0 w-full h-full flex items-center justify-center">
               <div className="w-36 h-36 rounded-full overflow-hidden">
-                <Image
+                <img
                   src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/namaste.webp`}
                   alt="Yoga session"
                   width={144}

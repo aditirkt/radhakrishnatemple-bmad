@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Image from 'next/image';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -79,7 +78,7 @@ const DescriptionSection = () => {
               {/* Center image */}
               <div className="absolute inset-0 flex h-full w-full items-center justify-center">
                 <div className="h-36 w-36 overflow-hidden rounded-full">
-                  <Image
+                  <img
                     src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/1.webp`}
                     alt="Yoga session"
                     width={144}
@@ -118,7 +117,7 @@ const DescriptionSection = () => {
                ${isInView ? '' : 'translate-x-5 translate-y-10 rotate-[-10deg]'}`}
             >
               <div className="absolute inset-0 z-10 rounded-lg bg-primary/20"></div>
-              <Image
+              <img
                 src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/left-image.webp`}
                 alt="Tripod Headstand"
                 width={400}
@@ -133,7 +132,7 @@ const DescriptionSection = () => {
                ${isInView ? '' : 'scale-110'}`}
             >
               <div className="absolute inset-0 z-10 rounded-lg bg-primary/20"></div>
-              <Image
+              <img
                 src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/center-image.webp`}
                 alt="Namaste"
                 width={400}
@@ -148,7 +147,7 @@ const DescriptionSection = () => {
                ${isInView ? '' : '-translate-x-5 translate-y-10 rotate-[10deg]'}`}
             >
               <div className="absolute inset-0 z-10 rounded-lg bg-primary/20"></div>
-              <Image
+              <img
                 src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/right-image.webp`}
                 alt="Trikonasana"
                 width={400}
@@ -164,7 +163,7 @@ const DescriptionSection = () => {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <div className="group relative overflow-hidden rounded-2xl shadow-lg">
               <div className="absolute inset-0 z-10 bg-primary/20"></div>
-              <Image
+              <img
                 src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/left-image.webp`}
                 alt="headstand"
                 width={500}
@@ -174,7 +173,7 @@ const DescriptionSection = () => {
             </div>
             <div className="group relative overflow-hidden rounded-2xl shadow-lg">
               <div className="absolute inset-0 z-10 bg-primary/20"></div>
-              <Image
+              <img
                 src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/center-image.webp`}
                 alt="Namaste"
                 width={500}
@@ -184,7 +183,7 @@ const DescriptionSection = () => {
             </div>
             <div className="group relative overflow-hidden rounded-2xl shadow-lg">
               <div className="absolute inset-0 z-10 bg-primary/20"></div>
-              <Image
+              <img
                 src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/right-image.webp`}
                 alt="trikonasana"
                 width={500}

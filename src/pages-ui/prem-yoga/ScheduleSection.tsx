@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect, useMemo } from 'react';
-import Image from 'next/image';
+
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface YogaSession {
@@ -485,13 +485,12 @@ const WeeklySchedule: React.FC = () => {
               </div>
               {/* Right side - Event details */}
               <div className="md:w-1/2 rounded-[30px]">
-                <Image
+                <img
                   src={activeTabData?.image || defaultImage}
                   alt={`${activeTabData?.fullName} Session`}
                   width={600}
                   height={400}
                   className="w-full h-full object-cover rounded-[30px]"
-                  priority={activeTab === schedule[0].id}
                 />
               </div>
             </div>
