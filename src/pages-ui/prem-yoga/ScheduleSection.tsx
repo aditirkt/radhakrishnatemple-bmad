@@ -94,7 +94,7 @@ const WeeklySchedule: React.FC = () => {
         label: 'MON',
         fullName: 'Monday',
         dayIndex: 1,
-        image: '/prem-yoga-images/monday-yoga.webp', // Simplified path
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/monday-yoga.webp`,
         sessions: [
           {
             time: '6:00am CDT',
@@ -135,7 +135,7 @@ const WeeklySchedule: React.FC = () => {
         label: 'TUE',
         fullName: 'Tuesday',
         dayIndex: 2,
-        image: '/prem-yoga-images/tuesday-yoga.webp',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/tuesday-yoga.webp`,
         sessions: [
           {
             time: '6:00am CDT',
@@ -163,7 +163,7 @@ const WeeklySchedule: React.FC = () => {
         label: 'WED',
         fullName: 'Wednesday',
         dayIndex: 3,
-        image: '/prem-yoga-images/wednesday-yoga.webp',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images//wednesday-yoga.webp`,
         sessions: [
           {
             time: '6:00am CDT',
@@ -196,7 +196,7 @@ const WeeklySchedule: React.FC = () => {
         label: 'THU',
         fullName: 'Thursday',
         dayIndex: 4,
-        image: '/prem-yoga-images/thursday-yoga.webp',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/thursday-yoga.webp`,
         sessions: [
           {
             time: '6:00am CDT',
@@ -223,7 +223,7 @@ const WeeklySchedule: React.FC = () => {
         label: 'FRI',
         fullName: 'Friday',
         dayIndex: 5,
-        image: '/prem-yoga-images/friday-yoga.webp',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/friday-yoga.webp`,
         sessions: [
           {
             time: '6:00am CDT',
@@ -262,7 +262,7 @@ const WeeklySchedule: React.FC = () => {
         label: 'SAT',
         fullName: 'Saturday',
         dayIndex: 6,
-        image: '/prem-yoga-images/saturday-yoga.webp',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/saturday-yoga.webp`,
         sessions: [
           {
             time: '6:00am CDT',
@@ -289,7 +289,7 @@ const WeeklySchedule: React.FC = () => {
         label: 'SUN',
         fullName: 'Sunday',
         dayIndex: 0,
-        image: '/prem-yoga-images/sunday-yoga.webp',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/sunday-yoga.webp`,
         sessions: [
           {
             time: '6:00am CDT',

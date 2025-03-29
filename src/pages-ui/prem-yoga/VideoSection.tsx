@@ -101,13 +101,11 @@ const YoutubeLinks = () => {
             {/* Center image */}
             <div className="absolute inset-0 w-full h-full flex items-center justify-center">
               <div className="w-36 h-36 rounded-full overflow-hidden relative">
-                <Image
-                  src="/prem-yoga-images/namaste.JPG"
+                <img
+                  src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/namaste.JPG`}
                   alt="Yoga session"
-                  fill
                   sizes="144px"
                   className="object-cover"
-                  priority
                 />
               </div>
             </div>
