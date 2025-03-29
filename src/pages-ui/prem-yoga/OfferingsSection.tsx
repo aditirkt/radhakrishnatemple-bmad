@@ -17,7 +17,7 @@ export const YogaWellnessHighlights = () => {
       title: 'Become a Certified Yoga Teacher – Yoga Alliance Approved YTT Program',
       description:
         'Start your journey as a yoga teacher with our 200-hour Yoga Teacher Training (YTT). Whether you&apos;re new to yoga or an experienced practitioner, this internationally recognized program will empower you with knowledge, confidence, and certification.',
-      link: 'https://www.jkyog.org/yttt',
+      link: 'https://www.jkyog.org/ytt',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/offerings-2.webp`,
     },
     {
@@ -25,7 +25,7 @@ export const YogaWellnessHighlights = () => {
       title: 'Deep Relaxation & Healing – Yin Yoga, Yoga Nidra, and Sound Bath on Every Purnima',
       description:
         'Experience the gentle, meditative practice of Yin Yoga, combined with the deep relaxation of Yoga Nidra and the soothing vibrations of a Sound Bath. Held every Purnima, these sessions help release tension, restore balance, and nurture inner peace. Join us for a deeply rejuvenating experience.',
-      link: 'https://www.radhakrishnatemple.net/kirtan-at-home',
+      link: 'https://www.wellnessliving.com/rs/event/premyoga?k_class=698668',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/offerings-3.webp`,
     },
   ];
