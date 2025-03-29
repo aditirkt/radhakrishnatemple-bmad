@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 interface YogaSession {
   time: string;
   title: string;
-  instructor: string;
   location: string;
   isOnline: boolean;
 }
@@ -68,6 +67,22 @@ const imageVariants = {
   },
 };
 
+// Enhanced bubble animation variants
+const bubbleVariants = {
+  hidden: { opacity: 0 },
+  animate: {
+    y: [0, -20, 0],
+    scale: [1, 1.5, 1],
+    opacity: [0.2, 0.5, 0.2],
+    transition: {
+      duration: 5,
+      repeat: Infinity,
+      repeatType: 'reverse' as const,
+      ease: 'easeInOut',
+    },
+  },
+};
+
 const WeeklySchedule: React.FC = () => {
   // State for active tab
   const [activeTab, setActiveTab] = useState<string>('');
@@ -86,36 +101,31 @@ const WeeklySchedule: React.FC = () => {
           {
             time: '6:00am CDT',
             title: 'Yoga for All (ONLINE)',
-            instructor: 'Dale Rafferty',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '9:00am CDT',
             title: 'Yoga Level 2/3 (ONLINE)',
-            instructor: 'Devi',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '4:30pm CDT',
             title: 'Yoga Level 2/3 (IN PERSON)',
-            instructor: 'Devi',
-            location: 'Prem Yoga & Wellness',
+            location: '1292 Bossy Boots Dr, Allen, TX 75013',
             isOnline: false,
           },
           {
             time: '5:30pm CDT',
             title: 'Yoga for All (ONLINE)',
-            instructor: 'Prakruti Chelluri',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '6:00pm CDT',
             title: 'Yoga for All (IN PERSON)',
-            instructor: 'Alternate Teacher',
-            location: 'Prem Yoga & Wellness',
+            location: '1292 Bossy Boots Dr, Allen, TX 75013',
             isOnline: false,
           },
         ],
@@ -130,22 +140,19 @@ const WeeklySchedule: React.FC = () => {
           {
             time: '6:00am CDT',
             title: 'Yoga for All (ONLINE)',
-            instructor: 'Alternate Teacher',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '5:30pm CDT',
             title: 'Yoga for All (ONLINE)',
-            instructor: 'Anu Huang',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '6:00pm CDT',
             title: 'Yoga for All (IN PERSON)',
-            instructor: 'Alternate Teacher',
-            location: 'Prem Yoga & Wellness',
+            location: '1292 Bossy Boots Dr, Allen, TX 75013',
             isOnline: false,
           },
         ],
@@ -160,29 +167,25 @@ const WeeklySchedule: React.FC = () => {
           {
             time: '6:00am CDT',
             title: 'Yoga for All (ONLINE)',
-            instructor: 'Mrinal Desai',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '9:00am CDT',
             title: 'Yoga Level 2/3 (ONLINE)',
-            instructor: 'Devi',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '5:30pm CDT',
             title: 'Yoga for All (ONLINE)',
-            instructor: 'Komala Gopalakrishnan',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '6:00pm CDT',
             title: 'Yoga for All (IN PERSON)',
-            instructor: 'Alternate Teacher',
-            location: 'Prem Yoga & Wellness',
+            location: '1292 Bossy Boots Dr, Allen, TX 75013',
             isOnline: false,
           },
         ],
@@ -197,22 +200,19 @@ const WeeklySchedule: React.FC = () => {
           {
             time: '6:00am CDT',
             title: 'Yoga for All (ONLINE)',
-            instructor: 'Arti Mahajan',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '5:30pm CDT',
             title: 'Yoga for All (ONLINE)',
-            instructor: 'Anu Huang',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '6:00pm CDT',
             title: 'Yoga for All (IN PERSON)',
-            instructor: 'Alternate Teacher',
-            location: 'Prem Yoga & Wellness',
+            location: '1292 Bossy Boots Dr, Allen, TX 75013',
             isOnline: false,
           },
         ],
@@ -227,36 +227,31 @@ const WeeklySchedule: React.FC = () => {
           {
             time: '6:00am CDT',
             title: 'Yoga for All (ONLINE)',
-            instructor: 'Maruti',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '9:00am CDT',
             title: 'Yoga Level 2/3 (ONLINE)',
-            instructor: 'Devi',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '4:30pm CDT',
             title: 'Yoga Level 2/3 (IN PERSON)',
-            instructor: 'Devi',
-            location: 'Prem Yoga & Wellness',
+            location: '1292 Bossy Boots Dr, Allen, TX 75013',
             isOnline: false,
           },
           {
             time: '5:30pm CDT',
             title: 'Yoga for All (ONLINE)',
-            instructor: 'Sumit Banerjee',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '6:00pm CDT',
             title: 'Yoga for All (IN PERSON)',
-            instructor: 'Alternate Teacher',
-            location: 'Prem Yoga & Wellness',
+            location: '1292 Bossy Boots Dr, Allen, TX 75013',
             isOnline: false,
           },
         ],
@@ -271,22 +266,19 @@ const WeeklySchedule: React.FC = () => {
           {
             time: '6:00am CDT',
             title: 'Yoga for All (ONLINE)',
-            instructor: 'Alternate Teacher',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '9:00am CDT',
             title: 'Yoga for All (IN PERSON)',
-            instructor: 'Shilpa Oswal',
-            location: 'Prem Yoga & Wellness',
+            location: '1292 Bossy Boots Dr, Allen, TX 75013',
             isOnline: false,
           },
           {
             time: '9:00am CDT',
             title: 'Yoga for All (ONLINE)',
-            instructor: 'Anu Huang',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
         ],
@@ -301,15 +293,13 @@ const WeeklySchedule: React.FC = () => {
           {
             time: '6:00am CDT',
             title: 'Yoga for All (ONLINE)',
-            instructor: 'Alternate Teacher',
-            location: 'Prem Yoga & Wellness',
+            location: 'https://www.wellnessliving.com/rs/catalog-view.html?k_business=351406&id_sale=1&k_id=1707128',
             isOnline: true,
           },
           {
             time: '9:00am CDT',
             title: 'Yoga for All (IN PERSON)',
-            instructor: 'Devi',
-            location: 'Prem Yoga & Wellness',
+            location: '1292 Bossy Boots Dr, Allen, TX 75013',
             isOnline: false,
           },
         ],
@@ -343,12 +333,13 @@ const WeeklySchedule: React.FC = () => {
   return (
     <motion.section
       id="schedule"
-      className="bg-primaryLight relative z-10 px-4 md:px-6 py-8 md:py-16 overflow-hidden"
+      className="bg-primaryLight relative z-10 px-4 md:px-6 py-12 md:py-16 overflow-hidden"
       initial="hidden"
       animate={isLoaded ? 'visible' : 'hidden'}
       variants={containerVariants}
+      style={{ minHeight: '600px' }}
     >
-      <div className="mx-auto max-w-5xl  text-center px-1 md:px-0">
+      <div className="mx-auto max-w-5xl text-center px-1 md:px-0">
         {/* Decorative element */}
         <div className="relative w-24 h-1 bg-primary mb-6 mx-auto">
           <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 w-2 h-2 rounded-full bg-primary"></div>
@@ -403,8 +394,8 @@ const WeeklySchedule: React.FC = () => {
             variants={imageVariants}
             className="rounded-lg overflow-hidden"
           >
-            <div className="flex flex-col md:flex-row">
-              {/* Left side - Image */}
+            <div className="flex flex-col md:flex-row items-center">
+              {/* Left side - Event details */}
 
               <div className="md:w-1/2 p-8 flex flex-col justify-center">
                 <h2 className="text-4xl text-gray-800 font-serif mb-2">{activeTabData?.fullName}</h2>
@@ -425,6 +416,20 @@ const WeeklySchedule: React.FC = () => {
                             <div className="mb-2 md:mb-0 text-left">
                               <p className="text-primary-text text-xs md:text-sm">{session.time}</p>
                               <h4 className="font-medium text-primaryDark text-sm md:text-base">{session.title}</h4>
+                              <p className="text-gray-600 text-xs">
+                                {session.location.startsWith('http') ? (
+                                  <a
+                                    href={session.location}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="underline hover:text-primary transition-colors"
+                                  >
+                                    View Location/Link
+                                  </a>
+                                ) : (
+                                  session.location
+                                )}
+                              </p>
                             </div>
 
                             <div className="flex items-center">
@@ -483,14 +488,14 @@ const WeeklySchedule: React.FC = () => {
                   )}
                 </div>
               </div>
-              {/* Right side - Event details */}
-              <div className="md:w-1/2 rounded-[30px]">
+              {/* Right side - Image */}
+              <div className="md:w-1/2 rounded-[30px] relative h-[400px]">
                 <img
                   src={activeTabData?.image || defaultImage}
                   alt={`${activeTabData?.fullName} Session`}
                   width={600}
                   height={400}
-                  className="w-full h-full object-cover rounded-[30px]"
+                  className="w-full h-full absolute right-0 top-0 object-cover rounded-[30px]"
                 />
               </div>
             </div>
@@ -498,34 +503,63 @@ const WeeklySchedule: React.FC = () => {
         </AnimatePresence>
       </div>
 
-      {/* Decorative background elements for webflow-like effect */}
-      <motion.div
-        className="absolute top-10 right-10 w-16 h-16 rounded-full bg-gold opacity-20 hidden md:block"
-        animate={{
-          y: [0, 15, 0],
-          scale: [1, 1.1, 1],
-          opacity: [0.2, 0.3, 0.2],
-        }}
-        transition={{
-          duration: 5,
-          repeat: Infinity,
-          repeatType: 'reverse',
-        }}
-      />
-      <motion.div
-        className="absolute bottom-20 left-10 w-12 h-12 rounded-full bg-gold opacity-10 hidden md:block"
-        animate={{
-          y: [0, -20, 0],
-          scale: [1, 1.2, 1],
-          opacity: [0.1, 0.2, 0.1],
-        }}
-        transition={{
-          duration: 7,
-          repeat: Infinity,
-          repeatType: 'reverse',
-          delay: 1,
-        }}
-      />
+      {/* Enhanced decorative background elements - now visible on mobile too */}
+      <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
+        {/* Top right "Breathe In" bubble */}
+        <motion.div
+          className="absolute top-10 right-20 w-20 h-20 rounded-full bg-gold/40 flex items-center justify-center z-10"
+          variants={bubbleVariants}
+          initial="hidden"
+          animate="animate"
+        >
+          <span className="text-primaryDark text-sm font-medium">Breathe</span>
+        </motion.div>
+
+        {/* Bottom left "Breathe Out" bubble */}
+        <motion.div
+          className="absolute bottom-10 left-10 w-20 h-20 rounded-full bg-gold/80 flex items-center justify-center z-10"
+          variants={bubbleVariants}
+          initial="hidden"
+          animate="animate"
+        >
+          <span className="text-primaryDark text-sm font-medium -z-1">Relax</span>
+        </motion.div>
+
+        {/* Additional bubble for visual interest */}
+        <motion.div
+          className="absolute top-32 left-5 w-12 h-12 rounded-full bg-primaryDark flex items-center justify-center z-10"
+          animate={{
+            y: [0, 15, 0],
+            scale: [1, 1.2, 1],
+            opacity: [0.2, 0.4, 0.2],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            repeatType: 'reverse' as const,
+            delay: 0.5,
+          }}
+        >
+          <span className="text-primary text-sm font-medium -z-1">Mindful</span>
+        </motion.div>
+        {/* Additional bubble for visual interest */}
+        <motion.div
+          className="absolute bottom-40 right-5 w-14 h-14 rounded-full bg-primaryDark flex items-center justify-center z-10"
+          animate={{
+            y: [0, -10, 0],
+            scale: [1, 1.3, 1],
+            opacity: [0.15, 0.3, 0.15],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            repeatType: 'reverse' as const,
+            delay: 1.5,
+          }}
+        >
+          <span className="text-white text-sm font-medium -z-1">Flow</span>
+        </motion.div>
+      </div>
     </motion.section>
   );
 };

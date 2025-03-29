@@ -103,7 +103,7 @@ const YoutubeLinks = () => {
             <div className="absolute inset-0 w-full h-full flex items-center justify-center">
               <div className="w-36 h-36 rounded-full overflow-hidden">
                 <img
-                  src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/namaste.webp`}
+                  src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/namaste.JPG`}
                   alt="Yoga session"
                   width={144}
                   height={144}

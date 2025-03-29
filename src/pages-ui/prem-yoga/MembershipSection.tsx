@@ -164,7 +164,7 @@ export const MembershipSection = () => {
             <div
               key={membership.id}
               ref={(el) => setCardRef(el, index)}
-              className={`flex flex-col rounded-lg overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${
+              className={`flex flex-col rounded-[30px] overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${
                 membership.featured ? 'border-2 border-primary' : 'border border-gray-200'
               }`}
             >

@@ -79,7 +79,7 @@ const DescriptionSection = () => {
               <div className="absolute inset-0 flex h-full w-full items-center justify-center">
                 <div className="h-36 w-36 overflow-hidden rounded-full">
                   <img
-                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/1.webp`}
+                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/namaste.JPG`}
                     alt="Yoga session"
                     width={144}
                     height={144}

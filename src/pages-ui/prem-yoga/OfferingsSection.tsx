@@ -9,7 +9,7 @@ export const YogaWellnessHighlights = () => {
       title: 'Experience Yoga with our Expert Guidance – Online & In-Person Classes',
       description:
         'Discover the joy of yoga with our certified instructors, whether online or in person. From beginners to advanced practitioners, our classes are thoughtfully designed for all age groups. Join us to enhance your well-being and inner peace!',
-      link: 'https://www.radhakrishnatemple.net/kirtan-at-home',
+      link: 'https://www.wellnessliving.com/signup/premyoga',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/offerings-1.webp`,
     },
     {
@@ -17,7 +17,7 @@ export const YogaWellnessHighlights = () => {
       title: 'Become a Certified Yoga Teacher – Yoga Alliance Approved YTT Program',
       description:
         'Start your journey as a yoga teacher with our 200-hour Yoga Teacher Training (YTT). Whether you&apos;re new to yoga or an experienced practitioner, this internationally recognized program will empower you with knowledge, confidence, and certification.',
-      link: 'https://www.radhakrishnatemple.net/kirtan-at-home',
+      link: 'https://www.jkyog.org/yttt',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/offerings-2.webp`,
     },
     {
@@ -47,7 +47,7 @@ export const YogaWellnessHighlights = () => {
             className="flex flex-col md:flex-row items-start justify-between mb-12 pb-12 border-b border-gold"
           >
             {/* Event Image with consistent height and hover effect */}
-            <div className="w-full md:w-1/2 mt-6 md:mt-0 overflow-hidden rounded-lg shadow-md">
+            <div className="w-full md:w-1/2 mt-6 md:mt-0 overflow-hidden rounded-[30px] shadow-md">
               <div className="relative w-full h-64 md:h-80 transform transition-all duration-700 ease-out hover:scale-105">
                 <img
                   src={event.image}
