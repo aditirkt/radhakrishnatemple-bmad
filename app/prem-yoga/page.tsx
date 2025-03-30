@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 
 import AOS from 'aos';
 
-import Navbar from '@/pages-ui/layout/Navbar';
+import Navbar from '@/pages-ui/prem-yoga/Navbar';
 
 import HeroSection from '@/pages-ui/prem-yoga/HeroSection';
 import DescriptionSection from '@/pages-ui/prem-yoga/DescriptionSection';

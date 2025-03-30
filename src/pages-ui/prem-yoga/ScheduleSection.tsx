@@ -488,14 +488,13 @@ const WeeklySchedule: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right side - Image - Fixed for mobile */}
-              <div className="w-full md:w-1/2 h-64 md:h-[400px] mt-4 md:mt-0 relative">
-                {/* Using Next.js Image component with proper responsive setup */}
-                <div className="w-full h-full relative rounded-lg md:rounded-3xl overflow-hidden">
+              {/* Right side - Image with max height */}
+              <div className="w-full md:w-1/2 mt-4 md:mt-0 relative flex items-center justify-center">
+                <div className="relative rounded-[20px] md:rounded-[30px] overflow-hidden">
                   <img
                     src={activeTabData?.image || defaultImage}
                     alt={`${activeTabData?.fullName} Yoga Session`}
-                    className="w-full h-full object-cover"
+                    className="max-h-[400px] w-auto mx-auto"
                     loading="lazy"
                   />
                 </div>
@@ -514,7 +513,7 @@ const WeeklySchedule: React.FC = () => {
           initial="hidden"
           animate="animate"
         >
-          <span className="text-primaryDark text-xs md:text-sm font-medium">Breathe</span>
+          <span className="text-black text-sm font-medium">Breathe</span>
         </motion.div>
 
         {/* Bottom left bubble */}
@@ -524,7 +523,7 @@ const WeeklySchedule: React.FC = () => {
           initial="hidden"
           animate="animate"
         >
-          <span className="text-primaryDark text-xs md:text-sm font-medium -z-1">Relax</span>
+          <span className="text-black text-sm font-medium -z-1">Mindful</span>
         </motion.div>
 
         {/* Additional bubbles - properly sized for mobile */}
@@ -542,7 +541,7 @@ const WeeklySchedule: React.FC = () => {
             delay: 0.5,
           }}
         >
-          <span className="text-primary text-xs md:text-sm font-medium -z-1">Mindful</span>
+          <span className="text-white text-sm font-medium -z-1">Relax</span>
         </motion.div>
 
         <motion.div
@@ -559,7 +558,7 @@ const WeeklySchedule: React.FC = () => {
             delay: 1.5,
           }}
         >
-          <span className="text-white text-xs md:text-sm font-medium -z-1">Flow</span>
+          <span className="text-white text-sm font-medium -z-1">Flow</span>
         </motion.div>
       </div>
     </motion.section>

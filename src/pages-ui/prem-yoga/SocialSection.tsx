@@ -52,7 +52,7 @@ const EnhancedSocialMedia = () => {
   ];
 
   return (
-    <div className="w-full bg-primaryLight px-4 py-20">
+    <div className="w-full bg-primaryLight px-4 py-20" id="social">
       <div className="mx-auto flex max-w-6xl flex-col items-center">
         {/* Decorative element */}
         <div className="relative mb-6 h-1 w-24 bg-primary">
@@ -135,7 +135,7 @@ const EnhancedSocialMedia = () => {
                 </span>
               </button>
               <Link
-                href="https://www.instagram.com/premyogastudio/"
+                href="https://www.facebook.com/premyogastudio/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block rounded-full border-2 border-primary px-8 py-3 font-medium text-primary transition-colors duration-300 hover:bg-primary hover:text-white"
@@ -176,7 +176,7 @@ const EnhancedSocialMedia = () => {
               </p>
             </div>
             <div className="mb-6 rounded-lg bg-primaryLight p-4">
-              <p className="font-semibold">How to participate:</p>
+              <p className="font-semibold text-black">How to participate:</p>
               <ol className="ml-4 mt-2 list-decimal text-gray-700">
                 <li>Practice your yoga with intention and mindfulness</li>
                 <li>Capture moments that reflect your progress</li>

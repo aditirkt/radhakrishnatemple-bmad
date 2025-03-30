@@ -16,7 +16,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative min-h-screen flex flex-col justify-end lg:justify-center bg-cover bg-center rounded-b-[50px] px-4 sm:px-12"
+      className="relative min-h-screen flex flex-col justify-center bg-cover bg-center rounded-b-[50px] px-4 sm:px-12"
       style={{
         backgroundImage: `url(${bgImage})`,
       }}

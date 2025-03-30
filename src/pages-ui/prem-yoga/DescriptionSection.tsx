@@ -54,7 +54,7 @@ const DescriptionSection = () => {
 
   return (
     <>
-      <section className="relative z-10 bg-white50 px-6 py-16">
+      <section id="about" className="relative z-10 bg-white50 px-6 py-16">
         <div className="mx-auto w-full max-w-6xl px-4 py-4">
           {/* Rotating text logo container */}
           <div className="relative flex w-full items-center justify-center">
@@ -160,37 +160,31 @@ const DescriptionSection = () => {
 
         {/* Mobile Gallery */}
         <div className="mx-auto mt-20 block max-w-6xl sm:hidden">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            <div className="group relative overflow-hidden rounded-2xl shadow-lg">
+          <div className="flex flex-col items-center gap-6">
+            {/* <div className="group relative overflow-hidden rounded-2xl shadow-lg w-60 hidden">
               <div className="absolute inset-0 z-10 bg-primary/20"></div>
               <img
                 src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/left-image.webp`}
-                alt="headstand"
-                width={500}
-                height={400}
+                alt="yoga"
                 className="relative z-0 size-full object-cover transition duration-700 group-hover:scale-110"
               />
-            </div>
-            <div className="group relative overflow-hidden rounded-2xl shadow-lg">
+            </div>*/}
+            <div className="group relative overflow-hidden rounded-[30px] shadow-lg w-60">
               <div className="absolute inset-0 z-10 bg-primary/20"></div>
               <img
                 src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/center-image.webp`}
-                alt="Namaste"
-                width={500}
-                height={400}
+                alt="shirshasana"
                 className="relative z-0 size-full object-cover transition duration-700 group-hover:scale-110"
               />
             </div>
-            <div className="group relative overflow-hidden rounded-2xl shadow-lg">
+            {/*<div className="group relative overflow-hidden rounded-2xl shadow-lg w-60 hidden">
               <div className="absolute inset-0 z-10 bg-primary/20"></div>
               <img
                 src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/right-image.webp`}
-                alt="trikonasana"
-                width={500}
-                height={400}
+                alt="asana"
                 className="relative z-0 size-full object-cover transition duration-700 group-hover:scale-110"
               />
-            </div>
+            </div>*/}
           </div>
         </div>
       </section>

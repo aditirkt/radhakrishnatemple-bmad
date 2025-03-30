@@ -24,7 +24,7 @@ export const YogaScheduleWidget = () => {
           data-aos="fade-up"
           className="font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-center mb-4"
         >
-          Online Booking
+          Book your Class
         </h2>
         <p data-aos="fade-up" className="text-center text-gray-700 max-w-2xl mx-auto text-lg">
           Reserve your spot instantly for any of our yoga sessions and wellness programs
