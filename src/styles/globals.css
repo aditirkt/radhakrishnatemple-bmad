@@ -140,6 +140,12 @@ body {
   }
 }
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 .block-scroll {
   height: 100vh;
   position: relative;
