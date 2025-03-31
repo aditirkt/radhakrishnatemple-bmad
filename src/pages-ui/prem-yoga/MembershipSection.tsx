@@ -33,7 +33,7 @@ export const MembershipSection = () => {
       details: ['Available:', 'Yoga for All (In-Person)', 'Yoga for All (Online)'],
       price: 'Free',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/free-yoga-sunday.webp`,
-      link: '',
+      link: 'https://www.wellnessliving.com/rs/event/premyoga?k_class=788497',
       buttonText: 'Join Us',
       featured: false,
     },
