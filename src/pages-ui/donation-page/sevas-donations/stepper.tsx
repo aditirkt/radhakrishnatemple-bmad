@@ -51,15 +51,15 @@ export const Stepper: FC<StepperProps> = ({ steps, activeStep, className, id }) 
             >
               <div className="flex grow items-center gap-2">
                 <div
-                  className={`flex size-[32px] items-center justify-center rounded-full border border-accent bg-transparent
-                    ${currentStep < activeStep ? 'border-button' : ''}
+                  className={`flex size-[32px] items-center justify-center rounded-full border border-primaryBlack 
+                    ${currentStep < activeStep ? 'border-button bg-primary' : 'bg-transparent'}
                   `}
                 >
                   {currentStep < activeStep ? (
                     <Image
                       alt="check"
-                      height={16}
-                      width={16}
+                      height={24}
+                      width={24}
                       src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/icons/tick.svg`}
                     />
                   ) : (

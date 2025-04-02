@@ -1,7 +1,7 @@
-'use client';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import Link from 'next/link';
-import { SetStateAction, useState } from 'react';
+"use client";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
+import { SetStateAction, useState } from "react";
 import {
   faFacebookF,
   faInstagram,
@@ -9,14 +9,16 @@ import {
   faPinterest,
   faLinkedin,
   faWhatsapp,
-} from '@fortawesome/free-brands-svg-icons';
+} from "@fortawesome/free-brands-svg-icons";
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleEmailChange = (e: { target: { value: SetStateAction<string> } }) => {
+  const handleEmailChange = (e: {
+    target: { value: SetStateAction<string> };
+  }) => {
     setEmail(e.target.value);
   };
 
@@ -24,33 +26,34 @@ export default function Footer() {
     e.preventDefault();
 
     if (!email) {
-      setMessage('Please enter a valid email address.');
+      setMessage("Please enter a valid email address.");
       return;
     }
 
     setLoading(true);
-    setMessage(''); // Clear previous message
+    setMessage(""); // Clear previous message
 
     try {
       const response = await fetch(
-        `https://api.jkyog.org/api/subscribe-to-newsletter?email=${encodeURIComponent(email)}`,
+        `https://api.jkyog.org/api/subscribe-to-newsletter?email=${encodeURIComponent(
+          email
+        )}`,
         {
-          method: 'POST',
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json',
+            "Content-Type": "application/json",
           },
-        },
+        }
       );
 
       if (response.ok) {
-        setMessage('Thank you for subscribing!');
+        setMessage("Thank you for subscribing!");
       } else {
         const errorData = await response.json();
-        setMessage(`Error: ${errorData.message || 'Something went wrong!'}`);
+        setMessage(`Error: ${errorData.message || "Something went wrong!"}`);
       }
     } catch (error) {
-      console.error('Subscription error:', error);
-      setMessage('Network error. Please try again later.');
+      setMessage("Network error. Please try again later.");
     }
 
     setLoading(false);
@@ -60,29 +63,44 @@ export default function Footer() {
       <div className="container mx-auto px-4">
         {/* Logo */}
         <img
-          src={process.env.NEXT_PUBLIC_IMAGE_URL + '/Logo-gold.svg'}
+          src={process.env.NEXT_PUBLIC_IMAGE_URL + "/Logo-gold.svg"}
           alt="Radha Krishna Temple of Dallas"
           className="mx-auto mb-6 h-24"
         />
 
         {/* Social Icons */}
         <div className="flex justify-center space-x-8 mb-6 text-gray-400">
-          <a href="https://www.facebook.com/RadhaKrishnaTempleofDallas" className="hover:text-gray-700">
+          <a
+            href="https://www.facebook.com/RadhaKrishnaTempleofDallas"
+            className="hover:text-gray-700"
+          >
             <FontAwesomeIcon icon={faFacebookF} size="2xl" />
           </a>
-          <a href="https://www.instagram.com/rkt_dallas/" className="hover:text-gray-700">
+          <a
+            href="https://www.instagram.com/rkt_dallas/"
+            className="hover:text-gray-700"
+          >
             <FontAwesomeIcon icon={faInstagram} size="2xl" />
           </a>
           <a href="https://x.com/RKT_Dallas" className="hover:text-gray-700">
             <FontAwesomeIcon icon={faXTwitter} size="2xl" />
           </a>
-          <a href="https://in.pinterest.com/radhakrishnatempleofdallas/" className="hover:text-gray-700">
+          <a
+            href="https://in.pinterest.com/radhakrishnatempleofdallas/"
+            className="hover:text-gray-700"
+          >
             <FontAwesomeIcon icon={faPinterest} size="2xl" />
           </a>
-          <a href="https://www.linkedin.com/company/radhakrishnatempleofdallas/" className="hover:text-gray-700">
+          <a
+            href="https://www.linkedin.com/company/radhakrishnatempleofdallas/"
+            className="hover:text-gray-700"
+          >
             <FontAwesomeIcon icon={faLinkedin} size="2xl" />
           </a>
-          <a href="https://chat.whatsapp.com/Gfn8XjmvR9XJlhIxqFhRx9" className="hover:text-gray-700">
+          <a
+            href="https://chat.whatsapp.com/Gfn8XjmvR9XJlhIxqFhRx9"
+            className="hover:text-gray-700"
+          >
             <FontAwesomeIcon icon={faWhatsapp} size="2xl" />
           </a>
         </div>
@@ -107,7 +125,7 @@ export default function Footer() {
               className="border border-white bg-primary text-primaryLight text-center uppercase tracking-wider rounded-md px-8 sm:px-12 py-3 font-marcellus text-base sm:text-lg transition duration-300 hover:bg-primary hover:text-white w-full sm:w-auto"
               disabled={loading}
             >
-              {loading ? 'Subscribing...' : 'Subscribe'}
+              {loading ? "Subscribing..." : "Subscribe"}
             </button>
           </div>
           {message && (
@@ -119,7 +137,10 @@ export default function Footer() {
 
         {/* Footer Links */}
         <div className="flex flex-wrap justify-center gap-8 text-lg font-semibold text-primary-dark">
-          <Link href="https://g.co/kgs/42XtCyN" className="transition-all duration-300 hover:text-primary">
+          <Link
+            href="https://g.co/kgs/42XtCyN"
+            className="transition-all duration-300 hover:text-primary"
+          >
             Review Us
           </Link>
           <Link
@@ -151,10 +172,12 @@ export default function Footer() {
         {/* Address & Copyright */}
         <div className="mt-16">
           <p className="text-md text-gray-600">
-            1450 N. Watters Road, Allen, TX 75013 (Dallas–FortWorth Metroplex) - Phone: (469) 795-9130
+            1450 N. Watters Road, Allen, TX 75013 (Dallas–FortWorth Metroplex) -
+            Phone: (469) 795-9130
           </p>
           <p className="text-md text-gray-600 mt-1">
-            © Copyright 2025 Radha Krishna Temple of Dallas - All Rights Reserved
+            © Copyright 2025 Radha Krishna Temple of Dallas - All Rights
+            Reserved
           </p>
         </div>
       </div>

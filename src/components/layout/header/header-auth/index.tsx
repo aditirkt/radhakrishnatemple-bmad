@@ -24,11 +24,19 @@ export const HeaderAuth = () => {
       <ProfileActions />
     </>
   ) : (
-    <button
-      className="cursor-pointer text-nowrap py-2 text-black text-sm hover:underline md:px-3 lg:px-4"
-      onClick={redirectToJKYogLogin}
-    >
-      Sign in
-    </button>
+    <div className="flex flex-col gap-3">
+      <button
+        className="cursor-pointer text-nowrap py-2 text-black text-sm hover:underline md:px-3 lg:px-4 hidden md:block"
+        onClick={redirectToJKYogLogin}
+      >
+        Sign in
+      </button>
+      <button
+        className="w-20 text-white text-sm font-medium py-1 px-2 rounded-full bg-primary block md:hidden"
+        onClick={redirectToJKYogLogin}
+      >
+        Log Out
+      </button>
+    </div>
   );
 };

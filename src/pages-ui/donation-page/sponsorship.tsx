@@ -14,6 +14,17 @@ type SevasData = {
   sevas: Seva[];
 };
 
+// Loading spinner component
+function LoadingSpinner() {
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen bg-white50">
+      <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+      <p className="mt-4 text-lg text-primary font-medium">Loading Seva Opportunities...</p>
+      <p className="text-sm text-gray-600 mt-2">Please wait while we fetch the event details</p>
+    </div>
+  );
+}
+
 // Create a component that uses useSearchParams
 function SponsorshipContent() {
   const [sevasData, setSevasData] = useState<SevasData | null>(null);
@@ -101,11 +112,28 @@ function SponsorshipContent() {
   }, [slug, sevasData]);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <LoadingSpinner />;
   }
 
   if (error) {
-    return <div>Error: {error}</div>;
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen bg-white50">
+        <div className="p-6 max-w-md bg-white50 rounded-lg shadow-md">
+          <h2 className="text-2xl font-bold text-red-600 mb-4">Error Loading Event</h2>
+          <p className="text-primaryDark">{error}</p>
+          <button
+            onClick={() => {
+              setIsLoading(true);
+              setError(null);
+              void fetchEvent(slug as string);
+            }}
+            className="mt-4 px-4 py-2 bg-primary text-white rounded hover:bg-primary/80 transition-colors"
+          >
+            Try Again
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return (

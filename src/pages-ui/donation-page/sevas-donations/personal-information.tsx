@@ -76,7 +76,7 @@ export const PersonalInformation: FC<PersonalInformationProps> = ({
                   value={formValues[name]}
                   defaultCountry="US"
                   variants={PhoneInputVariants.DEFAULT}
-                  className="flex w-full cursor-pointer justify-between rounded-[56px] border border-[#ede7e3] bg-white py-3 pl-5 pr-2 font-satoshi-regular"
+                  className="flex w-full cursor-pointer justify-between rounded-[56px] border border-primaryLight bg-white py-3 pl-5 pr-2 font-satoshi-regular text-black"
                 />
                 <span className="ml-3 font-satoshi-medium text-sm text-red-500">{errors[name]}</span>
               </div>
@@ -94,6 +94,7 @@ export const PersonalInformation: FC<PersonalInformationProps> = ({
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                   handleFormValues(name, regex ? e.target.value.replace(regex, '') : e.target.value)
                 }
+                className="text-black w-full focus:outline-none focus:ring-0 focus:border-primaryLight"
               />
               <span className="ml-3 font-satoshi-medium text-sm text-red-500">{errors[name]}</span>
             </div>
@@ -114,11 +115,11 @@ export const PersonalInformation: FC<PersonalInformationProps> = ({
 
         <div className="flex flex-col gap-1">
           <span className="ml-5 font-satoshi-medium text-sm leading-6 text-heading">Leave a comment</span>
-          <label className="flex h-40 justify-between rounded-2xl border border-[#ede7e3] py-4 pl-5 pr-2">
+          <label className="flex h-40 justify-between rounded-2xl border border-primaryLight py-4 pl-5 pr-2">
             <textarea
               maxLength={240}
               placeholder="Type text"
-              className="w-full resize-none font-satoshi-regular outline-none placeholder:text-primary-light"
+              className="w-full resize-none font-satoshi-regular outline-none text-black placeholder:text-primary-light"
               value={formValues.comment}
               onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => handleFormValues('comment', e.target.value)}
             />

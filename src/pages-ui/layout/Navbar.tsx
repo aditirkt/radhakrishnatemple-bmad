@@ -233,8 +233,8 @@ const Navbar = () => {
   return (
     <>
       {/* Topmost Navbar */}
-      <div className="w-full fixed bg-primary text-black text-sm px-4 z-30">
-        <div className="container mx-auto flex justify-between items-center">
+      <div className="fixed hidden lg:block z-[60] w-full bg-primary px-4 text-sm font-semibold text-black">
+        <div className="container mx-auto flex items-center justify-between">
           {/* Left Links */}
           <div className="flex space-x-6">
             <a href="https://www.radhakrishnatemple.net/volunteer" className="hover:underline">
@@ -246,23 +246,21 @@ const Navbar = () => {
           </div>
 
           {/* Right Links */}
-          <div>
-            <HeaderAuth />
-            <a href="https://www.jkyog.org/radha-krishna-bhakti-app" className="hover:underline pl-4">
+          <div className="flex items-center space-x-6">
+            <a href="https://www.jkyog.org/radha-krishna-bhakti-app" className="hover:underline">
               Get our App
             </a>
+            <HeaderAuth />
           </div>
         </div>
       </div>
-
       {/* Main Navbar */}
-
       <motion.nav
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5 }}
-        className={`fixed top-0 left-0 w-full transition-all duration-300 z-40 mt-8 ${
-          bgTransparent ? 'bg-transparent' : 'bg-primary text-primaryDark rounded-b-[50px] shadow-md'
+        className={`fixed left-0 top-0 z-50 lg:py-0 lg:pt-12 lg:pb-4 w-full transition-all duration-300 ${
+          bgTransparent ? 'bg-primary lg:bg-transparent' : 'lg:rounded-b-[50px] bg-primary shadow-md'
         }`}
       >
         <div className="container mx-auto flex items-center justify-between px-4 py-12 lg:py-4">
@@ -315,9 +313,9 @@ const Navbar = () => {
           </div>
 
           {/* Logo in the center */}
-          <div className="absolute left-1/2 transform -translate-x-1/2">
-            <div className="text-white font-bold text-lg flex items-center">
-              <img src={process.env.NEXT_PUBLIC_IMAGE_URL + '/Logo.svg'} alt="Logo" className="h-16 mr-2" />
+          <div className="absolute lg:left-1/2 transform lg:-translate-x-1/2">
+            <div className="flex items-center text-lg font-bold text-white">
+              <img src={process.env.NEXT_PUBLIC_IMAGE_URL + '/Logo.svg'} alt="Logo" className="h-12 lg:h-16" />
             </div>
           </div>
 
@@ -402,9 +400,9 @@ const Navbar = () => {
               className="w-[96%] bg-white h-full shadow-lg py-2 px-8 flex flex-col overflow-y-auto"
             >
               {/* Logo inside Mobile Menu */}
-              <div className="flex items-center justify-between mb-6">
-                <div className="text-black font-bold text-lg flex items-center">
-                  <img src={process.env.NEXT_PUBLIC_IMAGE_URL + '/Logo-gold.svg'} alt="Logo" className="h-16 mr-2" />
+              <div className="mb-6 flex items-center justify-between">
+                <div className="flex items-center text-lg font-bold text-black">
+                  <img src={process.env.NEXT_PUBLIC_IMAGE_URL + '/Logo-gold.svg'} alt="Logo" className="mr-2 h-12" />
                 </div>
                 <button onClick={() => setMobileMenuOpen(false)} className="text-black">
                   <X size={28} />
@@ -465,6 +463,40 @@ const Navbar = () => {
                   </div>
                 ))}
               </nav>
+
+              {/* Topmost navbar links - Now outside the accordion content */}
+              <div className="mt-8 pt-4 grid grid-cols-1 gap-y-4">
+                <a
+                  href="https://www.radhakrishnatemple.net/volunteer"
+                  className="text-base text-primary font-medium"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Volunteer
+                </a>
+                <a
+                  href="https://www.radhakrishnatemple.net/blog/"
+                  className="text-base text-primary font-medium"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Blog
+                </a>
+                <a
+                  href="#social"
+                  className="text-base text-primary font-medium"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Stay Connected
+                </a>
+
+                <a
+                  href="https://www.jkyog.org/radha-krishna-bhakti-app"
+                  className="text-base text-primary font-medium"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Get Our App
+                </a>
+                <HeaderAuth />
+              </div>
             </motion.div>
           </motion.div>
         )}

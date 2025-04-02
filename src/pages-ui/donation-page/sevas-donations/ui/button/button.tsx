@@ -33,7 +33,7 @@ export type ButtonProps<T extends ButtonType> = T extends 'link'
 
 const variants = {
   contained: {
-    primary: 'bg-accent hover:bg-primary text-white font-bold',
+    primary: 'bg-primary hover:bg-brightGold text-white font-bold',
     secondary: 'bg-heading hover:bg-orange-400 text-white',
   },
   outlined: {

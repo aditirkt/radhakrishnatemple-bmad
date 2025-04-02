@@ -75,7 +75,7 @@ export const SevaOpportunities = ({ eventSevas, sevaOpportunitiesPaymentHistory,
                     component="td"
                     className="border-r border-accent/20 px-4 py-2 text-base md:text-lg text-left w-1/2"
                   >
-                    <span className="font-cinzel font-bold text-accent">{payment.sevaOpportunity}</span>
+                    <span className="font-cinzel font-bold text-primaryDark">{payment.sevaOpportunity}</span>
                   </TableCell>
 
                   {/* Seva Sponsors */}

@@ -16,7 +16,7 @@ export const SelectToggler: FC<SelectTogglerProps> = (props) => {
       <div
         className={`
           flex shrink-0 size-5 border-neutral-600 mr-2 relative
-          ${props.checked ? 'bg-primary border-none' : 'bg-white border'}
+          ${props.checked ? 'bg-primary border-none' : 'border'}
           ${props.className}
         `}
       >

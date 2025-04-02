@@ -17,7 +17,7 @@ export const SelectToggler: FC<SelectTogglerProps> = (props) => {
     <label className="flex cursor-pointer items-center font-satoshi-medium text-lg text-heading">
       <div
         className={cn(
-          'flex shrink-0 size-5 border border-neutral-600 bg-white mr-2 relative',
+          'flex shrink-0 size-5 border border-black bg-white mr-2 relative',
           props.checked && 'bg-button border-none',
           props.className,
         )}

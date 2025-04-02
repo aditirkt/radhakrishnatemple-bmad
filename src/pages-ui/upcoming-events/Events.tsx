@@ -1,0 +1,359 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+
+// Define types for the API response
+interface EventVenue {
+  city: string;
+  address: string;
+  country: {
+    name: string;
+    shortName: string;
+  };
+  latitude: number;
+  longitude: number;
+}
+
+interface EventAttributes {
+  WebsiteURL: string;
+  ImageURL: string | null;
+  BannerURL: string | null;
+  EventTitle: string;
+  EventSubtitle: string;
+  EventDescription: string;
+  StartTime: string;
+  EndTime: string | null;
+  EventLocation: string;
+  EventType: string[];
+  EventPlatform: string[];
+  PricingType: string;
+  IsRegistration: boolean;
+  EventURLSlug: string | null;
+  Venue: EventVenue;
+}
+
+interface Event {
+  id: number;
+  attributes: EventAttributes;
+}
+
+export const UpcomingEvents = () => {
+  const [events, setEvents] = useState<Event[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchUpcomingEvents = async () => {
+      try {
+        const currentDate = new Date().toISOString();
+
+        // Start with the base URL
+        const apiUrl = "https://prod-strapi.jkyog.org/api/appevents";
+
+        // Add query parameters using standard format
+        const queryParams = new URLSearchParams({
+          populate: "*", // Populate all relations if needed
+          sort: "StartTime:asc",
+        });
+
+        // Add platform filter
+        queryParams.append("filters[EventPlatform][$containsi]", "RKT");
+
+        // Add date filter for events with StartTime in the future or past but EndTime in the future
+        // Note: We'll need to filter events with null EndTime in the client side
+        queryParams.append("filters[$or][0][StartTime][$gte]", currentDate);
+        queryParams.append("filters[$or][1][EndTime][$gte]", currentDate);
+        // We'll also include events with null EndTime and handle them client-side
+
+        const fullUrl = `${apiUrl}?${queryParams.toString()}`;
+        console.log("Fetching from:", fullUrl);
+
+        const response = await fetch(fullUrl);
+
+        if (!response.ok) {
+          throw new Error(
+            `Failed to fetch upcoming events: ${response.status}`
+          );
+        }
+
+        const responseData = await response.json();
+        console.log("API response structure:", responseData);
+
+        // Handle different possible response structures
+        let eventsData: Event[] = [];
+
+        if (Array.isArray(responseData)) {
+          // If response is directly an array of events
+          eventsData = responseData;
+        } else if (responseData.data && Array.isArray(responseData.data)) {
+          // If response has a data property containing array of events (Strapi v4 format)
+          eventsData = responseData.data;
+        } else {
+          console.error("Unexpected API response structure:", responseData);
+          throw new Error("Invalid API response structure");
+        }
+
+        // Additional client-side filtering to ensure we include:
+        // 1. Events with StartTime in the future
+        // 2. Events with EndTime in the future
+        // 3. Events with null EndTime and StartTime not too far in the past (within last 30 days)
+        const thirtyDaysAgo = new Date();
+        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+        const filteredEvents = eventsData.filter((event) => {
+          // Must have RKT in platform
+          const hasRKTPlatform =
+            event.attributes?.EventPlatform &&
+            Array.isArray(event.attributes.EventPlatform) &&
+            event.attributes.EventPlatform.includes("RKT");
+
+          if (!hasRKTPlatform) return false;
+
+          const startTime = event.attributes.StartTime
+            ? new Date(event.attributes.StartTime)
+            : null;
+          const endTime = event.attributes.EndTime
+            ? new Date(event.attributes.EndTime)
+            : null;
+          const now = new Date();
+
+          // Case 1: Has end time and it's in the future
+          if (endTime && endTime > now) return true;
+
+          // Case 2: No end time (ongoing event) but has a start time
+          if (!endTime && startTime) {
+            // Include if start time is in the future or within the last 30 days
+            return startTime > thirtyDaysAgo;
+          }
+
+          // Case 3: Future start time
+          if (startTime && startTime > now) return true;
+
+          return false;
+        });
+
+        // Sort by StartTime
+        const sortedEvents = filteredEvents.sort(
+          (a, b) =>
+            new Date(a.attributes.StartTime).getTime() -
+            new Date(b.attributes.StartTime).getTime()
+        );
+
+        setEvents(sortedEvents);
+        setLoading(false);
+      } catch (err) {
+        console.error("Error fetching events:", err);
+        setError(
+          err instanceof Error ? err.message : "An unknown error occurred"
+        );
+        setLoading(false);
+      }
+    };
+
+    fetchUpcomingEvents();
+  }, []);
+
+  // Function to format date range
+  const formatDateRange = (
+    startTime: string,
+    endTime: string | null
+  ): string => {
+    const startDate = new Date(startTime);
+    const options: Intl.DateTimeFormatOptions = {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    };
+
+    if (!endTime) {
+      return startDate.toLocaleDateString("en-US", options);
+    }
+
+    const endDate = new Date(endTime);
+
+    if (
+      startDate.getMonth() === endDate.getMonth() &&
+      startDate.getFullYear() === endDate.getFullYear()
+    ) {
+      return `${startDate.toLocaleDateString("en-US", options).split(",")[0]} - 
+              ${endDate.toLocaleDateString("en-US", options)}`;
+    } else {
+      return `${startDate.toLocaleDateString("en-US", options)} - 
+              ${endDate.toLocaleDateString("en-US", options)}`;
+    }
+  };
+
+  // Function to strip HTML tags from description
+  const stripHtml = (html: string): string => {
+    if (typeof window !== "undefined") {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      return doc.body.textContent || "";
+    }
+    return html.replace(/<[^>]*>?/gm, "");
+  };
+
+  // Function to determine if venue address is available
+  const hasValidAddress = (venue?: EventVenue): boolean => {
+    return !!(venue && venue.address && venue.address.trim() !== "");
+  };
+
+  return (
+    <section
+      id="Upcoming_Events"
+      className="bg-white50 py-12 md:py-14 lg:py-10 relative text-[#2c2c2]"
+    >
+      <h2
+        data-aos="fade-up"
+        className="font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-center mb-10"
+      >
+        Upcoming{" "}
+        <span className="text-[#c99b24] md:text-[#c99b24] underline italic">
+          Events
+        </span>
+      </h2>
+
+      <div className="max-w-7xl mx-auto px-4">
+        {loading ? (
+          <div className="text-center py-12">Loading events...</div>
+        ) : error ? (
+          <div className="text-center py-12 text-red-500">
+            Error loading events: {error}
+          </div>
+        ) : events.length > 0 ? (
+          events.map((event, index) => (
+            <div
+              key={event.id}
+              data-aos="fade-up"
+              data-aos-delay={(index + 1) * 100}
+              className="flex flex-col md:flex-row items-start justify-between mb-12 pb-12 border-b border-gold"
+            >
+              <div className="md:w-1/2 pr-8">
+                {/* Enhanced Event Title with decorative elements */}
+                <h3 className="text-3xl font-bold text-[#2c2c2c] mb-5 relative pl-4 border-l-4 border-[#c99b24]">
+                  <span className="block transform transition-all duration-300 hover:translate-x-1">
+                    {event.attributes.EventTitle}
+                  </span>
+                  {event.attributes.EventSubtitle && (
+                    <span className="block text-lg font-normal font-sans text-gray-600 mt-1 italic">
+                      {event.attributes.EventSubtitle}
+                    </span>
+                  )}
+                </h3>
+
+                {/* Enhanced Date Display */}
+                <div className="flex items-center mb-4">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-5 w-5 text-[#c99b24] mr-2"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
+                  </svg>
+                  <p className="text-xl text-[#c99b24] font-medium">
+                    {formatDateRange(
+                      event.attributes.StartTime,
+                      event.attributes.EndTime
+                    )}
+                  </p>
+                </div>
+
+                {/* Enhanced Location and Address Display */}
+                <div className="mb-6 ">
+                  <div className="flex items-start mb-2">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-5 w-5 text-[#c99b24] mr-2 mt-1"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                      />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                    </svg>
+                    <div>
+                      <p className="font-medium">
+                        {event.attributes.EventLocation === "Both"
+                          ? "In-person & Online"
+                          : event.attributes.EventLocation}
+                      </p>
+
+                      {/* Only show address if it exists and event is not online-only */}
+                      {event.attributes.EventLocation !== "Online" &&
+                        hasValidAddress(event.attributes.Venue) && (
+                          <p className="text-gray-600 mt-1 pl-1 border-l-2 border-gold">
+                            {event.attributes.Venue.address}
+                          </p>
+                        )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Registration Button with conditional text */}
+                {event.attributes.IsRegistration && (
+                  <div className="mt-4">
+                    {event.attributes.WebsiteURL ? (
+                      <Link
+                        href={
+                          event.attributes.WebsiteURL ||
+                          `/events/${event.attributes.EventURLSlug || event.id}`
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block bg-[#c99b24] text-white py-2 px-6 rounded-md hover:bg-[#2c2c2] transition-colors duration-300 font-medium"
+                      >
+                        Learn More →
+                      </Link>
+                    ) : (
+                      <span className="inline-block bg-gray-200 text-gray-700 py-2 px-6 rounded-md font-medium cursor-default">
+                        Registration Opens Soon
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Event Image with consistent height and hover effect */}
+              <div className="w-full md:w-1/2 mt-6 md:mt-0 overflow-hidden rounded-lg shadow-md">
+                <div className="relative w-full h-64 md:h-80 transform transition-all duration-700 ease-out hover:scale-105">
+                  <Image
+                    src={
+                      event.attributes.BannerURL ||
+                      event.attributes.ImageURL ||
+                      "/images/event-placeholder.jpg"
+                    }
+                    alt={event.attributes.EventTitle}
+                    fill
+                    className="object-top"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    unoptimized={true}
+                  />
+                </div>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="text-center py-12">No upcoming RKT events found.</div>
+        )}
+      </div>
+    </section>
+  );
+};

@@ -196,15 +196,16 @@ export const SevaTable = ({ eventSevas, selectedItems, setSelectedItems, amount 
               style={{
                 backgroundColor: isSelected ? '#edf3ed' : 'white',
               }}
+              onClick={handleSelectItem} // Add onClick handler to the entire card
             >
               <div className="p-4 md:p-6 h-full flex flex-col">
                 {/* Title section with fixed height and text handling */}
                 <div className="flex justify-between items-start h-24 overflow-hidden">
-                  <div className="flex-1 flex items-start" onClick={(e) => e.stopPropagation()}>
+                  <div className="flex-1 flex items-start">
                     <Radio
                       className="border-gold mt-1"
                       checked={isSelected}
-                      onClick={handleSelectItem}
+                      // Remove onClick from Radio to prevent double-triggering
                       onChange={() => {}}
                       text={''}
                     />
@@ -213,8 +214,8 @@ export const SevaTable = ({ eventSevas, selectedItems, setSelectedItems, amount 
                     </h3>
                   </div>
                 </div>
-                {/* Price section with consistent spacing */}
-                <div className="flex-1 flex items-center justify-center cursor-pointer" onClick={handleSelectItem}>
+                {/* Price section with consistent spacing - remove the onClick here */}
+                <div className="flex-1 flex items-center justify-center">
                   <p className="font-cinzel text-3xl md:text-4xl text-gold font-medium">${eventSeva.Price}</p>
                 </div>
                 {isSelected && (
