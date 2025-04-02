@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
 
 // Define types for the API response
 interface EventVenue {
@@ -50,36 +50,34 @@ export const UpcomingEvents = () => {
         const currentDate = new Date().toISOString();
 
         // Start with the base URL
-        const apiUrl = "https://prod-strapi.jkyog.org/api/appevents";
+        const apiUrl = 'https://prod-strapi.jkyog.org/api/appevents';
 
         // Add query parameters using standard format
         const queryParams = new URLSearchParams({
-          populate: "*", // Populate all relations if needed
-          sort: "StartTime:asc",
+          populate: '*', // Populate all relations if needed
+          sort: 'StartTime:asc',
         });
 
         // Add platform filter
-        queryParams.append("filters[EventPlatform][$containsi]", "RKT");
+        queryParams.append('filters[EventPlatform][$containsi]', 'RKT');
 
         // Add date filter for events with StartTime in the future or past but EndTime in the future
         // Note: We'll need to filter events with null EndTime in the client side
-        queryParams.append("filters[$or][0][StartTime][$gte]", currentDate);
-        queryParams.append("filters[$or][1][EndTime][$gte]", currentDate);
+        queryParams.append('filters[$or][0][StartTime][$gte]', currentDate);
+        queryParams.append('filters[$or][1][EndTime][$gte]', currentDate);
         // We'll also include events with null EndTime and handle them client-side
 
         const fullUrl = `${apiUrl}?${queryParams.toString()}`;
-        console.log("Fetching from:", fullUrl);
+        console.log('Fetching from:', fullUrl);
 
         const response = await fetch(fullUrl);
 
         if (!response.ok) {
-          throw new Error(
-            `Failed to fetch upcoming events: ${response.status}`
-          );
+          throw new Error(`Failed to fetch upcoming events: ${response.status}`);
         }
 
         const responseData = await response.json();
-        console.log("API response structure:", responseData);
+        console.log('API response structure:', responseData);
 
         // Handle different possible response structures
         let eventsData: Event[] = [];
@@ -91,8 +89,8 @@ export const UpcomingEvents = () => {
           // If response has a data property containing array of events (Strapi v4 format)
           eventsData = responseData.data;
         } else {
-          console.error("Unexpected API response structure:", responseData);
-          throw new Error("Invalid API response structure");
+          console.error('Unexpected API response structure:', responseData);
+          throw new Error('Invalid API response structure');
         }
 
         // Additional client-side filtering to ensure we include:
@@ -107,16 +105,12 @@ export const UpcomingEvents = () => {
           const hasRKTPlatform =
             event.attributes?.EventPlatform &&
             Array.isArray(event.attributes.EventPlatform) &&
-            event.attributes.EventPlatform.includes("RKT");
+            event.attributes.EventPlatform.includes('RKT');
 
           if (!hasRKTPlatform) return false;
 
-          const startTime = event.attributes.StartTime
-            ? new Date(event.attributes.StartTime)
-            : null;
-          const endTime = event.attributes.EndTime
-            ? new Date(event.attributes.EndTime)
-            : null;
+          const startTime = event.attributes.StartTime ? new Date(event.attributes.StartTime) : null;
+          const endTime = event.attributes.EndTime ? new Date(event.attributes.EndTime) : null;
           const now = new Date();
 
           // Case 1: Has end time and it's in the future
@@ -136,91 +130,67 @@ export const UpcomingEvents = () => {
 
         // Sort by StartTime
         const sortedEvents = filteredEvents.sort(
-          (a, b) =>
-            new Date(a.attributes.StartTime).getTime() -
-            new Date(b.attributes.StartTime).getTime()
+          (a, b) => new Date(a.attributes.StartTime).getTime() - new Date(b.attributes.StartTime).getTime(),
         );
 
         setEvents(sortedEvents);
         setLoading(false);
       } catch (err) {
-        console.error("Error fetching events:", err);
-        setError(
-          err instanceof Error ? err.message : "An unknown error occurred"
-        );
+        console.error('Error fetching events:', err);
+        setError(err instanceof Error ? err.message : 'An unknown error occurred');
         setLoading(false);
       }
     };
 
-    fetchUpcomingEvents();
+    // Fix for @typescript-eslint/no-floating-promises - add void to explicitly mark as ignored
+    void fetchUpcomingEvents();
   }, []);
 
   // Function to format date range
-  const formatDateRange = (
-    startTime: string,
-    endTime: string | null
-  ): string => {
+  const formatDateRange = (startTime: string, endTime: string | null): string => {
     const startDate = new Date(startTime);
     const options: Intl.DateTimeFormatOptions = {
-      month: "long",
-      day: "numeric",
-      year: "numeric",
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
     };
 
     if (!endTime) {
-      return startDate.toLocaleDateString("en-US", options);
+      return startDate.toLocaleDateString('en-US', options);
     }
 
     const endDate = new Date(endTime);
 
-    if (
-      startDate.getMonth() === endDate.getMonth() &&
-      startDate.getFullYear() === endDate.getFullYear()
-    ) {
-      return `${startDate.toLocaleDateString("en-US", options).split(",")[0]} - 
-              ${endDate.toLocaleDateString("en-US", options)}`;
+    if (startDate.getMonth() === endDate.getMonth() && startDate.getFullYear() === endDate.getFullYear()) {
+      return `${startDate.toLocaleDateString('en-US', options).split(',')[0]} - 
+              ${endDate.toLocaleDateString('en-US', options)}`;
     } else {
-      return `${startDate.toLocaleDateString("en-US", options)} - 
-              ${endDate.toLocaleDateString("en-US", options)}`;
+      return `${startDate.toLocaleDateString('en-US', options)} - 
+              ${endDate.toLocaleDateString('en-US', options)}`;
     }
   };
 
-  // Function to strip HTML tags from description
-  const stripHtml = (html: string): string => {
-    if (typeof window !== "undefined") {
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      return doc.body.textContent || "";
-    }
-    return html.replace(/<[^>]*>?/gm, "");
-  };
+  // Removing unused stripHtml function
 
   // Function to determine if venue address is available
   const hasValidAddress = (venue?: EventVenue): boolean => {
-    return !!(venue && venue.address && venue.address.trim() !== "");
+    return !!(venue && venue.address && venue.address.trim() !== '');
   };
 
   return (
-    <section
-      id="Upcoming_Events"
-      className="bg-white50 py-12 md:py-14 lg:py-10 relative text-[#2c2c2]"
-    >
+    <section id="Upcoming_Events" className="bg-white50 py-12 md:py-14 lg:py-10 relative text-[#2c2c2]">
       <h2
         data-aos="fade-up"
         className="font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-center mb-10"
       >
-        Upcoming{" "}
-        <span className="text-[#c99b24] md:text-[#c99b24] underline italic">
-          Events
-        </span>
+        Upcoming <span className="text-[#c99b24] md:text-[#c99b24] underline italic">Events</span>
       </h2>
 
       <div className="max-w-7xl mx-auto px-4">
         {loading ? (
           <div className="text-center py-12">Loading events...</div>
         ) : error ? (
-          <div className="text-center py-12 text-red-500">
-            Error loading events: {error}
-          </div>
+          <div className="text-center py-12 text-red-500">Error loading events: {error}</div>
         ) : events.length > 0 ? (
           events.map((event, index) => (
             <div
@@ -259,10 +229,7 @@ export const UpcomingEvents = () => {
                     />
                   </svg>
                   <p className="text-xl text-[#c99b24] font-medium">
-                    {formatDateRange(
-                      event.attributes.StartTime,
-                      event.attributes.EndTime
-                    )}
+                    {formatDateRange(event.attributes.StartTime, event.attributes.EndTime)}
                   </p>
                 </div>
 
@@ -291,18 +258,17 @@ export const UpcomingEvents = () => {
                     </svg>
                     <div>
                       <p className="font-medium">
-                        {event.attributes.EventLocation === "Both"
-                          ? "In-person & Online"
+                        {event.attributes.EventLocation === 'Both'
+                          ? 'In-person & Online'
                           : event.attributes.EventLocation}
                       </p>
 
                       {/* Only show address if it exists and event is not online-only */}
-                      {event.attributes.EventLocation !== "Online" &&
-                        hasValidAddress(event.attributes.Venue) && (
-                          <p className="text-gray-600 mt-1 pl-1 border-l-2 border-gold">
-                            {event.attributes.Venue.address}
-                          </p>
-                        )}
+                      {event.attributes.EventLocation !== 'Online' && hasValidAddress(event.attributes.Venue) && (
+                        <p className="text-gray-600 mt-1 pl-1 border-l-2 border-gold">
+                          {event.attributes.Venue.address}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -312,10 +278,7 @@ export const UpcomingEvents = () => {
                   <div className="mt-4">
                     {event.attributes.WebsiteURL ? (
                       <Link
-                        href={
-                          event.attributes.WebsiteURL ||
-                          `/events/${event.attributes.EventURLSlug || event.id}`
-                        }
+                        href={event.attributes.WebsiteURL || `/events/${event.attributes.EventURLSlug || event.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-block bg-[#c99b24] text-white py-2 px-6 rounded-md hover:bg-[#2c2c2] transition-colors duration-300 font-medium"
@@ -335,11 +298,7 @@ export const UpcomingEvents = () => {
               <div className="w-full md:w-1/2 mt-6 md:mt-0 overflow-hidden rounded-lg shadow-md">
                 <div className="relative w-full h-64 md:h-80 transform transition-all duration-700 ease-out hover:scale-105">
                   <Image
-                    src={
-                      event.attributes.BannerURL ||
-                      event.attributes.ImageURL ||
-                      "/images/event-placeholder.jpg"
-                    }
+                    src={event.attributes.BannerURL || event.attributes.ImageURL || '/images/event-placeholder.jpg'}
                     alt={event.attributes.EventTitle}
                     fill
                     className="object-top"

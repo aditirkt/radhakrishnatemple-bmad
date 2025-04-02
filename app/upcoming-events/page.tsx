@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+
 import Navbar from '@/pages-ui/layout/Navbar';
 import Tabs from '@/pages-ui/upcoming-events/UpcomingEvents';
 import HeroSection from '@/pages-ui/upcoming-events//HeroSection';
