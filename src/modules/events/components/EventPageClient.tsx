@@ -1,5 +1,4 @@
 'use client';
-
 import 'aos/dist/aos.css';
 import Navbar from '@/pages-ui/layout/Navbar';
 import HeroSection from '@/pages-ui/event-pages/HeroSection';
@@ -10,7 +9,8 @@ import Sponsorship from '@/pages-ui/event-pages/sponsorship';
 import Footer from '@/pages-ui/layout/Footer';
 import RegistrationForm from '@/pages-ui/event-pages/Registration';
 import FAQSection from '@/pages-ui/event-pages/Faq';
-import Gallery from '@/pages-ui/event-pages/Gallery';
+// Import with proper name to fix import/no-named-as-default warning
+import GalleryComponent from '@/pages-ui/event-pages/Gallery';
 import SponsorsSection from '@/pages-ui/layout/Sponsors';
 import { EventData } from '@/types/event'; // Make sure this path is correct
 
@@ -40,15 +40,25 @@ export default function EventPageClient({ eventSlug, eventData: initialData }: E
           Venue: initialData.Venue,
         }}
       />
-
-      {/* Pass the entire initialData object for Content access and eventSlug for Chaitra Navratri detection */}
-      <HighlightsSection eventData={initialData as any} eventSlug={eventSlug} />
-
+      {/* Use a type adapter to properly format the data for HighlightsSection */}
+      <HighlightsSection
+        eventData={{
+          ...initialData,
+          Content: initialData.Content?.map((item) => ({
+            ...item,
+            SelectedTabContent: item.SelectedTabContent?.map((tab, index) => ({
+              ...tab,
+              id: `tab-${index}`, // Add the required id property
+            })),
+          })),
+        }}
+        eventSlug={eventSlug}
+      />
       {eventSlug === 'chaitra-navratri' && <ScheduleSection />}
       <Sponsorship eventSlug={eventSlug} />
       {initialData.IsRegistration && <RegistrationForm uuid={initialData.uuid} />}
-      <Gallery eventSlug={eventSlug} eventData={initialData} />
-      <FAQSection eventSlug={eventSlug} eventData={initialData} />
+      <GalleryComponent eventSlug={eventSlug} eventData={initialData} />
+      <FAQSection eventData={initialData} />
       <SponsorsSection />
       <Footer />
     </div>

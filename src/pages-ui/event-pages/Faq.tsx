@@ -1,5 +1,6 @@
-"use client";
-import React, { useState } from "react";
+'use client';
+
+import React, { useState } from 'react';
 
 // Define the structure of a FAQ item
 interface FAQItem {
@@ -11,12 +12,11 @@ interface FAQItem {
 interface FAQSectionProps {
   eventData: {
     FAQ?: FAQItem[];
-    [key: string]: any; // Allow other properties in eventData
+    [key: string]: unknown; // Replaced any with unknown
   };
-  eventSlug?: string;
 }
 
-const FAQSection: React.FC<FAQSectionProps> = ({ eventData, eventSlug }) => {
+const FAQSection: React.FC<FAQSectionProps> = ({ eventData }) => {
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
   const toggleAccordion = (index: number) => {
@@ -32,21 +32,13 @@ const FAQSection: React.FC<FAQSectionProps> = ({ eventData, eventSlug }) => {
   }
 
   return (
-    <section
-      className="py-12 px-8 bg-white shadow-xl rounded-bl-3xl rounded-br-3xl -mb-10"
-      id="faq"
-    >
-      <h2 className="text-4xl font-bold text-brightGold mb-8 text-center">
-        FAQ&apos;s
-      </h2>
+    <section className="py-12 px-8 bg-white shadow-xl rounded-bl-3xl rounded-br-3xl -mb-10" id="faq">
+      <h2 className="text-4xl font-bold text-brightGold mb-8 text-center">FAQ&apos;s</h2>
       <div className="container px-6 py-10 mx-auto">
         <div className="flex flex-col md:flex-row md:items-center md:space-x-8">
           <div className="w-full md:w-2/5 flex justify-center">
             <img
-              src={
-                process.env.NEXT_PUBLIC_IMAGE_URL +
-                "/images/section-image-1.JPG"
-              }
+              src={process.env.NEXT_PUBLIC_IMAGE_URL + '/images/section-image-1.JPG'}
               alt="Common Image for FAQs"
               className="w-full h-auto rounded-[50px]"
             />
@@ -61,7 +53,7 @@ const FAQSection: React.FC<FAQSectionProps> = ({ eventData, eventSlug }) => {
                   <div className="flex items-center">
                     <svg
                       className={`flex-shrink-0 w-6 h-6 text-primary transform ${
-                        activeIndex === index ? "rotate-180" : ""
+                        activeIndex === index ? 'rotate-180' : ''
                       }`}
                       fill="none"
                       stroke="currentColor"
@@ -72,22 +64,15 @@ const FAQSection: React.FC<FAQSectionProps> = ({ eventData, eventSlug }) => {
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         strokeWidth="2"
-                        d={
-                          activeIndex === index ? "M20 12H4" : "M12 4v16m8-8H4"
-                        }
+                        d={activeIndex === index ? 'M20 12H4' : 'M12 4v16m8-8H4'}
                       />
                     </svg>
-                    <h1 className="mx-4 text-xl text-primary dark:text-primary text-start">
-                      {faq.Question}
-                    </h1>
+                    <h1 className="mx-4 text-xl text-primary dark:text-primary text-start">{faq.Question}</h1>
                   </div>
                 </button>
-
                 {activeIndex === index && (
                   <div className="mt-4 pl-10">
-                    <p className="text-primaryDark dark:text-primaryDark text-start">
-                      {faq.Answer}
-                    </p>
+                    <p className="text-primaryDark dark:text-primaryDark text-start">{faq.Answer}</p>
                   </div>
                 )}
                 <hr className="my-8 border-white50 dark:border-primaryLight" />

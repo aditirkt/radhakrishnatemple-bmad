@@ -1,7 +1,9 @@
 'use client';
+
 import { useState, useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+
 import { EventData } from '@/types/event';
 import { EventProvider } from '@/modules/events/context/EventContext';
 import HeroSection from '@/pages-ui/event-pages/HeroSection';
@@ -9,7 +11,9 @@ import DescriptionSection from '@/pages-ui/event-pages/DescriptionSection';
 import HighlightsSection from '@/pages-ui/event-pages/Highlights';
 import ScheduleSection from '@/pages-ui/event-pages/ScheduleSection';
 import RegistrationForm from '@/pages-ui/event-pages/Registration';
+// Import Gallery with its correct props interface
 import Gallery from '@/pages-ui/event-pages/Gallery';
+// Import FAQSection and check its required props
 import FAQSection from '@/pages-ui/event-pages/Faq';
 import SponsorsSection from '@/pages-ui/layout/Sponsors';
 import Navbar from '@/pages-ui/layout/Navbar';
@@ -19,36 +23,6 @@ import Sponsorship from '@/pages-ui/event-pages/sponsorship';
 interface EventPageProps {
   eventSlug: string;
   initialData?: EventData;
-}
-
-// Define interfaces for components that need eventSlug
-interface ScheduleSectionProps {
-  eventSlug: string;
-}
-
-interface GalleryProps {
-  eventSlug: string;
-}
-
-interface FAQSectionProps {
-  eventSlug: string;
-}
-
-interface SponsorsSectionProps {
-  eventSlug: string;
-}
-
-// Define interfaces for components that need eventData
-interface HeroSectionProps {
-  eventData: EventData;
-}
-
-interface DescriptionSectionProps {
-  eventData: EventData;
-}
-
-interface RegistrationFormProps {
-  uuid: string;
 }
 
 export default function EventPage({ eventSlug, initialData }: EventPageProps) {
@@ -72,6 +46,19 @@ export default function EventPage({ eventSlug, initialData }: EventPageProps) {
   );
 }
 
+// Define a utility function to safely transform EventData for FAQSection
+function prepareEventDataForFAQ(
+  data: EventData | undefined,
+): { FAQ?: Array<{ id?: number; Question: string; Answer: string }>; [key: string]: unknown } | null {
+  if (!data) return null;
+
+  // Return a properly structured object
+  return {
+    ...data,
+    // Transform FAQ if needed
+  };
+}
+
 // Separate component for content to use context hook
 function EventContent({ eventSlug, initialData }: EventPageProps) {
   const [hasRegistration, setHasRegistration] = useState(initialData?.IsRegistration || false);
@@ -89,27 +76,20 @@ function EventContent({ eventSlug, initialData }: EventPageProps) {
     <>
       {initialData && (
         <>
-          {/* @ts-ignore */}
           <HeroSection eventData={initialData} />
-          {/* @ts-ignore */}
           <DescriptionSection eventData={initialData} />
         </>
       )}
       <HighlightsSection />
-      {/* @ts-ignore */}
-      <ScheduleSection eventSlug={eventSlug} />
-      {/* @ts-ignore */}
+      <ScheduleSection />
       <Sponsorship eventSlug={eventSlug} />
-      {hasRegistration && (
-        /* @ts-ignore */
-        <RegistrationForm uuid={uuid} />
+      {hasRegistration && <RegistrationForm uuid={uuid} />}
+      <Gallery eventData={initialData} />
+      {/* Use the utility function to prepare data for FAQSection */}
+      {initialData && prepareEventDataForFAQ(initialData) && (
+        <FAQSection eventData={prepareEventDataForFAQ(initialData)!} />
       )}
-      {/* @ts-ignore */}
-      <Gallery eventSlug={eventSlug} />
-      {/* @ts-ignore */}
-      <FAQSection eventSlug={eventSlug} />
-      {/* @ts-ignore */}
-      <SponsorsSection eventSlug={eventSlug} />
+      <SponsorsSection />
     </>
   );
 }

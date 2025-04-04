@@ -1,7 +1,9 @@
 import { EventData } from '../types/event';
-import { testApiConnection, logEnvironmentInfo, compareUrls } from './debug';
 
-type ApiResponse<T> = {
+import { logEnvironmentInfo } from './debug';
+
+// Define a generic type for API responses
+interface ApiResponse<T> {
   data: T[];
   meta: {
     pagination: {
@@ -11,7 +13,57 @@ type ApiResponse<T> = {
       total: number;
     };
   };
-};
+}
+
+// Define interfaces for the API data structure
+interface EventAttributes {
+  EventTitle: string;
+  EventURLSlug?: string;
+  EventDescription?: string;
+  EventSubtitle?: string;
+  StartTime?: string;
+  EndTime?: string;
+  Venue?: VenueData | null;
+  uuid?: string;
+  IsRegistration?: boolean;
+  BannerURL?: string;
+  WhatsAppGroupUrl?: string | null;
+  ContactEmail?: string;
+  ContactPhoneNumber?: string;
+  Content?: unknown[];
+  [key: string]: unknown;
+}
+
+interface VenueData {
+  city?: string;
+  address?: string;
+  country?: {
+    name?: string;
+    shortName?: string;
+  };
+  latitude?: number;
+  longitude?: number;
+}
+
+interface ApiEventItem {
+  attributes: EventAttributes;
+}
+
+interface ApiEventResponse extends ApiResponse<ApiEventItem> {}
+
+// Define response for tryFetchFromEndpoint
+interface FetchResponse<T = unknown> {
+  success: boolean;
+  data?: T;
+  status?: number;
+  error?: string;
+  responseText?: string;
+}
+
+// Define interface for Next.js config options
+interface NextFetchOptions {
+  revalidate: number;
+}
 
 // Log environment details when this module loads
 logEnvironmentInfo();
@@ -37,7 +89,7 @@ export const normalizeSlug = (slug: string): string => {
 /**
  * Try to fetch data from an endpoint with comprehensive error handling
  */
-const tryFetchFromEndpoint = async (url: string, options: RequestInit = {}): Promise<any> => {
+const tryFetchFromEndpoint = async <T>(url: string, options: RequestInit = {}): Promise<FetchResponse<T>> => {
   console.log(`Trying to fetch from: ${url.substring(0, 100)}...`);
 
   try {
@@ -67,7 +119,7 @@ const tryFetchFromEndpoint = async (url: string, options: RequestInit = {}): Pro
     const responseText = await response.text();
 
     try {
-      const data = JSON.parse(responseText);
+      const data = JSON.parse(responseText) as T;
       return { success: true, data };
     } catch (jsonError) {
       console.error('Error parsing JSON response:', jsonError);
@@ -165,7 +217,7 @@ export const getEventBySlug = async (slug: string): Promise<EventData | null> =>
     },
     cache: 'no-store' as RequestCache,
     // Type casting for next.js config
-    next: { revalidate: 60 } as any,
+    next: { revalidate: 60 } as NextFetchOptions,
   };
 
   // Try each endpoint in sequence
@@ -173,31 +225,37 @@ export const getEventBySlug = async (slug: string): Promise<EventData | null> =>
     const fullUrl = `${endpoint.baseUrl}${endpoint.path}${endpoint.populates ? getPopulateParams() : ''}`;
     console.log(`Trying ${endpoint.name} endpoint: ${fullUrl.substring(0, 100)}...`);
 
-    const result = await tryFetchFromEndpoint(fullUrl, requestOptions);
+    const result = await tryFetchFromEndpoint<ApiEventResponse>(fullUrl, requestOptions);
 
-    if (result.success && result.data?.data?.length > 0) {
+    if (
+      result.success &&
+      result.data &&
+      result.data.data &&
+      Array.isArray(result.data.data) &&
+      result.data.data.length > 0
+    ) {
       console.log(`Success with ${endpoint.name} endpoint`);
-      const event = result.data.data[0].attributes;
+      const eventData = result.data.data[0].attributes;
 
       // Process venue data
-      const venueData =
-        event.Venue && typeof event.Venue === 'object'
+      const venueData: VenueData | undefined =
+        eventData.Venue && typeof eventData.Venue === 'object'
           ? {
-              city: event.Venue.city || '',
-              address: event.Venue.address || '',
+              city: eventData.Venue.city || '',
+              address: eventData.Venue.address || '',
               country: {
-                name: event.Venue.country?.name || '',
-                shortName: event.Venue.country?.shortName || '',
+                name: eventData.Venue.country?.name || '',
+                shortName: eventData.Venue.country?.shortName || '',
               },
-              latitude: parseFloat(String(event.Venue.latitude)) || 0,
-              longitude: parseFloat(String(event.Venue.longitude)) || 0,
+              latitude: parseFloat(String(eventData.Venue.latitude)) || 0,
+              longitude: parseFloat(String(eventData.Venue.longitude)) || 0,
             }
           : undefined;
 
       return {
-        ...event,
+        ...eventData,
         Venue: venueData,
-      };
+      } as EventData;
     } else {
       console.log(`Failed with ${endpoint.name} endpoint: ${result.error || 'No data found'}`);
     }
@@ -276,7 +334,7 @@ export const getAllEvents = async (): Promise<EventData[]> => {
 
   const requestOptions: RequestInit = {
     cache: 'no-store' as RequestCache,
-    next: { revalidate: 60 } as any,
+    next: { revalidate: 60 } as NextFetchOptions,
   };
 
   // Try each endpoint
@@ -284,31 +342,54 @@ export const getAllEvents = async (): Promise<EventData[]> => {
     const url = baseUrl + populateParams;
     console.log(`Fetching all events from: ${url.substring(0, 100)}...`);
 
-    const result = await tryFetchFromEndpoint(url, requestOptions);
+    const result = await tryFetchFromEndpoint<ApiEventResponse>(url, requestOptions);
 
-    if (result.success && result.data?.data?.length > 0) {
+    if (
+      result.success &&
+      result.data &&
+      result.data.data &&
+      Array.isArray(result.data.data) &&
+      result.data.data.length > 0
+    ) {
       console.log(`Found ${result.data.data.length} events`);
-      return result.data.data.map((item: any) => ({
-        ...item.attributes,
-        Venue: item.attributes.Venue
-          ? {
-              city: item.attributes.Venue.city || '',
-              address: item.attributes.Venue.address || '',
-              country: {
-                name: item.attributes.Venue.country?.name || '',
-                shortName: item.attributes.Venue.country?.shortName || '',
-              },
-              latitude: parseFloat(String(item.attributes.Venue.latitude)) || 0,
-              longitude: parseFloat(String(item.attributes.Venue.longitude)) || 0,
-            }
-          : undefined,
-      }));
+
+      return result.data.data.map((item: ApiEventItem) => {
+        const eventData = item.attributes;
+
+        return {
+          ...eventData,
+          Venue: eventData.Venue
+            ? {
+                city: eventData.Venue.city || '',
+                address: eventData.Venue.address || '',
+                country: {
+                  name: eventData.Venue.country?.name || '',
+                  shortName: eventData.Venue.country?.shortName || '',
+                },
+                latitude: parseFloat(String(eventData.Venue.latitude)) || 0,
+                longitude: parseFloat(String(eventData.Venue.longitude)) || 0,
+              }
+            : undefined,
+        } as EventData;
+      });
     }
   }
 
   console.log('All endpoints failed, returning empty array');
   return [];
 };
+
+/**
+ * Interface for the basic event slug data
+ */
+interface SlugItem {
+  attributes: {
+    EventURLSlug?: string;
+    EventTitle?: string;
+  };
+}
+
+interface SlugResponse extends ApiResponse<SlugItem> {}
 
 /**
  * Get list of event slugs for static generation with better error handling and fallback mechanism
@@ -322,23 +403,29 @@ export const getEventSlugs = async (): Promise<string[]> => {
 
   const requestOptions: RequestInit = {
     cache: 'no-store' as RequestCache,
-    next: { revalidate: 60 } as any,
+    next: { revalidate: 60 } as NextFetchOptions,
   };
 
   // Try each endpoint
   for (const url of endpoints) {
     console.log(`Fetching event slugs from: ${url}`);
 
-    const result = await tryFetchFromEndpoint(url, requestOptions);
+    const result = await tryFetchFromEndpoint<SlugResponse>(url, requestOptions);
 
-    if (result.success && result.data?.data?.length > 0) {
+    if (
+      result.success &&
+      result.data &&
+      result.data.data &&
+      Array.isArray(result.data.data) &&
+      result.data.data.length > 0
+    ) {
       // Extract and filter valid slugs with proper type handling
       const validSlugs: string[] = [];
 
       // Loop through each item and handle possible undefined slugs safely
-      result.data.data.forEach((item: any) => {
+      result.data.data.forEach((item: SlugItem) => {
         const slug = item.attributes.EventURLSlug;
-        if (slug && slug.length > 0) {
+        if (slug && typeof slug === 'string' && slug.length > 0) {
           validSlugs.push(normalizeSlug(slug));
         }
       });

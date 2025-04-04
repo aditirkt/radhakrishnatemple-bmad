@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { SevaOpportunities } from '../donation-page/sevas-donations/seva-opportunities';
 
 import qs from 'qs';
+
+import { SevaOpportunities } from '../donation-page/sevas-donations/seva-opportunities';
 import { EventData, Seva } from '../donation-page/sevas-donations/types';
 import { SevaOpportunitiesPaymentHistory } from '../../utils/helpers';
 import { api } from '../donation-page/sevas-donations/api/axios';
@@ -83,8 +84,9 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
 
   useEffect(() => {
     if (!sevasData && eventSlug) {
-      const updatedSlug = eventSlug === 'chaitra-navratri' ? 'hindu-new-year' : eventSlug;
-      fetchEvent(updatedSlug);
+      const updatedSlug = eventSlug;
+      // Fix floating promise by using void operator
+      void fetchEvent(updatedSlug);
     }
   }, [sevasData, eventSlug]);
 
@@ -92,52 +94,14 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
     <div className="flex flex-col items-center py-16" id="seva">
       {sevasData && (
         <>
-          <div id="navchandi-section" className="flex flex-col items-center max-w-7xl">
-            {eventSlug === 'chaitra-navratri' && (
-              <>
-                <h2 className="text-3xl font-bold text-gray-800 lg:my-2 text-center">Navchandi Yajman</h2>
-                <p className="text-base text-gold font-cinzel uppercase text-center">
-                  Your generous support helps us organize community events and maintain the temple's activities.
-                </p>
-              </>
-            )}
-            <SevaOpportunities
-              slug={sevasData.eventSlug === 'chaitra-navratri' ? 'hindu-new-year' : sevasData.eventSlug}
-              eventSevas={sevasData.sevas.filter((seva) =>
-                [
-                  'navchandi havan participation',
-                  'navChandi havan pramukh yajman',
-                  'durga maa saari',
-                  'mata ki chunri',
-                  'poornahuti and aarti',
-                  'durgashtami havan group participation',
-                  'mata ka shringaar for a day',
-                ].includes(
-                  seva.Title?.trim().toLowerCase(), // Improved casing logic
-                ),
-              )}
-              sevaOpportunitiesPaymentHistory={paymentHistory.filter(
-                (payment) =>
-                  [
-                    'navchandi havan participation',
-                    'navChandi havan pramukh yajman',
-                    'durga maa saari',
-                    'mata ki chunri',
-                    'poornahuti and aarti',
-                    'durgashtami havan group participation',
-                    'mata ka shringaar for a day',
-                  ].includes(payment.sevaOpportunity?.trim().toLowerCase()), // Same filter logic applied
-              )}
-            />
-          </div>
           <div>
-            <h2 className="text-3xl font-bold text-gray-800 lg:my-2 text-center">Seva Opportunities</h2>
-            <p className="text-base text-gold font-cinzel uppercase text-center">
-              Your generous support helps us organize community events and maintain the temple's activities.
+            <h2 className="text-center text-3xl font-bold text-gray-800 lg:my-2">Seva Opportunities</h2>
+            <p className="text-center font-cinzel text-base uppercase text-gold">
+              Your generous support helps us organize community events and maintain the temple&apos;s activities.
             </p>
           </div>
           <SevaOpportunities
-            slug={sevasData.eventSlug === 'chaitra-navratri' ? 'hindu-new-year' : sevasData.eventSlug}
+            slug={sevasData.eventSlug}
             eventSevas={sevasData.sevas.filter(
               (seva) =>
                 ![

@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import { useEffect, useState, useRef } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { usePathname } from "next/navigation"; // Import to get current path
+import { useEffect, useState, useRef } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+import { usePathname } from 'next/navigation'; // Import to get current path
 
 // Register ScrollTrigger plugin
-if (typeof window !== "undefined") {
+if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
@@ -60,7 +60,7 @@ export const UpcomingEvents = () => {
   // Extract the current event slug from the URL path
   const getCurrentEventSlug = () => {
     // Extract the last part of the URL path
-    const pathParts = pathname?.split("/").filter(Boolean);
+    const pathParts = pathname?.split('/').filter(Boolean);
     return pathParts?.length ? pathParts[pathParts.length - 1] : null;
   };
 
@@ -75,30 +75,28 @@ export const UpcomingEvents = () => {
         const currentDate = new Date().toISOString();
 
         // Start with the base URL
-        const apiUrl = "https://prod-strapi.jkyog.org/api/appevents";
+        const apiUrl = 'https://prod-strapi.jkyog.org/api/appevents';
 
         // Add query parameters using standard format
         const queryParams = new URLSearchParams({
-          populate: "*", // Populate all relations if needed
-          sort: "StartTime:asc",
+          populate: '*', // Populate all relations if needed
+          sort: 'StartTime:asc',
         });
 
         // Add platform filter
-        queryParams.append("filters[EventPlatform][$containsi]", "RKT");
+        queryParams.append('filters[EventPlatform][$containsi]', 'RKT');
 
         // Add date filter for events with StartTime in the future or past but EndTime in the future
-        queryParams.append("filters[$or][0][StartTime][$gte]", currentDate);
-        queryParams.append("filters[$or][1][EndTime][$gte]", currentDate);
+        queryParams.append('filters[$or][0][StartTime][$gte]', currentDate);
+        queryParams.append('filters[$or][1][EndTime][$gte]', currentDate);
 
         const fullUrl = `${apiUrl}?${queryParams.toString()}`;
-        console.log("Fetching from:", fullUrl);
+        console.log('Fetching from:', fullUrl);
 
         const response = await fetch(fullUrl);
 
         if (!response.ok) {
-          throw new Error(
-            `Failed to fetch upcoming events: ${response.status}`
-          );
+          throw new Error(`Failed to fetch upcoming events: ${response.status}`);
         }
 
         const responseData = await response.json();
@@ -111,8 +109,8 @@ export const UpcomingEvents = () => {
         } else if (responseData.data && Array.isArray(responseData.data)) {
           eventsData = responseData.data;
         } else {
-          console.error("Unexpected API response structure:", responseData);
-          throw new Error("Invalid API response structure");
+          console.error('Unexpected API response structure:', responseData);
+          throw new Error('Invalid API response structure');
         }
 
         // Additional client-side filtering
@@ -127,31 +125,23 @@ export const UpcomingEvents = () => {
           const hasRKTPlatform =
             event.attributes?.EventPlatform &&
             Array.isArray(event.attributes.EventPlatform) &&
-            event.attributes.EventPlatform.includes("RKT");
+            event.attributes.EventPlatform.includes('RKT');
 
           if (!hasRKTPlatform) return false;
 
           // Check if this event is the current page event
           if (currentEventSlug) {
             // Check if the event URL contains the current slug
-            if (event.attributes.EventURLSlug === currentEventSlug)
-              return false;
+            if (event.attributes.EventURLSlug === currentEventSlug) return false;
 
             // Also check the WebsiteURL for the current slug
-            if (
-              event.attributes.WebsiteURL &&
-              event.attributes.WebsiteURL.includes(currentEventSlug)
-            ) {
+            if (event.attributes.WebsiteURL && event.attributes.WebsiteURL.includes(currentEventSlug)) {
               return false;
             }
           }
 
-          const startTime = event.attributes.StartTime
-            ? new Date(event.attributes.StartTime)
-            : null;
-          const endTime = event.attributes.EndTime
-            ? new Date(event.attributes.EndTime)
-            : null;
+          const startTime = event.attributes.StartTime ? new Date(event.attributes.StartTime) : null;
+          const endTime = event.attributes.EndTime ? new Date(event.attributes.EndTime) : null;
           const now = new Date();
 
           // Case 1: Has end time and it's in the future
@@ -171,9 +161,7 @@ export const UpcomingEvents = () => {
 
         // Sort by StartTime
         const sortedEvents = filteredEvents.sort(
-          (a, b) =>
-            new Date(a.attributes.StartTime).getTime() -
-            new Date(b.attributes.StartTime).getTime()
+          (a, b) => new Date(a.attributes.StartTime).getTime() - new Date(b.attributes.StartTime).getTime(),
         );
 
         // Get only the top 3 events
@@ -182,25 +170,20 @@ export const UpcomingEvents = () => {
         setEvents(topThreeEvents);
         setLoading(false);
       } catch (err) {
-        console.error("Error fetching events:", err);
-        setError(
-          err instanceof Error ? err.message : "An unknown error occurred"
-        );
+        console.error('Error fetching events:', err);
+        setError(err instanceof Error ? err.message : 'An unknown error occurred');
         setLoading(false);
       }
     };
 
-    fetchUpcomingEvents();
+    // Fix the floating promise by using void operator
+    void fetchUpcomingEvents();
   }, [pathname]); // Re-fetch when pathname changes
 
   // Animation setup
   useEffect(() => {
     // Ensure DOM elements are available
-    if (
-      !sectionRef.current ||
-      !headingRef.current ||
-      cardsRef.current.some((card) => !card)
-    ) {
+    if (!sectionRef.current || !headingRef.current || cardsRef.current.some((card) => !card)) {
       return;
     }
 
@@ -218,12 +201,12 @@ export const UpcomingEvents = () => {
           y: 0,
           opacity: 1,
           duration: 1,
-          ease: "power3.out",
+          ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 80%",
+            start: 'top 80%',
           },
-        }
+        },
       );
 
       // Animate cards with stagger
@@ -240,12 +223,12 @@ export const UpcomingEvents = () => {
           scale: 1,
           stagger: 0.2,
           duration: 1,
-          ease: "back.out(1.2)",
+          ease: 'back.out(1.2)',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 70%",
+            start: 'top 70%',
           },
-        }
+        },
       );
     }, sectionRef);
 
@@ -257,45 +240,34 @@ export const UpcomingEvents = () => {
     const start = new Date(startDate);
 
     const formatOptions: Intl.DateTimeFormatOptions = {
-      month: "long",
-      day: "numeric",
-      year: "numeric",
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
     };
 
     if (!endDate) {
-      return new Date(startDate).toLocaleDateString("en-US", formatOptions);
+      return new Date(startDate).toLocaleDateString('en-US', formatOptions);
     }
 
     const end = new Date(endDate);
 
-    if (
-      start.getMonth() === end.getMonth() &&
-      start.getFullYear() === end.getFullYear()
-    ) {
-      return `${start.toLocaleDateString("en-US", {
-        month: "long",
-        day: "numeric",
-      })} - ${end.toLocaleDateString("en-US", {
-        day: "numeric",
-        year: "numeric",
+    if (start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear()) {
+      return `${start.toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+      })} - ${end.toLocaleDateString('en-US', {
+        day: 'numeric',
+        year: 'numeric',
       })}`;
     }
 
-    return `${start.toLocaleDateString(
-      "en-US",
-      formatOptions
-    )} - ${end.toLocaleDateString("en-US", formatOptions)}`;
-  };
-
-  // Function to determine if venue address is available
-  const hasValidAddress = (venue?: EventVenue): boolean => {
-    return !!(venue && venue.address && venue.address.trim() !== "");
+    return `${start.toLocaleDateString('en-US', formatOptions)} - ${end.toLocaleDateString('en-US', formatOptions)}`;
   };
 
   // Function to truncate text
   const truncateText = (text: string, maxLength: number): string => {
     if (text.length <= maxLength) return text;
-    return text.substring(0, maxLength) + "...";
+    return text.substring(0, maxLength) + '...';
   };
 
   // Card ref callback
@@ -306,43 +278,31 @@ export const UpcomingEvents = () => {
   };
 
   return (
-    <section
-      ref={sectionRef}
-      id="Upcoming_Events"
-      className="bg-primaryDark py-16 relative text-white"
-    >
-      <div className="max-w-7xl mx-auto px-4">
+    <section ref={sectionRef} id="Upcoming_Events" className="relative bg-primaryDark py-16 text-white">
+      <div className="mx-auto max-w-7xl px-4">
         <h2
           ref={headingRef}
-          className="font-marcellus font-semibold text-4xl md:text-5xl leading-tight text-center mb-16 text-primary"
+          className="mb-16 text-center font-marcellus text-4xl font-semibold leading-tight text-primary md:text-5xl"
         >
           Upcoming Events
         </h2>
 
         {loading ? (
-          <div className="text-center py-12 text-gray-400">
-            Loading events...
-          </div>
+          <div className="py-12 text-center text-gray-400">Loading events...</div>
         ) : error ? (
-          <div className="text-center py-12 text-red-500">
-            Error loading events: {error}
-          </div>
+          <div className="py-12 text-center text-red-500">Error loading events: {error}</div>
         ) : events.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {events.map((event, index) => (
               <div
                 key={event.id}
                 ref={(el) => setCardRef(el, index)}
-                className="flex flex-col overflow-hidden rounded-lg bg-[#2A1F18] h-full"
+                className="flex h-full flex-col overflow-hidden rounded-lg bg-[#2A1F18]"
               >
                 {/* Event Image */}
-                <div className="relative w-full h-48">
+                <div className="relative h-48 w-full">
                   <Image
-                    src={
-                      event.attributes.BannerURL ||
-                      event.attributes.ImageURL ||
-                      "/images/event-placeholder.jpg"
-                    }
+                    src={event.attributes.BannerURL || event.attributes.ImageURL || '/images/event-placeholder.jpg'}
                     alt={event.attributes.EventTitle}
                     fill
                     className="object-cover"
@@ -352,16 +312,14 @@ export const UpcomingEvents = () => {
                 </div>
 
                 {/* Event Content */}
-                <div className="p-5 flex flex-col flex-grow">
-                  <h3 className="text-xl font-bold text-white mb-3 line-clamp-2">
-                    {event.attributes.EventTitle}
-                  </h3>
+                <div className="flex flex-grow flex-col p-5">
+                  <h3 className="mb-3 line-clamp-2 text-xl font-bold text-white">{event.attributes.EventTitle}</h3>
 
                   {/* Date */}
-                  <div className="flex items-center mb-3">
+                  <div className="mb-3 flex items-center">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      className="h-5 w-5 text-[#c99b24] mr-2 flex-shrink-0"
+                      className="mr-2 h-5 w-5 flex-shrink-0 text-[#c99b24]"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -373,34 +331,25 @@ export const UpcomingEvents = () => {
                         d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                       />
                     </svg>
-                    <span className="text-[#c99b24] text-sm">
-                      {formatDate(
-                        event.attributes.StartTime,
-                        event.attributes.EndTime
-                      )}
+                    <span className="text-sm text-[#c99b24]">
+                      {formatDate(event.attributes.StartTime, event.attributes.EndTime)}
                     </span>
                   </div>
 
                   {/* Description - Only show on larger screens */}
-                  <p className="text-gray-300 mb-4 text-sm line-clamp-8">
+                  <p className="mb-4 line-clamp-8 text-sm text-gray-300">
                     {event.attributes.EventDescription
-                      ? truncateText(
-                          event.attributes.EventDescription.replace(
-                            /<[^>]*>?/gm,
-                            ""
-                          ),
-                          500
-                        )
+                      ? truncateText(event.attributes.EventDescription.replace(/<[^>]*>?/gm, ''), 500)
                       : event.attributes.EventSubtitle
-                      ? truncateText(event.attributes.EventSubtitle, 80)
-                      : ""}
+                        ? truncateText(event.attributes.EventSubtitle, 80)
+                        : ''}
                   </p>
 
                   {/* Location Type */}
-                  <div className="flex items-center mt-auto">
+                  <div className="mt-auto flex items-center">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      className="h-5 w-5 text-[#c99b24] mr-2 flex-shrink-0"
+                      className="mr-2 h-5 w-5 flex-shrink-0 text-[#c99b24]"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -418,12 +367,12 @@ export const UpcomingEvents = () => {
                         d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
                       />
                     </svg>
-                    <span className="text-[#c99b24] text-sm">
-                      {event.attributes.EventLocation === "Both"
-                        ? "Online & Temple"
-                        : event.attributes.EventLocation === "Online"
-                        ? "Online"
-                        : "Temple"}
+                    <span className="text-sm text-[#c99b24]">
+                      {event.attributes.EventLocation === 'Both'
+                        ? 'Online & Temple'
+                        : event.attributes.EventLocation === 'Online'
+                          ? 'Online'
+                          : 'Temple'}
                     </span>
 
                     {/* Learn More Icon - Right aligned */}
@@ -433,7 +382,7 @@ export const UpcomingEvents = () => {
                           href={event.attributes.WebsiteURL}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary hover:bg-brightGold transition-colors"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary transition-colors hover:bg-brightGold"
                           aria-label="Learn more about this event"
                         >
                           <svg
@@ -453,7 +402,7 @@ export const UpcomingEvents = () => {
                         </Link>
                       ) : (
                         <button
-                          className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary hover:bg-brightGold transition-colors"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary transition-colors hover:bg-brightGold"
                           aria-label="Learn more about this event"
                           disabled
                         >
@@ -480,9 +429,7 @@ export const UpcomingEvents = () => {
             ))}
           </div>
         ) : (
-          <div className="text-center py-12 text-gray-400">
-            No upcoming events found.
-          </div>
+          <div className="py-12 text-center text-gray-400">No upcoming events found.</div>
         )}
       </div>
     </section>

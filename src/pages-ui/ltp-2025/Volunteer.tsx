@@ -1,17 +1,17 @@
 // pages/index.tsx
 import { useEffect, useRef } from 'react';
-import Image from 'next/image';
 
-export default function Vounteer() {
+import Image from 'next/image';
+import Link from 'next/link';
+
+export default function Volunteer() {
   const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
-
     if (!section) return;
 
     const images = section.querySelectorAll('.cta-image');
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -34,7 +34,6 @@ export default function Vounteer() {
     );
 
     observer.observe(section);
-
     return () => {
       observer.unobserve(section);
     };
@@ -47,17 +46,22 @@ export default function Vounteer() {
           <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-3">
             {/* Left image group */}
             <div className="relative ml-auto hidden md:block">
-              <img
+              <Image
                 src="/images/Volunteer-1.jpg"
                 alt="Volunteers serving food"
+                width={256}
+                height={384}
                 className="cta-image z-0 h-96 w-64 rounded-lg object-cover transition-transform duration-1000 ease-in-out"
               />
-              <img
+              <Image
                 src="/images/Volunteer-2.jpg"
                 alt="Volunteer activity"
+                width={256}
+                height={384}
                 className="cta-image second absolute -left-16 top-12 z-10 h-96 w-64 rotate-[-10deg] rounded-lg object-cover transition-transform duration-1000 ease-in-out"
               />
             </div>
+
             {/* Mobile Gallery */}
             <div className="mx-auto mt-20 block max-w-6xl sm:hidden">
               <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -97,28 +101,33 @@ export default function Vounteer() {
                 selflessly, grow spiritually, and help create a life-changing experience for others. Sign up today!
               </p>
               <div>
-                <a
+                <Link
                   href="/contact-us"
                   className="rounded-md bg-primary px-8 py-3 text-white transition-colors duration-300 hover:bg-primaryLight"
                 >
                   Learn More
-                </a>
+                </Link>
               </div>
             </div>
 
             {/* Right image group */}
             <div className="relative hidden justify-center md:block">
-              <img
+              <Image
                 src="/images/Volunteer-3.jpg"
                 alt="Volunteers at event"
+                width={256}
+                height={384}
                 className="cta-image z-0 h-96 w-64 rounded-lg object-cover transition-transform duration-1000 ease-in-out"
               />
-              <img
+              <Image
                 src="/images/Volunteer-4.JPG"
                 alt="Volunteer activity"
+                width={256}
+                height={384}
                 className="cta-image third absolute left-16 top-12 z-10 h-96 w-64 rotate-[10deg] rounded-lg object-cover transition-transform duration-1000 ease-in-out"
               />
             </div>
+
             {/* Mobile Gallery */}
             <div className="mx-auto mt-20 block max-w-6xl sm:hidden">
               <div className="grid grid-cols-1 gap-6 md:grid-cols-3">

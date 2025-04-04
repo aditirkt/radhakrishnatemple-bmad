@@ -1,5 +1,7 @@
 'use client';
+
 import * as React from 'react';
+
 import Image from 'next/image';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
@@ -10,7 +12,9 @@ interface GalleryImage {
   attributes: {
     url: string;
     formats: {
-      large: any;
+      large: {
+        url: string;
+      };
       medium?: { url: string };
       small?: { url: string };
       thumbnail?: { url: string };
@@ -24,18 +28,24 @@ interface GalleryImage {
   };
 }
 
+interface ContentComponent {
+  __component: string;
+  Title?: string;
+  Images?: {
+    data: GalleryImage[];
+  };
+  [key: string]: unknown;
+}
+
 interface GalleryProps {
   eventData?: {
-    Content?: any[];
-    [key: string]: any;
+    Content?: ContentComponent[];
+    [key: string]: unknown;
   };
   eventSlug?: string;
 }
 
-export function Gallery({ eventData, eventSlug }: GalleryProps) {
-  // Add state to track loading status of images
-  const [imagesLoaded, setImagesLoaded] = React.useState(false);
-
+export function Gallery({ eventData }: GalleryProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' }, [
     Autoplay({
       delay: 3000,
@@ -61,7 +71,7 @@ export function Gallery({ eventData, eventSlug }: GalleryProps) {
   const getGalleryImages = React.useMemo(() => {
     // Fallback images in case we can't find any in the event data
     const fallbackImages = Array.from(
-      { length: 10 },
+      { length: 9 },
       (_, index) => `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Gallery-${index + 1}.jpg`,
     );
 

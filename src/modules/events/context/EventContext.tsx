@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+
 import { getEventBySlug } from '@/api/events';
 import { EventState, EventContextType, EventData } from '@/types/event';
 
@@ -87,8 +88,14 @@ export const EventProvider: React.FC<EventProviderProps> = ({ children, eventSlu
 
   // Fetch data on mount or slug change
   useEffect(() => {
-    fetchEventData();
-  }, [eventSlug]);
+    // Fix the floating promise by using an immediately invoked async function
+    void (async () => {
+      await fetchEventData();
+    })();
+
+    // Alternatively, you could use:
+    // void fetchEventData();
+  }, [eventSlug]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Check if we have a valid event
   const isValidEvent = Boolean(eventData.EventTitle && !eventData.error);
@@ -106,10 +113,8 @@ export const EventProvider: React.FC<EventProviderProps> = ({ children, eventSlu
 // Custom hook to use event context
 export const useEvent = (): EventContextType => {
   const context = useContext(EventContext);
-
   if (context === undefined) {
     throw new Error('useEvent must be used within an EventProvider');
   }
-
   return context;
 };

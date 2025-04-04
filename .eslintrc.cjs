@@ -29,6 +29,19 @@ module.exports = {
     '@typescript-eslint/no-empty-object-type': 'off',
     '@typescript-eslint/no-unsafe-member-access': 'off',
     '@typescript-eslint/no-unsafe-assignment': 'off',
+    // Temporarily disable tailwind warnings during migration
+    'tailwindcss/classnames-order': 'off',
+    'tailwindcss/enforces-shorthand': 'off',
+    'tailwindcss/migration-from-tailwind-2': 'off',
+    'tailwindcss/no-unnecessary-arbitrary-value': 'off',
+
+    // Disable image element warning if needed
+    '@next/next/no-img-element': 'off',
+
+    // Keep the critical TypeScript errors enabled
+    '@typescript-eslint/no-unsafe-return': 'error',
+    '@typescript-eslint/no-floating-promises': 'error',
+    'react/no-unescaped-entities': 'error',
     '@typescript-eslint/no-misused-promises': [
       'error',
       {

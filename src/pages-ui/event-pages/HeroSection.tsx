@@ -1,6 +1,8 @@
-"use client";
-import { useState, useEffect } from "react";
-import Link from "next/link";
+'use client';
+
+import { useState, useEffect } from 'react';
+
+import Link from 'next/link';
 
 // Define props interface
 export interface HeroSectionProps {
@@ -13,14 +15,12 @@ export interface HeroSectionProps {
 
 export default function HeroSection({ eventData }: HeroSectionProps) {
   // Extract values from props with fallbacks
-  const title = eventData?.EventTitle || "Celebration";
-  const subtitle =
-    eventData?.EventSubtitle || "At Radha Krishna Temple of Dallas";
+  const title = eventData?.EventTitle || 'Celebration';
+  const subtitle = eventData?.EventSubtitle || 'At Radha Krishna Temple of Dallas';
 
   // Initialize background image with either provided URL or default
   const [bgImage, setBgImage] = useState(
-    eventData?.BannerURL ||
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/banner.jpeg`
+    eventData?.BannerURL || `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/banner.jpeg`,
   );
 
   // Handle responsive images
@@ -29,30 +29,22 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
       if (window.innerWidth < 640) {
         if (eventData?.BannerURL) {
           // Try to create a mobile version of the provided image URL
-          const mobileBannerUrl = eventData.BannerURL.replace(
-            /\.(jpeg|jpg|png)$/,
-            "-mobile.$1"
-          );
+          const mobileBannerUrl = eventData.BannerURL.replace(/\.(jpeg|jpg|png)$/, '-mobile.$1');
           setBgImage(mobileBannerUrl);
         } else {
           // Fall back to default mobile image
-          setBgImage(
-            `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/banner-mobile.jpeg`
-          );
+          setBgImage(`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/banner-mobile.jpeg`);
         }
       } else {
         // Use provided URL or default desktop image
-        setBgImage(
-          eventData?.BannerURL ||
-            `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/banner.jpeg`
-        );
+        setBgImage(eventData?.BannerURL || `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/banner.jpeg`);
       }
     };
 
     // Set initial background based on screen size
     handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, [eventData]);
 
   return (
@@ -67,9 +59,7 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
 
       {/* Content Container */}
       <div className="text-white max-w-4xl px-6 sm:px-12 bottom-16 lg:bottom-0 absolute left-0 right-0 lg:relative sm:bottom-16 text-center sm:text-left">
-        <h1 className="text-3xl sm:text-5xl font-bold mb-4 leading-tight">
-          {title}
-        </h1>
+        <h1 className="text-3xl sm:text-5xl font-bold mb-4 leading-tight">{title}</h1>
         <p className="text-lg sm:text-xl mb-6">{subtitle}</p>
 
         {/* Buttons */}
