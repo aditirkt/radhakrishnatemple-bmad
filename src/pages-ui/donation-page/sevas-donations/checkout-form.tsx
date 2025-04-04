@@ -1,7 +1,3 @@
-'use client';
-
-import React from 'react';
-
 import { FC, useEffect, useState } from 'react';
 
 import { PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';

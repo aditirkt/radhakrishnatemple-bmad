@@ -1,7 +1,3 @@
-'use client';
-
-import React from 'react';
-
 import { FC } from 'react';
 
 import { SelectToggler, SelectTogglerProps } from '../selectToggler';

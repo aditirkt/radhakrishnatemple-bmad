@@ -1,7 +1,5 @@
 import { FC, InputHTMLAttributes, ReactElement } from 'react';
 
-import React from 'react';
-
 import parse from 'html-react-parser';
 
 import Image from 'next/image';

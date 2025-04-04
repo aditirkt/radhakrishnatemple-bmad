@@ -1,8 +1,4 @@
-'use client';
-
-import React from 'react';
-
-import { additionalSponsors, mergeSevaSponsors, SevaOpportunitiesPaymentHistory } from './../../../utils/helpers';
+import { additionalSponsors, mergeSevaSponsors, SevaOpportunitiesPaymentHistory } from '@/utils/helpers';
 
 import { StepContainer } from './step-container';
 import { Seva } from './types';

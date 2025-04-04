@@ -1,7 +1,3 @@
-'use client';
-
-import React from 'react';
-
 import { SevaOpportunitiesProps } from './seva-opportunities';
 import { Radio } from './ui/radio-group/radio';
 import { Table } from './ui/table/table';

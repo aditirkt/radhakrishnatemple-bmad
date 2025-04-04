@@ -6,13 +6,14 @@ import flags from 'react-phone-number-input/flags';
 
 import { CheckIcon, ChevronDown } from 'lucide-react';
 
-import { cn } from './../../../../../utils/tailwind';
+import { ScrollArea } from '../scroll-area';
+
+import { cn } from '@/utils/tailwind';
 
 import { PhoneInput, InputProps } from '../phone-input';
 import { Popover, PopoverContent, PopoverTrigger } from '../popover';
 import { ShadButton } from '../shad-button';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '../command';
-import { ScrollArea } from '../scroll-area';
 
 export enum PhoneInputVariants {
   DEFAULT = 'default',

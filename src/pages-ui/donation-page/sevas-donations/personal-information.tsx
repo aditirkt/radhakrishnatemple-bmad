@@ -1,7 +1,3 @@
-'use client';
-
-import React from 'react';
-
 import { ChangeEvent, FC } from 'react';
 
 import { invalidCharsRegex } from './../../../utils/constants/regex';

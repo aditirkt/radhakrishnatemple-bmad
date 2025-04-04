@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from 'react';
 
-import React from 'react';
-
 import qs from 'qs';
 
 import { SevaOpportunities } from '../donation-page/sevas-donations/seva-opportunities';

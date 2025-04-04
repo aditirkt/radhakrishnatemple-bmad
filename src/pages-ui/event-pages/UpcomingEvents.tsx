@@ -1,7 +1,5 @@
 'use client';
 
-import React from 'react';
-
 import { useEffect, useState, useRef } from 'react';
 
 import Link from 'next/link';

@@ -1,8 +1,6 @@
 import { FC, HTMLAttributes, PropsWithChildren } from 'react';
 
-import React from 'react';
-
-import { cn } from './../../../../../utils/tailwind';
+import { cn } from '@/utils/tailwind';
 
 interface CustomTableRowProps extends PropsWithChildren<HTMLAttributes<HTMLTableRowElement>> {
   customStyle?: string; // Add any custom properties you need
