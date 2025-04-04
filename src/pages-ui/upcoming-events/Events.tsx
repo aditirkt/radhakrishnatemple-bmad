@@ -178,7 +178,7 @@ export const UpcomingEvents = () => {
   };
 
   return (
-    <section id="Upcoming_Events" className="bg-white50 py-12 md:py-14 lg:py-10 relative text-[#2c2c2]">
+    <section id="Upcoming_Events" className="bg-white py-12 md:py-14 lg:py-10 relative text-[#2c2c2]">
       <h2
         data-aos="fade-up"
         className="font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-center mb-10"

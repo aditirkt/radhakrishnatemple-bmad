@@ -27,7 +27,7 @@ const Tabs = () => {
   ];
 
   return (
-    <div className="bg-white-beige p-6 rounded-xl shadow-lg">
+    <div className="bg-white50 p-6 rounded-xl shadow-lg">
       <div className="flex border-b border-gold mb-4 justify-center">
         {tabs.map((tab) => (
           <button
@@ -42,7 +42,7 @@ const Tabs = () => {
           </button>
         ))}
       </div>
-      <div className="text-primaryDark p-4 bg-white rounded-lg shadow-md">
+      <div className="text-primaryDark p-4 bg-white rounded-[50px] shadow-md">
         {tabs.find((tab) => tab.id === activeTab)?.content}
       </div>
     </div>

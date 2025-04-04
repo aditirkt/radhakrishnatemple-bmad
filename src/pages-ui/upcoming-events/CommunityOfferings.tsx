@@ -1,62 +1,56 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import Image from "next/image";
+import Link from 'next/link';
+import Image from 'next/image';
 
 export const CommunityOfferings = () => {
   // Array of community offering events
   const communityEvents = [
     {
       id: 1,
-      title: "Kirtans or Sunderkand at Home",
-      dateText: "February 2024 - December 2025",
-      dateRange: "05 - 31 Feb 2024 - Dec 2025",
-      time: "(Mon) - (Wed) 09:00 am - 09:00 pm",
-      location: "Radha Krishna Temple",
-      address: "1450 N Watters Rd Allen, TX, 75013",
-      link: "https://www.radhakrishnatemple.net/kirtan-at-home",
-      image: "/images/kirtans.jpg",
+      title: 'Kirtans or Sunderkand at Home',
+      dateText: 'February 2024 - December 2025',
+      dateRange: '05 - 31 Feb 2024 - Dec 2025',
+      time: '(Mon) - (Wed) 09:00 am - 09:00 pm',
+      location: 'Radha Krishna Temple',
+      address: '1450 N Watters Rd Allen, TX, 75013',
+      link: 'https://www.radhakrishnatemple.net/kirtan-at-home',
+      image: '/images/kirtans.jpg',
       hasLink: true,
     },
     {
       id: 2,
-      title: "Art Classes",
-      dateText: "Every Sunday",
-      dateRange: "Weekly",
-      time: "1:30 pm - 2:30 pm",
-      location: "Radha Krishna Temple",
-      address: "1450 North Watters Road, Allen, TX 75013",
-      link: "https://lp.constantcontactpages.com/ev/reg/fx2ut93",
-      image: "/images/art-classes.jpg",
+      title: 'Art Classes',
+      dateText: 'Every Sunday',
+      dateRange: 'Weekly',
+      time: '1:30 pm - 2:30 pm',
+      location: 'Radha Krishna Temple',
+      address: '1450 North Watters Road, Allen, TX 75013',
+      link: 'https://lp.constantcontactpages.com/ev/reg/fx2ut93',
+      image: '/images/art-classes.jpg',
       hasLink: true,
     },
     {
       id: 3,
-      title: "Bal Mukund Varshikotsav - Annual Day",
-      dateText: "May 18, 2025",
-      dateRange: "18 May 2025",
-      time: "10:30 am - 12:30 pm",
-      location: "Radha Krishna Temple",
-      address: "1450 North Watters Road, Allen, TX 75013",
-      image: "/images/varshikotsav.jpg",
+      title: 'Bal Mukund Varshikotsav - Annual Day',
+      dateText: 'May 18, 2025',
+      dateRange: '18 May 2025',
+      time: '10:30 am - 12:30 pm',
+      location: 'Radha Krishna Temple',
+      address: '1450 North Watters Road, Allen, TX 75013',
+      image: '/images/varshikotsav.jpg',
       hasLink: false,
     },
   ];
 
   return (
     <>
-      <section
-        id="Community_Offerings"
-        className="bg-white50 py-12 md:py-14 lg:py-10 relative text-[#2c2c2]"
-      >
+      <section id="Community_Offerings" className="bg-white py-12 md:py-14 lg:py-10 relative text-[#2c2c2]">
         <h2
           data-aos="fade-up"
           className="font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-center mb-10"
         >
-          Community{" "}
-          <span className="text-[#c99b24] md:text-[#c99b24] underline italic">
-            Offerings
-          </span>
+          Community <span className="text-[#c99b24] md:text-[#c99b24] underline italic">Offerings</span>
         </h2>
 
         <div className="max-w-7xl mx-auto px-4">
@@ -70,9 +64,7 @@ export const CommunityOfferings = () => {
               <div className="md:w-1/2 pr-8">
                 {/* Enhanced Event Title with decorative elements */}
                 <h3 className="text-3xl font-bold text-[#2c2c2c] mb-5 relative pl-4 border-l-4 border-[#c99b24]">
-                  <span className="block transform transition-all duration-300 hover:translate-x-1">
-                    {event.title}
-                  </span>
+                  <span className="block transform transition-all duration-300 hover:translate-x-1">{event.title}</span>
                 </h3>
 
                 {/* Enhanced Date Display */}
@@ -91,9 +83,7 @@ export const CommunityOfferings = () => {
                       d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                     />
                   </svg>
-                  <p className="text-xl text-[#c99b24] font-medium">
-                    {event.dateText}
-                  </p>
+                  <p className="text-xl text-[#c99b24] font-medium">{event.dateText}</p>
                 </div>
 
                 {/* Enhanced Location and Time Display */}
@@ -141,9 +131,7 @@ export const CommunityOfferings = () => {
                     </svg>
                     <div>
                       <p className="font-medium">{event.location}</p>
-                      <p className="text-gray-600 mt-1 pl-1 border-l-2 border-gold">
-                        {event.address}
-                      </p>
+                      <p className="text-gray-600 mt-1 pl-1 border-l-2 border-gold">{event.address}</p>
                     </div>
                   </div>
                 </div>

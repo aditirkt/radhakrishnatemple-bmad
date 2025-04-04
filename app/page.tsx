@@ -5,7 +5,7 @@ import Navbar from '@/pages-ui/layout/Navbar';
 import Footer from '@/pages-ui/layout/Footer';
 
 const Page = () => (
-  <main className="bg-milky">
+  <main className="bg-white50">
     <Suspense>
       <Navbar />
       <DonationForm />
