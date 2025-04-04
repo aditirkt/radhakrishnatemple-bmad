@@ -1,5 +1,7 @@
 'use client';
-import type { SevaOpportunitiesPaymentHistory } from '@/utils/helpers';
+import React from 'react';
+
+import type { SevaOpportunitiesPaymentHistory } from './../../utils/helpers';
 
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';

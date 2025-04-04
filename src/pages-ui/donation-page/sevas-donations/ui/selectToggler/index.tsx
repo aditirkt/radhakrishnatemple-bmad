@@ -1,10 +1,12 @@
 import { FC, InputHTMLAttributes, ReactElement } from 'react';
 
+import React from 'react';
+
 import parse from 'html-react-parser';
 
 import Image from 'next/image';
 
-import { cn } from '@/utils/tailwind';
+import { cn } from './../../../../../utils/tailwind';
 
 export interface SelectTogglerProps extends InputHTMLAttributes<HTMLInputElement> {
   text: string | ReactElement | ReturnType<typeof parse>;

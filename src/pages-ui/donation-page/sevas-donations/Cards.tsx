@@ -1,3 +1,7 @@
+'use client';
+
+import React from 'react';
+
 import { useEffect, useState, useRef } from 'react';
 
 import gsap from 'gsap';

@@ -1,6 +1,6 @@
 import { FC, HTMLAttributes, PropsWithChildren, createElement } from 'react';
 
-import { cn } from '@/utils/tailwind';
+import { cn } from './../../../../../utils/tailwind';
 
 interface CustomTableCellProps extends PropsWithChildren<HTMLAttributes<HTMLTableCellElement>> {
   component: 'th' | 'td';

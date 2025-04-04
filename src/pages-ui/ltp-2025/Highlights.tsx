@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // ProgramHighlights.tsx
 import React, { useEffect, useRef } from 'react';
+
 import Image from 'next/image';
 
 type HighlightItem = {

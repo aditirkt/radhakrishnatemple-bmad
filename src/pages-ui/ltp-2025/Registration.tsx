@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 
-import { useUserStore } from '@/zustand/user-store';
+import { useUserStore } from './../../zustand/user-store';
 
 const RegistrationForm = () => {
   const { accountDetails } = useUserStore();

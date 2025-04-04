@@ -6,7 +6,7 @@ import flags from 'react-phone-number-input/flags';
 
 import { CheckIcon, ChevronDown } from 'lucide-react';
 
-import { cn } from '@/utils/tailwind';
+import { cn } from './../../../../../utils/tailwind';
 
 import { PhoneInput, InputProps } from '../phone-input';
 import { Popover, PopoverContent, PopoverTrigger } from '../popover';

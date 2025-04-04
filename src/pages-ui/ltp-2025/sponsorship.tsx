@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from 'react';
 
+import React from 'react';
+
 import qs from 'qs';
 
-import { SevaOpportunitiesPaymentHistory } from '@/utils/helpers';
+import { SevaOpportunitiesPaymentHistory } from './../../utils/helpers';
 
 import { SevaOpportunities } from './sevas-donations/seva-opportunities';
 

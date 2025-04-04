@@ -1,6 +1,8 @@
 import { FC, HTMLAttributes } from 'react';
 
-import { cn } from '@/utils/tailwind';
+import React from 'react';
+
+import { cn } from './../../../../../utils/tailwind';
 
 export const Table: FC<HTMLAttributes<HTMLTableElement>> = ({ children, ...rest }) => {
   return (

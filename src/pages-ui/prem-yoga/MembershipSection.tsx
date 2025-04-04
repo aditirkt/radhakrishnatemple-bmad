@@ -197,6 +197,8 @@ export const MembershipSection = () => {
                 {membership.link ? (
                   <Link
                     href={membership.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="mt-auto inline-block bg-primary text-white text-center py-3 px-6 rounded-md hover:bg-primaryDark transition-colors duration-300 font-medium"
                   >
                     {membership.buttonText}

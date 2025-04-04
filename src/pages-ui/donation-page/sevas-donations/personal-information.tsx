@@ -1,6 +1,10 @@
+'use client';
+
+import React from 'react';
+
 import { ChangeEvent, FC } from 'react';
 
-import { invalidCharsRegex } from '@/utils/constants/regex';
+import { invalidCharsRegex } from './../../../utils/constants/regex';
 
 import { DonationFormValues, HandleFormValues } from './types';
 

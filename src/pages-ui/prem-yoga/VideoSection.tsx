@@ -14,8 +14,9 @@ const YoutubeLinks = () => {
     'https://www.youtube.com/embed/3eVXctv6YOY?rel=0&controls=1&autoplay=0&mute=0&start=0',
   ];
 
-  // State for tracking current slide
-  const [currentSlide, setCurrentSlide] = useState(0);
+  // State for tracking current slide and visible slides
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [visibleIndices, setVisibleIndices] = useState<number[]>([0]);
 
   // Create a ref for the autoplay plugin so we can control it
   const autoplayRef = React.useRef(
@@ -31,36 +32,45 @@ const YoutubeLinks = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
       loop: true,
-      align: 'start',
+      align: 'center', // Center the active slide
       slidesToScroll: 1,
-      breakpoints: {
-        '(min-width: 768px)': { slidesToScroll: 2 },
-        '(min-width: 1024px)': { slidesToScroll: 3 },
-        '(min-width: 1280px)': { slidesToScroll: 4 },
-      },
+      containScroll: false,
+      inViewThreshold: 0.7, // Consider a slide in view when 70% of it is visible
     },
     [autoplayRef.current],
   );
 
-  // Track selected slide
-  const onSelect = useCallback(() => {
+  // Function to update the active index and visible slides
+  const updateIndicators = useCallback(() => {
     if (!emblaApi) return;
-    setCurrentSlide(emblaApi.selectedScrollSnap());
+
+    const selected = emblaApi.selectedScrollSnap();
+    setActiveIndex(selected);
+
+    // Get array of visible slide indices
+    const visible = emblaApi.slidesInView();
+    setVisibleIndices(visible);
   }, [emblaApi]);
 
-  // Configure carousel on initialization
+  // Initialize and handle carousel events
   useEffect(() => {
     if (!emblaApi) return;
 
-    onSelect();
-    emblaApi.on('select', onSelect);
-    emblaApi.on('reInit', onSelect);
+    // Initial update
+    updateIndicators();
 
+    // Set up event listeners
+    emblaApi.on('select', updateIndicators);
+    emblaApi.on('reInit', updateIndicators);
+    emblaApi.on('resize', updateIndicators);
+
+    // Clean up
     return () => {
-      emblaApi.off('select', onSelect);
-      emblaApi.off('reInit', onSelect);
+      emblaApi.off('select', updateIndicators);
+      emblaApi.off('reInit', updateIndicators);
+      emblaApi.off('resize', updateIndicators);
     };
-  }, [emblaApi, onSelect]);
+  }, [emblaApi, updateIndicators]);
 
   // Navigation functions
   const scrollPrev = useCallback(() => {
@@ -116,15 +126,22 @@ const YoutubeLinks = () => {
         </h2>
 
         {/* Embla Carousel */}
-        <div className="relative">
-          <div className="overflow-hidden" ref={emblaRef}>
+        <div className="relative overflow-hidden">
+          {/* Add padding to ensure side videos are visible */}
+          <div className="overflow-hidden px-8 md:px-16 lg:px-20" ref={emblaRef}>
             <div className="flex">
               {videos.map((videoUrl, index) => (
                 <div
                   key={index}
-                  className="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] xl:flex-[0_0_25%] px-2"
+                  className="flex-[0_0_90%] md:flex-[0_0_70%] lg:flex-[0_0_60%] min-w-0 px-4 transition-all duration-300"
                 >
-                  <div className="aspect-video rounded-lg overflow-hidden shadow-lg bg-black">
+                  <div
+                    className={`
+                      aspect-video rounded-[30px] overflow-hidden shadow-lg bg-black h-64 lg:h-72 xl:h-80
+                      transition-all duration-500 transform
+                      ${activeIndex === index ? 'scale-100 opacity-100 z-20' : 'scale-90 opacity-70 z-10'}
+                    `}
+                  >
                     <iframe
                       className="w-full h-full"
                       src={videoUrl}
@@ -134,15 +151,22 @@ const YoutubeLinks = () => {
                       loading="lazy"
                     ></iframe>
                   </div>
+                  {/* Video number indicator */}
+                  <div
+                    className={`
+                    mt-4 text-center transition-all duration-300
+                    ${activeIndex === index ? 'opacity-100' : 'opacity-50'}
+                  `}
+                  ></div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Navigation buttons */}
+          {/* Navigation buttons - made larger and more prominent */}
           <button
             onClick={scrollPrev}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -ml-4 bg-white rounded-full p-2 shadow-md z-10 text-primary hover:text-white hover:bg-primary transition-colors"
+            className="absolute left-1 md:left-4 top-1/2 -translate-y-1/2 bg-white rounded-full p-3 md:p-4 shadow-lg z-30 text-primary hover:text-white hover:bg-gold transition-colors"
             aria-label="Previous slide"
             type="button"
           >
@@ -159,7 +183,7 @@ const YoutubeLinks = () => {
 
           <button
             onClick={scrollNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 -mr-4 bg-white rounded-full p-2 shadow-md z-10 text-primary hover:text-white hover:bg-primary transition-colors"
+            className="absolute right-1 md:right-4 top-1/2 -translate-y-1/2 bg-white rounded-full p-3 md:p-4 shadow-lg z-30 text-primary hover:text-white hover:bg-gold transition-colors"
             aria-label="Next slide"
             type="button"
           >
@@ -174,21 +198,36 @@ const YoutubeLinks = () => {
             </svg>
           </button>
 
-          {/* Pagination dots */}
-          <div className="flex justify-center mt-6 space-x-2">
-            {videos.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => scrollTo(index)}
-                className={`
-                  h-3 transition-all duration-300 rounded-full
-                  ${currentSlide === index ? 'w-6 bg-gold' : 'w-3 bg-white bg-opacity-50 hover:bg-opacity-70'}
-                `}
-                aria-label={`Go to slide ${index + 1}`}
-                aria-current={currentSlide === index ? 'true' : 'false'}
-                type="button"
-              />
-            ))}
+          {/* Pagination dots with clear indicators */}
+          <div className="flex justify-center mt-10 space-x-3">
+            {videos.map((_, index) => {
+              // Determine if this slide is active or visible
+              const isActive = activeIndex === index;
+              const isVisible = visibleIndices.includes(index) && !isActive;
+              const isHidden = !visibleIndices.includes(index);
+
+              return (
+                <button
+                  key={index}
+                  onClick={() => scrollTo(index)}
+                  className={`
+                    relative flex items-center justify-center transition-all duration-300 rounded-full
+                    ${
+                      isActive
+                        ? 'h-5 w-12 bg-gold'
+                        : isVisible
+                          ? 'h-4 w-8 bg-gold bg-opacity-70'
+                          : 'h-4 w-4 bg-white bg-opacity-50 hover:bg-opacity-70'
+                    }
+                  `}
+                  aria-label={`Go to slide ${index + 1}`}
+                  aria-current={isActive ? 'true' : 'false'}
+                >
+                  {/* Show video number inside active dot */}
+                  {isActive && <span className="text-white text-xs font-semibold">{index + 1}</span>}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

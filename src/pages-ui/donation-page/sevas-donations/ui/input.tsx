@@ -1,6 +1,8 @@
 import { forwardRef, InputHTMLAttributes, ReactNode } from 'react';
 
-import { cn } from '@/utils/tailwind';
+import React from 'react';
+
+import { cn } from './../../../../utils/tailwind';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   button?: ReactNode;

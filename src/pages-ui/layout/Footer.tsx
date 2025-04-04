@@ -1,4 +1,7 @@
 'use client';
+
+import React from 'react';
+
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
 import { SetStateAction, useEffect, useState } from 'react';
@@ -11,7 +14,7 @@ import {
   faWhatsapp,
 } from '@fortawesome/free-brands-svg-icons';
 
-import { useUserStore } from '@/zustand/user-store';
+import { useUserStore } from '../../zustand/user-store';
 
 export default function Footer() {
   const { accountDetails } = useUserStore();

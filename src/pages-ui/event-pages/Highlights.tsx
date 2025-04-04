@@ -1,4 +1,7 @@
 import { useState, useEffect } from 'react';
+
+import React from 'react';
+
 import Image from 'next/image';
 
 // Interface for the data structure expected by the component

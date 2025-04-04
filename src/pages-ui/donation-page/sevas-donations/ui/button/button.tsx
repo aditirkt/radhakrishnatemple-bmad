@@ -1,8 +1,12 @@
+'use client';
+
+import React from 'react';
+
 import { ButtonHTMLAttributes, FC, JSX } from 'react';
 
 import Link from 'next/link';
 
-import { cn } from '@/utils/tailwind';
+import { cn } from './../../../../../utils/tailwind';
 
 export type ButtonType = 'button' | 'link';
 

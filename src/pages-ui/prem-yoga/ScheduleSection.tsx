@@ -1,4 +1,6 @@
 'use client';
+import React from 'react';
+
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -423,7 +425,7 @@ const WeeklySchedule: React.FC = () => {
                                     rel="noopener noreferrer"
                                     className="underline hover:text-primary transition-colors"
                                   >
-                                    View Location/Link
+                                    View Link
                                   </a>
                                 ) : (
                                   session.location

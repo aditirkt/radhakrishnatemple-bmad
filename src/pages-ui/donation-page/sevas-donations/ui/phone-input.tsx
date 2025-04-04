@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import { cn } from '@/utils/tailwind';
+import { cn } from './../../../../utils/tailwind';
 
 import { PhoneInputVariants } from './phone-input-container';
 

@@ -1,10 +1,12 @@
 'use client';
 
+import React from 'react';
+
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 
-import { HeaderAuth } from '@/components/layout/header/header-auth';
+import { HeaderAuth } from './../../components/layout/header/header-auth';
 
 const Navbar = () => {
   const [bgTransparent, setBgTransparent] = useState(true);

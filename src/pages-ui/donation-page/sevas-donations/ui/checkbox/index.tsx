@@ -1,9 +1,13 @@
-import { FC } from "react";
+'use client';
 
-import { SelectToggler, SelectTogglerProps } from "../selectToggler";
+import React from 'react';
+
+import { FC } from 'react';
+
+import { SelectToggler, SelectTogglerProps } from '../selectToggler';
 
 export const CheckBox: FC<SelectTogglerProps> = (props) => {
-    return <SelectToggler {...props} type="checkbox" className="rounded" />;
+  return <SelectToggler {...props} type="checkbox" className="rounded" />;
 };
 
-CheckBox.displayName = "CheckBox";
+CheckBox.displayName = 'CheckBox';

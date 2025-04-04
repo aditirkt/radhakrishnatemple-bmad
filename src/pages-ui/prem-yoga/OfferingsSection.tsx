@@ -1,4 +1,7 @@
 'use client';
+
+import React from 'react';
+
 import Link from 'next/link';
 
 export const YogaWellnessHighlights = () => {
@@ -65,6 +68,8 @@ export const YogaWellnessHighlights = () => {
               {/* Learn More Button */}
               <Link
                 href={event.link}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-block bg-primary text-white px-6 py-2 rounded-md hover:bg-primary-dark transition duration-300"
               >
                 Learn More

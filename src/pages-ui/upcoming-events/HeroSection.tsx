@@ -5,7 +5,8 @@ export default function HeroSection() {
 
   useEffect(() => {
     const handleResize = () => {
-      const newImage = window.innerWidth < 640 ? `/images/banner.jpg` : `/images/banner.jpg`;
+      const newImage =
+        window.innerWidth < 640 ? `/images/upcomin-events-banner.jpg` : `/images/upcomin-events-banner.jpg`;
       console.log('Image URL:', newImage);
       setBgImage(newImage);
     };

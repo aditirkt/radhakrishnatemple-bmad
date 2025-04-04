@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 
+import React from 'react';
+
 import Link from 'next/link';
 
 // Define props interface
