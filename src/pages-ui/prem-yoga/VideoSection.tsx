@@ -204,7 +204,6 @@ const YoutubeLinks = () => {
               // Determine if this slide is active or visible
               const isActive = activeIndex === index;
               const isVisible = visibleIndices.includes(index) && !isActive;
-              const isHidden = !visibleIndices.includes(index);
 
               return (
                 <button
