@@ -54,15 +54,6 @@ export function Gallery({ eventData }: GalleryProps) {
     }),
   ]);
 
-  // Update section title based on gallery component title if available
-  const galleryTitle = React.useMemo(() => {
-    if (!eventData?.Content) return 'Event Gallery';
-
-    const galleryComponent = eventData.Content.find((component) => component.__component === 'app-event.gallery');
-
-    return galleryComponent?.Title || 'Event Gallery';
-  }, [eventData]);
-
   // Navigation functions
   const scrollPrev = () => emblaApi && emblaApi.scrollPrev();
   const scrollNext = () => emblaApi && emblaApi.scrollNext();
