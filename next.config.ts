@@ -1,9 +1,6 @@
-// next.config.ts or next.config.js (you're using TypeScript)
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // existing config ...
-
   async headers() {
     return [
       {
@@ -29,16 +26,27 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // Add this specific redirect
       {
         source: '/donation/upcoming-events',
         destination: '/upcomingevents',
+        permanent: true,
+      },
+      // Keep your existing redirects
+      {
+        source: '/upcomingevents',
+        destination: '/upcoming-events',
+        permanent: true,
+      },
+      {
+        source: '/donation/:slug*',
+        destination: '/:slug*',
         permanent: true,
       },
     ];
   },
 
   assetPrefix: process.env.NEXT_PUBLIC_IMAGE_URL,
-
   images: {
     remotePatterns: [
       {
