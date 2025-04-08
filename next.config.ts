@@ -1,8 +1,9 @@
+// next.config.ts or next.config.js (you're using TypeScript)
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  // eslint-disable-next-line @typescript-eslint/require-await
+  // existing config ...
+
   async headers() {
     return [
       {
@@ -16,7 +17,28 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+
+  async rewrites() {
+    return [
+      {
+        source: '/test',
+        destination: '/',
+      },
+    ];
+  },
+
+  async redirects() {
+    return [
+      {
+        source: '/donation/upcoming-events',
+        destination: '/upcomingevents',
+        permanent: true,
+      },
+    ];
+  },
+
   assetPrefix: process.env.NEXT_PUBLIC_IMAGE_URL,
+
   images: {
     remotePatterns: [
       {
@@ -40,15 +62,6 @@ const nextConfig: NextConfig = {
         hostname: 'radhakrishnatemple.net',
       },
     ],
-  },
-  // eslint-disable-next-line @typescript-eslint/require-await
-  async rewrites() {
-    return [
-      {
-        source: '/test',
-        destination: '/',
-      },
-    ];
   },
 };
 
