@@ -1,9 +1,10 @@
 'use client';
+
 import { ChangeEvent, useRef, useState } from 'react';
+
 import { cn } from '@/utils/tailwind';
 
 interface DatePickerProps {
-  label: string;
   value?: string;
   onChange: (value: string) => void;
   error?: string;
@@ -14,7 +15,6 @@ interface DatePickerProps {
 }
 
 export const DatePicker = ({
-  label,
   value = new Date().toISOString().split('T')[0],
   onChange,
   error,
@@ -68,7 +68,7 @@ export const DatePicker = ({
         month: 'long',
         day: 'numeric',
       }).format(date);
-    } catch (e) {
+    } catch {
       return dateString;
     }
   };

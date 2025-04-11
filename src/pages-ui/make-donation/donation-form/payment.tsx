@@ -1,7 +1,9 @@
+import { FC } from 'react';
 import { Elements } from '@stripe/react-stripe-js';
 import { type StripeElementsOptions, loadStripe } from '@stripe/stripe-js';
-import { FC } from 'react';
+
 import { cn } from '@/utils/tailwind';
+
 import { DonationFormValues } from './types';
 import { CheckoutForm } from './checkout-form';
 import { CurrencyCode } from '.';
@@ -23,10 +25,8 @@ export const Payment: FC<PaymentProps> = ({
   if (!clientSecret) {
     return <></>;
   }
-
   // Debug the date being passed
   console.log('Payment component donationDate:', donationDate);
-
   const options: StripeElementsOptions = {
     clientSecret,
     loader: 'always',
@@ -36,7 +36,6 @@ export const Payment: FC<PaymentProps> = ({
       },
     },
   };
-
   return (
     <div className={cn('mx-auto flex w-full justify-center px-4 py-14 sm:max-w-[470px]', className)}>
       {clientSecret && (

@@ -1,8 +1,10 @@
 import { PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';
-import { toast } from 'react-toastify';
 import { type PaymentIntent } from '@stripe/stripe-js';
+import { toast } from 'react-toastify';
 import { FC, useEffect, useState } from 'react';
+
 import { Button } from '@/components/button/button';
+
 import { formatPrice } from '@/utils/format-price';
 import { DonationFormValues } from './types';
 import { PaymentProps } from './payment';

@@ -3,11 +3,13 @@ import { ChangeEvent, FC } from 'react';
 import { Input } from '@/components/input/input';
 import { CheckBox } from '@/components/checkbox';
 import { Heading } from '@/components/heading/heading';
+import { PhoneInputContainer, PhoneInputVariants } from '@/components/phone-input-container';
+
 import { DatePicker } from '../datepicker/datepicker';
+
 import { invalidCharsRegex } from '@/utils/constants/regex';
 import { ValidationErrors } from '@/pages-ui/make-donation/donation-form/validation';
 import { DonationFormValues, HandleFormValues } from '@/pages-ui/make-donation/donation-form/types';
-import { PhoneInputContainer, PhoneInputVariants } from '@/components/phone-input-container';
 
 const formInputs = [
   {
@@ -103,7 +105,6 @@ export const PersonalInformation: FC<PersonalInformationProps> = ({
         <div className="flex flex-col gap-1">
           <span className="ml-5 font-satoshi-medium text-sm leading-6 text-heading">Seva Date *</span>
           <DatePicker
-            label="Select Donation Date"
             value={formValues.donationDate || new Date().toISOString().split('T')[0]}
             onChange={(value) => handleFormValues('donationDate', value)}
             error={errors.donationDate}

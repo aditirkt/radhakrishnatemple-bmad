@@ -1,7 +1,8 @@
 import { PaymentService } from '@/pages-ui/make-donation/donation-form/types';
 
-import { api } from '../axios';
 import { CurrencyCode } from '@/pages-ui/make-donation/donation-form';
+
+import { api } from '../axios';
 
 export interface DonationParams {
   contactDetails: {
