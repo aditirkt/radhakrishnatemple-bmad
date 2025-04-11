@@ -1,6 +1,7 @@
 'use client';
 
 import { ReactNode, useEffect, useState } from 'react';
+
 import { useSearchParams, useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
 import { AxiosError } from 'axios';
@@ -56,14 +57,17 @@ const initialValues: DonationFormValues = {
   comment: '',
   consentToContact: false,
   coverFees: false,
+  donationDate: new Date().toISOString().split('T')[0], // Default to today's date
 };
 
+// 2. Update the initialErrors object
 const initialErrors = {
   firstName: '',
   lastName: '',
   phoneNumber: '',
   email: '',
   amount: '',
+  donationDate: '', // Add this field
 };
 
 export const DonationForm = () => {
@@ -97,6 +101,9 @@ export const DonationForm = () => {
     setBillingPeriod(option);
   };
 
+  // Update the onSubmit function in DonationForm.tsx to include donationDate
+  // This is the critical part that needs to change
+
   const onSubmit = async () => {
     const { passed, errors } = validatePersonalInformation(formValues, currentCurrency);
 
@@ -108,7 +115,8 @@ export const DonationForm = () => {
     setContactDetailsErrors(initialErrors);
     setLoading(true);
 
-    const { amount, comment, consentToContact, coverFees, ...contactDetails } = formValues;
+    // Destructure donationDate separately from contactDetails
+    const { amount, comment, consentToContact, coverFees, donationDate, ...contactDetails } = formValues;
 
     const params: DonationParams = {
       contactDetails: { ...contactDetails, phoneNumber: formatPhoneNumber(contactDetails.phoneNumber.trim()) },
@@ -119,7 +127,10 @@ export const DonationForm = () => {
       paymentService,
       coverFees: !!coverFees,
       senderEmail: 'info@radhakrishnatemple.net',
+      donationDate, // Include donationDate in params
     };
+
+    console.log('Submitting with donation date:', donationDate); // Debug log
 
     try {
       if (paymentService === PaymentService.PAYPAL) {
@@ -245,6 +256,7 @@ export const DonationForm = () => {
                     handleFormValues={handleFormValues}
                     errors={contactDetailsErrors}
                   />
+
                   <div className="flex flex-col gap-5">
                     <span className="font-ptserif text-2xl font-bold text-heading">Choose payment method</span>
                     <div className="flex flex-col gap-5">

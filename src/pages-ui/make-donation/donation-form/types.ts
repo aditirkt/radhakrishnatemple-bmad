@@ -14,6 +14,7 @@ export type DonationFormValues = {
   consentToContact?: boolean;
   coverFees?: boolean;
   contact?: boolean;
+  donationDate?: string;
 };
 
 export interface SignupsFormValues {

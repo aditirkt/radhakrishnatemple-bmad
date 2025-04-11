@@ -1,17 +1,12 @@
 import { ChangeEvent, FC } from 'react';
 
 import { Input } from '@/components/input/input';
-
 import { CheckBox } from '@/components/checkbox';
-
 import { Heading } from '@/components/heading/heading';
-
+import { DatePicker } from '../datepicker/datepicker';
 import { invalidCharsRegex } from '@/utils/constants/regex';
-
 import { ValidationErrors } from '@/pages-ui/make-donation/donation-form/validation';
-
 import { DonationFormValues, HandleFormValues } from '@/pages-ui/make-donation/donation-form/types';
-
 import { PhoneInputContainer, PhoneInputVariants } from '@/components/phone-input-container';
 
 const formInputs = [
@@ -104,12 +99,25 @@ export const PersonalInformation: FC<PersonalInformationProps> = ({
           );
         })}
 
+        {/* DatePicker */}
+        <div className="flex flex-col gap-1">
+          <span className="ml-5 font-satoshi-medium text-sm leading-6 text-heading">Seva Date *</span>
+          <DatePicker
+            label="Select Donation Date"
+            value={formValues.donationDate || new Date().toISOString().split('T')[0]}
+            onChange={(value) => handleFormValues('donationDate', value)}
+            error={errors.donationDate}
+            colorScheme="primary"
+          />
+          <span className="ml-3 font-satoshi-medium text-sm text-red-500">{errors.donationDate}</span>
+        </div>
+
         {formValues?.contact && (
           <CheckBox
             name="contact"
             id="contact"
             checked={formValues.contact}
-            text="It’s okay to contact me in the future"
+            text="It's okay to contact me in the future"
             onChange={(e: ChangeEvent<HTMLInputElement>) => {
               handleFormValues('contact', e.target.checked);
             }}

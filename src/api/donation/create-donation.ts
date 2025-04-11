@@ -1,9 +1,9 @@
 import { PaymentService } from '@/pages-ui/make-donation/donation-form/types';
 
 import { api } from '../axios';
+import { CurrencyCode } from '@/pages-ui/make-donation/donation-form';
 
-export type DonationParams = {
-  currency: string;
+export interface DonationParams {
   contactDetails: {
     firstName: string;
     lastName: string;
@@ -11,12 +11,14 @@ export type DonationParams = {
     email: string;
   };
   amount: number;
-  coverFees: boolean;
-  paymentService: PaymentService;
+  currency: CurrencyCode;
   comment?: string;
   consentToContact?: boolean;
-  senderEmail?: string;
-};
+  paymentService: PaymentService;
+  coverFees: boolean;
+  senderEmail: string;
+  donationDate?: string; // Add this field
+}
 
 export const createDonation = async (params: DonationParams, token: string | null) => {
   const config = token
