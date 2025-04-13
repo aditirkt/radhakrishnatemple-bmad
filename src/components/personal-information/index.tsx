@@ -1,7 +1,5 @@
 import { ChangeEvent, FC } from 'react';
 
-import { DatePicker } from '../datepicker/datepicker';
-
 import { Input } from '@/components/input/input';
 
 import { CheckBox } from '@/components/checkbox';
@@ -15,6 +13,8 @@ import { invalidCharsRegex } from '@/utils/constants/regex';
 import { ValidationErrors } from '@/pages-ui/make-donation/donation-form/validation';
 
 import { DonationFormValues, HandleFormValues } from '@/pages-ui/make-donation/donation-form/types';
+
+import { DatePicker } from '../datepicker/datepicker';
 
 const formInputs = [
   {
