@@ -154,9 +154,7 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
 
   return (
     <section className="py-12 sm:py-16 bg-white text-darkGray50 text-center" id="highlights">
-      <h2 className="text-3xl sm:text-4xl font-bold text-gold mb-8 sm:mb-12 px-4">
-        {eventData?.HighlightsTitle || 'Special Highlights'}
-      </h2>
+      <h2 className="text-3xl sm:text-4xl font-bold text-gold mb-8 sm:mb-12 px-4">Special Highlights</h2>
 
       {useGridLayout ? (
         // Grid layout for most events
