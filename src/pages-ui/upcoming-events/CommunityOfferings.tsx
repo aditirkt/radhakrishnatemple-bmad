@@ -15,7 +15,7 @@ export const CommunityOfferings = () => {
       location: 'Radha Krishna Temple',
       address: '1450 N Watters Rd Allen, TX, 75013',
       link: 'https://www.radhakrishnatemple.net/kirtan-at-home',
-      image: '/images/kirtans.jpg',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/kirtans.jpg`,
       hasLink: true,
     },
     {
@@ -27,7 +27,7 @@ export const CommunityOfferings = () => {
       location: 'Radha Krishna Temple',
       address: '1450 North Watters Road, Allen, TX 75013',
       link: 'https://lp.constantcontactpages.com/ev/reg/fx2ut93',
-      image: '/images/art-classes.jpg',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/art-classes.jpg`,
       hasLink: true,
     },
     {
@@ -38,7 +38,7 @@ export const CommunityOfferings = () => {
       time: '10:30 am - 12:30 pm',
       location: 'Radha Krishna Temple',
       address: '1450 North Watters Road, Allen, TX 75013',
-      image: '/images/varshikotsav.jpg',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/varshikotsav.jpg`,
       hasLink: false,
     },
   ];
