@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 
@@ -279,13 +278,12 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid }) => {
           {/* Image Column */}
           <div className="hidden md:block md:w-1/2">
             <div className="flex h-full w-full items-center justify-center">
-              <Image
+              <img
                 src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-2.JPG`}
                 alt="Event Registration"
                 className="max-h-full max-w-full rounded-xl object-contain shadow-lg"
                 width={500}
                 height={700}
-                priority
               />
             </div>
           </div>

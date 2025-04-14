@@ -52,7 +52,7 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
 
     try {
       const response = await fetch(
-        process.env.NEXT_PUBLIC_STRAPI_URL + '/api/appevents?' + qs.stringify(query, { encodeValuesOnly: true }),
+        process.env.NEXT_PUBLIC_STRAPI_URL + '/appevents?' + qs.stringify(query, { encodeValuesOnly: true }),
       );
 
       const { data } = (await response.json()) as { data: EventData[] };

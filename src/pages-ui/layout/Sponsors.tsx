@@ -1,6 +1,5 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 
 const SponsorsSection: React.FC = () => {
   const carouselRef = useRef<HTMLDivElement | null>(null);
@@ -97,7 +96,7 @@ const SponsorsSection: React.FC = () => {
                 style={{ width: '180px', height: '100px' }}
               >
                 <div className="relative w-full h-full flex items-center justify-center">
-                  <Image
+                  <img
                     src={sponsor.src}
                     alt={`${sponsor.name} logo`}
                     width={150}
@@ -116,7 +115,7 @@ const SponsorsSection: React.FC = () => {
                 style={{ width: '180px', height: '100px' }}
               >
                 <div className="relative w-full h-full flex items-center justify-center">
-                  <Image
+                  <img
                     src={sponsor.src}
                     alt={`${sponsor.name} logo`}
                     width={150}

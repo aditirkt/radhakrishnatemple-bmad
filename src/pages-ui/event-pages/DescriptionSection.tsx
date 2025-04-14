@@ -1,6 +1,5 @@
 import { ReactNode, useEffect, useRef } from 'react';
 import { useMediaQuery } from 'react-responsive';
-import Image from 'next/image';
 import { motion, useTransform, useScroll } from 'framer-motion';
 import { format } from 'date-fns';
 // Import as GsapAnimation to fix import/no-named-as-default warning
@@ -43,23 +42,19 @@ const MobileDescriptionSection = () => {
   return (
     <div className="flex gap-4">
       <div className="w-1/2 overflow-hidden rounded-lg shadow-lg">
-        <Image
+        <img
           src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-1.jpg`}
           alt="Speaker"
           width={288}
           height={384}
-          objectFit="cover"
-          priority
         />
       </div>
       <div className="w-1/2 overflow-hidden rounded-lg shadow-lg">
-        <Image
+        <img
           src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-2.JPG`}
           alt="Speaker"
           width={288}
           height={384}
-          objectFit="cover"
-          priority
         />
       </div>
     </div>
@@ -118,13 +113,11 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
-                  <Image
+                  <img
                     src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-1.jpg`}
                     alt="Speaker"
                     width={288}
                     height={384}
-                    objectFit="cover"
-                    priority
                   />
                 </motion.div>
 
@@ -133,13 +126,11 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
                   style={{ rotate: rotateLeft }}
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
-                  <Image
+                  <img
                     src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-2.JPG`}
                     alt="Speaker"
                     width={288}
                     height={384}
-                    objectFit="cover"
-                    priority
                   />
                 </motion.div>
               </div>
@@ -160,23 +151,19 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
             {isMobile ? (
               <div className="flex gap-4">
                 <div className="w-1/2 overflow-hidden rounded-lg shadow-lg">
-                  <Image
+                  <img
                     src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-3.jpg`}
                     alt="Speaker"
                     width={288}
                     height={384}
-                    objectFit="cover"
-                    priority
                   />
                 </div>
                 <div className="w-1/2 overflow-hidden rounded-lg shadow-lg">
-                  <Image
+                  <img
                     src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-4.jpg`}
                     alt="Speaker"
                     width={288}
                     height={384}
-                    objectFit="cover"
-                    priority
                   />
                 </div>
               </div>
@@ -188,13 +175,11 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
-                  <Image
+                  <img
                     src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-3.jpg`}
                     alt="Speaker"
                     width={288}
                     height={384}
-                    objectFit="cover"
-                    priority
                   />
                 </motion.div>
 
@@ -203,13 +188,11 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
                   style={{ rotate: rotateRight }}
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
-                  <Image
+                  <img
                     src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-4.jpg`}
                     alt="Speaker"
                     width={288}
                     height={384}
-                    objectFit="cover"
-                    priority
                   />
                 </motion.div>
               </>

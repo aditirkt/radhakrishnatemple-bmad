@@ -1,8 +1,6 @@
 'use client';
 
 import * as React from 'react';
-
-import Image from 'next/image';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 
@@ -127,14 +125,13 @@ export function Gallery({ eventData }: GalleryProps) {
                 key={index}
               >
                 {/* Use next/image but with unoptimized for external URLs */}
-                <Image
+                <img
                   src={src}
                   alt={`Gallery Image ${index + 1}`}
                   width={600}
                   height={600}
                   className="object-cover object-center h-48 sm:h-56 md:h-64 lg:h-96 w-full rounded-3xl"
                   loading="lazy"
-                  unoptimized={true} // Use unoptimized for external URLs
                 />
               </div>
             ))}
