@@ -213,49 +213,6 @@ export const UpcomingEvents = () => {
     }
   };
 
-  // Keep the original function for backward compatibility
-  const formatDateRange = (startTime: string, endTime: string | null): string => {
-    const startDate = new Date(startTime);
-    const dateOptions: Intl.DateTimeFormatOptions = {
-      month: 'long',
-      day: 'numeric',
-      year: 'numeric',
-    };
-
-    const timeOptions: Intl.DateTimeFormatOptions = {
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
-    };
-
-    // Format the start time
-    const formattedStartDate = startDate.toLocaleDateString('en-US', dateOptions);
-    const formattedStartTime = startDate.toLocaleTimeString('en-US', timeOptions);
-
-    if (!endTime) {
-      return `${formattedStartDate} at ${formattedStartTime}`;
-    }
-
-    const endDate = new Date(endTime);
-    const formattedEndDate = endDate.toLocaleDateString('en-US', dateOptions);
-    const formattedEndTime = endDate.toLocaleTimeString('en-US', timeOptions);
-
-    if (
-      startDate.getMonth() === endDate.getMonth() &&
-      startDate.getFullYear() === endDate.getFullYear() &&
-      startDate.getDate() === endDate.getDate()
-    ) {
-      // Same day events
-      return `${formattedStartDate} from ${formattedStartTime} to ${formattedEndTime}`;
-    } else if (startDate.getMonth() === endDate.getMonth() && startDate.getFullYear() === endDate.getFullYear()) {
-      // Same month, different days
-      return `${formattedStartDate.split(',')[0]} - ${endDate.getDate()}, ${endDate.getFullYear()} from ${formattedStartTime} to ${formattedEndTime}`;
-    } else {
-      // Different months
-      return `${formattedStartDate} at ${formattedStartTime} - ${formattedEndDate} at ${formattedEndTime}`;
-    }
-  };
-
   // Function to determine if venue address is available
   const hasValidAddress = (venue?: EventVenue): boolean => {
     return !!(venue && venue.address && venue.address.trim() !== '');
