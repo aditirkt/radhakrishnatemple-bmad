@@ -70,7 +70,11 @@ export default function Footer() {
     <footer className="bg-[#fdf7eb] py-10 text-center text-gray-700">
       <div className="container mx-auto px-4">
         {/* Logo */}
-        <img src="/Logo-gold.svg" alt="Radha Krishna Temple of Dallas" className="mx-auto mb-6 h-24" />
+        <img
+          src={process.env.NEXT_PUBLIC_IMAGE_URL + '/Logo-gold.svg'}
+          alt="Radha Krishna Temple of Dallas"
+          className="mx-auto mb-6 h-24"
+        />
 
         {/* Social Icons */}
         <div className="mb-6 flex justify-center space-x-8 text-gray-400">
