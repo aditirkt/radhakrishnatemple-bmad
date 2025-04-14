@@ -1,30 +1,61 @@
 'use client';
-
 import React, { useState, useEffect } from 'react';
-
 import Link from 'next/link';
-
 import LoadingPage from '@/pages-ui/layout/LoadingPage';
 import EventPageClient from '@/modules/events/components/EventPageClient';
-
 import { EventData } from '@/types/event';
 
-// Function to fetch event data
+// Enhanced getEventData function with multiple API URL attempts
 async function getEventData(slug: string): Promise<EventData | null> {
-  try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_STRAPI_URL || 'https://prod-strapi.jkyog.org/api'}/appevents?filters[EventURLSlug][$eq]=${slug}&populate=*`,
-    );
-    if (!response.ok) return null;
-    const data = await response.json();
-    if (data?.data?.[0]?.attributes) {
-      return data.data[0].attributes as EventData;
+  console.log(`Starting getEventData for slug: ${slug}`);
+
+  // Try with multiple API URLs with different formats
+  const endpoints = [
+    // Original URL from your environment variables
+    `${
+      process.env.NEXT_PUBLIC_API_URL || 'https://api.jkyog.org/api'
+    }/appevents?filters[EventURLSlug][$eq]=${slug}&populate=*`,
+
+    // Try with different URL structure
+    `${
+      process.env.NEXT_PUBLIC_STRAPI_URL || 'https://prod-strapi.jkyog.org'
+    }/api/appevents?filters[EventURLSlug][$eq]=${slug}&populate=*`,
+
+    // Try with simpler query structure
+    `${
+      process.env.NEXT_PUBLIC_API_URL || 'https://api.jkyog.org/api'
+    }/appevents?filters[EventURLSlug]=${slug}&populate=*`,
+
+    // Try with additional path segment
+    `/api/appevents?filters[EventURLSlug][$eq]=${slug}&populate=*`,
+  ];
+
+  for (const endpoint of endpoints) {
+    console.log(`Trying endpoint: ${endpoint}`);
+    try {
+      const response = await fetch(endpoint);
+      console.log(`API response status: ${response.status} for ${endpoint}`);
+
+      if (!response.ok) {
+        console.log(`Endpoint ${endpoint} returned ${response.status}, trying next endpoint`);
+        continue;
+      }
+
+      const data = await response.json();
+
+      if (data && data.data && data.data.length > 0) {
+        console.log(`Valid data found in API response from ${endpoint}`);
+        return data.data[0].attributes as EventData;
+      } else {
+        console.log(`No valid data in API response from ${endpoint}`);
+      }
+    } catch (endpointError) {
+      console.error(`Error with endpoint ${endpoint}:`, endpointError);
     }
-    return null;
-  } catch (error) {
-    console.error('Failed to fetch event data:', error);
-    return null;
   }
+
+  console.log(`All API endpoints failed, no data found for ${slug}`);
+  return null;
 }
 
 export default function Page() {
@@ -44,7 +75,15 @@ export default function Page() {
     const fetchEventData = async () => {
       if (eventSlug) {
         setIsLoading(true);
+        // Record start time for performance measurement
+        const startTime = Date.now();
+
         const data = await getEventData(eventSlug);
+
+        // Calculate and log duration
+        const duration = Date.now() - startTime;
+        console.log(`getEventData took ${duration}ms`);
+
         setEventData(data);
         setIsLoading(false);
       }
