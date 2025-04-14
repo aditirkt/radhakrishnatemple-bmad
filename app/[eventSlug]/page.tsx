@@ -1,8 +1,13 @@
 'use client';
+
 import React, { useState, useEffect } from 'react';
+
 import Link from 'next/link';
+
 import LoadingPage from '@/pages-ui/layout/LoadingPage';
+
 import EventPageClient from '@/modules/events/components/EventPageClient';
+
 import { EventData } from '@/types/event';
 
 // Updated getEventData function with comprehensive API endpoint
