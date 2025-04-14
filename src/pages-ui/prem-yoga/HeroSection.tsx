@@ -2,11 +2,11 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 export default function HeroSection() {
-  const [bgImage, setBgImage] = useState(`${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/banner.jpg`);
+  const [bgImage, setBgImage] = useState(`${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/banner.webp`);
 
   useEffect(() => {
     const handleResize = () => {
-      setBgImage(`${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/banner.jpg`);
+      setBgImage(`${process.env.NEXT_PUBLIC_IMAGE_URL}/prem-yoga-images/banner.webp`);
     };
     // Set initial background based on screen size
     handleResize();
