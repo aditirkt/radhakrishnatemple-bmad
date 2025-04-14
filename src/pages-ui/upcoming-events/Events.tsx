@@ -146,31 +146,115 @@ export const UpcomingEvents = () => {
     void fetchUpcomingEvents();
   }, []);
 
-  // Function to format date range
-  const formatDateRange = (startTime: string, endTime: string | null): string => {
+  // Function to format just the date part
+  const formatDateForDisplay = (startTime: string, endTime: string | null): string => {
     const startDate = new Date(startTime);
-    const options: Intl.DateTimeFormatOptions = {
+    const dateOptions: Intl.DateTimeFormatOptions = {
       month: 'long',
       day: 'numeric',
       year: 'numeric',
     };
 
+    // Format the start date
+    const formattedStartDate = startDate.toLocaleDateString('en-US', dateOptions);
+
     if (!endTime) {
-      return startDate.toLocaleDateString('en-US', options);
+      return formattedStartDate;
     }
 
     const endDate = new Date(endTime);
+    const formattedEndDate = endDate.toLocaleDateString('en-US', dateOptions);
 
-    if (startDate.getMonth() === endDate.getMonth() && startDate.getFullYear() === endDate.getFullYear()) {
-      return `${startDate.toLocaleDateString('en-US', options).split(',')[0]} - 
-              ${endDate.toLocaleDateString('en-US', options)}`;
+    if (
+      startDate.getMonth() === endDate.getMonth() &&
+      startDate.getFullYear() === endDate.getFullYear() &&
+      startDate.getDate() === endDate.getDate()
+    ) {
+      // Same day events
+      return formattedStartDate;
+    } else if (startDate.getMonth() === endDate.getMonth() && startDate.getFullYear() === endDate.getFullYear()) {
+      // Same month, different days
+      return `${formattedStartDate.split(',')[0]} - ${endDate.getDate()}, ${endDate.getFullYear()}`;
     } else {
-      return `${startDate.toLocaleDateString('en-US', options)} - 
-              ${endDate.toLocaleDateString('en-US', options)}`;
+      // Different months
+      return `${formattedStartDate} - ${formattedEndDate}`;
     }
   };
 
-  // Removing unused stripHtml function
+  // Function to format just the time part
+  const formatTimeForDisplay = (startTime: string, endTime: string | null): string => {
+    const startDate = new Date(startTime);
+    const timeOptions: Intl.DateTimeFormatOptions = {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    };
+
+    // Format the start time
+    const formattedStartTime = startDate.toLocaleTimeString('en-US', timeOptions);
+
+    if (!endTime) {
+      return formattedStartTime;
+    }
+
+    const endDate = new Date(endTime);
+    const formattedEndTime = endDate.toLocaleTimeString('en-US', timeOptions);
+
+    if (
+      startDate.getMonth() === endDate.getMonth() &&
+      startDate.getFullYear() === endDate.getFullYear() &&
+      startDate.getDate() === endDate.getDate()
+    ) {
+      // Same day events
+      return `${formattedStartTime} - ${formattedEndTime}`;
+    } else {
+      // Multi-day events
+      return `${formattedStartTime} (start) - ${formattedEndTime} (end)`;
+    }
+  };
+
+  // Keep the original function for backward compatibility
+  const formatDateRange = (startTime: string, endTime: string | null): string => {
+    const startDate = new Date(startTime);
+    const dateOptions: Intl.DateTimeFormatOptions = {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+    };
+
+    const timeOptions: Intl.DateTimeFormatOptions = {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    };
+
+    // Format the start time
+    const formattedStartDate = startDate.toLocaleDateString('en-US', dateOptions);
+    const formattedStartTime = startDate.toLocaleTimeString('en-US', timeOptions);
+
+    if (!endTime) {
+      return `${formattedStartDate} at ${formattedStartTime}`;
+    }
+
+    const endDate = new Date(endTime);
+    const formattedEndDate = endDate.toLocaleDateString('en-US', dateOptions);
+    const formattedEndTime = endDate.toLocaleTimeString('en-US', timeOptions);
+
+    if (
+      startDate.getMonth() === endDate.getMonth() &&
+      startDate.getFullYear() === endDate.getFullYear() &&
+      startDate.getDate() === endDate.getDate()
+    ) {
+      // Same day events
+      return `${formattedStartDate} from ${formattedStartTime} to ${formattedEndTime}`;
+    } else if (startDate.getMonth() === endDate.getMonth() && startDate.getFullYear() === endDate.getFullYear()) {
+      // Same month, different days
+      return `${formattedStartDate.split(',')[0]} - ${endDate.getDate()}, ${endDate.getFullYear()} from ${formattedStartTime} to ${formattedEndTime}`;
+    } else {
+      // Different months
+      return `${formattedStartDate} at ${formattedStartTime} - ${formattedEndDate} at ${formattedEndTime}`;
+    }
+  };
 
   // Function to determine if venue address is available
   const hasValidAddress = (venue?: EventVenue): boolean => {
@@ -183,7 +267,7 @@ export const UpcomingEvents = () => {
         data-aos="fade-up"
         className="font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-center mb-10"
       >
-        Upcoming <span className="text-[#c99b24] md:text-[#c99b24] underline italic">Events</span>
+        Upcoming <span className="text-primary md:text-primary underline italic">Events</span>
       </h2>
 
       <div className="max-w-7xl mx-auto px-4">
@@ -201,7 +285,7 @@ export const UpcomingEvents = () => {
             >
               <div className="md:w-1/2 pr-8">
                 {/* Enhanced Event Title with decorative elements */}
-                <h3 className="text-3xl font-bold text-[#2c2c2c] mb-5 relative pl-4 border-l-4 border-[#c99b24]">
+                <h3 className="text-3xl font-bold text-[#2c2c2c] mb-5 relative pl-4 border-l-4 border-primary">
                   <span className="block transform transition-all duration-300 hover:translate-x-1">
                     {event.attributes.EventTitle}
                   </span>
@@ -212,11 +296,11 @@ export const UpcomingEvents = () => {
                   )}
                 </h3>
 
-                {/* Enhanced Date Display */}
-                <div className="flex items-center mb-4">
+                {/* Enhanced Date Display with Time in smaller font */}
+                <div className="flex items-start mb-4">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="h-5 w-5 text-[#c99b24] mr-2"
+                    className="h-5 w-5 text-primary mr-2 mt-1"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -228,9 +312,14 @@ export const UpcomingEvents = () => {
                       d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                     />
                   </svg>
-                  <p className="text-xl text-[#c99b24] font-medium">
-                    {formatDateRange(event.attributes.StartTime, event.attributes.EndTime)}
-                  </p>
+                  <div>
+                    <p className="text-xl text-primary font-medium">
+                      {formatDateForDisplay(event.attributes.StartTime, event.attributes.EndTime)}
+                    </p>
+                    <p className="text-sm text-primaryDark italic font-medium mt-1">
+                      {formatTimeForDisplay(event.attributes.StartTime, event.attributes.EndTime)}
+                    </p>
+                  </div>
                 </div>
 
                 {/* Enhanced Location and Address Display */}
@@ -238,7 +327,7 @@ export const UpcomingEvents = () => {
                   <div className="flex items-start mb-2">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      className="h-5 w-5 text-[#c99b24] mr-2 mt-1"
+                      className="h-5 w-5 text-primary mr-2 mt-1"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -281,7 +370,7 @@ export const UpcomingEvents = () => {
                         href={event.attributes.WebsiteURL || `/events/${event.attributes.EventURLSlug || event.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-block bg-[#c99b24] text-white py-2 px-6 rounded-md hover:bg-[#2c2c2] transition-colors duration-300 font-medium"
+                        className="inline-block bg-primary text-white py-2 px-6 rounded-md hover:bg-[#2c2c2] transition-colors duration-300 font-medium"
                       >
                         Learn More →
                       </Link>
