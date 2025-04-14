@@ -1,66 +1,40 @@
 'use client';
-
 import React, { useState, useEffect } from 'react';
-
 import Link from 'next/link';
-
 import LoadingPage from '@/pages-ui/layout/LoadingPage';
-
 import EventPageClient from '@/modules/events/components/EventPageClient';
-
 import { EventData } from '@/types/event';
 
-// Enhanced getEventData function with multiple API URL attempts
+// Updated getEventData function with comprehensive API endpoint
 async function getEventData(slug: string): Promise<EventData | null> {
   console.log(`Starting getEventData for slug: ${slug}`);
 
-  // Try with multiple API URLs with different formats
-  const endpoints = [
-    // Original URL from your environment variables
-    `${
-      process.env.NEXT_PUBLIC_API_URL || 'https://api.jkyog.org/api'
-    }/appevents?filters[EventURLSlug][$eq]=${slug}&populate=*`,
+  // Use the specified API endpoint with all populate parameters
+  const endpoint = `https://prod-strapi.jkyog.org/api/appevents?filters[EventURLSlug][$eq]=${slug}&populate[Content][populate][CarouselContent][populate]=*&populate[Content][populate][SelectedTabContent][populate]=*&populate[Content][populate][Images][populate]=*&populate[Content][populate][Video][populate]=*&populate[RelatedEvents][populate]=*&populate[LiveStreams][populate]=*&populate[LTProgramSchedule][populate][SubEventsSchedules][populate]=*&populate[LTProgramHighlights][populate]=*&populate[LTProgramStats][populate]=*&populate[PostLTProgramSupport][populate][Video][populate]=*&populate[FAQ][populate]=*&populate[PastEventGlimpses][populate][Videos][populate][Video][populate]=*&populate[PastEventGlimpses][populate][Images][populate]=*&populate[SeoContent][populate]=*&populate[Testimonials][populate]=*&populate[Lyrics][populate]=*&populate[BannerVideo][populate]=*`;
 
-    // Try with different URL structure
-    `${
-      process.env.NEXT_PUBLIC_STRAPI_URL || 'https://prod-strapi.jkyog.org/api'
-    }/appevents?filters[EventURLSlug][$eq]=${slug}&populate=*`,
+  try {
+    console.log(`Fetching data from endpoint: ${endpoint}`);
+    const response = await fetch(endpoint);
+    console.log(`API response status: ${response.status}`);
 
-    // Try with simpler query structure
-    `${
-      process.env.NEXT_PUBLIC_API_URL || 'https://api.jkyog.org/api'
-    }/appevents?filters[EventURLSlug]=${slug}&populate=*`,
-
-    // Try with additional path segment
-    `/api/appevents?filters[EventURLSlug][$eq]=${slug}&populate=*`,
-  ];
-
-  for (const endpoint of endpoints) {
-    console.log(`Trying endpoint: ${endpoint}`);
-    try {
-      const response = await fetch(endpoint);
-      console.log(`API response status: ${response.status} for ${endpoint}`);
-
-      if (!response.ok) {
-        console.log(`Endpoint ${endpoint} returned ${response.status}, trying next endpoint`);
-        continue;
-      }
-
-      const data = await response.json();
-
-      if (data && data.data && data.data.length > 0) {
-        console.log(`Valid data found in API response from ${endpoint}`);
-        return data.data[0].attributes as EventData;
-      } else {
-        console.log(`No valid data in API response from ${endpoint}`);
-      }
-    } catch (endpointError) {
-      console.error(`Error with endpoint ${endpoint}:`, endpointError);
+    if (!response.ok) {
+      console.log(`API request failed with status: ${response.status}`);
+      return null;
     }
-  }
 
-  console.log(`All API endpoints failed, no data found for ${slug}`);
-  return null;
+    const data = await response.json();
+
+    if (data && data.data && data.data.length > 0) {
+      console.log(`Valid data found in API response`);
+      return data.data[0].attributes as EventData;
+    } else {
+      console.log(`No valid data in API response`);
+      return null;
+    }
+  } catch (error) {
+    console.error(`Error fetching data:`, error);
+    return null;
+  }
 }
 
 export default function Page() {
