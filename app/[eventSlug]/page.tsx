@@ -23,8 +23,8 @@ async function getEventData(slug: string): Promise<EventData | null> {
 
     // Try with different URL structure
     `${
-      process.env.NEXT_PUBLIC_STRAPI_URL || 'https://prod-strapi.jkyog.org'
-    }/api/appevents?filters[EventURLSlug][$eq]=${slug}&populate=*`,
+      process.env.NEXT_PUBLIC_STRAPI_URL || 'https://prod-strapi.jkyog.org/api'
+    }/appevents?filters[EventURLSlug][$eq]=${slug}&populate=*`,
 
     // Try with simpler query structure
     `${
