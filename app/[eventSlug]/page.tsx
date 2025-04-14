@@ -13,7 +13,7 @@ import { EventData } from '@/types/event';
 async function getEventData(slug: string): Promise<EventData | null> {
   try {
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_STRAPI_URL || 'https://prod-strapi.jkyog.org'}/api/appevents?filters[EventURLSlug][$eq]=${slug}&populate=*`,
+      `${process.env.NEXT_PUBLIC_STRAPI_URL || 'https://prod-strapi.jkyog.org/api'}/appevents?filters[EventURLSlug][$eq]=${slug}&populate=*`,
     );
     if (!response.ok) return null;
     const data = await response.json();
