@@ -34,13 +34,28 @@ export default function ProgramHighlights() {
     // Using simple CSS transitions defined in the classNames
   }, []);
 
+  // Fixed image path generation function
+  const getImagePath = (path: string): string => {
+    // Ensure path starts with a slash
+    const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+
+    // Check if this is a placeholder image
+    if (normalizedPath.includes('/api/placeholder/')) {
+      return normalizedPath;
+    }
+
+    // Use the environment variable if available, or default to empty string
+    const baseUrl = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+    return `${baseUrl}${normalizedPath}`;
+  };
+
   const programItems: HighlightItem[] = [
     {
       id: 'keynote-address',
       title: 'Enlightening Keynote by Swamiji',
       description:
         "Swami Mukundananda's Keynote Address is always a much-awaited event. Each year, Swamiji delivers a highly inspirational and educational talk that highlights various aspects of the connection between the body, mind, intellect, and soul. Do not miss this wonderful opportunity to soak in the knowledge to enlighten yourself and connect with Swamiji.",
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/swamiji-keynote.webp`,
+      image: `/dallas-yoga-fest/swamiji-keynote.webp`,
       speaker: {
         name: 'Swami Mukundananda',
         title: 'Global Spiritual Leader & JKYog Founder',
@@ -53,7 +68,7 @@ export default function ProgramHighlights() {
       title: 'Sound Healing Concert',
       description:
         'Harness the healing power of Himalayan Singing Bowls, using sound and vibration waves to energize cells, promote deep relaxation, and elevate energy levels from low to high, fostering inner peace, calmness, and balance.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/swamiji-keynote.webp`,
+      image: `/dallas-yoga-fest/swamiji-keynote.webp`,
       speaker: {
         name: 'Suren Shrestha',
         title: 'Sound Healing Therapist',
@@ -66,7 +81,7 @@ export default function ProgramHighlights() {
       title: '108 Surya Namaskar Challenge',
       description:
         'Join our special 108 Surya Namaskar session at sunrise to honor the sun and experience this powerful practice of gratitude, vitality, and spiritual awakening. The 108 repetitions represent a sacred number in yoga tradition and create a deeply meditative and transformative experience.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/108-surya-namaskar.webp`,
+      image: `/dallas-yoga-fest/108-surya-namaskar.webp`,
       speaker: {
         name: 'Deviji',
         title: 'Advanced Yoga Instructor & Ashtanga Practitioner',
@@ -79,7 +94,7 @@ export default function ProgramHighlights() {
       title: 'Breath Work Workshop',
       description:
         'Explore powerful breathing techniques to enhance your yoga practice, reduce stress, and increase vitality with expert guidance.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/sound-healing.webp`,
+      image: `/dallas-yoga-fest/sound-healing.webp`,
       speaker: {
         name: 'SagarJi',
         title: 'Pranayama Expert & Wellness Coach',
@@ -92,19 +107,19 @@ export default function ProgramHighlights() {
       title: 'Hare Rama Maha Mantra Chanting',
       description:
         'Immerse yourself in the profound practice of Hare Nam Maha Mantra chanting at the Prayer Hall. Experience the transformative power of sacred sound vibrations.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/mahamantra-chanting.webp`,
+      image: `/dallas-yoga-fest/mahamantra-chanting.webp`,
     },
     {
       id: 'health-fair',
       title: 'Health Fair & Blood Drive',
       description:
         'Join us at the Wellness Center Building for a Health Fair & Blood Drive, promoting community health and well-being. Connect with healthcare professionals and learn about holistic approaches to wellness.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-1.webp`,
+      image: `/dallas-yoga-fest/health-fair-1.webp`,
       carousel: [
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-1.webp`,
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-2.webp`,
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-3.webp`,
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-4.webp`,
+        `/dallas-yoga-fest/health-fair-1.webp`,
+        `/dallas-yoga-fest/health-fair-2.webp`,
+        `/dallas-yoga-fest/health-fair-3.webp`,
+        `/dallas-yoga-fest/health-fair-4.webp`,
       ],
       speaker: {
         name: 'Dr',
@@ -118,12 +133,12 @@ export default function ProgramHighlights() {
       title: 'Sattvic Cooking Contest',
       description:
         'Participate in our Sattvic Cooking Contest and showcase your culinary skills with pure, wholesome ingredients. Learn the art of preparing food that nourishes both body and soul.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-1.webp`,
+      image: `/dallas-yoga-fest/cooking-contest-1.webp`,
       carousel: [
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-1.webp`,
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-2.webp`,
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-3.webp`,
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-4.webp`,
+        `/dallas-yoga-fest/cooking-contest-1.webp`,
+        `/dallas-yoga-fest/cooking-contest-2.webp`,
+        `/dallas-yoga-fest/cooking-contest-3.webp`,
+        `/dallas-yoga-fest/cooking-contest-4.webp`,
       ],
       speaker: {
         name: 'Kasturiji',
@@ -195,7 +210,7 @@ export default function ProgramHighlights() {
           <div
             className="absolute inset-0 bg-contain bg-center bg-no-repeat opacity-10"
             style={{
-              backgroundImage: "url('/dallas-yoga-fest/sketch-bg.png')",
+              backgroundImage: `url(${getImagePath('/dallas-yoga-fest/sketch-bg.png')})`,
               backgroundPosition: 'bottom',
               backgroundColor: 'rgba(0,0,0,0.02)',
             }}
@@ -237,7 +252,7 @@ export default function ProgramHighlights() {
                   <div className="rounded-[30px] overflow-hidden bg-primaryLight  w-full aspect-square max-w-md">
                     <div className="relative w-full h-full rounded-xl overflow-hidden">
                       <Image
-                        src="/dallas-yoga-fest/opening-ceremony-1.webp"
+                        src={getImagePath('/dallas-yoga-fest/opening-ceremony-1.webp')}
                         alt="Opening ceremony participants"
                         fill
                         className="object-cover hover:scale-105 transition-all duration-300"
@@ -281,7 +296,7 @@ export default function ProgramHighlights() {
                   <div className="rounded-[30px] overflow-hidden w-full aspect-square max-w-md">
                     <div className="relative w-full h-full rounded-xl overflow-hidden">
                       <Image
-                        src="/dallas-yoga-fest/opening-ceremony-2.webp"
+                        src={getImagePath('/dallas-yoga-fest/opening-ceremony-2.webp')}
                         alt="Opening ceremony celebration"
                         fill
                         className="object-cover hover:scale-105 transition-all duration-300"
@@ -325,7 +340,7 @@ export default function ProgramHighlights() {
                                     }`}
                                   >
                                     <Image
-                                      src={image}
+                                      src={getImagePath(image)}
                                       alt={`${highlight.title} - image ${imgIndex + 1}`}
                                       fill
                                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
@@ -399,7 +414,7 @@ export default function ProgramHighlights() {
                           ) : (
                             <div className="relative h-full w-full">
                               <Image
-                                src={highlight.image}
+                                src={getImagePath(highlight.image)}
                                 alt={highlight.title}
                                 fill
                                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
