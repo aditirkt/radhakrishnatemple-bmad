@@ -118,7 +118,7 @@ const Navbar = () => {
           title: 'Weekly Offerings',
           href: 'https://www.radhakrishnatemple.net/#This-Week-At-Radha-Krishna-Temple',
         },
-        { title: 'Prem Yoga', href: 'https://www.premyoga.jkyog.org/' },
+        { title: 'Prem Yoga', href: 'https://www.radhakrishnatemple.net/prem-yoga' },
         {
           title: 'Seniors Club',
           href: 'https://www.radhakrishnatemple.net/senior-citizens-club',
