@@ -44,8 +44,8 @@ export default function HeroSection() {
 
       {/* Content Container */}
       <div className="relative z-20 text-white text-center px-6 sm:px-12 max-w-4xl mx-auto">
-        <h1 className="text-4xl sm:text-6xl font-bold mb-4">Life Transformation Program 2025</h1>
-        <p className="text-lg sm:text-2xl font-semibold mb-4">with Swami Mukundananda</p>
+        <h1 className="text-4xl sm:text-6xl font-bold mb-4">Dallas Yoga Fest 2025</h1>
+        <p className="text-lg sm:text-2xl font-semibold mb-4">at Radha Krishna Temple, Allen, TX</p>
 
         {/* Buttons */}
         <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-4 sm:space-y-0 items-center justify-center mt-14">

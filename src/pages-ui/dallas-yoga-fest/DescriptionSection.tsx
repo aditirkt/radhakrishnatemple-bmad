@@ -1,0 +1,85 @@
+'use client';
+
+import React from 'react';
+
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const DescriptionSection = () => {
+  const textRef = useRef(null);
+  const sectionRef = useRef(null);
+  const [isInView, setIsInView] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          // Set isInView to true when section is in view, false when out of view
+          setIsInView(entry.isIntersecting);
+        });
+      },
+      { threshold: 1.0 }, // Trigger when 50% of the section is in view
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (textRef.current) {
+      gsap.fromTo(
+        textRef.current,
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 2.5,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: textRef.current,
+            start: 'top 80%',
+            toggleActions: 'play none none none',
+          },
+        },
+      );
+    }
+  }, []);
+
+  return (
+    <>
+      <section className="bg-white50 relative z-10 px-6 py-16">
+        <div className="mx-auto max-w-5xl text-center">
+          <h2 className="mb-8 text-3xl font-bold text-gold md:text-4xl font-marcellus">Dallas Yoga Fest 2025</h2>
+
+          <div className="mx-auto max-w-6xl space-y-6 text-lg text-primaryDark md:text-xl">
+            <p className="leading-relaxed">
+              Dallas Yoga Fest 2025, hosted at the Radha Krishna Temple of Dallas for the 10th consecutive year, is a
+              FREE three-day wellness celebration scheduled from June 21st to June 23rd, 2024. This exceptional event
+              will provide attendees with over 30 hours of expert-led sessions in fields such as Yoga, Meditation and
+              experts' talks in the field of Internal medicine, Cardiovascular health, Alternative therapies, Nutrition,
+              and Holistic Wellness. Attendees will have the chance to connect with like-minded individuals from diverse
+              backgrounds and cultivate a heightened awareness and inner rejuvenation. The festival will also feature
+              presentations by leading authorities in Yoga, Ayurveda, and integrative medicine, along with numerous yoga
+              and meditation classes. Moreover, participants can immerse themselves in a global community of yogis and
+              motivational instructors while taking advantage of a thorough full-body health assessment and
+              participating in the 108 Surya Namaskar on the event's final day. Use this remarkable opportunity to
+              enhance your life through yoga and holistic well-being at the Dallas Yoga Fest 2025.
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default DescriptionSection;
