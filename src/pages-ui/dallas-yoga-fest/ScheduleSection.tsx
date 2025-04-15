@@ -1,7 +1,11 @@
 'use client';
+
 import React from 'react';
+
 import { useState, useEffect, useMemo } from 'react';
+
 import { motion, AnimatePresence } from 'framer-motion';
+
 import useScheduleData from './scheduleData';
 
 // Animation variants - kept the same for consistency
