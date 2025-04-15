@@ -175,7 +175,7 @@ const DescriptionSection = () => {
             <div className="group relative overflow-hidden rounded-[30px] shadow-lg w-60">
               <div className="absolute inset-0 z-10 bg-primary/20"></div>
               <img
-                src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/center-image.webp`}
+                src={process.env.NEXT_PUBLIC_IMAGE_URL + `/prem-yoga-images/left-image.webp`}
                 alt="shirshasana"
                 className="relative z-0 size-full object-cover transition duration-700 group-hover:scale-110"
               />

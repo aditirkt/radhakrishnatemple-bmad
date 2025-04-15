@@ -75,7 +75,7 @@ const Navbar = () => {
           {/* Logo in the center - Updated to be absolutely positioned in center */}
           <div className="absolute lg:left-1/2 transform lg:-translate-x-1/2">
             <div className="flex items-center text-lg font-bold text-white">
-              <img src="/Logo.svg" alt="Logo" className="h-12 lg:h-16" />
+              <img src={process.env.NEXT_PUBLIC_IMAGE_URL + '/Logo.svg'} alt="Logo" className="h-12 lg:h-16" />
             </div>
           </div>
 
@@ -97,7 +97,7 @@ const Navbar = () => {
           <div className="md:hidden">
             <button onClick={() => setMobileMenuOpen(true)} className="text-white">
               <img
-                src="/images/b_menu-btn-2.svg"
+                src={process.env.NEXT_PUBLIC_IMAGE_URL + '/icons/b_menu-btn-2.svg'}
                 loading="lazy"
                 alt="burger menu"
                 height={16}
@@ -128,7 +128,7 @@ const Navbar = () => {
               {/* Logo inside Mobile Menu */}
               <div className="mb-6 flex items-center justify-between">
                 <div className="flex items-center text-lg font-bold text-black">
-                  <img src="/Logo-gold.svg" alt="Logo" className="mr-2 h-12" />
+                  <img src={process.env.NEXT_PUBLIC_IMAGE_URL + '/Logo-gold.svg'} alt="Logo" className="mr-2 h-12" />
                 </div>
                 <button onClick={() => setMobileMenuOpen(false)} className="text-black">
                   <X size={28} />
