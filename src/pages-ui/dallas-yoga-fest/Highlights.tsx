@@ -54,7 +54,7 @@ export default function ProgramHighlights() {
       title: 'Sound Healing Concert',
       description:
         'Harness the healing power of Himalayan Singing Bowls, using sound and vibration waves to energize cells, promote deep relaxation, and elevate energy levels from low to high, fostering inner peace, calmness, and balance.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/swamiji-keynote.webp`,
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest//sound-healing.webp`,
       speaker: {
         name: 'Suren Shrestha',
         title: 'Sound Healing Therapist',
@@ -80,7 +80,7 @@ export default function ProgramHighlights() {
       title: 'Breath Work Workshop',
       description:
         'Explore powerful breathing techniques to enhance your yoga practice, reduce stress, and increase vitality with expert guidance.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/sound-healing.webp`,
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/breath-work-workshop.webp`,
       speaker: {
         name: 'SagarJi',
         title: 'Pranayama Expert & Wellness Coach',
