@@ -203,3 +203,14 @@ body {
 .animate-float {
   animation: float 0.8s ease-out forwards;
 }
+
+.text-shadow-lg {
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.8),
+    0 4px 8px rgba(0, 0, 0, 0.6);
+}
+.text-shadow-md {
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.7),
+    0 2px 5px rgba(0, 0, 0, 0.5);
+}
