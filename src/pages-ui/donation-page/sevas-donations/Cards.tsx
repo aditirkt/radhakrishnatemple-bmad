@@ -172,12 +172,20 @@ export const SevaTable = ({ eventSevas, selectedItems, setSelectedItems, amount 
 
   // Desktop/Tablet View - Card-based Layout
   return (
-    <div className="bg-white/50 p-6 rounded-lg">
+    <div className="p-6 rounded-lg">
       {/* Card Selection Grid/Flex */}
       <div ref={cardsRef} className={createCardLayout()}>
         {eventSevas.map((eventSeva) => {
           const isSelected = selectedItems.has(eventSeva.id);
           const handleSelectItem = () => {
+            if (!isSelected) {
+              addItem(eventSeva.id);
+            } else {
+              removeItem(eventSeva.id);
+            }
+          };
+
+          const handleDivSelectItem = () => {
             if (!isSelected) {
               addItem(eventSeva.id);
             } else {
@@ -196,26 +204,28 @@ export const SevaTable = ({ eventSevas, selectedItems, setSelectedItems, amount 
               style={{
                 backgroundColor: isSelected ? '#edf3ed' : 'white',
               }}
-              onClick={handleSelectItem} // Add onClick handler to the entire card
             >
               <div className="p-4 md:p-6 h-full flex flex-col">
                 {/* Title section with fixed height and text handling */}
                 <div className="flex justify-between items-start h-24 overflow-hidden">
                   <div className="flex-1 flex items-start">
                     <Radio
-                      className="border-gold mt-1"
+                      className="border-gold mt-1 pointer"
                       checked={isSelected}
-                      // Remove onClick from Radio to prevent double-triggering
+                      onClick={handleSelectItem}
                       onChange={() => {}}
                       text={''}
                     />
-                    <h3 className="font-cinzel text-sm lg:text-lg text-primaryDark font-bold ml-2 mr-2">
+                    <h3
+                      className="font-cinzel text-sm lg:text-lg text-primaryDark font-bold ml-2 mr-2"
+                      onClick={handleSelectItem}
+                    >
                       {eventSeva?.Title}
                     </h3>
                   </div>
                 </div>
                 {/* Price section with consistent spacing - remove the onClick here */}
-                <div className="flex-1 flex items-center justify-center">
+                <div className="flex-1 flex items-center justify-center" onClick={handleSelectItem}>
                   <p className="font-cinzel text-3xl md:text-4xl text-gold font-medium">${eventSeva.Price}</p>
                 </div>
                 {isSelected && (
