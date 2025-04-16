@@ -185,14 +185,6 @@ export const SevaTable = ({ eventSevas, selectedItems, setSelectedItems, amount 
             }
           };
 
-          const handleDivSelectItem = () => {
-            if (!isSelected) {
-              addItem(eventSeva.id);
-            } else {
-              removeItem(eventSeva.id);
-            }
-          };
-
           return (
             <div
               key={eventSeva.id}
