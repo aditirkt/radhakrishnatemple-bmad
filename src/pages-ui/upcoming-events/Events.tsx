@@ -340,9 +340,9 @@ export const UpcomingEvents = () => {
                 )}
               </div>
 
-              {/* Event Image with consistent height and hover effect */}
-              <div className="w-full md:w-1/2 mt-6 md:mt-0 overflow-hidden rounded-lg shadow-md">
-                <div className="relative w-full h-64 md:h-80 transform transition-all duration-700 ease-out hover:scale-105">
+              {/* FIXED: Event Image Container - Using a better aspect ratio approach */}
+              <div className="w-full md:w-1/2 mt-6 md:mt-0 h-64 md:h-80 overflow-hidden rounded-lg shadow-md">
+                <div className="relative w-full h-full">
                   <Image
                     src={event.attributes.BannerURL || event.attributes.ImageURL || '/images/event-placeholder.jpg'}
                     alt={event.attributes.EventTitle}
