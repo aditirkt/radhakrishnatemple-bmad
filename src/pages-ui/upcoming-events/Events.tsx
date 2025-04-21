@@ -347,7 +347,7 @@ export const UpcomingEvents = () => {
                     src={event.attributes.BannerURL || event.attributes.ImageURL || '/images/event-placeholder.jpg'}
                     alt={event.attributes.EventTitle}
                     fill
-                    className="object-top"
+                    className="object-cover"
                     sizes="(max-width: 768px) 100vw, 50vw"
                     unoptimized={true}
                   />
