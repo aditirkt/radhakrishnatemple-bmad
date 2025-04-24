@@ -59,33 +59,36 @@ export function Gallery({ eventData }: GalleryProps) {
     ],
   );
 
-  // Update section title based on gallery component title if available
-  const galleryTitle = React.useMemo(() => {
-    if (!eventData?.Content) return 'Event Gallery';
-
-    const galleryComponent = eventData.Content.find((component) => component.__component === 'app-event.gallery');
-
-    return galleryComponent?.Title || 'Event Gallery';
+  // Find gallery component in event data
+  const galleryComponent = React.useMemo(() => {
+    if (!eventData?.Content) return null;
+    return eventData.Content.find((component) => component.__component === 'app-event.gallery');
   }, [eventData]);
+
+  // Get gallery title
+  const galleryTitle = React.useMemo(() => {
+    return galleryComponent?.Title || 'Event Gallery';
+  }, [galleryComponent]);
 
   // Navigation functions
   const scrollPrev = () => emblaApi && emblaApi.scrollPrev();
   const scrollNext = () => emblaApi && emblaApi.scrollNext();
 
   // Find gallery images from event data
-  const getGalleryImages = React.useMemo(() => {
-    // Fallback images in case we can't find any in the event data
+  const galleryImages = React.useMemo(() => {
+    // Get the data length or default to 9
+    const dataLength = galleryComponent?.Images?.data?.length || 0;
+
+    // Create fallback images array based on data length
     const fallbackImages = Array.from(
-      { length: 9 },
+      { length: dataLength > 0 ? dataLength : 9 },
       (_, index) => `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Gallery-${index + 1}.jpg`,
     );
 
-    if (!eventData?.Content) return fallbackImages;
-
-    // Look for gallery component in event data
-    const galleryComponent = eventData.Content.find((component) => component.__component === 'app-event.gallery');
-
-    if (!galleryComponent || !galleryComponent.Images?.data) return fallbackImages;
+    // If we don't have gallery component data, return fallbacks
+    if (!galleryComponent || !galleryComponent.Images?.data) {
+      return fallbackImages;
+    }
 
     // Extract image URLs from the data
     return galleryComponent.Images.data.map((image: GalleryImage) => {
@@ -112,10 +115,10 @@ export function Gallery({ eventData }: GalleryProps) {
       // If no usable URL is found, return a placeholder
       return `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/placeholder.jpg`;
     });
-  }, [eventData]);
+  }, [galleryComponent]);
 
   // Check if we have gallery images
-  if (getGalleryImages.length === 0) {
+  if (galleryImages.length === 0) {
     return null;
   }
 
@@ -126,7 +129,7 @@ export function Gallery({ eventData }: GalleryProps) {
         {/* Carousel viewport */}
         <div className="embla__viewport" ref={emblaRef}>
           <div className="embla__container flex">
-            {getGalleryImages.map((src: string, index: number) => (
+            {galleryImages.map((src: string, index: number) => (
               <div className="embla__slide flex-shrink-0 px-2" key={index}>
                 {/* Image with fixed height and auto width, no cropping */}
                 <img
