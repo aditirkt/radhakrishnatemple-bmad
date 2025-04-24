@@ -44,13 +44,20 @@ interface GalleryProps {
 }
 
 export function Gallery({ eventData }: GalleryProps) {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' }, [
-    Autoplay({
-      delay: 3000,
-      stopOnInteraction: false,
-      stopOnMouseEnter: true,
-    }),
-  ]);
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      loop: true,
+      align: 'center',
+      dragFree: true, // Makes dragging more fluid
+    },
+    [
+      Autoplay({
+        delay: 3000,
+        stopOnInteraction: false,
+        stopOnMouseEnter: true,
+      }),
+    ],
+  );
 
   // Update section title based on gallery component title if available
   const galleryTitle = React.useMemo(() => {
@@ -120,17 +127,12 @@ export function Gallery({ eventData }: GalleryProps) {
         <div className="embla__viewport" ref={emblaRef}>
           <div className="embla__container flex">
             {getGalleryImages.map((src: string, index: number) => (
-              <div
-                className="embla__slide flex-shrink-0 px-2 w-[75%] sm:w-[50%] md:w-[33%] lg:w-[33%] xl:w-[33%]"
-                key={index}
-              >
-                {/* Use next/image but with unoptimized for external URLs */}
+              <div className="embla__slide flex-shrink-0 px-2" key={index}>
+                {/* Image with fixed height and auto width, no cropping */}
                 <img
                   src={src}
                   alt={`Gallery Image ${index + 1}`}
-                  width={600}
-                  height={600}
-                  className="object-cover object-center h-48 sm:h-56 md:h-64 lg:h-96 w-full rounded-3xl"
+                  className="h-64 md:h-80 lg:h-96 w-auto rounded-3xl"
                   loading="lazy"
                 />
               </div>
@@ -144,7 +146,7 @@ export function Gallery({ eventData }: GalleryProps) {
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="currentColor"
-            className="size-6 rounded-full bg-primary fill-current text-white p-1 mx-3"
+            className="size-6 rounded-full bg-primary fill-current text-white p-1 mx-3 cursor-pointer"
           >
             <path
               fillRule="evenodd"
@@ -157,7 +159,7 @@ export function Gallery({ eventData }: GalleryProps) {
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="currentColor"
-            className="size-6 rounded-full bg-primary fill-current text-white p-1 mx-3"
+            className="size-6 rounded-full bg-primary fill-current text-white p-1 mx-3 cursor-pointer"
           >
             <path
               fillRule="evenodd"
