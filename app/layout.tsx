@@ -1,22 +1,28 @@
-import type { Metadata } from 'next';
+'use client';
+
+import '@/styles/globals.css';
 
 import { ToastContainer } from 'react-toastify';
 
-import '../src/styles/globals.css';
 import { Layout } from '@/components/layout';
 
-export const metadata: Metadata = {
-  title: 'Radha Krishna Temple in Dallas | Hindu Temple in Dallas',
-};
+import StructuredData from '@/components/StructuredData';
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+import { generateOrganizationSchema } from '@/utils/strapi-seo';
+
+// Removed unused imports and variables
+
+// Note: We're using 'use client' because we need client-side functionality for ToastContainer,
+// but our metadata will come from each individual page/route
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Generate organization schema
+  const organizationSchema = generateOrganizationSchema();
+
   return (
     <html lang="en">
-      <body className="antialiased">
+      <body>
+        {/* Structured data with organization schema */}
+        <StructuredData data={organizationSchema} />
         <Layout>{children}</Layout>
         <ToastContainer />
       </body>

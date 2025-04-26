@@ -107,7 +107,9 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid }) => {
   return (
     <section className="bg-primary px-8 py-12 rounded-bl-3xl rounded-br-3xl shadow-xl" id="register">
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center px-6 py-8">
-        <h1 className="mb-10 text-center text-5xl font-bold text-white md:text-6xl">Register Now</h1>
+        <h2 className="mb-12 text-center text-3xl font-bold text-primaryLight md:text-6xl text-marcellus">
+          Register Now
+        </h2>
 
         <div className="flex w-full flex-col gap-20 md:flex-row">
           {/* Form Column */}

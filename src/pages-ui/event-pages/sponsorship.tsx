@@ -95,7 +95,9 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
       {sevasData && (
         <>
           <div>
-            <h2 className="text-center text-3xl font-bold text-gray-800 lg:my-2">Seva Opportunities</h2>
+            <h2 className="mb-12 text-center font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-primaryDark">
+              Seva Opportunities
+            </h2>
             <p className="text-center font-cinzel text-base uppercase text-gold">
               Your generous support helps us organize community events and maintain the temple&apos;s activities.
             </p>

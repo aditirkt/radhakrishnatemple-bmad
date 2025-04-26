@@ -9,6 +9,29 @@ export type VenueType = {
   longitude: number;
 };
 
+export type SubEvent = {
+  id: number;
+  Name: string;
+  StartTime: string;
+  EndTime: string;
+};
+
+export type SubEventSchedule = {
+  id: number;
+  Description?: string | null;
+  Venue?: VenueType;
+  StartDate: string;
+  EndDate: string | null;
+  SubEvents: SubEvent[];
+};
+
+export type ScheduleDay = {
+  id: number;
+  StartDate: string;
+  EndDate: string;
+  SubEventsSchedules: SubEventSchedule[];
+};
+
 export type EventData = {
   Content:
     | {
@@ -45,6 +68,9 @@ export type EventData = {
   ContactPhoneNumber: string;
   EventURLSlug?: string;
   EventType?: string[];
+
+  // Add LTProgramSchedule to the EventData type
+  LTProgramSchedule?: ScheduleDay[];
 };
 
 export type EventState = EventData & {

@@ -1,7 +1,5 @@
 import { useState, useEffect } from 'react';
-
 import React from 'react';
-
 import Image from 'next/image';
 
 // Interface for the data structure expected by the component
@@ -39,6 +37,7 @@ interface ProcessedContentItem {
   Title: string;
   Description?: string;
   formattedDescription?: string;
+  formattedHTMLDescription?: string; // New property to store HTML content
   Image?: {
     data?: {
       attributes?: {
@@ -58,7 +57,7 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
   useEffect(() => {
     setIsClient(true);
 
-    const formatDescription = (htmlString: string): string => {
+    const formatDescription = (htmlString: string): { text: string; html: string } => {
       // Create a temporary div to parse HTML
       const tempDiv = document.createElement('div');
       tempDiv.innerHTML = htmlString;
@@ -102,7 +101,11 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
         }
       });
 
-      return tempDiv.textContent || tempDiv.innerText || '';
+      // Return both plain text and HTML content
+      return {
+        text: tempDiv.textContent || tempDiv.innerText || '',
+        html: tempDiv.innerHTML,
+      };
     };
 
     // Try to get highlights from Content array
@@ -113,11 +116,15 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
     const highlightsContent = highlightsTab?.SelectedTabContent || [];
 
     // Process the content with formatted descriptions
-    const processed = highlightsContent.map((item) => ({
-      ...item,
-      formattedDescription: formatDescription(item.Description || ''),
-      id: item.id || Math.random().toString(36).substring(7), // Ensure there's always an id
-    }));
+    const processed = highlightsContent.map((item) => {
+      const formattedContent = formatDescription(item.Description || '');
+      return {
+        ...item,
+        formattedDescription: formattedContent.text,
+        formattedHTMLDescription: formattedContent.html, // Store HTML content
+        id: item.id || Math.random().toString(36).substring(7), // Ensure there's always an id
+      };
+    });
 
     setProcessedContent(processed);
   }, [eventData, eventSlug]);
@@ -154,7 +161,9 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
 
   return (
     <section className="py-12 sm:py-16 bg-white text-darkGray50 text-center" id="highlights">
-      <h2 className="text-3xl sm:text-4xl font-bold text-gold mb-8 sm:mb-12 px-4">Special Highlights</h2>
+      <h2 className="mb-12 text-center font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-primary">
+        Special Highlights
+      </h2>
 
       {useGridLayout ? (
         // Grid layout for most events
@@ -177,9 +186,10 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
                 />
               </div>
               <h3 className="text-lg sm:text-xl font-semibold text-gold mt-3 sm:mt-4">{item.Title}</h3>
-              <p className="text-black mt-2 font-sans text-base sm:text-lg">
-                {item.formattedDescription || item.Description}
-              </p>
+              <div
+                className="text-black mt-2 font-sans text-base sm:text-lg"
+                dangerouslySetInnerHTML={{ __html: item.formattedHTMLDescription || item.Description || '' }}
+              />
             </div>
           ))}
         </div>
@@ -195,9 +205,10 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
               <div className="w-full md:hidden mb-6">
                 <h3 className="text-2xl sm:text-3xl font-bold text-center text-primaryDark mb-4 relative">
                   <span className="block">{item.Title}</span>
-                  <span className="block text-base sm:text-lg font-normal font-sans text-gray-600 mt-1 italic px-2">
-                    {item.formattedDescription || item.Description}
-                  </span>
+                  <span
+                    className="block text-base sm:text-lg font-normal font-sans text-gray-600 mt-1 italic px-2"
+                    dangerouslySetInnerHTML={{ __html: item.formattedHTMLDescription || item.Description || '' }}
+                  />
                 </h3>
               </div>
 
@@ -226,9 +237,10 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
                       <span className="block transform transition-all duration-300 hover:translate-x-1">
                         {item.Title}
                       </span>
-                      <span className="block text-lg font-normal font-sans text-gray-600 mt-1 italic">
-                        {item.formattedDescription || item.Description}
-                      </span>
+                      <span
+                        className="block text-lg font-normal font-sans text-gray-600 mt-1 italic"
+                        dangerouslySetInnerHTML={{ __html: item.formattedHTMLDescription || item.Description || '' }}
+                      />
                     </h3>
                   </div>
                 </>
@@ -240,9 +252,10 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
                       <span className="block transform transition-all duration-300 hover:translate-x-1">
                         {item.Title}
                       </span>
-                      <span className="block text-lg font-normal font-sans text-gray-600 mt-1 italic">
-                        {item.formattedDescription || item.Description}
-                      </span>
+                      <span
+                        className="block text-lg font-normal font-sans text-gray-600 mt-1 italic"
+                        dangerouslySetInnerHTML={{ __html: item.formattedHTMLDescription || item.Description || '' }}
+                      />
                     </h3>
                   </div>
 

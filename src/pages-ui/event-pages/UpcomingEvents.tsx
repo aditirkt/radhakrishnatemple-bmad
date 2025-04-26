@@ -283,7 +283,7 @@ export const UpcomingEvents = () => {
       <div className="mx-auto max-w-7xl px-4">
         <h2
           ref={headingRef}
-          className="mb-16 text-center font-marcellus text-4xl font-semibold leading-tight text-primary md:text-5xl"
+          className="mb-12 text-center font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-primary"
         >
           Upcoming Events
         </h2>

@@ -2,7 +2,6 @@
 import 'aos/dist/aos.css';
 import Navbar from '@/pages-ui/layout/Navbar';
 import HeroSection from '@/pages-ui/event-pages/HeroSection';
-import ScheduleSection from '@/pages-ui/event-pages/ScheduleSection';
 import DescriptionSection from '@/pages-ui/event-pages/DescriptionSection';
 import HighlightsSection from '@/pages-ui/event-pages/Highlights';
 import Sponsorship from '@/pages-ui/event-pages/sponsorship';
@@ -12,14 +11,15 @@ import FAQSection from '@/pages-ui/event-pages/Faq';
 // Import with proper name to fix import/no-named-as-default warning
 import GalleryComponent from '@/pages-ui/event-pages/Gallery';
 import SponsorsSection from '@/pages-ui/layout/Sponsors';
+import ScheduleSection from '@/pages-ui/event-pages/ScheduleSection';
 import { EventData } from '@/types/event'; // Make sure this path is correct
+import UpcomingEvents from '@/pages-ui/event-pages/UpcomingEvents';
 
 interface EventPageClientProps {
   eventSlug: string;
   eventData: EventData;
 }
 
-// In EventPageClient.tsx
 export default function EventPageClient({ eventSlug, eventData: initialData }: EventPageClientProps) {
   // Guard against null/undefined initialData
   if (!initialData) {
@@ -54,10 +54,11 @@ export default function EventPageClient({ eventSlug, eventData: initialData }: E
         }}
         eventSlug={eventSlug}
       />
-      {eventSlug === 'chaitra-navratri' && <ScheduleSection />}
+      <ScheduleSection eventData={initialData} />
       <Sponsorship eventSlug={eventSlug} />
       {initialData.IsRegistration && <RegistrationForm uuid={initialData.uuid} />}
       <GalleryComponent eventSlug={eventSlug} eventData={initialData} />
+      <UpcomingEvents />
       <FAQSection eventData={initialData} />
       <SponsorsSection />
       <Footer />
