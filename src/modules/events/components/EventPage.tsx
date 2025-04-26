@@ -81,7 +81,26 @@ function EventContent({ eventSlug, initialData }: EventPageProps) {
         </>
       )}
       <HighlightsSection />
-      <ScheduleSection />
+      <ScheduleSection
+        eventData={{
+          Content: undefined,
+          EventDescription: '',
+          EventSubtitle: '',
+          StartTime: '',
+          EndTime: null,
+          Venue: undefined,
+          uuid: '',
+          EventTitle: '',
+          IsRegistration: false,
+          BannerURL: '',
+          WhatsAppGroupUrl: null,
+          ContactEmail: '',
+          ContactPhoneNumber: '',
+          EventURLSlug: undefined,
+          EventType: undefined,
+          LTProgramSchedule: undefined,
+        }}
+      />
       <Sponsorship eventSlug={eventSlug} />
       {hasRegistration && <RegistrationForm uuid={uuid} />}
       <Gallery eventData={initialData} />
