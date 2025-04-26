@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 
@@ -64,11 +65,6 @@ export function Gallery({ eventData }: GalleryProps) {
     if (!eventData?.Content) return null;
     return eventData.Content.find((component) => component.__component === 'app-event.gallery');
   }, [eventData]);
-
-  // Get gallery title
-  const galleryTitle = React.useMemo(() => {
-    return galleryComponent?.Title || 'Event Gallery';
-  }, [galleryComponent]);
 
   // Navigation functions
   const scrollPrev = () => emblaApi && emblaApi.scrollPrev();
@@ -142,7 +138,7 @@ export function Gallery({ eventData }: GalleryProps) {
         </div>
       </div>
       <div className="embla max-w-full mx-auto overflow-hidden">
-        {/* Carousel viewport */}
+        {/* Strapi Carousel viewport */}
         <div className="embla__viewport" ref={emblaRef}>
           <div className="embla__container flex">
             {galleryImages.map((src: string, index: number) => (
