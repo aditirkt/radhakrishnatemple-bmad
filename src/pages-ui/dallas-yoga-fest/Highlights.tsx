@@ -1,15 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // ProgramHighlights.tsx
 import React, { useEffect, useRef, useState } from 'react';
-
-//import Image from 'next/image';
-//import Link from 'next/link';
+import Image from 'next/image';
 
 type HighlightItem = {
   id: string;
   title: string;
   description: string;
   image: string;
+  signupLink?: string;
   speaker?: {
     name: string;
     title: string;
@@ -28,12 +27,6 @@ export default function ProgramHighlights() {
 
   // State for carousel
   const [activeSlide, setActiveSlide] = useState<Record<string, number>>({});
-
-  // Simple fade animation without AOS
-  useEffect(() => {
-    // No external animation libraries
-    // Using simple CSS transitions defined in the classNames
-  }, []);
 
   const programItems: HighlightItem[] = [
     {
@@ -101,8 +94,8 @@ export default function ProgramHighlights() {
       description:
         'Join us at the Wellness Center Building for a Health Fair & Blood Drive, promoting community health and well-being. Connect with healthcare professionals and learn about holistic approaches to wellness.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-1.webp`,
+      signupLink: 'https://dallasyogafest.org/sign-up/health-fair',
       carousel: [
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-1.webp`,
         `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-2.webp`,
         `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-3.webp`,
         `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-4.webp`,
@@ -120,6 +113,7 @@ export default function ProgramHighlights() {
       description:
         'Participate in our Sattvic Cooking Contest and showcase your culinary skills with pure, wholesome ingredients. Learn the art of preparing food that nourishes both body and soul.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-1.webp`,
+      signupLink: 'https://dallasyogafest.org/sign-up/cooking-contest',
       carousel: [
         `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-1.webp`,
         `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-2.webp`,
@@ -190,7 +184,7 @@ export default function ProgramHighlights() {
 
   return (
     <div className="overflow-hidden bg-primaryLight">
-      <section id="highlights" className="relative py-12 md:py-16" ref={sectionRef}>
+      <section id="highlights" className="relative py-10 md:py-16" ref={sectionRef}>
         {/* Simple background */}
         <div className="absolute inset-0 overflow-hidden">
           <div
@@ -204,86 +198,94 @@ export default function ProgramHighlights() {
         </div>
 
         <div className="container mx-auto px-4">
-          {/* Simple section header */}
-          <div className="relative mb-20 text-center">
+          {/* Simple section header - Mobile optimized */}
+          <div className="relative mb-12 md:mb-20 text-center">
             <div className="absolute left-1/2 top-0 h-1 w-16 -translate-x-1/2 transform bg-primary/30 sm:w-24 md:w-32"></div>
             <h2
-              className="mt-8 font-serif text-4xl font-bold text-primary md:text-5xl lg:text-6xl"
+              className="mt-6 md:mt-8 font-serif text-3xl md:text-4xl lg:text-6xl font-bold text-primary"
               data-aos="fade-up"
               data-aos-duration="800"
             >
               Program Highlights
             </h2>
             <p
-              className="mx-auto mt-6 max-w-2xl text-lg text-gray-600"
+              className="mx-auto mt-4 md:mt-6 max-w-2xl text-base md:text-lg text-gray-600 px-2"
               data-aos="fade-up"
               data-aos-duration="800"
               data-aos-delay="100"
             >
               Immerse yourself in transformative experiences designed to nourish your body, mind, and spirit.
             </p>
-            <div className="mx-auto mt-8 flex justify-center space-x-2">
+            <div className="mx-auto mt-6 md:mt-8 flex justify-center space-x-2">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary/30"></span>
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary/60"></span>
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary/90"></span>
             </div>
           </div>
 
-          {/* Featured cards section - simplified */}
-          <section className="mb-16">
-            <div className="container mx-auto px-4 max-w-6xl">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          {/* Featured Opening Ceremony section - Enhanced and mobile optimized */}
+          <section className="mb-10 md:mb-16">
+            <div className="container mx-auto px-2 md:px-4 max-w-6xl">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
                 {/* Left Featured Card */}
                 <div className="flex flex-col items-center">
-                  <div className="rounded-[30px] overflow-hidden bg-primaryLight  w-full aspect-square max-w-md">
-                    <div className="relative w-full h-full rounded-xl overflow-hidden">
+                  <div className="rounded-[50px] overflow-hidden bg-primaryLight w-full aspect-square max-w-md shadow-md hover:shadow-lg transition-all duration-300">
+                    <div className="relative w-full h-full overflow-hidden">
                       <img
                         src="/dallas-yoga-fest/opening-ceremony-1.webp"
                         alt="Opening ceremony participants"
-                        className="object-cover hover:scale-105 transition-all duration-300"
+                        className="object-cover w-full h-full hover:scale-105 transition-all duration-300"
                       />
                     </div>
                   </div>
                 </div>
 
-                {/* Center Featured Card */}
+                {/* Center Featured Card - Enhanced */}
                 <div className="flex flex-col items-center">
-                  <div className="rounded-[30px] overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 border border-[#e6d9cc] bg-primaryLight p-8 w-full h-full flex flex-col items-center justify-center text-center max-w-md">
+                  <div className="rounded-[50px] overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 border-2 border-primary/20 bg-primaryLight p-6 md:p-8 w-full h-full flex flex-col items-center justify-center text-center max-w-md">
                     <div className="w-16 h-16 mb-4">
-                      <svg
-                        viewBox="0 0 100 100"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="w-full h-full"
-                      >
-                        <path
-                          d="M50 10L60 25L75 30L65 45L70 60L50 55L30 60L35 45L25 30L40 25L50 10Z"
-                          stroke="#6d4c3d"
-                          strokeWidth="2"
-                        />
-                        <circle cx="25" cy="40" r="5" stroke="#6d4c3d" strokeWidth="2" />
-                        <circle cx="75" cy="40" r="5" stroke="#6d4c3d" strokeWidth="2" />
-                        <path d="M40 70C40 65 45 60 50 60C55 60 60 65 60 70" stroke="#6d4c3d" strokeWidth="2" />
-                      </svg>
+                      <Image
+                        src={process.env.NEXT_PUBLIC_IMAGE_URL + `/dallas-yoga-fest/yoga-icon.png`}
+                        alt="Yoga icon"
+                        width={64}
+                        height={64}
+                        className="object-contain"
+                      />
                     </div>
-                    <h2 className="text-primary text-xl font-semibold mb-3">
+
+                    <h2 className="text-primary text-xl md:text-2xl font-semibold mb-3">
                       Opening Ceremony with Swami Mukundananda
                     </h2>
-                    <p className="text-primaryDark mb-4">
+                    <p className="text-primaryDark text-sm md:text-base mb-4">
                       Join us for the vibrant inauguration of Dallas Yoga Fest 2025, celebrating wellness, mindfulness,
                       and community.
                     </p>
+                    <a
+                      href="#ceremony-details"
+                      className="inline-flex items-center px-4 py-2 mt-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md text-sm"
+                    >
+                      Learn More
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-4 w-4 ml-1"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </a>
                   </div>
                 </div>
 
                 {/* Right Featured Card */}
                 <div className="flex flex-col items-center">
-                  <div className="rounded-[30px] overflow-hidden w-full aspect-square max-w-md">
-                    <div className="relative w-full h-full rounded-xl overflow-hidden">
+                  <div className="rounded-[50px] overflow-hidden w-full aspect-square max-w-md shadow-md hover:shadow-lg transition-all duration-300">
+                    <div className="relative w-full h-full overflow-hidden">
                       <img
                         src="/dallas-yoga-fest/opening-ceremony-2.webp"
                         alt="Opening ceremony celebration"
-                        className="object-cover hover:scale-105 transition-all duration-300"
+                        className="object-cover w-full h-full hover:scale-105 transition-all duration-300"
                       />
                     </div>
                   </div>
@@ -292,10 +294,10 @@ export default function ProgramHighlights() {
             </div>
           </section>
 
-          {/* Main program highlights - Updated for equal height cards */}
+          {/* Main program highlights - Updated for mobile responsiveness */}
           <section className="relative">
             <div className="relative mx-auto flex max-w-6xl flex-col items-center">
-              <div className="w-full space-y-8 md:space-y-12">
+              <div className="w-full space-y-6 md:space-y-12">
                 {programItems.map((highlight, index) => {
                   const isEven = index % 2 === 0;
                   const hasCarousel =
@@ -311,7 +313,7 @@ export default function ProgramHighlights() {
                     >
                       <div className={`flex flex-col ${isEven ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
                         {/* Image section - Fixed height with scale effect on hover */}
-                        <div className="relative w-full md:w-1/2 h-80 md:h-96 overflow-hidden rounded-[50px]">
+                        <div className="relative w-full md:w-1/2 h-64 md:h-96 overflow-hidden rounded-[50px]">
                           {hasCarousel ? (
                             <div className="relative h-full w-full">
                               {/* Carousel implementation with improved visibility */}
@@ -326,21 +328,21 @@ export default function ProgramHighlights() {
                                     <img
                                       src={image}
                                       alt={`${highlight.title} - image ${imgIndex + 1}`}
-                                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                                     />
                                   </div>
                                 ))}
 
                                 {/* Improved carousel controls - higher z-index and more visible styling */}
-                                <div className="absolute inset-0 flex items-center justify-between p-4 z-20">
+                                <div className="absolute inset-0 flex items-center justify-between p-2 md:p-4 z-20">
                                   <button
                                     onClick={(e) => prevSlide(highlight.id, highlight.carousel?.length || 1, e)}
-                                    className="rounded-full bg-black/50 p-3 text-white hover:bg-black/70 transition-colors shadow-md"
+                                    className="rounded-full bg-black/50 p-2 md:p-3 text-white hover:bg-black/70 transition-colors shadow-md"
                                     aria-label="Previous slide"
                                   >
                                     <svg
                                       xmlns="http://www.w3.org/2000/svg"
-                                      className="h-6 w-6"
+                                      className="h-4 w-4 md:h-6 md:w-6"
                                       fill="none"
                                       viewBox="0 0 24 24"
                                       stroke="currentColor"
@@ -355,12 +357,12 @@ export default function ProgramHighlights() {
                                   </button>
                                   <button
                                     onClick={(e) => nextSlide(highlight.id, highlight.carousel?.length || 1, e)}
-                                    className="rounded-full bg-black/50 p-3 text-white hover:bg-black/70 transition-colors shadow-md"
+                                    className="rounded-full bg-black/50 p-2 md:p-3 text-white hover:bg-black/70 transition-colors shadow-md"
                                     aria-label="Next slide"
                                   >
                                     <svg
                                       xmlns="http://www.w3.org/2000/svg"
-                                      className="h-6 w-6"
+                                      className="h-4 w-4 md:h-6 md:w-6"
                                       fill="none"
                                       viewBox="0 0 24 24"
                                       stroke="currentColor"
@@ -376,12 +378,14 @@ export default function ProgramHighlights() {
                                 </div>
 
                                 {/* Improved dots indicator - higher z-index, more visible styling */}
-                                <div className="absolute bottom-4 left-0 right-0 flex justify-center space-x-2 z-20">
+                                <div className="absolute bottom-2 md:bottom-4 left-0 right-0 flex justify-center space-x-2 z-20">
                                   {highlight.carousel?.map((_, dotIndex) => (
                                     <button
                                       key={dotIndex}
-                                      className={`h-3 w-3 rounded-full transition-all shadow-md ${
-                                        activeSlide[highlight.id] === dotIndex ? 'bg-white w-6' : 'bg-white/60'
+                                      className={`h-2 md:h-3 rounded-full transition-all shadow-md ${
+                                        activeSlide[highlight.id] === dotIndex
+                                          ? 'bg-white w-4 md:w-6'
+                                          : 'bg-white/60 w-2 md:w-3'
                                       }`}
                                       onClick={(e) => {
                                         e.preventDefault();
@@ -399,36 +403,75 @@ export default function ProgramHighlights() {
                               <img
                                 src={highlight.image}
                                 alt={highlight.title}
-                                className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                               />
                             </div>
                           )}
                         </div>
 
-                        {/* Content section - Now with full height */}
-                        <div className="flex flex-1 flex-col justify-center p-6 md:p-8 h-full">
+                        {/* Content section - Made same height as image with transparent background */}
+                        <div className="flex flex-1 flex-col justify-center p-4 md:p-8 h-64 md:h-96 bg-transparent">
                           <div className="mb-2 flex items-center">
-                            <div className="mr-3 h-8 w-1 rounded bg-primary/20"></div>
-                            <span className="text-sm font-medium uppercase tracking-wider text-primary/70">
+                            <div className="mr-2 h-6 w-1 rounded bg-primary/20"></div>
+                            <span className="text-xs md:text-sm font-medium uppercase tracking-wider text-primary/70">
                               Featured
                             </span>
                           </div>
 
-                          <h3 className="mb-3 text-xl font-bold text-primary md:text-2xl">{highlight.title}</h3>
+                          <h3 className="mb-2 md:mb-3 text-lg md:text-2xl font-bold text-primary">{highlight.title}</h3>
 
-                          <p className="text-gray-700 text-sm md:text-base">{highlight.description}</p>
+                          <p className="text-gray-700 text-xs md:text-base">{highlight.description}</p>
+
+                          {/* Sign-up button for specific events */}
+                          {highlight.signupLink && (
+                            <div className="mt-4">
+                              <a
+                                href={highlight.signupLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center px-4 py-2 md:px-5 md:py-2.5 text-sm rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md group"
+                              >
+                                <span className="mr-1 md:mr-2">Sign Up Now</span>
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  className="h-4 w-4 md:h-5 md:w-5 transition-transform group-hover:translate-x-1"
+                                  fill="none"
+                                  viewBox="0 0 24 24"
+                                  stroke="currentColor"
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M13 7l5 5m0 0l-5 5m5-5H6"
+                                  />
+                                </svg>
+                              </a>
+                            </div>
+                          )}
 
                           {highlight.speaker && (
-                            <div className="mt-6 flex items-center border-t border-gray-100 pt-4">
-                              <div className="relative h-12 w-12 overflow-hidden rounded-full border border-primary/10">
-                                <img
-                                  src={highlight.speaker.image}
-                                  alt={highlight.speaker.name}
-                                  className="object-cover"
-                                />
+                            <div className="mt-4 md:mt-6 flex items-center border-t border-gray-100 pt-3 md:pt-4">
+                              <div className="flex items-center justify-center h-10 w-10 md:h-12 md:w-12 rounded-full bg-primary/10 text-primary">
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  className="h-6 w-6 md:h-7 md:w-7"
+                                  fill="none"
+                                  viewBox="0 0 24 24"
+                                  stroke="currentColor"
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={1.5}
+                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                  />
+                                </svg>
                               </div>
-                              <div className="ml-3">
-                                <p className="font-medium text-primary">{highlight.speaker.name}</p>
+                              <div className="ml-2 md:ml-3">
+                                <p className="font-medium text-primary text-sm md:text-base">
+                                  {highlight.speaker.name}
+                                </p>
                                 <p className="text-xs text-gray-600">{highlight.speaker.title}</p>
                               </div>
                             </div>
