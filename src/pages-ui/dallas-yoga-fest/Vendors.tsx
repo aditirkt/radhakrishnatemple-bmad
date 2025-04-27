@@ -196,7 +196,7 @@ const VendorsLinksSection = () => {
             <h3 className="text-2xl md:text-3xl font-[Marcellus] text-primary mb-4">Contact Us</h3>
             <p className="text-gray-700 mb-8 max-w-2xl mx-auto">
               For more information about participation opportunities at Dallas Yoga Fest 2025, please reach out to our
-              team. We're here to help make your experience memorable.
+              team. We&apos;re here to help make your experience memorable.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <a

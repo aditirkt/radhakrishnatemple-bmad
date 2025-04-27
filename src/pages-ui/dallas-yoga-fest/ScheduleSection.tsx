@@ -253,9 +253,7 @@ const DaySchedule = () => {
                               <p className="text-primary font-bold text-lg md:text-xl">{session.time}</p>
 
                               {/* Highlighted name */}
-                              <h4 className="font-medium text-primaryDark text-base md:text-lg font-bold">
-                                {session.title}
-                              </h4>
+                              <h4 className="text-primaryDark text-base md:text-lg font-bold">{session.title}</h4>
 
                               {/* Highlighted location */}
                               <p className="text-gray-700 text-sm md:text-base font-medium">
