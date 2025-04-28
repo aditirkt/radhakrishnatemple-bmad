@@ -85,6 +85,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
             quantity: 1,
           };
         }),
+        currency: 'usd', // Add currency parameter here
       };
 
       try {
