@@ -1,7 +1,6 @@
 'use client';
 
 import type { SevaOpportunitiesPaymentHistory } from '@/utils/helpers';
-
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import qs from 'qs';
@@ -13,7 +12,15 @@ import { api } from './sevas-donations/api/axios';
 type SevasData = {
   uuid: string;
   sevas: Seva[];
+  title: string;
+  description: string;
 };
+
+// Add the missing EventBannerProps interface
+interface EventBannerProps {
+  title: string;
+  description: string;
+}
 
 // Loading spinner component
 function LoadingSpinner() {
@@ -26,16 +33,63 @@ function LoadingSpinner() {
   );
 }
 
-// Create a component that uses useSearchParams
+// Event Banner Component
+function EventBanner({ title, description }: EventBannerProps) {
+  return (
+    <section
+      className="relative h-[700px] flex items-center justify-center rounded-b-[50px] px-4 sm:px-12 mb-12"
+      style={{
+        backgroundImage: `url('${`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/kirtans.jpg`}')`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center bottom',
+        backgroundRepeat: 'no-repeat',
+      }}
+    >
+      {/* Overlay Filter */}
+      <div className="absolute inset-0 bg-black bg-opacity-50 rounded-b-[50px]"></div>
+
+      {/* Content Container - Positioned at Bottom */}
+      <div className="text-white max-w-4xl px-6 sm:px-12 text-center z-10 relative pb-8">
+        {/* Text with highlight/shadow effect */}
+        <h2 className="mb-4 text-center font-[Marcellus] text-[28px] md:text-[36px] lg:text-[40px] leading-tight text-white">
+          {title || ''} Seva Opportunities
+        </h2>
+        <div className="max-w-2xl mx-auto mb-2">
+          <hr className="mb-2 border-white dark:border-white" />
+          <hr className="mx-6 border-white dark:border-white" />
+        </div>
+        <p className="text-base mb-2 text-white">Support Radha Krishna Temple to host this event by donating today.</p>
+        <p className="text-center font-cinzel text-sm uppercase text-gold">
+          {description
+            ? description
+            : "Your generous support helps us organize community events and maintain the temple's activities."}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// Updated SponsorshipContent component
 function SponsorshipContent() {
   const [sevasData, setSevasData] = useState<SevasData | null>(null);
   const [paymentHistory, setPaymentHistory] = useState<SevaOpportunitiesPaymentHistory[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Get the dynamic slug from the URL query parameter
   const searchParams = useSearchParams();
   const slug = searchParams.get('slug');
+
+  const fetchPaymentHistory = async (ids: number[]): Promise<void> => {
+    try {
+      const response = await api.post<SevaOpportunitiesPaymentHistory[]>('/seva-opportunities/payment-history', {
+        sevaIds: ids,
+      });
+      setPaymentHistory(response.data);
+    } catch (error) {
+      console.error('Error fetching payment history:', error);
+      setPaymentHistory([]);
+    }
+  };
 
   const fetchEvent = async (slug: string): Promise<void> => {
     try {
@@ -82,27 +136,22 @@ function SponsorshipContent() {
       const uuid = data[0]?.attributes.uuid;
       const liveStream = data[0]?.attributes?.LiveStreams?.data?.attributes;
       const sevas = liveStream.EventSevas;
+      const fetchedTitle = liveStream?.Title ?? '';
+      const fetchedDesc = liveStream?.Description ?? '';
 
       // Fetch payment history and set sevas data
       await fetchPaymentHistory(sevas.map(({ id }) => id));
-      setSevasData({ uuid, sevas });
+      setSevasData({
+        uuid,
+        sevas,
+        title: fetchedTitle,
+        description: fetchedDesc,
+      });
       setIsLoading(false);
     } catch (error) {
       console.error('Error fetching event:', error);
       setError(error instanceof Error ? error.message : 'An unknown error occurred');
       setIsLoading(false);
-    }
-  };
-
-  const fetchPaymentHistory = async (ids: number[]): Promise<void> => {
-    try {
-      const response = await api.post<SevaOpportunitiesPaymentHistory[]>('/seva-opportunities/payment-history', {
-        sevaIds: ids,
-      });
-      setPaymentHistory(response.data);
-    } catch (error) {
-      console.error('Error fetching payment history:', error);
-      setPaymentHistory([]);
     }
   };
 
@@ -139,24 +188,11 @@ function SponsorshipContent() {
 
   return (
     <div className="tracking-widest bg-white50">
+      <EventBanner title={sevasData?.title || ''} description={sevasData?.description || ''} />
       <div className="flex items-center justify-center min-h-screen">
-        <section
-          className="py-16 px-8 bg-white50 shadow-xl relative z-10 rounded-tl-3xl rounded-tr-3xl mt-32"
-          id="support"
-        >
+        <section className="pb-16 px-8 bg-white50 shadow-xl relative z-10 rounded-tl-3xl rounded-tr-3xl" id="support">
           <div className="text-center">
-            <h2 className="text-4xl font-bold text-primary mb-4">Support the Event</h2>
-            <div className="max-w-2xl mx-auto mb-6">
-              <hr className="mb-2 border-black dark:border-black" />
-              <hr className="mx-6 border-black dark:border-black" />
-            </div>
-            <p className="text-lg mb-6 text-black">
-              Support Radha Krishna Temple to host this event by donating today.
-            </p>
             <div className="flex flex-col items-center">
-              <p className="text-base text-black font-sans uppercase max-w-4xl text-center mb-12">
-                Your generous support helps us organize community events and maintain the temple&apos;s activities.
-              </p>
               {sevasData ? (
                 <SevaOpportunities
                   slug={slug as string}
@@ -177,7 +213,7 @@ function SponsorshipContent() {
 // Main component with Suspense
 export default function Sponsorship() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<LoadingSpinner />}>
       <SponsorshipContent />
     </Suspense>
   );

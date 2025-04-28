@@ -1,61 +1,60 @@
 export type DonationFormValues = {
-    firstName: string;
-    lastName: string;
-    phoneNumber: string;
-    email: string;
-    amount: string;
-    comment?: string;
-    consentToContact?: boolean;
-    coverFees?: boolean;
-    contact?: boolean;
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
+  email: string;
+  amount: string;
+  comment?: string;
+  consentToContact?: boolean;
+  coverFees?: boolean;
+  contact?: boolean;
 };
 
 export type Seva = {
-    id: number;
-    Description: string;
-    SponsorsList: string | null;
-    Price: number;
-    Title: string;
+  id: number;
+  Description: string;
+  SponsorsList: string | null;
+  Price: number;
+  Title: string;
 };
 
 export enum PaymentService {
-    STRIPE = "stripe",
-    PAYPAL = "paypal",
+  STRIPE = 'stripe',
+  PAYPAL = 'paypal',
 }
 
-export type HandleFormValues = (
-    field: keyof DonationFormValues,
-    value: string | number | boolean
-) => void;
+export type HandleFormValues = (field: keyof DonationFormValues, value: string | number | boolean) => void;
 
 export interface SignupsFormValues {
-    firstName: string;
-    lastName: string;
-    phoneNumber: string;
-    email: string;
-    comment?: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
+  email: string;
+  comment?: string;
 }
 
 export type EventData = {
-    id: number;
-    attributes: EventAttributes;
+  id: number;
+  attributes: EventAttributes;
 };
 
 export type LiveStreamType = {
-    id: number;
-    attributes: {
-        EventSevas: Seva[];
-        //   SponsorsInfo: SponsorsInfo[];
-        IsNeedToSignIn: boolean;
-    };
+  id: number;
+  attributes: {
+    Title: any;
+    Description: any;
+    EventSevas: Seva[];
+    //   SponsorsInfo: SponsorsInfo[];
+    IsNeedToSignIn: boolean;
+  };
 };
 
 type LiveStreams = {
-    data: LiveStreamType;
+  data: LiveStreamType;
 };
 
 export type EventAttributes = {
-    uuid: string;
-    LiveStreams: LiveStreams;
-    EventURLSlug: string;
+  uuid: string;
+  LiveStreams: LiveStreams;
+  EventURLSlug: string;
 };

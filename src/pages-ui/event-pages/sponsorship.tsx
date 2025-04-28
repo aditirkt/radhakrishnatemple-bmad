@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-
 import qs from 'qs';
 
 import { SevaOpportunities } from '../donation-page/sevas-donations/seva-opportunities';
@@ -22,6 +21,8 @@ type SponsorshipProps = {
 export default function Sponsorship({ eventSlug }: SponsorshipProps) {
   const [sevasData, setSevasData] = useState<SevasData | null>(null);
   const [paymentHistory, setPaymentHistory] = useState<SevaOpportunitiesPaymentHistory[]>([]);
+  const [title, setTitle] = useState<string>('');
+  const [desc, setDesc] = useState<string>('');
 
   const fetchEvent = async (slug: string): Promise<void> => {
     const query = {
@@ -60,13 +61,17 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
       const uuid = data[0]?.attributes.uuid;
       const fetchedEventSlug = data[0]?.attributes.EventURLSlug;
       const liveStream = data[0]?.attributes?.LiveStreams?.data?.attributes;
-      const sevas = liveStream.EventSevas;
+      const sevas = liveStream?.EventSevas ?? [];
+      const fetchedTitle = liveStream?.Title ?? '';
+      const fetchedDesc = liveStream?.Description ?? '';
 
       await fetchPaymentHistory(sevas.map(({ id }) => id));
 
       setSevasData({ uuid, sevas, eventSlug: fetchedEventSlug });
+      setTitle(fetchedTitle);
+      setDesc(fetchedDesc);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 
@@ -75,7 +80,6 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
       const response = await api.post<SevaOpportunitiesPaymentHistory[]>('/seva-opportunities/payment-history', {
         sevaIds: ids,
       });
-
       setPaymentHistory(response.data);
     } catch {
       setPaymentHistory([]);
@@ -84,9 +88,7 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
 
   useEffect(() => {
     if (!sevasData && eventSlug) {
-      const updatedSlug = eventSlug;
-      // Fix floating promise by using void operator
-      void fetchEvent(updatedSlug);
+      void fetchEvent(eventSlug);
     }
   }, [sevasData, eventSlug]);
 
@@ -96,41 +98,60 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
         <>
           <div>
             <h2 className="mb-12 text-center font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-primaryDark">
-              Seva Opportunities
+              {title} Seva Opportunities
             </h2>
             <p className="text-center font-cinzel text-base uppercase text-gold">
-              Your generous support helps us organize community events and maintain the temple&apos;s activities.
+              {desc
+                ? desc
+                : "Your generous support helps us organize community events and maintain the temple's activities."}
             </p>
           </div>
+
           <SevaOpportunities
             slug={sevasData.eventSlug}
             eventSevas={sevasData.sevas.filter(
               (seva) =>
                 ![
                   'navchandi havan participation',
-                  'navChandi havan pramukh yajman',
+                  'navchandi havan pramukh yajman',
                   'durga maa saari',
                   'mata ki chunri',
                   'poornahuti and aarti',
                   'durgashtami havan group participation',
                   'mata ka shringaar for a day',
-                ].includes(
-                  seva.Title?.trim().toLowerCase(), // Improved casing logic
-                ),
+                ].includes(seva.Title?.trim().toLowerCase() ?? ''),
             )}
             sevaOpportunitiesPaymentHistory={paymentHistory.filter(
               (payment) =>
                 ![
                   'navchandi havan participation',
-                  'navChandi havan pramukh yajman',
+                  'navchandi havan pramukh yajman',
                   'durga maa saari',
                   'mata ki chunri',
                   'poornahuti and aarti',
                   'durgashtami havan group participation',
                   'mata ka shringaar for a day',
-                ].includes(payment.sevaOpportunity?.trim().toLowerCase()), // Same filter logic applied
+                ].includes(payment.sevaOpportunity?.trim().toLowerCase() ?? ''),
             )}
           />
+
+          {eventSlug === 'akshaya-tritiya' && (
+            <div className="text-center font-cinzel text-base text-primaryDark mt-8">
+              <p className="mb-2 font-bold text-xl">Thank you for your generous offering!</p>
+              <p className="mb-2">
+                Your support on Akshaya Tritiya brings blessings of abundance and spiritual joy. Please share your
+                donation details and the Seva(s) you’ve helped with, so we can acknowledge your sacred contribution.
+              </p>
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSfgXLFm3gmLR937udl7HvaabT4_PsT0sna0EU-41GYyBHI3MA/viewform"
+                className="text-primary italic underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Click here!
+              </a>
+            </div>
+          )}
         </>
       )}
     </div>
