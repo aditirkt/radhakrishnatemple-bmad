@@ -6,7 +6,15 @@ export default {
   content: ['./src/**/*.{js,ts,jsx,tsx,mdx}', './app/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+      },
+
       animation: {
+        fadeIn: 'fadeIn 0.8s ease-in-out',
         'spin-slow': 'spin 20s linear infinite',
         float: 'float 0.8s ease-out forwards',
       },

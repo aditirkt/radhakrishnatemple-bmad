@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -229,7 +230,14 @@ export const UpcomingEvents = () => {
 
       <div className="max-w-7xl mx-auto px-4">
         {loading ? (
-          <div className="text-center py-12">Loading events...</div>
+          <div className="flex flex-1 items-center justify-center animate-fadeIn">
+            <div className="flex flex-col items-center">
+              {/* Dotted spinner */}
+              <div className="w-16 h-16 border-4 border-dotted border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+
+              <p className="text-primaryDark">Please wait while we gather the latest information...</p>
+            </div>
+          </div>
         ) : error ? (
           <div className="text-center py-12 text-red-500">Error loading events: {error}</div>
         ) : events.length > 0 ? (

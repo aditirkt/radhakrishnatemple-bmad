@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // ProgramHighlights.tsx
 import React, { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 
 type HighlightItem = {
   id: string;
@@ -244,7 +243,7 @@ export default function ProgramHighlights() {
                 <div className="flex flex-col items-center">
                   <div className="rounded-[50px] overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 border-2 border-primary/20 bg-primaryLight p-6 md:p-8 w-full h-full flex flex-col items-center justify-center text-center max-w-md">
                     <div className="w-16 h-16 mb-4">
-                      <Image
+                      <img
                         src={process.env.NEXT_PUBLIC_IMAGE_URL + `/dallas-yoga-fest/yoga-icon.png`}
                         alt="Yoga icon"
                         width={64}

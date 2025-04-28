@@ -36,13 +36,6 @@ export const useScheduleData = () => {
         image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/opening-ceremony-3.webp`,
         sessions: [
           {
-            time: '11:00 AM',
-            title: 'Yoga Fest Opens',
-            location: 'Main Entrance',
-            isOnline: false,
-            description: 'Dallas Yoga Fest opens to the public. Registration and information desk available.',
-          },
-          {
             time: '06:00 PM',
             title: 'Opening Ceremony with Swami Mukundananda',
             location: 'Temple Prayer Hall',
@@ -260,7 +253,7 @@ export const useScheduleData = () => {
               'Learn practical Ayurvedic techniques to establish a balanced daily routine for optimal health.',
           },
           {
-            time: '10:30 AM',
+            time: '10:30 AM - 12:30 PM',
             title: 'Satsang with Swami Mukundananda',
             location: 'Temple Prayer Hall',
             isOnline: false,

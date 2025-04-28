@@ -3,20 +3,17 @@ import React from 'react';
 import Link from 'next/link';
 
 export default function HeroSection() {
-  const [bgVideo, setBgVideo] = useState('/videos/LTP_Intro_Website2-1-transcode.mp4');
+  const [bgVideo, setBgVideo] = useState('/dallas-yoga-fest/videos/DYF-HeroBanner.mp4');
 
   useEffect(() => {
     const handleResize = () => {
-      // Currently the same video is set for both mobile and desktop
-      // I'm keeping the logic in case you want different videos later
       if (window.innerWidth < 640) {
-        setBgVideo('/videos/LTP_Intro_Website2-1-transcode.mp4');
+        setBgVideo('/dallas-yoga-fest/videos/DYF-HeroBanner.mp4');
       } else {
-        setBgVideo('/videos/LTP_Intro_Website2-1-transcode.mp4');
+        setBgVideo('/dallas-yoga-fest/videos/DYF-HeroBanner.mp4');
       }
     };
 
-    // Only run client-side
     if (typeof window !== 'undefined') {
       handleResize();
       window.addEventListener('resize', handleResize);
@@ -35,7 +32,7 @@ export default function HeroSection() {
         playsInline
       >
         <source src={bgVideo} type="video/mp4" />
-        <source src="/videos/LTP_Intro_Website2-1-transcode.webm" type="video/webm" />
+        <source src="/dallas-yoga-fest/videos/DYF-HeroBanner.webm" type="video/webm" />
         Your browser does not support the video tag.
       </video>
 
@@ -44,6 +41,16 @@ export default function HeroSection() {
 
       {/* Content Container */}
       <div className="relative z-20 text-white text-center px-6 sm:px-12 max-w-4xl mx-auto">
+        {/* Logo - using a simpler approach with fixed width/height */}
+        <div className="mb-8 flex justify-center">
+          <img
+            src={process.env.NEXT_PUBLIC_IMAGE_URL + `/dallas-yoga-fest/dyf-logo.png`}
+            alt="Dallas Yoga Fest Logo"
+            width={200}
+            height={200}
+          />
+        </div>
+
         <h1 className="text-4xl sm:text-6xl font-bold mb-4">Dallas Yoga Fest 2025</h1>
         <p className="text-lg sm:text-2xl font-semibold mb-4">at Radha Krishna Temple, Allen, TX</p>
 
