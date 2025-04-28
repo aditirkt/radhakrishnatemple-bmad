@@ -45,9 +45,10 @@ export default function HeroSection() {
         <div className="mb-8 flex justify-center">
           <img
             src={process.env.NEXT_PUBLIC_IMAGE_URL + `/dallas-yoga-fest/dyf-logo.png`}
-            alt="Dallas Yoga Fest Logo"
-            width={200}
-            height={200}
+            alt="Dallas Yoga Fest"
+            width={64}
+            height={64}
+            className="object-contain"
           />
         </div>
 
