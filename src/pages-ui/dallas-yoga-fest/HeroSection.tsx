@@ -42,13 +42,12 @@ export default function HeroSection() {
       {/* Content Container */}
       <div className="relative z-20 text-white text-center px-6 sm:px-12 max-w-4xl mx-auto">
         {/* Logo - using a simpler approach with fixed width/height */}
-        <div className="mb-8 flex justify-center">
+        <div className="mb-4 flex justify-center">
           <img
-            src={process.env.NEXT_PUBLIC_IMAGE_URL + `/dallas-yoga-fest/dyf-logo.png`}
-            alt="Dallas Yoga Fest"
-            width={64}
-            height={64}
-            className="object-contain"
+            src={process.env.NEXT_PUBLIC_IMAGE_URL + `/dallas-yoga-fest/dyf-logo.PNG`}
+            alt="Dallas Yoga Fest Logo"
+            width={200}
+            height={200}
           />
         </div>
 
