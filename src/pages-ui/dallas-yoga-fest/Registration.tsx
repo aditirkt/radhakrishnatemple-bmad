@@ -77,7 +77,7 @@ const RegistrationForm = () => {
     const formattedPhone = `${formData.countryCode}${formData.phone}`;
 
     const payload = {
-      eventUuid: 'ce242aab-585f-46e8-ab8d-fde5413c172b',
+      eventUuid: '6e0fbea1-c151-44d5-b527-63b697bedecf',
       contactInformation: {
         firstName: formData.firstName,
         lastName: formData.lastName,

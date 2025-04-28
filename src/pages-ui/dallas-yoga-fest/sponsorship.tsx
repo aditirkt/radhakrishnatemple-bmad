@@ -83,7 +83,7 @@ export default function Sponsorship() {
 
   useEffect(() => {
     if (!sevasData) {
-      void fetchEvent('mothers-day');
+      void fetchEvent('dallas-yoga-fest');
     }
   }, [sevasData, fetchEvent]);
 
@@ -115,7 +115,7 @@ export default function Sponsorship() {
 
       {sevasData ? (
         <SevaOpportunities
-          slug="mothers-day"
+          slug="dallas-yoga-fest"
           eventSevas={sevasData.sevas}
           sevaOpportunitiesPaymentHistory={paymentHistory}
         />
