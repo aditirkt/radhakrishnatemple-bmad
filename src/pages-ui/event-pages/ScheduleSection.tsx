@@ -6,7 +6,7 @@ import { FaClock, FaCalendarAlt } from 'react-icons/fa';
 
 import { AnimatePresence, motion } from 'framer-motion';
 
-import { format, parseISO, addHours } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 
 import { EventData } from '@/types/event';
 
@@ -46,11 +46,8 @@ export default function ScheduleSection({ eventData }: { eventData: EventData })
     // Format the date (e.g., "April 29, Tuesday CST")
     try {
       const date = parseISO(day.StartDate);
-      // Adjust for CST timezone (UTC - 6 hours)
-      // We'll use a simple approach with addHours from date-fns
-      // This is simplified and doesn't handle DST - use a proper timezone library in production
-      const cstDate = addHours(date, -6); // Assuming UTC to CST conversion
-      dateString = format(cstDate, 'MMMM d, EEEE') + ' CST';
+      // Display the date directly with CST label
+      dateString = format(date, 'MMMM d, EEEE') + ' CST';
     } catch (e) {
       console.error('Error formatting date:', e);
       dateString = 'Event Day CST';
@@ -64,18 +61,16 @@ export default function ScheduleSection({ eventData }: { eventData: EventData })
         for (const event of schedule.SubEvents) {
           let timeString = '';
           try {
-            // Convert times to CST (UTC - 6 hours)
-            const startTimeUTC = parseISO(event.StartTime);
-            const startTimeCST = addHours(startTimeUTC, -6); // Simple UTC to CST conversion
-            const startTime = format(startTimeCST, 'h:mm a');
+            // Format times directly without conversion
+            const startTime = parseISO(event.StartTime);
+            const formattedStartTime = format(startTime, 'h:mm a');
 
             if (event.EndTime) {
-              const endTimeUTC = parseISO(event.EndTime);
-              const endTimeCST = addHours(endTimeUTC, -6); // Simple UTC to CST conversion
-              const endTime = format(endTimeCST, 'h:mm a');
-              timeString = `${startTime} - ${endTime}`;
+              const endTime = parseISO(event.EndTime);
+              const formattedEndTime = format(endTime, 'h:mm a');
+              timeString = `${formattedStartTime} - ${formattedEndTime}`;
             } else {
-              timeString = startTime;
+              timeString = formattedStartTime;
             }
 
             // Group events by time slot
