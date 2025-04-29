@@ -1,9 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+
 import { FaClock, FaCalendarAlt } from 'react-icons/fa';
+
 import { AnimatePresence, motion } from 'framer-motion';
+
 import { format, parseISO, addHours } from 'date-fns';
+
 import { EventData } from '@/types/event';
 
 export default function ScheduleSection({ eventData }: { eventData: EventData }) {

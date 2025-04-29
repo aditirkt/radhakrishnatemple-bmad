@@ -1,13 +1,15 @@
 'use client';
 
+import type { SevaOpportunitiesPaymentHistory } from '@/utils/helpers';
+
 import { useEffect, useState, Suspense } from 'react';
+
 import { useSearchParams } from 'next/navigation';
 import qs from 'qs';
 
 import { SevaOpportunities } from './sevas-donations/seva-opportunities';
 import { EventData, Seva } from './sevas-donations/types';
 import { api } from './sevas-donations/api/axios';
-import type { SevaOpportunitiesPaymentHistory } from '@/utils/helpers';
 
 type SevasData = {
   uuid: string;

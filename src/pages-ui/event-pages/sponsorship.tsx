@@ -147,7 +147,7 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
               <p className="mb-2 text-xl font-bold">Thank you for your generous offering!</p>
               <p className="mb-2">
                 Your support on Akshaya Tritiya brings blessings of abundance and spiritual joy. Please share your
-                donation details and the Seva(s) you've helped with, so we can acknowledge your sacred contribution.
+                donation details and the Seva(s) you have helped with, so we can acknowledge your sacred contribution.
               </p>
 
               <a
