@@ -38,11 +38,11 @@ type FAQItem = {
   Answer: string;
 };
 
-// Updated PageProps type - params might be a Promise in Next.js App Router
-interface PageProps {
-  params: { eventSlug: string } | Promise<{ eventSlug: string }>;
-  searchParams: { [key: string]: string | string[] | undefined };
-}
+// Define the type for params according to Next.js 15 documentation
+type Props = {
+  params: Promise<{ eventSlug: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
 
 // Fetch metadata for SEO
 async function fetchEventMeta(slug: string) {
@@ -58,7 +58,7 @@ async function fetchEventMeta(slug: string) {
       title: event?.SeoContent?.PageTitle || 'Event',
       description: event?.SeoContent?.MetaDescription || 'Event at Radhakrishna Temple',
       image: event?.BannerURL || event?.HomepageImage || 'https://radhakrishnatemple.net/images/default-meta.jpg',
-      event: event,
+      event: event, // Return the entire event object for schema
     };
   } catch (error) {
     console.error('Error fetching event data:', error);
@@ -71,18 +71,18 @@ async function fetchEventMeta(slug: string) {
   }
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  // Await params to handle the Promise case
-  const resolvedParams = await (params instanceof Promise ? params : Promise.resolve(params));
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  // Await the params promise
+  const { eventSlug } = await params;
 
-  if (resolvedParams.eventSlug === 'robots.txt') {
+  // Special case for robots.txt
+  if (eventSlug === 'robots.txt') {
     return {
       title: 'Robots.txt',
       description: 'Robots.txt file for Radhakrishna Temple',
     };
   }
 
-  const eventSlug = resolvedParams.eventSlug;
   const meta = await fetchEventMeta(eventSlug);
 
   return {
@@ -106,24 +106,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+// Helper function to strip HTML tags
 function stripHtml(html: string): string {
   return html?.replace(/<[^>]*>?/gm, '') || '';
 }
 
-export default async function Page({ params, searchParams }: PageProps) {
-  // Await params to handle the Promise case
-  const resolvedParams = await (params instanceof Promise ? params : Promise.resolve(params));
+export default async function Page({ params }: Props) {
+  // Await the params promise
+  const { eventSlug } = await params;
 
-  if (resolvedParams.eventSlug === 'robots.txt') {
+  // Special case for robots.txt - return null so the dedicated robots.ts route can handle it
+  if (eventSlug === 'robots.txt') {
     return null;
   }
 
-  const eventSlug = resolvedParams.eventSlug;
   const meta = await fetchEventMeta(eventSlug);
   const event = meta.event;
 
+  // Remove HTML tags from description for schema
   const eventDescription = stripHtml(event?.EventDescription || '');
 
+  // Prepare Event Schema
   const eventSchema = {
     '@context': 'https://schema.org',
     '@type': 'Event',
@@ -177,6 +180,7 @@ export default async function Page({ params, searchParams }: PageProps) {
     },
   };
 
+  // Prepare FAQ Schema
   const faqSchema =
     event?.FAQ && event.FAQ.length > 0
       ? {
@@ -193,15 +197,18 @@ export default async function Page({ params, searchParams }: PageProps) {
         }
       : null;
 
+  // Combine schemas into an array if both exist
   const schemas = [];
   if (eventSchema) schemas.push(eventSchema);
   if (faqSchema) schemas.push(faqSchema);
 
   return (
     <>
+      {/* Schema.org structured data */}
       <Script id="schema-script" type="application/ld+json">
         {JSON.stringify(schemas.length > 1 ? schemas : schemas[0])}
       </Script>
+      {/* We're only passing eventSlug prop as per component definition */}
       <EventPage eventSlug={eventSlug} />
     </>
   );
