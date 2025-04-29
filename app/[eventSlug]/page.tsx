@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Script from 'next/script';
 
-import EventPage from './event-page'; // This is the client component
+import EventPage from './event-page';
 
 // Define proper types for our data structures
 type EventDataType = {
@@ -38,16 +38,11 @@ type FAQItem = {
   Answer: string;
 };
 
-// Define the proper type for page params according to Next.js
-type PageParams = {
-  eventSlug: string;
-};
-
-// Define the proper type for page props according to Next.js
-type PageProps = {
-  params: PageParams;
-  searchParams: Record<string, string | string[] | undefined>;
-};
+// ✅ Updated PageProps type
+interface PageProps {
+  params: { eventSlug: string };
+  searchParams: { [key: string]: string | string[] | undefined };
+}
 
 // Fetch metadata for SEO
 async function fetchEventMeta(slug: string) {
@@ -63,7 +58,7 @@ async function fetchEventMeta(slug: string) {
       title: event?.SeoContent?.PageTitle || 'Event',
       description: event?.SeoContent?.MetaDescription || 'Event at Radhakrishna Temple',
       image: event?.BannerURL || event?.HomepageImage || 'https://radhakrishnatemple.net/images/default-meta.jpg',
-      event: event, // Return the entire event object for schema
+      event: event,
     };
   } catch (error) {
     console.error('Error fetching event data:', error);
@@ -77,7 +72,6 @@ async function fetchEventMeta(slug: string) {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  // Special case for robots.txt
   if (params.eventSlug === 'robots.txt') {
     return {
       title: 'Robots.txt',
@@ -109,13 +103,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-// Helper function to strip HTML tags
 function stripHtml(html: string): string {
   return html?.replace(/<[^>]*>?/gm, '') || '';
 }
 
 export default async function Page({ params, searchParams }: PageProps) {
-  // Special case for robots.txt - return null so the dedicated robots.ts route can handle it
   if (params.eventSlug === 'robots.txt') {
     return null;
   }
@@ -124,10 +116,8 @@ export default async function Page({ params, searchParams }: PageProps) {
   const meta = await fetchEventMeta(eventSlug);
   const event = meta.event;
 
-  // Remove HTML tags from description for schema
   const eventDescription = stripHtml(event?.EventDescription || '');
 
-  // Prepare Event Schema
   const eventSchema = {
     '@context': 'https://schema.org',
     '@type': 'Event',
@@ -181,7 +171,6 @@ export default async function Page({ params, searchParams }: PageProps) {
     },
   };
 
-  // Prepare FAQ Schema
   const faqSchema =
     event?.FAQ && event.FAQ.length > 0
       ? {
@@ -198,18 +187,15 @@ export default async function Page({ params, searchParams }: PageProps) {
         }
       : null;
 
-  // Combine schemas into an array if both exist
   const schemas = [];
   if (eventSchema) schemas.push(eventSchema);
   if (faqSchema) schemas.push(faqSchema);
 
   return (
     <>
-      {/* Schema.org structured data */}
       <Script id="schema-script" type="application/ld+json">
         {JSON.stringify(schemas.length > 1 ? schemas : schemas[0])}
       </Script>
-      {/* We're only passing eventSlug prop as per component definition */}
       <EventPage eventSlug={eventSlug} />
     </>
   );
