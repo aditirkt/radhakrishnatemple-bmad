@@ -1,17 +1,17 @@
 'use client';
-
 import { useEffect, useState } from 'react';
-
 import Link from 'next/link';
-
 import LoadingPage from '@/pages-ui/layout/LoadingPage';
 import EventPageClient from '@/modules/events/components/EventPageClient';
 import { EventData } from '@/types/event';
 
+// Function to fetch event data
 async function getEventData(slug: string): Promise<EventData | null> {
   try {
     const baseUrl = process.env.NEXT_PUBLIC_STRAPI_URL || 'https://prod-strapi.jkyog.org/api';
-    const queryUrl = `${baseUrl}/appevents?filters[EventURLSlug][$eq]=${slug}&populate=*`;
+    // Use the full API URL with all the populate parameters
+    const queryUrl = `${baseUrl}/appevents?filters[EventURLSlug][$eq]=${slug}&populate[Content][populate][CarouselContent][populate]=*&populate[Content][populate][SelectedTabContent][populate]=*&populate[Content][populate][Images][populate]=*&populate[Content][populate][Video][populate]=*&populate[RelatedEvents][populate]=*&populate[LiveStreams][populate]=*&populate[LTProgramSchedule][populate][SubEventsSchedules][populate]=*&populate[LTProgramHighlights][populate]=*&populate[LTProgramStats][populate]=*&populate[PostLTProgramSupport][populate][Video][populate]=*&populate[FAQ][populate]=*&populate[PastEventGlimpses][populate][Videos][populate][Video][populate]=*&populate[PastEventGlimpses][populate][Images][populate]=*&populate[SeoContent][populate]=*&populate[Testimonials][populate]=*&populate[Lyrics][populate]=*&populate[BannerVideo][populate]=*`;
+
     const response = await fetch(queryUrl);
     if (!response.ok) return null;
 

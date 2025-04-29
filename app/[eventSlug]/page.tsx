@@ -27,9 +27,10 @@ async function fetchEventMeta(slug: string) {
   }
 }
 
-export async function generateMetadata({ params }: { params: { eventSlug: string } }): Promise<Metadata> {
-  // Properly await the params before using them
-  const eventSlug = params.eventSlug;
+export async function generateMetadata({ params }: { params: any }): Promise<Metadata> {
+  // Await params if it's a promise
+  const resolvedParams = await (params instanceof Promise ? params : Promise.resolve(params));
+  const eventSlug = resolvedParams.eventSlug;
   const meta = await fetchEventMeta(eventSlug);
 
   return {
@@ -53,9 +54,10 @@ export async function generateMetadata({ params }: { params: { eventSlug: string
   };
 }
 
-export default async function Page({ params }: { params: { eventSlug: string } }) {
-  // Properly await the params before using them
-  const eventSlug = params.eventSlug;
+export default async function Page({ params }: { params: any }) {
+  // Await params if it's a promise
+  const resolvedParams = await (params instanceof Promise ? params : Promise.resolve(params));
+  const eventSlug = resolvedParams.eventSlug;
   const meta = await fetchEventMeta(eventSlug);
   const event = meta.event;
 
