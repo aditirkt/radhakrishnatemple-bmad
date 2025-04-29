@@ -1,21 +1,14 @@
 import { Metadata } from 'next';
-
 import Script from 'next/script';
 
 import EventPage from './event-page'; // This is the client component
 
 // Define proper types for our data structures
-type EventMeta = {
-  title: string;
-  description: string;
-  image: string;
-  event: EventDataType | null;
-};
-
 type EventDataType = {
   SeoContent?: {
     PageTitle?: string;
     MetaDescription?: string;
+    Keywords?: string[];
   };
   BannerURL?: string;
   HomepageImage?: string;
@@ -45,12 +38,19 @@ type FAQItem = {
   Answer: string;
 };
 
+// Define the proper type for page params according to Next.js
 type PageParams = {
   eventSlug: string;
 };
 
+// Define the proper type for page props according to Next.js
+type PageProps = {
+  params: PageParams;
+  searchParams: Record<string, string | string[] | undefined>;
+};
+
 // Fetch metadata for SEO
-async function fetchEventMeta(slug: string): Promise<EventMeta> {
+async function fetchEventMeta(slug: string) {
   const baseUrl = process.env.NEXT_PUBLIC_STRAPI_URL || 'https://prod-strapi.jkyog.org/api';
   const url = `${baseUrl}/appevents?filters[EventURLSlug][$eq]=${slug}&populate[SeoContent][populate]=*&populate=*`;
 
@@ -76,10 +76,16 @@ async function fetchEventMeta(slug: string): Promise<EventMeta> {
   }
 }
 
-export async function generateMetadata({ params }: { params: PageParams }): Promise<Metadata> {
-  // Await params if it's a promise
-  const resolvedParams = await (params instanceof Promise ? params : Promise.resolve(params));
-  const eventSlug = resolvedParams.eventSlug;
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  // Special case for robots.txt
+  if (params.eventSlug === 'robots.txt') {
+    return {
+      title: 'Robots.txt',
+      description: 'Robots.txt file for Radhakrishna Temple',
+    };
+  }
+
+  const eventSlug = params.eventSlug;
   const meta = await fetchEventMeta(eventSlug);
 
   return {
@@ -103,18 +109,22 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
   };
 }
 
-export default async function Page({ params }: { params: PageParams }) {
-  // Await params if it's a promise
-  const resolvedParams = await (params instanceof Promise ? params : Promise.resolve(params));
-  const eventSlug = resolvedParams.eventSlug;
+// Helper function to strip HTML tags
+function stripHtml(html: string): string {
+  return html?.replace(/<[^>]*>?/gm, '') || '';
+}
+
+export default async function Page({ params, searchParams }: PageProps) {
+  // Special case for robots.txt - return null so the dedicated robots.ts route can handle it
+  if (params.eventSlug === 'robots.txt') {
+    return null;
+  }
+
+  const eventSlug = params.eventSlug;
   const meta = await fetchEventMeta(eventSlug);
   const event = meta.event;
 
   // Remove HTML tags from description for schema
-  const stripHtml = (html: string) => {
-    return html?.replace(/<[^>]*>?/gm, '') || '';
-  };
-
   const eventDescription = stripHtml(event?.EventDescription || '');
 
   // Prepare Event Schema
