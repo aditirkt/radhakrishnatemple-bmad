@@ -38,9 +38,9 @@ type FAQItem = {
   Answer: string;
 };
 
-// ✅ Updated PageProps type
+// Updated PageProps type - params might be a Promise in Next.js App Router
 interface PageProps {
-  params: { eventSlug: string };
+  params: { eventSlug: string } | Promise<{ eventSlug: string }>;
   searchParams: { [key: string]: string | string[] | undefined };
 }
 
@@ -72,14 +72,17 @@ async function fetchEventMeta(slug: string) {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  if (params.eventSlug === 'robots.txt') {
+  // Await params to handle the Promise case
+  const resolvedParams = await (params instanceof Promise ? params : Promise.resolve(params));
+
+  if (resolvedParams.eventSlug === 'robots.txt') {
     return {
       title: 'Robots.txt',
       description: 'Robots.txt file for Radhakrishna Temple',
     };
   }
 
-  const eventSlug = params.eventSlug;
+  const eventSlug = resolvedParams.eventSlug;
   const meta = await fetchEventMeta(eventSlug);
 
   return {
@@ -108,11 +111,14 @@ function stripHtml(html: string): string {
 }
 
 export default async function Page({ params, searchParams }: PageProps) {
-  if (params.eventSlug === 'robots.txt') {
+  // Await params to handle the Promise case
+  const resolvedParams = await (params instanceof Promise ? params : Promise.resolve(params));
+
+  if (resolvedParams.eventSlug === 'robots.txt') {
     return null;
   }
 
-  const eventSlug = params.eventSlug;
+  const eventSlug = resolvedParams.eventSlug;
   const meta = await fetchEventMeta(eventSlug);
   const event = meta.event;
 
