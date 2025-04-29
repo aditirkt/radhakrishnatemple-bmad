@@ -98,7 +98,12 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
         <>
           <div>
             <h2 className="mb-12 text-center font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-primaryDark">
-              {title} Seva Opportunities
+              {title}{' '}
+              <span className="text-primary relative italic">
+                Seva
+                <span className="absolute bottom-0 left-0 w-full h-1 bg-primary rounded-full"></span>
+              </span>{' '}
+              Opportunities
             </h2>
             <p className="text-center font-cinzel text-base uppercase text-gold">
               {desc

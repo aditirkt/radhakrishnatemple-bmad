@@ -1,16 +1,15 @@
 import { ReactNode, useEffect, useRef } from 'react';
-
 import { useMediaQuery } from 'react-responsive';
-
 import { motion, useTransform, useScroll } from 'framer-motion';
-
-import { format } from 'date-fns';
+import { format, isSameDay } from 'date-fns';
 // Import as GsapAnimation to fix import/no-named-as-default warning
 import GsapAnimation from 'gsap';
 
 const formatDate = (dateString: string) => {
+  // Convert to CST (UTC-6)
   const date = new Date(dateString);
-  return format(date, 'EEE do MMMM, yyyy - h a');
+  // Format with CST timezone indicator
+  return format(date, 'EEE do MMMM, yyyy - h a') + ' CST';
 };
 
 // Define a more specific type for Content items
@@ -41,25 +40,18 @@ interface DescriptionProps {
   eventSlug?: string;
 }
 
-const MobileDescriptionSection = () => {
+const MobileImageSection = ({ images }: { images: string[] }) => {
   return (
     <div className="flex gap-4">
-      <div className="w-1/2 overflow-hidden rounded-lg shadow-lg">
-        <img
-          src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-1.jpg`}
-          alt="Speaker"
-          width={288}
-          height={384}
-        />
-      </div>
-      <div className="w-1/2 overflow-hidden rounded-lg shadow-lg">
-        <img
-          src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-2.JPG`}
-          alt="Speaker"
-          width={288}
-          height={384}
-        />
-      </div>
+      {images.map((image, index) => (
+        <div key={index} className="w-1/2 overflow-hidden rounded-lg shadow-lg h-48">
+          <img
+            src={process.env.NEXT_PUBLIC_IMAGE_URL + image}
+            alt="Event Image"
+            className="w-full h-full object-cover"
+          />
+        </div>
+      ))}
     </div>
   );
 };
@@ -100,6 +92,10 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
     return <div className="mt-8 text-center">Loading event description...</div>;
   }
 
+  // Check if start and end dates are the same day
+  const isSameDayEvent =
+    eventData.StartTime && eventData.EndTime && isSameDay(new Date(eventData.StartTime), new Date(eventData.EndTime));
+
   return (
     <>
       <section ref={ref} className="flex justify-center bg-white50 px-6 py-16" id="about">
@@ -107,7 +103,9 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
           {/* Left Image Section */}
           <div className="relative md:h-60 md:w-full lg:h-80 lg:w-60">
             {isMobile ? (
-              <MobileDescriptionSection />
+              <MobileImageSection
+                images={['/images/description-section-1.webp', '/images/description-section-2.JPG']}
+              />
             ) : (
               <div>
                 <motion.div
@@ -117,10 +115,9 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
                   <img
-                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-1.jpg`}
+                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-1.webp`}
                     alt="Speaker"
-                    width={288}
-                    height={384}
+                    className="w-full h-full object-cover"
                   />
                 </motion.div>
 
@@ -132,8 +129,7 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
                   <img
                     src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-2.JPG`}
                     alt="Speaker"
-                    width={288}
-                    height={384}
+                    className="w-full h-full object-cover"
                   />
                 </motion.div>
               </div>
@@ -152,24 +148,9 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
           {/* Right Image Section */}
           <div className="relative md:h-60 md:w-full lg:h-80 lg:w-60">
             {isMobile ? (
-              <div className="flex gap-4">
-                <div className="w-1/2 overflow-hidden rounded-lg shadow-lg">
-                  <img
-                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-3.jpg`}
-                    alt="Speaker"
-                    width={288}
-                    height={384}
-                  />
-                </div>
-                <div className="w-1/2 overflow-hidden rounded-lg shadow-lg">
-                  <img
-                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-4.jpg`}
-                    alt="Speaker"
-                    width={288}
-                    height={384}
-                  />
-                </div>
-              </div>
+              <MobileImageSection
+                images={['/images/description-section-3.jpg', '/images/description-section-4.webp']}
+              />
             ) : (
               <>
                 <motion.div
@@ -181,8 +162,7 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
                   <img
                     src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-3.jpg`}
                     alt="Speaker"
-                    width={288}
-                    height={384}
+                    className="w-full h-full object-cover"
                   />
                 </motion.div>
 
@@ -192,10 +172,9 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
                   <img
-                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-4.jpg`}
+                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-4.webp`}
                     alt="Speaker"
-                    width={288}
-                    height={384}
+                    className="w-full h-full object-cover"
                   />
                 </motion.div>
               </>
@@ -209,12 +188,40 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
         <div className="mx-auto max-w-3xl px-6">
           <div className="rounded-2xl bg-white p-6 shadow-lg">
             <h3 className="text-2xl font-bold text-gray-800">
-              <span className="font-semibold">{eventData.StartTime ? formatDate(eventData.StartTime) : 'TBD'} </span>{' '}
-              {eventData.EndTime && (
+              {eventData.StartTime ? (
                 <>
-                  <span className="text-[16px] text-primary"> to </span>
-                  <span className="font-semibold">{formatDate(eventData.EndTime)}</span>
+                  {isSameDayEvent ? (
+                    // Same day - show date once but both times
+                    <>
+                      <span className="font-semibold">
+                        {format(new Date(eventData.StartTime), 'EEE do MMMM, yyyy')} CST
+                      </span>
+                      <div className="mt-1 text-xl">
+                        <span>{format(new Date(eventData.StartTime), 'h a')}</span>
+                        {eventData.EndTime && (
+                          <>
+                            <span className="text-[16px] text-primary"> to </span>
+                            <span>{format(new Date(eventData.EndTime), 'h a')}</span>
+                          </>
+                        )}
+                        <span className="text-sm text-gray-600"> CST</span>
+                      </div>
+                    </>
+                  ) : (
+                    // Different days - show full dates for both
+                    <>
+                      <span className="font-semibold">{formatDate(eventData.StartTime)}</span>
+                      {eventData.EndTime && (
+                        <>
+                          <span className="text-[16px] text-primary"> to </span>
+                          <span className="font-semibold">{formatDate(eventData.EndTime)}</span>
+                        </>
+                      )}
+                    </>
+                  )}
                 </>
+              ) : (
+                'TBD'
               )}
             </h3>
             <p className="mt-2 text-lg text-gray-700">

@@ -283,7 +283,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid }) => {
               <img
                 src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-2.JPG`}
                 alt="Event Registration"
-                className="max-h-full max-w-full rounded-xl object-contain shadow-lg"
+                className="max-h-full max-w-full rounded-[50px] object-contain shadow-lg"
                 width={500}
                 height={700}
               />
