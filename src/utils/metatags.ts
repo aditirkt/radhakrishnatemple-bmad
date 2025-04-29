@@ -1,49 +1,51 @@
-// utils/metadata.ts
-import { Metadata } from 'next';
-
-// Using the correct OpenGraph type as defined in Next.js
-type OpenGraphType = 'website' | 'article' | 'profile';
-
-interface GenerateMetadataParams {
-  title?: string;
-  description?: string;
+type MetadataOptions = {
+  title: string;
+  description: string;
+  slug: string;
   image?: string;
-  canonical?: string;
-  type?: OpenGraphType; // Restricted to match Next.js types
   keywords?: string[];
-  author?: string;
-}
+};
 
-// Function to generate metadata for App Router pages
-export function generateSEOMetadata({
+export function getPageMetadata({
   title,
   description,
-  image,
-  canonical,
-  type = 'website',
-  keywords,
-  author,
-}: GenerateMetadataParams): Metadata {
+  slug,
+  image = '/images/default-meta.jpg', // fallback image
+  keywords = [],
+}: MetadataOptions) {
+  const siteName = 'Radhakrishna Temple';
+  const baseUrl = 'https://radhakrishnatemple.net';
+  const url = `${baseUrl}/${slug}`;
+  const imageUrl = `${baseUrl}${image}`;
+
   return {
-    title: title,
-    description: description,
-    keywords: keywords,
-    authors: author ? [{ name: author }] : undefined,
+    title: `${title} | ${siteName}`,
+    description,
+    keywords,
     alternates: {
-      canonical: canonical,
+      canonical: url,
     },
     openGraph: {
-      title: title,
-      description: description,
-      url: canonical,
-      type: type, // Now correctly typed
-      images: image ? [{ url: image }] : undefined, // Next.js expects objects, not strings
+      title,
+      description,
+      url,
+      siteName,
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${title} Banner`,
+        },
+      ],
+      locale: 'en_US',
+      type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
-      title: title,
-      description: description,
-      images: image ? [image] : undefined,
+      title,
+      description,
+      images: [imageUrl],
     },
   };
 }

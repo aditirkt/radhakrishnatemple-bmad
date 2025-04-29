@@ -1,82 +1,156 @@
-'use client';
+import { Metadata } from 'next';
+import EventPage from './event-page'; // This is the client component
+import Script from 'next/script';
 
-import React, { useState, useEffect } from 'react';
-
-import Link from 'next/link';
-
-import LoadingPage from '@/pages-ui/layout/LoadingPage';
-import EventPageClient from '@/modules/events/components/EventPageClient';
-
-import { EventData } from '@/types/event';
-
-// Function to fetch event data with the complete populate query
-async function getEventData(slug: string): Promise<EventData | null> {
+// Fetch metadata for SEO
+async function fetchEventMeta(slug: string) {
+  const baseUrl = process.env.NEXT_PUBLIC_STRAPI_URL || 'https://prod-strapi.jkyog.org/api';
+  const url = `${baseUrl}/appevents?filters[EventURLSlug][$eq]=${slug}&populate[SeoContent][populate]=*&populate=*`;
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_STRAPI_URL || 'https://prod-strapi.jkyog.org/api';
-
-    // Use the full query string for complete data population
-    const queryUrl = `${baseUrl}/appevents?filters[EventURLSlug][$eq]=${slug}&populate[Content][populate][CarouselContent][populate]=*&populate[Content][populate][SelectedTabContent][populate]=*&populate[Content][populate][Images][populate]=*&populate[Content][populate][Video][populate]=*&populate[RelatedEvents][populate]=*&populate[LiveStreams][populate]=*&populate[LTProgramSchedule][populate][SubEventsSchedules][populate]=*&populate[LTProgramHighlights][populate]=*&populate[LTProgramStats][populate]=*&populate[PostLTProgramSupport][populate][Video][populate]=*&populate[FAQ][populate]=*&populate[PastEventGlimpses][populate][Videos][populate][Video][populate]=*&populate[PastEventGlimpses][populate][Images][populate]=*&populate[SeoContent][populate]=*&populate[Testimonials][populate]=*&populate[Lyrics][populate]=*&populate[BannerVideo][populate]=*`;
-
-    const response = await fetch(queryUrl);
-
-    if (!response.ok) return null;
-
-    const data = await response.json();
-
-    if (data?.data?.[0]?.attributes) {
-      return data.data[0].attributes as EventData;
-    }
-
-    return null;
+    const response = await fetch(url);
+    const json = await response.json();
+    const event = json?.data?.[0]?.attributes;
+    return {
+      title: event?.SeoContent?.PageTitle || 'Event',
+      description: event?.SeoContent?.MetaDescription || 'Event at Radhakrishna Temple',
+      image: event?.BannerURL || event?.HomepageImage || 'https://radhakrishnatemple.net/images/default-meta.jpg',
+      event: event, // Return the entire event object for schema
+    };
   } catch (error) {
-    console.error('Failed to fetch event data:', error);
-    return null;
+    console.error('Error fetching event data:', error);
+    return {
+      title: 'Event',
+      description: 'Event at Radhakrishna Temple',
+      image: 'https://radhakrishnatemple.net/images/default-meta.jpg',
+      event: null,
+    };
   }
 }
 
-export default function Page() {
-  // Extract the slug from window location in a client component
-  const [eventSlug, setEventSlug] = useState<string>('');
-  const [eventData, setEventData] = useState<EventData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+export async function generateMetadata({ params }: { params: { eventSlug: string } }): Promise<Metadata> {
+  // Properly await the params before using them
+  const eventSlug = params.eventSlug;
+  const meta = await fetchEventMeta(eventSlug);
 
-  useEffect(() => {
-    // Get the slug from the URL path
-    const pathSegments = window.location.pathname.split('/');
-    const slug = pathSegments[pathSegments.length - 1];
-    setEventSlug(slug);
-  }, []);
+  return {
+    title: meta.title,
+    description: meta.description,
+    openGraph: {
+      title: meta.title,
+      description: meta.description,
+      url: `https://radhakrishnatemple.net/${eventSlug}`,
+      images: [{ url: meta.image }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: meta.title,
+      description: meta.description,
+      images: [meta.image],
+    },
+    alternates: {
+      canonical: `https://radhakrishnatemple.net/${eventSlug}`,
+    },
+  };
+}
 
-  useEffect(() => {
-    const fetchEventData = async () => {
-      if (eventSlug) {
-        setIsLoading(true);
-        const data = await getEventData(eventSlug);
-        setEventData(data);
-        setIsLoading(false);
-      }
-    };
+export default async function Page({ params }: { params: { eventSlug: string } }) {
+  // Properly await the params before using them
+  const eventSlug = params.eventSlug;
+  const meta = await fetchEventMeta(eventSlug);
+  const event = meta.event;
 
-    if (eventSlug) {
-      void fetchEventData(); // Using void operator to explicitly mark promise as ignored
-    }
-  }, [eventSlug]);
+  // Remove HTML tags from description for schema
+  const stripHtml = (html: string) => {
+    return html?.replace(/<[^>]*>?/gm, '') || '';
+  };
 
-  if (isLoading) {
-    return <LoadingPage />;
-  }
+  const eventDescription = stripHtml(event?.EventDescription || '');
 
-  if (!eventData) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-4 text-center">
-        <h1 className="mb-4 text-2xl font-bold text-primary">Event Not Found</h1>
-        <p className="mb-6 text-gray-600">We couldn&apos;t find any event with the slug: {eventSlug}</p>
-        <Link href="/" className="rounded bg-primary px-4 py-2 text-white transition hover:bg-primary-dark">
-          Return to Home
-        </Link>
-      </div>
-    );
-  }
+  // Prepare Event Schema
+  const eventSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: event?.EventTitle || meta.title,
+    description: eventDescription,
+    image: meta.image,
+    startDate: event?.StartTime,
+    endDate: event?.EndTime,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode:
+      event?.EventLocation === 'In-person'
+        ? 'https://schema.org/OfflineEventAttendanceMode'
+        : 'https://schema.org/OnlineEventAttendanceMode',
+    location:
+      event?.EventLocation === 'In-person'
+        ? {
+            '@type': 'Place',
+            name: 'Radha Krishna Temple of Dallas',
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: event?.Venue?.address?.split(',')[0] || '',
+              addressLocality: event?.Venue?.city || 'Allen',
+              addressRegion: 'TX',
+              postalCode: '75013',
+              addressCountry: event?.Venue?.country?.shortName || 'US',
+            },
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: event?.Venue?.latitude,
+              longitude: event?.Venue?.longitude,
+            },
+          }
+        : {
+            '@type': 'VirtualLocation',
+            url: `https://radhakrishnatemple.net/${eventSlug}`,
+          },
+    organizer: {
+      '@type': 'Organization',
+      name: 'Radha Krishna Temple',
+      url: 'https://radhakrishnatemple.net',
+      email: event?.ContactEmail,
+      telephone: event?.ContactPhoneNumber,
+    },
+    offers: {
+      '@type': 'Offer',
+      price: event?.PricingType === 'free' ? '0' : '',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: `https://radhakrishnatemple.net/${eventSlug}`,
+      validFrom: event?.createdAt,
+    },
+  };
 
-  return <EventPageClient eventSlug={eventSlug} eventData={eventData} />;
+  // Prepare FAQ Schema
+  const faqSchema =
+    event?.FAQ && event.FAQ.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: event.FAQ.map((faq: any) => ({
+            '@type': 'Question',
+            name: faq.Question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.Answer,
+            },
+          })),
+        }
+      : null;
+
+  // Combine schemas into an array if both exist
+  const schemas = [];
+  if (eventSchema) schemas.push(eventSchema);
+  if (faqSchema) schemas.push(faqSchema);
+
+  return (
+    <>
+      {/* Schema.org structured data */}
+      <Script id="schema-script" type="application/ld+json">
+        {JSON.stringify(schemas.length > 1 ? schemas : schemas[0])}
+      </Script>
+
+      {/* We're only passing eventSlug prop as per component definition */}
+      <EventPage eventSlug={eventSlug} />
+    </>
+  );
 }
