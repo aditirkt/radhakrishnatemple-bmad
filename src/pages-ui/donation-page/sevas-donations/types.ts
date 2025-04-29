@@ -41,10 +41,10 @@ export type EventData = {
 export type LiveStreamType = {
   id: number;
   attributes: {
-    Title: any;
-    Description: any;
+    Title: string; // Changed from any
+    Description: string; // Changed from any
     EventSevas: Seva[];
-    //   SponsorsInfo: SponsorsInfo[];
+    // SponsorsInfo: SponsorsInfo[];
     IsNeedToSignIn: boolean;
   };
 };

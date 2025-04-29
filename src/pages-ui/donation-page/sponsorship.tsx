@@ -1,6 +1,5 @@
 'use client';
 
-import type { SevaOpportunitiesPaymentHistory } from '@/utils/helpers';
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import qs from 'qs';
@@ -8,6 +7,7 @@ import qs from 'qs';
 import { SevaOpportunities } from './sevas-donations/seva-opportunities';
 import { EventData, Seva } from './sevas-donations/types';
 import { api } from './sevas-donations/api/axios';
+import type { SevaOpportunitiesPaymentHistory } from '@/utils/helpers';
 
 type SevasData = {
   uuid: string;
@@ -47,7 +47,6 @@ function EventBanner({ title, description }: EventBannerProps) {
     >
       {/* Overlay Filter */}
       <div className="absolute inset-0 bg-black bg-opacity-50 rounded-b-[50px]"></div>
-
       {/* Content Container - Positioned at Bottom */}
       <div className="text-white max-w-4xl px-6 sm:px-12 text-center z-10 relative pb-8">
         {/* Text with highlight/shadow effect */}
@@ -75,7 +74,6 @@ function SponsorshipContent() {
   const [paymentHistory, setPaymentHistory] = useState<SevaOpportunitiesPaymentHistory[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
   const searchParams = useSearchParams();
   const slug = searchParams.get('slug');
 
@@ -118,21 +116,16 @@ function SponsorshipContent() {
           },
         },
       };
-
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_STRAPI_URL}/appevents?${qs.stringify(query, { encodeValuesOnly: true })}`,
       );
-
       if (!response.ok) {
         throw new Error('Failed to fetch event data');
       }
-
       const { data } = (await response.json()) as { data: EventData[] };
-
       if (!data || data.length === 0) {
         throw new Error('No event data found');
       }
-
       const uuid = data[0]?.attributes.uuid;
       const liveStream = data[0]?.attributes?.LiveStreams?.data?.attributes;
       const sevas = liveStream.EventSevas;

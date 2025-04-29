@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+
 import qs from 'qs';
 
 import { SevaOpportunities } from '../donation-page/sevas-donations/seva-opportunities';
@@ -62,8 +63,9 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
       const fetchedEventSlug = data[0]?.attributes.EventURLSlug;
       const liveStream = data[0]?.attributes?.LiveStreams?.data?.attributes;
       const sevas = liveStream?.EventSevas ?? [];
-      const fetchedTitle = liveStream?.Title ?? '';
-      const fetchedDesc = liveStream?.Description ?? '';
+      // Fix the TypeScript errors by ensuring these are strings
+      const fetchedTitle = liveStream?.Title ? String(liveStream.Title) : '';
+      const fetchedDesc = liveStream?.Description ? String(liveStream.Description) : '';
 
       await fetchPaymentHistory(sevas.map(({ id }) => id));
 
@@ -99,13 +101,13 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
           <div>
             <h2 className="mb-12 text-center font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-primaryDark">
               {title}{' '}
-              <span className="text-primary relative italic">
+              <span className="relative italic text-primary">
                 Seva
-                <span className="absolute bottom-0 left-0 w-full h-1 bg-primary rounded-full"></span>
+                <span className="absolute bottom-0 left-0 h-1 w-full rounded-full bg-primary"></span>
               </span>{' '}
               Opportunities
             </h2>
-            <p className="text-center font-cinzel text-base uppercase text-gold">
+            <p className="text-center text-base font-cinzel uppercase text-gold">
               {desc
                 ? desc
                 : "Your generous support helps us organize community events and maintain the temple's activities."}
@@ -141,15 +143,16 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
           />
 
           {eventSlug === 'akshaya-tritiya' && (
-            <div className="text-center font-cinzel text-base text-primaryDark mt-8">
-              <p className="mb-2 font-bold text-xl">Thank you for your generous offering!</p>
+            <div className="mt-8 text-center font-cinzel text-base text-primaryDark">
+              <p className="mb-2 text-xl font-bold">Thank you for your generous offering!</p>
               <p className="mb-2">
                 Your support on Akshaya Tritiya brings blessings of abundance and spiritual joy. Please share your
-                donation details and the Seva(s) you’ve helped with, so we can acknowledge your sacred contribution.
+                donation details and the Seva(s) you've helped with, so we can acknowledge your sacred contribution.
               </p>
+
               <a
                 href="https://docs.google.com/forms/d/e/1FAIpQLSfgXLFm3gmLR937udl7HvaabT4_PsT0sna0EU-41GYyBHI3MA/viewform"
-                className="text-primary italic underline"
+                className="italic text-primary underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
