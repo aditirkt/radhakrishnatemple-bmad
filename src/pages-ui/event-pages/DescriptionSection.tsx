@@ -145,10 +145,10 @@ eventData.StartTime && eventData.EndTime && isSameDay(new Date(eventData.StartTi
           </div>
 
           {/* Text Content */}
-          <div ref={textRef} className="flex-1 text-center md:text-left">
-            <h3 className="text-lg font-semibold uppercase text-gold">Join Us</h3>
-            <h2 className="text-3xl font-bold text-gray-800 lg:my-2">{eventData.EventTitle}</h2>
-            <div className="font-sans text-black">
+          <div ref={textRef} className="flex-1 text-center">
+            <h3 className="text-lg font-semibold uppercase text-gold">Join Us For</h3>
+            <h2 className="text-gray-800 lg:my-2 font-marcellus text-[30px] leading-tight ">{eventData.EventTitle}</h2>
+            <div className="font-marcellus text-[20px] text-black leading-tight">
               <div dangerouslySetInnerHTML={{ __html: eventData.EventDescription }} />
             </div>
           </div>

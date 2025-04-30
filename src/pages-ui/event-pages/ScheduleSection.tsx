@@ -230,12 +230,12 @@ export default function ScheduleSection({ eventData }: { eventData: EventData })
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
-                className="relative rounded-lg overflow-hidden shadow-xl h-64 sm:h-80 md:h-full"
+                className="relative rounded-[50px] overflow-hidden shadow-xl h-64 sm:h-80 md:h-full transform transition-all duration-700 ease-out hover:scale-105"
               >
                 <img
                   src={process.env.NEXT_PUBLIC_IMAGE_URL + '/images/registration.jpg'}
                   alt="Event Celebration"
-                  className="w-full h-full object-cover"
+                  className="w-full h-96 object-cover"
                 />
               </motion.div>
             </div>
@@ -270,7 +270,7 @@ export default function ScheduleSection({ eventData }: { eventData: EventData })
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5 }}
-              className="relative rounded-2xl sm:rounded-[30px] lg:rounded-[50px] overflow-hidden shadow-xl"
+              className="relative rounded-2xl sm:rounded-[30px] lg:rounded-[50px] overflow-hidden transform transition-all duration-700 ease-out hover:scale-105"
             >
               <img
                 src={process.env.NEXT_PUBLIC_IMAGE_URL + '/images/registration.jpg'}

@@ -26,7 +26,7 @@ export default {
         'satoshi-medium': ['Satoshi-Medium'],
         'satoshi-bold': ['Satoshi-Bold'],
         'satoshi-black': ['Satoshi-Black'],
-        marcellus: ['Marcellus', 'sans-serif'],
+        marcellus: ['Marcellus', 'serif'],
       },
       letterSpacing: {
         space: '0.28px',

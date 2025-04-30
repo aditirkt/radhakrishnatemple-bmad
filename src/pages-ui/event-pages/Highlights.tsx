@@ -217,7 +217,7 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
                 <>
                   {/* Image on the left for even items (desktop only) */}
                   {item.Image?.data?.attributes?.url && (
-                    <div className="w-full sm:w-4/5 md:w-1/2 overflow-hidden rounded-[20px] sm:rounded-[30px] shadow-md">
+                    <div className="w-full sm:w-4/5 md:w-1/2 overflow-hidden rounded-[30px] md:rounded-[50px] shadow-md">
                       <div className="relative w-full h-56 sm:h-64 md:h-80 transform transition-all duration-700 ease-out hover:scale-105">
                         <Image
                           src={item.Image.data.attributes.url}
@@ -261,7 +261,7 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
 
                   {/* Image on the right for odd items (desktop only) */}
                   {item.Image?.data?.attributes?.url && (
-                    <div className="w-full sm:w-4/5 md:w-1/2 overflow-hidden rounded-[20px] sm:rounded-[30px] shadow-md">
+                    <div className="w-full sm:w-4/5 md:w-1/2 overflow-hidden rounded-[30px] md:rounded-[50px] shadow-md">
                       <div className="relative w-full h-56 sm:h-64 md:h-80 transform transition-all duration-700 ease-out hover:scale-105">
                         <Image
                           src={item.Image.data.attributes.url}
