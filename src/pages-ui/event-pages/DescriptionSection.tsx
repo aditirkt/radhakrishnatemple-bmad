@@ -1,7 +1,11 @@
 import { ReactNode, useEffect, useRef } from 'react';
+
 import { useMediaQuery } from 'react-responsive';
+
 import { motion, useTransform, useScroll } from 'framer-motion';
+
 import { format, isSameDay } from 'date-fns';
+
 // Import as GsapAnimation to fix import/no-named-as-default warning
 import GsapAnimation from 'gsap';
 
@@ -184,7 +188,7 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
       </section>
 
       {/* Event Info Section */}
-      <section className="bg-white50 pb-16 text-center">
+      {/* <section className="bg-white50 pb-16 text-center">
         <div className="mx-auto max-w-3xl px-6">
           <div className="rounded-2xl bg-white p-6 shadow-lg">
             <h3 className="text-2xl font-bold text-gray-800">
@@ -245,7 +249,7 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
             </p>
           </div>
         </div>
-      </section>
+      </section>*/}
     </>
   );
 };

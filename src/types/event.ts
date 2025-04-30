@@ -26,6 +26,8 @@ export type SubEventSchedule = {
 };
 
 export type ScheduleDay = {
+  Location: string;
+  Description: string;
   id: number;
   StartDate: string;
   EndDate: string;

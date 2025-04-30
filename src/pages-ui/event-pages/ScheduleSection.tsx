@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { FaClock, FaCalendarAlt } from 'react-icons/fa';
+import { FaClock, FaCalendarAlt, FaMapMarkerAlt } from 'react-icons/fa';
 
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -39,15 +39,23 @@ export default function ScheduleSection({ eventData }: { eventData: EventData })
   const timeSlots: { time: string; events: string[] }[] = [];
   let dateString = '';
 
+  let eventVenue = '';
+
   try {
     // Get the first day
     const day = eventData.LTProgramSchedule[0];
+
+    // Extract venue if available
+    eventVenue = day.Location || '';
 
     // Format the date (e.g., "April 29, Tuesday CST")
     try {
       const date = parseISO(day.StartDate);
       // Display the date directly with CST label
       dateString = format(date, 'MMMM d, EEEE') + ' CST';
+
+      // Add CST indicator to all time slots when they're created later
+      // This is handled where the timeString is created
     } catch (e) {
       console.error('Error formatting date:', e);
       dateString = 'Event Day CST';
@@ -60,6 +68,7 @@ export default function ScheduleSection({ eventData }: { eventData: EventData })
       if (schedule && schedule.SubEvents) {
         for (const event of schedule.SubEvents) {
           let timeString = '';
+
           try {
             // Format times directly without conversion
             const startTime = parseISO(event.StartTime);
@@ -68,9 +77,9 @@ export default function ScheduleSection({ eventData }: { eventData: EventData })
             if (event.EndTime) {
               const endTime = parseISO(event.EndTime);
               const formattedEndTime = format(endTime, 'h:mm a');
-              timeString = `${formattedStartTime} - ${formattedEndTime}`;
+              timeString = `${formattedStartTime} - ${formattedEndTime} CST`;
             } else {
-              timeString = formattedStartTime;
+              timeString = `${formattedStartTime} CST`;
             }
 
             // Group events by time slot
@@ -123,8 +132,122 @@ export default function ScheduleSection({ eventData }: { eventData: EventData })
     return null;
   }
 
+  // Check if we should use the simplified design (2 or fewer time slots)
+  const useSimplifiedDesign = timeSlots.length <= 2;
+
+  // For simplified design, extract the first time slot
+  const firstTimeSlot = timeSlots.length > 0 ? timeSlots[0].time : '';
+
+  // Render the alternative design for 2 or fewer time slots
+  if (useSimplifiedDesign) {
+    return (
+      <section className="py-12 bg-gradient-to-b from-white50 to-white text-black px-4 sm:px-6" id="schedule">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row gap-8 items-stretch">
+            <div className="w-1/2 md:w-1/2">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="h-full flex flex-col"
+              >
+                <div className="mb-6 text-center md:text-left">
+                  <h3 className="text-5xl font-bold text-primaryDark mb-2 font-marcellus">
+                    {(() => {
+                      try {
+                        const date = parseISO(eventData.LTProgramSchedule[0].StartDate);
+                        const day = parseInt(format(date, 'd'));
+                        const month = format(date, 'MMMM');
+                        const weekday = format(date, 'EEEE').toUpperCase();
+
+                        // Get correct ordinal suffix
+                        let suffix = 'th';
+                        if (day % 10 === 1 && day !== 11) suffix = 'st';
+                        if (day % 10 === 2 && day !== 12) suffix = 'nd';
+                        if (day % 10 === 3 && day !== 13) suffix = 'rd';
+
+                        return (
+                          <>
+                            <span className="text-primary ">
+                              {' '}
+                              {month} {day}
+                              <sup>{suffix}</sup> - {weekday}
+                            </span>{' '}
+                            Schedule
+                          </>
+                        );
+                      } catch (e) {
+                        console.error('Error formatting date with ordinal:', e);
+                        return 'Event Day';
+                      }
+                    })()}
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-auto">
+                  {timeSlots.map((slot, index) => (
+                    <div
+                      key={index}
+                      className="bg-primaryLight p-6 rounded-lg flex flex-col justify-between min-h-[200px]"
+                    >
+                      <div>
+                        <h5 className="text-4xl font-semibold text-primary mb-3">Time</h5>
+                        <p className="text-lg font-medium">{slot.time}</p>
+                        <div className="mt-3 space-y-1">
+                          {slot.events.map((event, i) => (
+                            <p key={i} className="text-base text-primaryDark">
+                              {event}
+                            </p>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+
+                  <div className="bg-primaryLight p-6 rounded-lg flex flex-col justify-between min-h-[200px]">
+                    <div>
+                      <h5 className="text-4xl font-semibold text-primary mb-3">Venue</h5>
+                      <a
+                        href={
+                          eventData.Venue?.latitude && eventData.Venue?.longitude
+                            ? `https://www.google.com/maps?q=${eventData.Venue.latitude},${eventData.Venue.longitude}`
+                            : 'https://goo.gl/maps/WyM6GqFJLcZ7sG6f7'
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-lg text-primaryDark hover:text-primary transition-colors flex items-start"
+                      >
+                        <FaMapMarkerAlt className="mr-2 mt-1" />
+                        <span>{eventVenue || '1450 North Watters Road, Allen, TX'}</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+            <div className="w-1/2 md:w-1/2">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5 }}
+                className="relative rounded-lg overflow-hidden shadow-xl h-full"
+              >
+                <img
+                  src={process.env.NEXT_PUBLIC_IMAGE_URL + '/images/registration.jpg'}
+                  alt="Event Celebration"
+                  className="w-full h-96 object-cover"
+                />
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Original design for more than 2 time slots
   return (
-    <section className="py-12 bg-gradient-to-b from-primaryLight to-white text-black px-4 sm:px-6" id="schedule">
+    <section className="py-12 bg-gradient-to-b from-white50 to-white text-black px-4 sm:px-6" id="schedule">
       <div className="max-w-6xl mx-auto">
         <h2 className="mb-8 text-center font-[Marcellus] text-3xl md:text-4xl lg:text-5xl leading-tight">
           {eventData.EventTitle}{' '}
@@ -133,9 +256,8 @@ export default function ScheduleSection({ eventData }: { eventData: EventData })
             <span className="absolute bottom-0 left-0 w-full h-1 bg-primary rounded-full"></span>
           </span>
         </h2>
-
         <div className="mb-8 text-center">
-          <div className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-full shadow-md">
+          <div className="inline-flex items-center gap-2 px-6 py-3 text-primary ">
             <FaCalendarAlt size={isMobile ? 16 : 20} />
             <span className="text-lg md:text-xl font-medium">{dateString}</span>
           </div>
@@ -150,7 +272,7 @@ export default function ScheduleSection({ eventData }: { eventData: EventData })
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1, duration: 0.4 }}
-                  className="bg-white shadow-lg rounded-2xl overflow-hidden border-l-4 border-primary"
+                  className="bg-white rounded-2xl overflow-hidden border-l-4 border-primary"
                 >
                   <div
                     className="flex justify-between items-center p-4 cursor-pointer transition-all duration-300 hover:bg-gray-50"
@@ -160,12 +282,12 @@ export default function ScheduleSection({ eventData }: { eventData: EventData })
                   >
                     <span className="text-lg md:text-xl font-semibold flex items-center gap-3 text-primaryDark">
                       <FaClock className="text-primaryLight" size={isMobile ? 16 : 20} />
-                      {slot.time} <span className="text-xs font-normal text-gray-500 ml-1">(CST)</span>
+                      {slot.time} {/* CST is already included in the time string */}
                     </span>
                     <motion.div
                       animate={{ rotate: openIndex === index ? 180 : 0 }}
                       transition={{ duration: 0.3 }}
-                      className="bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center"
+                      className="text-primary w-8 h-8 rounded-full flex items-center justify-center"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -192,7 +314,7 @@ export default function ScheduleSection({ eventData }: { eventData: EventData })
                         transition={{ duration: 0.3, ease: 'easeInOut' }}
                         className="overflow-hidden"
                       >
-                        <div className="p-5 bg-gray-50 border-t border-gray-100 space-y-3">
+                        <div className="p-5 bg-primaryLight/30 border-t border-gray-100 space-y-3">
                           {slot.events.map((event, i) => (
                             <motion.div
                               key={i}
@@ -211,8 +333,33 @@ export default function ScheduleSection({ eventData }: { eventData: EventData })
                 </motion.div>
               ))}
             </div>
+            {/* Venue details - Added outside the loop */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5, duration: 0.4 }}
+              className="mt-10 bg-primaryLight rounded-2xl overflow-hidden p-5 border-l-4 border-primary"
+            >
+              <div className="flex items-center gap-3">
+                <FaMapMarkerAlt className="text-primary" size={isMobile ? 18 : 22} />
+                <h3 className="text-xl font-semibold text-primaryDark">Event Venue</h3>
+              </div>
+              <div className="mt-3 pl-8">
+                <a
+                  href={
+                    eventData.Venue?.latitude && eventData.Venue?.longitude
+                      ? `https://www.google.com/maps?q=${eventData.Venue.latitude},${eventData.Venue.longitude}`
+                      : 'https://goo.gl/maps/WyM6GqFJLcZ7sG6f7'
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-lg text-gray-700 hover:text-primary transition-colors inline-block underline"
+                >
+                  {eventVenue || '1450 North Watters Road, Allen, TX'}
+                </a>
+              </div>
+            </motion.div>
           </div>
-
           <div className="w-full sm:w-4/5 md:w-3/4 lg:w-2/5 order-1 lg:order-2 mb-8 lg:mb-0">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}

@@ -40,6 +40,7 @@ export default function EventPageClient({ eventSlug, eventData: initialData }: E
           Venue: initialData.Venue,
         }}
       />
+      <ScheduleSection eventData={initialData} />
       {/* Use a type adapter to properly format the data for HighlightsSection */}
       <HighlightsSection
         eventData={{
@@ -54,7 +55,7 @@ export default function EventPageClient({ eventSlug, eventData: initialData }: E
         }}
         eventSlug={eventSlug}
       />
-      <ScheduleSection eventData={initialData} />
+
       <Sponsorship eventSlug={eventSlug} />
       {initialData.IsRegistration && <RegistrationForm uuid={initialData.uuid} />}
       <GalleryComponent eventSlug={eventSlug} eventData={initialData} />
