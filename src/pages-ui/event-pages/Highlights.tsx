@@ -139,7 +139,7 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
   if (!isClient) {
     return (
       <section className="py-12 sm:py-16 bg-white text-darkGray50 text-center" id="highlights">
-        <h2 className="text-3xl sm:text-4xl font-bold text-gold mb-8 sm:mb-12 px-4">Special Highlights</h2>
+        <h2 className="font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight">Special Highlights</h2>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
           {[1, 2, 3, 4, 5, 6].map((item) => (
             <div key={item} className="flex flex-col items-center text-center p-4">
@@ -161,7 +161,7 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
 
   return (
     <section className="py-12 sm:py-16 bg-white text-darkGray50 text-center" id="highlights">
-      <h2 className="mb-12 text-center font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-primary">
+      <h2 className="mb-6 md:mb-12 text-center font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-primary">
         Special Highlights
       </h2>
 

@@ -100,7 +100,8 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
         <>
           <div>
             <h2 className="mb-12 text-center font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-primaryDark">
-              {title}{' '}
+              {title}
+              <br />
               <span className="relative italic text-primary">
                 Seva
                 <span className="absolute bottom-0 left-0 h-1 w-full rounded-full bg-primary"></span>
