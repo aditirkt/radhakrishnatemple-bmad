@@ -170,7 +170,7 @@ eventData.StartTime && eventData.EndTime && isSameDay(new Date(eventData.StartTi
                   <img
                     src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-3.jpg`}
                     alt="Speaker"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-top"
                   />
                 </motion.div>
 
