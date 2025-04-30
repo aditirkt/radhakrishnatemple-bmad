@@ -15,10 +15,10 @@ export interface HeroSectionProps {
     EventTitle?: string;
     EventSubtitle?: string;
     BannerURL?: string;
-    ImageURL?: string; // Mobile image URL
-    StartTime?: string; // Event start time
-    EndTime?: string; // Event end time
-    TimeZone?: string; // Event timezone
+    ImageURL?: string;
+    StartTime?: string;
+    EndTime?: string | null; // Change here to accept null
+    TimeZone?: string;
   };
 }
 
