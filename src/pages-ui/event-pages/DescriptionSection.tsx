@@ -4,17 +4,19 @@ import { useMediaQuery } from 'react-responsive';
 
 import { motion, useTransform, useScroll } from 'framer-motion';
 
-import { format, isSameDay } from 'date-fns';
+//import { format, isSameDay } from 'date-fns';
 
 // Import as GsapAnimation to fix import/no-named-as-default warning
 import GsapAnimation from 'gsap';
 
-const formatDate = (dateString: string) => {
+{
+  /*const formatDate = (dateString: string) => {
   // Convert to CST (UTC-6)
   const date = new Date(dateString);
   // Format with CST timezone indicator
   return format(date, 'EEE do MMMM, yyyy - h a') + ' CST';
-};
+};*/
+}
 
 // Define a more specific type for Content items
 interface ContentItem {
@@ -97,8 +99,10 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
   }
 
   // Check if start and end dates are the same day
-  const isSameDayEvent =
-    eventData.StartTime && eventData.EndTime && isSameDay(new Date(eventData.StartTime), new Date(eventData.EndTime));
+  {
+    /*const isSameDayEvent =
+eventData.StartTime && eventData.EndTime && isSameDay(new Date(eventData.StartTime), new Date(eventData.EndTime));*/
+  }
 
   return (
     <>

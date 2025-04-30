@@ -136,7 +136,7 @@ export default function ScheduleSection({ eventData }: { eventData: EventData })
   const useSimplifiedDesign = timeSlots.length <= 2;
 
   // For simplified design, extract the first time slot
-  const firstTimeSlot = timeSlots.length > 0 ? timeSlots[0].time : '';
+  //const firstTimeSlot = timeSlots.length > 0 ? timeSlots[0].time : '';
 
   // Render the alternative design for 2 or fewer time slots
   if (useSimplifiedDesign) {

@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import React from 'react';
 
 import Link from 'next/link';
+
 import { FaCalendarAlt, FaClock } from 'react-icons/fa';
 
 import { format, parseISO } from 'date-fns';
@@ -38,7 +39,7 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
   // Format date and time information if available
   let formattedDate = '';
   let formattedTime = '';
-  let timezone = eventData?.TimeZone || 'CST';
+  const timezone = eventData?.TimeZone || 'CST';
 
   if (eventData?.StartTime) {
     try {
