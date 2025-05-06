@@ -246,10 +246,11 @@ export const UpcomingEvents = () => {
               key={event.id}
               data-aos="fade-up"
               data-aos-delay={(index + 1) * 100}
-              className="flex flex-col md:flex-row items-start justify-between mb-12 pb-12 border-b border-gold"
+              className="flex flex-col md:flex-row items-center justify-between mb-12 pb-12 border-b border-gold"
             >
-              <div className="md:w-1/2 pr-8">
-                {/* Enhanced Event Title with decorative elements */}
+              {/* Content Section */}
+              <div className="md:w-3/5 pr-0 md:pr-8">
+                {/* Event Title */}
                 <h3 className="text-3xl font-bold text-[#2c2c2c] mb-5 relative pl-4 border-l-4 border-primary">
                   <span className="block transform transition-all duration-300 hover:translate-x-1">
                     {event.attributes.EventTitle}
@@ -261,7 +262,7 @@ export const UpcomingEvents = () => {
                   )}
                 </h3>
 
-                {/* Enhanced Date Display with Time in smaller font */}
+                {/* Date Display */}
                 <div className="flex items-start mb-4">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -287,8 +288,8 @@ export const UpcomingEvents = () => {
                   </div>
                 </div>
 
-                {/* Enhanced Location and Address Display */}
-                <div className="mb-6 ">
+                {/* Location Display */}
+                <div className="mb-6">
                   <div className="flex items-start mb-2">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -317,7 +318,7 @@ export const UpcomingEvents = () => {
                           : event.attributes.EventLocation}
                       </p>
 
-                      {/* Only show address if it exists and event is not online-only */}
+                      {/* Address (if applicable) */}
                       {event.attributes.EventLocation !== 'Online' && hasValidAddress(event.attributes.Venue) && (
                         <p className="text-gray-600 mt-1 pl-1 border-l-2 border-gold">
                           {event.attributes.Venue.address}
@@ -327,7 +328,7 @@ export const UpcomingEvents = () => {
                   </div>
                 </div>
 
-                {/* Registration Button with conditional text */}
+                {/* Registration Button */}
                 {event.attributes.IsRegistration && (
                   <div className="mt-4">
                     {event.attributes.WebsiteURL ? (
@@ -348,16 +349,24 @@ export const UpcomingEvents = () => {
                 )}
               </div>
 
-              {/* FIXED: Event Image Container - Using a better aspect ratio approach */}
-              <div className="w-full md:w-1/2 mt-6 md:mt-0 h-64 md:h-80 overflow-hidden rounded-lg shadow-md">
-                <div className="relative w-full h-full">
+              {/* Image Section */}
+
+              <div className="w-full md:w-2/5 mt-6 md:mt-0">
+                {/* Fixed height for mobile, aspect ratio for larger screens */}
+                <div className="relative w-full h-64 md:h-auto md:aspect-[4/3] overflow-hidden rounded-[30px] md:rounded-[50px] shadow-md">
                   <Image
                     src={event.attributes.BannerURL || event.attributes.ImageURL || '/images/event-placeholder.jpg'}
                     alt={event.attributes.EventTitle}
                     fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    unoptimized={true}
+                    className="object-cover object-center"
+                    sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, 40vw"
+                    // Remove unoptimized for better loading on mobile
+                    priority={index === 0} // Load first image with priority
+                    onError={(e) => {
+                      // Fallback handling
+                      const imgElement = e.currentTarget;
+                      imgElement.src = '/images/event-placeholder.jpg';
+                    }}
                   />
                 </div>
               </div>
