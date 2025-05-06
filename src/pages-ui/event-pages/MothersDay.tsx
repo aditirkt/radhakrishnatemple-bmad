@@ -104,13 +104,7 @@ export default function MothersDaySpecial() {
   if (!isMothersDayActive) return null;
 
   return (
-    <section
-      className="relative py-14 overflow-hidden"
-      id="mothers-day-special"
-      style={{
-        background: 'linear-gradient(135deg, #FFF8E1 0%, #FFFFFF 100%)',
-      }}
-    >
+    <section className="relative py-14 overflow-hidden bg-primaryLight" id="mothers-day-special">
       {/* Decorative SVGs */}
       <div className="absolute top-0 right-0 w-64 h-64 -mt-16 -mr-16 opacity-10 pointer-events-none select-none">
         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
