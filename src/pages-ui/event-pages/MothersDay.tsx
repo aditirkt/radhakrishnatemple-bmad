@@ -238,12 +238,12 @@ export default function MothersDaySpecial() {
                 animateIn ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`}
             >
-              <div className="p-4 bg-primaryLight rounded-[30px]">
+              <div className="p-4 bg-white rounded-[30px]">
                 <h4 className="font-medium text-primary mb-2">Timing</h4>
                 <p className="text-gray-700 text-sm">12:00 PM - 3:00 PM</p>
                 <p className="text-gray-700 text-sm">5:30 PM - 8:30 PM</p>
               </div>
-              <div className="p-4 bg-primaryLight rounded-[30px]">
+              <div className="p-4 bg-white rounded-[30px]">
                 <h4 className="font-medium text-primary mb-2">Pricing</h4>
                 <p className="text-gray-500 text-sm line-through mb-1">$15.99 Regular</p>
                 <p className="text-gold font-bold">$14.99 Pre-order</p>
@@ -264,7 +264,7 @@ export default function MothersDaySpecial() {
                 {menuItems.slice(0, 6).map((item, index) => (
                   <div
                     key={index}
-                    className={`relative p-3 bg-primaryLight rounded-[30px] border border-white transition-all duration-300 ${
+                    className={`relative p-3 bg-white rounded-[30px] border border-white transition-all duration-300 ${
                       hoveredItem === index ? 'shadow-md -translate-y-1 border-gold/30' : 'shadow-sm hover:shadow-md'
                     }`}
                     onMouseEnter={() => setHoveredItem(index)}
