@@ -1,60 +1,52 @@
+'use client';
+
 import { useState, useEffect } from 'react';
-import React from 'react';
 import Link from 'next/link';
 
-export default function HeroSection() {
-  const [bgVideo, setBgVideo] = useState('/dallas-yoga-fest/videos/DYF-HeroBanner.mp4');
+const HeroSection = () => {
+  const [bgVideo, setBgVideo] = useState<string | null>(null);
 
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 640) {
-        setBgVideo('/dallas-yoga-fest/videos/DYF-HeroBanner.mp4');
-      } else {
-        setBgVideo('/dallas-yoga-fest/videos/DYF-HeroBanner.mp4');
-      }
-    };
-
     if (typeof window !== 'undefined') {
-      handleResize();
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
+      const path = `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/videos/DYF-HeroBanner.mp4`;
+      setBgVideo(path);
     }
   }, []);
 
+  const baseURL = process.env.NEXT_PUBLIC_IMAGE_URL;
+
   return (
-    <section className="relative h-screen flex items-center justify-center bg-white rounded-b-[50px] overflow-hidden">
+    <section
+      className="relative h-screen flex items-center justify-center bg-white50 rounded-b-[50px] overflow-hidden"
+      aria-label="Dallas Yoga Fest Hero Section"
+    >
       {/* Background Video */}
-      <video
-        className="absolute inset-0 w-full h-full object-cover opacity-100 rounded-b-[50px]"
-        autoPlay
-        loop
-        muted
-        playsInline
-      >
-        <source src={bgVideo} type="video/mp4" />
-        <source src="/dallas-yoga-fest/videos/DYF-HeroBanner.webm" type="video/webm" />
-        Your browser does not support the video tag.
-      </video>
+      {bgVideo && (
+        <video
+          className="absolute inset-0 w-full h-full object-cover opacity-100 rounded-b-[50px]"
+          autoPlay
+          loop
+          muted
+          playsInline
+        >
+          <source src={bgVideo} type="video/mp4" />
+          <source src={bgVideo.replace('.mp4', '.webm')} type="video/webm" />
+          Your browser does not support the video tag.
+        </video>
+      )}
 
-      {/* Overlay Filter */}
-      <div className="absolute inset-0 bg-black bg-opacity-40 z-10 rounded-b-[50px]"></div>
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-black bg-opacity-40 z-10 rounded-b-[50px]" />
 
-      {/* Content Container */}
+      {/* Content */}
       <div className="relative z-20 text-white text-center px-6 sm:px-12 max-w-4xl mx-auto">
-        {/* Logo - using a simpler approach with fixed width/height */}
         <div className="mb-4 flex justify-center">
-          <img
-            src={process.env.NEXT_PUBLIC_IMAGE_URL + `/dallas-yoga-fest/dyf-logo.PNG`}
-            alt="Dallas Yoga Fest Logo"
-            width={200}
-            height={200}
-          />
+          <img src={`${baseURL}/dallas-yoga-fest/dyf-logo.PNG`} alt="Dallas Yoga Fest Logo" width={200} height={200} />
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-bold mb-4">Dallas Yoga Fest 2025</h1>
         <p className="text-lg sm:text-2xl font-semibold mb-4">at Radha Krishna Temple, Allen, TX</p>
 
-        {/* Buttons */}
         <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-4 sm:space-y-0 items-center justify-center mt-14">
           <Link
             href="#register"
@@ -72,4 +64,6 @@ export default function HeroSection() {
       </div>
     </section>
   );
-}
+};
+
+export default HeroSection;

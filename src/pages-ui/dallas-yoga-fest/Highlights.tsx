@@ -181,6 +181,8 @@ export default function ProgramHighlights() {
     }));
   };
 
+  const baseURL = process.env.NEXT_PUBLIC_IMAGE_URL;
+
   return (
     <div className="overflow-hidden bg-primaryLight">
       <section id="highlights" className="relative py-10 md:py-16" ref={sectionRef}>
@@ -231,7 +233,7 @@ export default function ProgramHighlights() {
                   <div className="rounded-[50px] overflow-hidden bg-primaryLight w-full aspect-square max-w-md shadow-md hover:shadow-lg transition-all duration-300">
                     <div className="relative w-full h-full overflow-hidden">
                       <img
-                        src="/dallas-yoga-fest/opening-ceremony-1.webp"
+                        src={`${baseURL}/dallas-yoga-fest/opening-ceremony-1.webp`}
                         alt="Opening ceremony participants"
                         className="object-cover w-full h-full hover:scale-105 transition-all duration-300"
                       />
@@ -267,7 +269,7 @@ export default function ProgramHighlights() {
                   <div className="rounded-[50px] overflow-hidden w-full aspect-square max-w-md shadow-md hover:shadow-lg transition-all duration-300">
                     <div className="relative w-full h-full overflow-hidden">
                       <img
-                        src="/dallas-yoga-fest/opening-ceremony-2.webp"
+                        src={`${baseURL}/dallas-yoga-fest/opening-ceremony-2.webp`}
                         alt="Opening ceremony celebration"
                         className="object-cover w-full h-full hover:scale-105 transition-all duration-300"
                       />
