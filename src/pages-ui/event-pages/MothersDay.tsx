@@ -14,7 +14,7 @@ export default function MothersDaySpecial() {
     { item: 'Dal Tadka', description: 'Yellow lentils tempered with cumin, garlic, and spices' },
     { item: 'Tindora', description: 'Ivy gourd stir-fried with aromatic spices' },
     { item: 'Dahi Wada', description: 'Lentil dumplings soaked in seasoned yogurt' },
-    { item: 'Peas Pulao', description: 'Fragrant rice cooked with green peas and mild spices' },
+    { item: 'Jeera Rice', description: 'Fragrant rice cooked tempered with cumin' },
     { item: 'Naan / Roti', description: 'Freshly baked Indian bread' },
     { item: 'Gulab Jamun', description: 'Sweet milk solids dumpling soaked in rose syrup' },
   ];
