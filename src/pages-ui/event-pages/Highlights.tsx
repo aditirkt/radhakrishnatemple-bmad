@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
+
 import React from 'react';
+
 import Image from 'next/image';
+
 import MothersDaySpecial from './MothersDay';
 
 // Interface for the data structure expected by the component
@@ -165,7 +168,7 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
 
   // If there's no content, don't render the highlights section, but still check for Mother's Day
   if (processedContent.length === 0) {
-    return <MothersDaySpecial eventSlug={eventSlug} />;
+    return <MothersDaySpecial />;
   }
 
   return (
@@ -294,7 +297,7 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
       </section>
 
       {/* Add the Mother's Day Special section - it will only render when appropriate */}
-      {eventSlug === 'mothers-day' && <MothersDaySpecial eventSlug={eventSlug} />}
+      {eventSlug === 'mothers-day' && <MothersDaySpecial />}
     </>
   );
 }

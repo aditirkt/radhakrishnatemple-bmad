@@ -1,10 +1,6 @@
 import { useState, useEffect } from 'react';
 
-interface MothersDayProps {
-  eventSlug?: string;
-}
-
-export default function MothersDaySpecial({ eventSlug }: MothersDayProps) {
+export default function MothersDaySpecial() {
   const [isClient, setIsClient] = useState(false);
   const [isMothersDayActive, setIsMothersDayActive] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -143,7 +139,7 @@ export default function MothersDaySpecial({ eventSlug }: MothersDayProps) {
           }`}
         >
           <h2 className="mb-12 text-center font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-primaryDark">
-            Mother's Day{' '}
+            Mother&lsquo;s Day{' '}
             <span className="relative italic text-primary">
               Special
               <span className="absolute bottom-0 left-0 h-1 w-full rounded-full bg-primary"></span>
@@ -236,7 +232,7 @@ export default function MothersDaySpecial({ eventSlug }: MothersDayProps) {
               <div className="mb-1">
                 <span className="text-xs font-medium tracking-widest uppercase text-gold">A Special Celebration</span>
               </div>
-              <h3 className="text-2xl font-semibold text-primary mb-2">Mother's Day Special Thali</h3>
+              <h3 className="text-2xl font-semibold text-primary mb-2">Mother&lsquo;s Day Special Thali</h3>
               <p className="text-gray-700">
                 Indulge in a royal feast prepared with love to honor Mom on her special day.
               </p>
