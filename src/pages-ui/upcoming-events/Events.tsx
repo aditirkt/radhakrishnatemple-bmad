@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 
 import Link from 'next/link';
-import Image from 'next/image';
 
 // Define types for the API response
 interface EventVenue {
@@ -351,23 +350,18 @@ export const UpcomingEvents = () => {
 
               {/* Image Section */}
 
+              {/* Image Section using standard HTML img tag */}
               <div className="w-full md:w-2/5 mt-6 md:mt-0">
-                {/* Fixed height for mobile, aspect ratio for larger screens */}
-                <div className="relative w-full h-64 md:h-auto md:aspect-[4/3] overflow-hidden rounded-[30px] md:rounded-[50px] shadow-md">
-                  <Image
-                    src={event.attributes.BannerURL || event.attributes.ImageURL || '/images/event-placeholder.jpg'}
-                    alt={event.attributes.EventTitle}
-                    fill
-                    className="object-cover object-center"
-                    sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, 40vw"
-                    // Remove unoptimized for better loading on mobile
-                    priority={index === 0} // Load first image with priority
-                    onError={(e) => {
-                      // Fallback handling
-                      const imgElement = e.currentTarget;
-                      imgElement.src = '/images/event-placeholder.jpg';
-                    }}
-                  />
+                <div className="w-full overflow-hidden rounded-lg md:rounded-[50px] shadow-md bg-gray-100">
+                  {/* Using fixed height for mobile and preserving aspect ratio */}
+                  <div className="relative w-full h-64 md:h-auto" style={{ paddingBottom: '75%' }}>
+                    {/* Standard img tag instead of Next.js Image */}
+                    <img
+                      src={event.attributes.BannerURL || event.attributes.ImageURL || '/images/event-placeholder.jpg'}
+                      alt={event.attributes.EventTitle}
+                      className="absolute inset-0 w-full h-full object-cover object-center"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
