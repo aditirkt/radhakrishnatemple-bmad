@@ -121,94 +121,6 @@ export default function ProgramHighlights() {
     }));
   };
 
-  // Helper function to render a carousel
-  const renderCarousel = (item: HighlightItem) => {
-    if (!item.carousel || item.carousel.length === 0) {
-      return (
-        <div className="relative h-full w-full">
-          <img
-            src={item.image}
-            alt={item.title}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-105"
-          />
-        </div>
-      );
-    }
-
-    return (
-      <div className="relative h-full w-full">
-        <div className="relative h-full overflow-hidden">
-          {item.carousel.map((image, imgIndex) => (
-            <div
-              key={imgIndex}
-              className={`absolute h-full w-full transition-opacity duration-500 ease-in-out ${
-                activeSlide[item.id] === imgIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
-              }`}
-            >
-              <img
-                src={image}
-                alt={`${item.title} - image ${imgIndex + 1}`}
-                className="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-105"
-              />
-            </div>
-          ))}
-
-          {/* Carousel controls */}
-          <div className="absolute inset-0 flex items-center justify-between p-2 z-20">
-            <button
-              onClick={(e) => prevSlide(item.id, item.carousel?.length || 1, e)}
-              className="rounded-full bg-black/30 p-1 text-white hover:bg-black/50 transition-colors shadow-sm"
-              aria-label="Previous slide"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <button
-              onClick={(e) => nextSlide(item.id, item.carousel?.length || 1, e)}
-              className="rounded-full bg-black/30 p-1 text-white hover:bg-black/50 transition-colors shadow-sm"
-              aria-label="Next slide"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-
-          {/* Dots indicator */}
-          <div className="absolute bottom-2 left-0 right-0 flex justify-center space-x-1 z-20">
-            {item.carousel.map((_, dotIndex) => (
-              <button
-                key={dotIndex}
-                className={`h-1.5 rounded-full transition-all shadow-sm ${
-                  activeSlide[item.id] === dotIndex ? 'bg-white w-3' : 'bg-white/60 w-1.5'
-                }`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setActiveSlide((prev) => ({ ...prev, [item.id]: dotIndex }));
-                }}
-                aria-label={`Go to slide ${dotIndex + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  };
-
   const baseURL = process.env.NEXT_PUBLIC_IMAGE_URL;
 
   return (
@@ -347,7 +259,7 @@ export default function ProgramHighlights() {
                 Special Events
               </h2>
               <p
-                className="mx-auto mt-4 max-w-2xl text-gray-600 px-4"
+                className="mx-auto my-4 max-w-2xl text-gray-600 px-4"
                 data-aos="fade-up"
                 data-aos-duration="800"
                 data-aos-delay="100"
