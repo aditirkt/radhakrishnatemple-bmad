@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+
 import { motion } from 'framer-motion';
 
 const VendorsLinksSection = () => {
@@ -31,7 +32,7 @@ const VendorsLinksSection = () => {
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div
-          className="absolute inset-0 bg-contain bg-center bg-no-repeat opacity-5"
+          className="absolute inset-0 bg-contain bg-center bg-no-repeat opacity-10"
           style={{
             backgroundImage: `url(${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/mandala-bg.png)`,
             backgroundPosition: 'center',
@@ -97,12 +98,14 @@ const VendorsLinksSection = () => {
                 nutritious recipes with the community.
               </p>
               <div className="mt-auto text-center">
-                <button
-                  className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-gray-200 text-gray-600 cursor-not-allowed"
-                  disabled
+                <a
+                  href="https://rktdallas.live/cooking-contest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md"
                 >
-                  <span>Stay tuned for signup link</span>
-                </button>
+                  Sign Up
+                </a>
               </div>
             </div>
           </motion.div>
@@ -173,12 +176,14 @@ const VendorsLinksSection = () => {
                 Join us and make a difference.
               </p>
               <div className="mt-auto text-center">
-                <button
-                  className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-gray-200 text-gray-600 cursor-not-allowed"
-                  disabled
+                <a
+                  href="https://www.radhakrishnatemple.net/volunteer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md"
                 >
-                  <span>Stay tuned for signup link</span>
-                </button>
+                  Sign Up
+                </a>
               </div>
             </div>
           </motion.div>
@@ -200,7 +205,7 @@ const VendorsLinksSection = () => {
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <a
-                href="mailto:info@dallasyogafest.org"
+                href="mailto:info@radhakrishnatemple.net"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md"
               >
                 <svg
@@ -220,7 +225,7 @@ const VendorsLinksSection = () => {
                 Email Us
               </a>
               <a
-                href="tel:+12145551234"
+                href="tel:+14697959130"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-white text-primary border border-primary hover:bg-primary/5 transition-colors"
               >
                 <svg

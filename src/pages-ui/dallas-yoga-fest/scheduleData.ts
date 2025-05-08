@@ -3,7 +3,6 @@ import { useMemo } from 'react';
 export interface Speaker {
   name: string;
   title: string;
-  bio: string;
   image?: string;
 }
 
@@ -36,24 +35,16 @@ export const useScheduleData = () => {
         image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/opening-ceremony-3.webp`,
         sessions: [
           {
-            time: '06:00 PM',
+            time: '06:00 PM - 08:00 PM',
             title: 'Opening Ceremony with Swami Mukundananda',
-            location: 'Temple Prayer Hall',
+            location: 'Prayer Hall',
             isOnline: false,
             speaker: {
               name: 'Swami Mukundananda',
               title: 'Global Spiritual Leader and JKYog Founder',
-              bio: 'Swami Mukundananda is a world-renowned spiritual teacher from India and the founder of JKYog. He is a unique sanyasi, who has a distinguished technical and management educational background from IIT and IIM. Swamiji combines the ancient eastern insights of Vedic knowledge with the modern western revelations of science and psychology.',
             },
             description:
-              'Join us for the vibrant inauguration of Dallas Yoga Fest 2024, celebrating wellness, mindfulness, and community.',
-          },
-          {
-            time: '08:00 PM',
-            title: 'Day 1 Concludes',
-            location: 'All Venues',
-            isOnline: false,
-            description: 'Day 1 activities conclude. See you tomorrow for a full day of wellness activities!',
+              'Join us for the vibrant inauguration of Dallas Yoga Fest 2025, celebrating wellness, mindfulness, and community.',
           },
         ],
       },
@@ -65,142 +56,178 @@ export const useScheduleData = () => {
         image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/schedule-day-2.webp`,
         sessions: [
           {
-            time: '06:00 AM',
-            title: 'Yoga Fest Day 2 Opens',
-            location: 'Main Entrance',
-            isOnline: false,
-            description: 'Day 2 of the Dallas Yoga Fest begins.',
-          },
-          {
             time: '07:00 AM',
-            title: 'Sunrise Prem Yoga for Flexibility & Longevity',
-            location: 'Temple Staircase Outdoor',
+            title: 'Happy Morning Yoga',
+            location: 'Temple Grandstair Outdoor',
             isOnline: false,
-            speaker: {
-              name: 'Kripa & Lhakpa',
-              title: 'Prem Yoga Instructors',
-              bio: 'Experienced yoga instructors specializing in traditional Prem Yoga techniques.',
-            },
             description:
-              'Sunrise Yoga for All class is composed of a flow of asanas using the classical sequence of breathing, gentle warm-up, standing, seated, prone and supine asanas.',
+              'Start your day with invigorating outdoor yoga sessions on the temple grand stair, embracing the morning sun and fresh air.',
+          },
+          {
+            time: '08:00 AM',
+            title: 'Meditation',
+            location: 'CICE 2nd Floor Practice Hall',
+            isOnline: false,
+            description: 'Engage in a peaceful meditation session to center your mind and prepare for the day ahead.',
           },
           {
             time: '08:30 AM',
-            title: 'Health Fair & Blood Drive',
-            location: 'Wellness Center Building',
+            title: 'Welcoming: Health Fair & Health Talks',
+            location: 'Lecture Hall/CICE 1st Floor',
             isOnline: false,
-            speaker: {
-              name: 'Health Fair',
-              title: 'Health Fair',
-              bio: 'Community health initiative providing free screenings and services.',
-            },
             description:
-              'Join us at the Wellness Center Building for a Health Fair & Blood Drive, promoting community health and well-being.',
+              'Participate in our Health Fair featuring various health talks by experts, offering insights into holistic well-being.',
           },
           {
             time: '08:30 AM',
-            title: 'Breath Work',
-            location: 'CICE Hall 2nd Floor',
+            title: 'Rise & Flow: Yoga with Jay',
+            location: 'CICE 2nd Floor Practice Hall',
+            isOnline: false,
+            description:
+              'Join Jay for a dynamic yoga session focusing on rising energy and flowing movements to invigorate your body.',
+          },
+          {
+            time: '09:15 AM',
+            title: 'Breath Work with Oksana',
+            location: 'CICE 2nd Floor Practice Hall',
             isOnline: false,
             speaker: {
               name: 'Oksana',
               title: 'Breathwork Specialist',
-              bio: 'Specialized in breathwork techniques for stress relief and mindfulness.',
             },
-            description:
-              "Master effective breathing techniques designed to calm your mind and soothe your body. You'll learn methods like deep diaphragmatic breathing and mindful breathwork to naturally alleviate stress. This is perfect for anyone looking to find balance and peace.",
+            description: 'Master effective breathing techniques designed to calm your mind and soothe your body.',
           },
           {
-            time: '08:45 AM',
-            title: 'Yoga: Complementary Therapy for Neuropsychological and Medical Diseases',
-            location: 'Wellness Center Main Hall',
+            time: '10:00 AM',
+            title: 'Strength & Stretch with Shreyansh',
+            location: 'CICE 2nd Floor Practice Hall',
             isOnline: false,
             speaker: {
-              name: 'Dr. Sunil Thummala',
-              title: 'Certified Neurologist',
-              bio: 'Medical professional specializing in neurological conditions and complementary therapies.',
+              name: 'Shreyansh',
+              title: 'Yoga Instructor',
             },
-            description:
-              'Learn and hear about how Yoga is a complimentary therapy for neuropsychological, musculoskeletal and, medical diseases from Dr Sunil Thummala.',
+            description: 'Enhance your strength and flexibility with Shreyansh in this comprehensive yoga session.',
           },
           {
-            time: '09:00 AM',
-            title: 'Heart Health by Dr. Rohatgi',
-            location: 'Wellness Center Main Hall',
+            time: '10:45 AM',
+            title: 'Breathe and Be: Pranayam with Erin',
+            location: 'CICE 2nd Floor Practice Hall',
             isOnline: false,
             speaker: {
-              name: 'Dr. Rohatgi',
-              title: 'Cardiologist',
-              bio: 'Specialized in cardiovascular health and preventive cardiology.',
-            },
-            description: "Empower your heart's health journey with Dr. Rohatgi at the Wellness Center Main Hall.",
-          },
-          // Additional confirmed sessions from Day 2
-          {
-            time: '09:15 AM',
-            title: 'Vinyasa for All with Concepcion',
-            location: 'CICE 2nd Floor',
-            isOnline: false,
-            speaker: {
-              name: 'Concepcion',
-              title: 'Ashtanga Vinyasa Yoga Practitioner',
-              bio: 'Experienced vinyasa instructor focusing on dynamic flow sequences.',
+              name: 'Erin',
+              title: 'Pranayama Instructor',
             },
             description:
-              'In this class, you will engage in powerful vinyasa sequences that challenge your physical limits, increase your heart rate, and boost your metabolism.',
+              'Experience the calming effects of pranayama with Erin, focusing on breath control and inner peace.',
           },
+          {
+            time: '11:30 AM',
+            title: 'Ashtanga Basics: Breathe & Move with Dean',
+            location: 'CICE 2nd Floor Practice Hall',
+            isOnline: false,
+            speaker: {
+              name: 'Dean',
+              title: 'Ashtanga Yoga Instructor',
+            },
+            description: 'Learn the basics of Ashtanga yoga with Dean, focusing on breathing techniques and movement.',
+          },
+
+          {
+            time: '12:15 PM',
+            title: 'Ignite & Align',
+            location: 'CICE 2nd Floor Practice Hall',
+            isOnline: false,
+            speaker: {
+              name: 'Con',
+              title: 'Yoga Instructor',
+            },
+            description:
+              'Join Con for a session designed to ignite your inner energy and align your physical and mental states.',
+          },
+
           {
             time: '01:00 PM',
             title: 'Enlightening Keynote by Swami Mukundananda',
-            location: 'Temple Prayer Hall',
+            location: 'CICE 1st Hall',
             isOnline: false,
             speaker: {
               name: 'Swami Mukundananda',
-              title: 'Global Spiritual Leader & JKYog Founder',
-              bio: 'Swami Mukundananda is a spiritual leader, Vedic scholar, author, and a teacher of Spirituality, Yoga and Meditation from India.',
-            },
-            description: 'Join us in the Temple Prayer Hall for an enlightening keynote by Swami Mukundananda.',
-          },
-          {
-            time: '04:45 PM',
-            title: 'Kids Yoga & Family Yoga Session',
-            location: 'CICE 2nd Floor',
-            isOnline: false,
-            speaker: {
-              name: 'Youth Yoga Instructor',
-              title: 'Family Yoga Specialist',
-              bio: 'Specialized in making yoga accessible and fun for children and families practicing together.',
+              title: 'Global Spiritual Leader and JKYog Founder',
             },
             description:
-              'A joyful session where families can learn yoga practices together. Suitable for all ages and experience levels.',
+              'Join us for an enlightening keynote address by Swami Mukundananda, sharing insights on spirituality and wellness.',
+          },
+          {
+            time: '02:00 PM',
+            title: 'Ayurvedic Workshop',
+            location: 'Lecture Hall/CICE 1st Floor',
+            isOnline: false,
+            description: 'Ayurvedic workshop exploring traditional healing practices.',
+          },
+          {
+            time: '02:00 PM',
+            title: 'Wise Moves Chair Yoga with Dr. Shroff',
+            location: 'CICE 2nd Floor Practice Hall',
+            isOnline: false,
+            description: 'Chair Yoga session with Dr. Shroff designed for accessibility and comfort.',
+          },
+          {
+            time: '02:45 PM',
+            title: 'Kriya Yoga or Pranayam',
+            location: 'CICE 2nd Floor Practice Hall',
+            isOnline: false,
+            description: 'Session focused on Kriya Yoga or Pranayama breathing techniques.',
+          },
+          {
+            time: '03:30 PM',
+            title: 'Animal Adventures Kids & Family Fun Yoga with Dr. Shroff',
+            location: 'Lecture Hall/CICE 1st Floor',
+            isOnline: false,
+            description:
+              'Fun Yoga for kids and families with Dr. Shroff, incorporating animal poses and playful movements.',
+          },
+          {
+            time: '03:30 PM',
+            title: 'Yoga Vyasa',
+            location: 'CICE 2nd Floor Practice Hall',
+            isOnline: false,
+            description: 'Traditional yoga session in the Vyasa tradition.',
+          },
+          {
+            time: '04:00 PM',
+            title: 'Dance in Devotion - Vivek',
+            location: 'Lecture Hall/CICE 1st Floor',
+            isOnline: false,
+            description: 'Devotional dance session with Vivek, expressing spirituality through movement.',
+          },
+          {
+            time: '04:15 PM',
+            title: 'Face Yoga & Pranayama',
+            location: 'CICE 2nd Floor Practice Hall',
+            isOnline: false,
+            description: 'Face Yoga and Pranayama techniques with Sagar ji for facial relaxation and rejuvenation.',
+          },
+
+          {
+            time: '05:00 PM',
+            title: 'Meditation',
+            location: 'CICE 2nd Floor Practice Hall',
+            isOnline: false,
+            description: 'Guided meditation session for inner peace and mindfulness.',
           },
           {
             time: '05:30 PM',
             title: 'Sound Healing Concert',
-            location: 'CICE 1st Floor Hall',
+            location: 'Lecture Hall/CICE 1st Floor',
             isOnline: false,
-            speaker: {
-              name: 'Suren Shrestha',
-              title: 'Sound Healing Therapist',
-              bio: 'Suren Shrestha is a certified sound healing practitioner with over 15 years of experience in therapeutic sound techniques.',
-            },
-            description:
-              'Harness the healing power of Himalayan Singing Bowls, using sound and vibration waves to energize cells, promote deep relaxation, and elevate energy levels from low to high, fostering inner peace, calmness, and balance.',
+            description: 'Immersive sound healing concert featuring therapeutic vibrations and frequencies.',
           },
           {
             time: '07:00 PM',
             title: 'Hare Nam Maha Mantra Chanting',
             location: 'Prayer Hall',
             isOnline: false,
-            description:
-              'Immerse yourself in the profound practice of Hare Nam Maha Mantra chanting at the Prayer Hall.',
-          },
-          {
-            time: '10:00 PM',
-            title: 'Day 2 Concludes',
-            location: 'All Venues',
-            isOnline: false,
-            description: 'Day 2 activities conclude. Join us tomorrow for the final day of Yoga Fest!',
+            description: 'Community mantra chanting session in the Prayer Hall.',
           },
         ],
       },
@@ -212,93 +239,54 @@ export const useScheduleData = () => {
         image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/108-surya-namaskar.webp`,
         sessions: [
           {
-            time: '06:00 AM',
-            title: 'Yoga Fest Day 3 Opens',
-            location: 'Main Entrance',
-            isOnline: false,
-            description: 'Final day of the Dallas Yoga Fest begins.',
-          },
-          {
             time: '07:00 AM',
             title: '108 Surya Namaskar',
-            location: 'Outdoor Temple Staircase',
+            location: 'Outdoor Temple Grandstair',
             isOnline: false,
-            speaker: {
-              name: 'Deviji',
-              title: 'Prem Yoga Lead Teacher',
-              bio: 'Deviji is an experienced yoga instructor specializing in traditional Surya Namaskar sequences with over 20 years of practice.',
-            },
-            description:
-              'Participate in Outdoor Temple Staircase: 108 Surya Namaskar, a meditative practice for vitality and wellness',
+            description: 'Outdoor Surya Namaskar session with 108 sun salutations at the Temple Grandstair.',
           },
+
           {
             time: '09:00 AM',
-            title: 'Contest Setup: Holistic & Healthy Cooking',
-            location: 'CICE Hall 1',
+            title: 'Nauli: Theory and Practice',
+            location: 'Wellness Center',
             isOnline: false,
-            description:
-              'The Healthy Cooking Contest for adults is a fun and popular event for participants from the DFW community. This is an opportunity for people to prepare and enter creative recipes including any type of salad, snacks, entrees, or dessert that use eco-friendly cooking techniques. There will be prizes awarded to the winners!',
-          },
-          {
-            time: '09:30 AM',
-            title: 'Healthy Routine from Ayurveda Workshop',
-            location: 'Wellness Center Main Hall',
-            isOnline: false,
-            speaker: {
-              name: 'Ayurveda Practitioner',
-              title: 'Certified Ayurvedic Health Counselor',
-              bio: 'Specialized in integrating Ayurvedic principles into modern daily routines.',
-            },
-            description:
-              'Learn practical Ayurvedic techniques to establish a balanced daily routine for optimal health.',
+            description: 'Theory and practice of Nauli with Jason, exploring this advanced yogic cleansing technique.',
           },
           {
             time: '10:30 AM - 12:30 PM',
             title: 'Satsang with Swami Mukundananda',
-            location: 'Temple Prayer Hall',
+            location: 'Prayer Hall',
             isOnline: false,
-            speaker: {
-              name: 'Swami Mukundananda',
-              title: 'Global Spiritual Leader & JKYog Founder',
-              bio: 'Swami Mukundananda is a world-renowned spiritual teacher from India and the founder of JKYog. He is a unique sanyasi, who has a distinguished technical and management educational background from IIT and IIM.',
-            },
-            description:
-              'Journey inward with Swami Mukundananda during Satsang in the Prayer Hall, where wisdom illuminates hearts and souls.',
+            description: 'Spiritual discourse and gathering with Swami Mukundananda in the Prayer Hall.',
           },
           {
             time: '11:00 AM',
-            title: 'Holistic Health Marketplace Expo',
-            location: 'CICE Main Floor',
+            title: 'Contest Displays – Holistic & Healthy Cooking',
+            location: 'CICE 1st Floor',
             isOnline: false,
-            description:
-              'Explore vendors offering wellness products, services, and information at our Marketplace Expo.',
+            description: "Displays for Holistic & Healthy Cooking contest featuring participants' creations.",
           },
           {
-            time: '11:00 AM',
-            title: 'Contest Displays: Holistic & Healthy Cooking',
-            location: 'CICE Hall 1',
+            time: '12:30 PM',
+            title: 'Tasting',
+            location: 'CICE 1st Floor',
             isOnline: false,
-            description: 'CICE Hall 1 invites you to explore Contest Displays showcasing Holistic & Healthy Cooking.',
+            description: 'Tasting session for the Holistic & Healthy Cooking contest entries.',
           },
           {
-            time: '11:30 AM',
-            title: 'Journey to Wellness: Integrating Ayurveda & Holistic Living',
-            location: 'Wellness Center Main Hall',
+            time: '01:00 PM',
+            title: 'Ayurveda Cooking Workshop & Healthy Juice',
+            location: 'CICE 1st Floor',
             isOnline: false,
-            speaker: {
-              name: 'Holistic Health Expert',
-              title: 'Ayurveda and Wellness Integration Specialist',
-              bio: 'Dedicated to teaching practical applications of ancient wisdom for modern living.',
-            },
-            description: 'Discover how to integrate Ayurvedic principles into your daily life for enhanced wellbeing.',
+            description: 'Ayurveda cooking workshop and healthy juice making demonstration.',
           },
           {
-            time: '12:00 PM',
-            title: 'Day 3 Concludes',
-            location: 'All Venues',
+            time: '02:00 PM',
+            title: 'Awards & Concluding Remarks',
+            location: 'CICE 1st Floor',
             isOnline: false,
-            description:
-              'The Dallas Yoga Fest 2024 comes to a close. Thank you for joining us in this celebration of wellness!',
+            description: 'Awards ceremony for contest winners and concluding remarks for Dallas Yoga Fest 2025.',
           },
         ],
       },
@@ -308,5 +296,4 @@ export const useScheduleData = () => {
 
   return schedule;
 };
-
 export default useScheduleData;

@@ -1,58 +1,54 @@
 'use client';
 
-import React from 'react';
-
-import { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 
 import { motion, AnimatePresence } from 'framer-motion';
-
 import useScheduleData from './scheduleData';
 
-// Animation variants - kept the same for consistency
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      when: 'beforeChildren',
-      staggerChildren: 0.15,
-      duration: 0.5,
+// Animation variants - memoized to prevent recreation
+const animations = {
+  containerVariants: {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        when: 'beforeChildren',
+        staggerChildren: 0.08, // Further reduced from 0.1
+        duration: 0.3, // Further reduced from 0.4
+      },
     },
   },
-};
-
-const itemVariants = {
-  hidden: { y: 20, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { type: 'spring', stiffness: 300, damping: 24 },
-  },
-};
-
-const sessionVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: (custom: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: custom * 0.05,
-      duration: 0.3,
-      ease: 'easeOut',
+  itemVariants: {
+    hidden: { y: 10, opacity: 0 }, // Further reduced from 15
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: { type: 'spring', stiffness: 400, damping: 22 }, // Adjusted for snappier animations
     },
-  }),
-};
-
-const imageVariants = {
-  hidden: { opacity: 0, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.5, ease: 'easeOut' },
   },
-  exit: {
-    opacity: 0,
-    transition: { duration: 0.2, ease: 'easeIn' },
+  sessionVariants: {
+    hidden: { opacity: 0, y: 3 }, // Further reduced from 5
+    visible: (custom: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        delay: custom * 0.02, // Further reduced from 0.03
+        duration: 0.15, // Further reduced from 0.2
+        ease: 'easeOut',
+      },
+    }),
+  },
+  imageVariants: {
+    hidden: { opacity: 0, scale: 0.99 }, // Adjusted from 0.98 for faster appear
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: { duration: 0.25, ease: 'easeOut' }, // Reduced from 0.3
+    },
+    exit: {
+      opacity: 0,
+      transition: { duration: 0.15, ease: 'easeIn' }, // Reduced from 0.2
+    },
   },
 };
 
@@ -60,9 +56,13 @@ const DaySchedule = () => {
   // State for active tab
   const [activeTab, setActiveTab] = useState('');
   const [isLoaded, setIsLoaded] = useState(false);
+  const [activeSessionIndex, setActiveSessionIndex] = useState(-1);
 
-  // Get schedule data from the custom hook
+  // Get schedule data from the custom hook - this should be memoized in the hook
   const schedule = useScheduleData();
+
+  // Default image - now truly memoized as it doesn't depend on any variables
+  const defaultImage = '/dallas-yoga-fest/default-yoga.webp';
 
   // Set the active tab based on the event date (starting June 21st, 2025)
   useEffect(() => {
@@ -73,43 +73,47 @@ const DaySchedule = () => {
     const dayDifference = Math.floor((currentDate.getTime() - yogaFestStartDate.getTime()) / (1000 * 60 * 60 * 24));
 
     // Simplified logic
-    if (dayDifference < 0 || dayDifference >= 4) {
-      setActiveTab('day1'); // Default to day 1
-    } else {
-      setActiveTab(`day${dayDifference + 1}`);
-    }
+    setActiveTab(dayDifference < 0 || dayDifference >= 4 ? 'day1' : `day${dayDifference + 1}`);
 
     // Add a slight delay before showing animations to ensure smooth entrance
-    setTimeout(() => {
+    // Using requestAnimationFrame for better timing with browser rendering
+    requestAnimationFrame(() => {
       setIsLoaded(true);
-    }, 100);
+    });
   }, []);
 
+  // Memoized active tab data to prevent recalculation
   const activeTabData = useMemo(() => schedule.find((day) => day.id === activeTab), [schedule, activeTab]);
 
-  // Get default image for fallback
-  const defaultImage = useMemo(() => '/dallas-yoga-fest/default-yoga.webp', []);
+  // Memoized function for checking current session
+  const isCurrentSession = useCallback((sessionTime: string) => {
+    const currentTime = new Date().toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    });
+    return currentTime === sessionTime;
+  }, []);
 
-  // Function to scroll to current time slot
-  const scrollToCurrentTimeSlot = () => {
-    if (!activeTabData?.sessions || activeTabData.sessions.length === 0) return;
+  // Function to scroll to current time slot - now uses useCallback
+  const scrollToCurrentTimeSlot = useCallback(() => {
+    if (!activeTabData?.sessions || activeTabData.sessions.length === 0 || activeTab === 'day1') return;
 
     const currentTime = new Date();
     const currentHour = currentTime.getHours();
     const currentMinutes = currentTime.getMinutes();
 
     // Format current time similar to the time format in sessions
-    const currentTimeStr = `${currentHour > 12 ? currentHour - 12 : currentHour === 0 ? 12 : currentHour}:${currentMinutes.toString().padStart(2, '0')} ${currentHour >= 12 ? 'PM' : 'AM'}`;
+    const currentTimeStr = `${currentHour > 12 ? currentHour - 12 : currentHour === 0 ? 12 : currentHour}:${currentMinutes
+      .toString()
+      .padStart(2, '0')} ${currentHour >= 12 ? 'PM' : 'AM'}`;
 
     // Find the closest upcoming session
     let upcomingSessionIndex = -1;
 
     // Try to find the next upcoming session based on time
     for (let i = 0; i < activeTabData.sessions.length; i++) {
-      const sessionTime = activeTabData.sessions[i].time;
-
-      // Simple time comparison
-      if (sessionTime >= currentTimeStr) {
+      if (activeTabData.sessions[i].time >= currentTimeStr) {
         upcomingSessionIndex = i;
         break;
       }
@@ -120,101 +124,231 @@ const DaySchedule = () => {
       upcomingSessionIndex = 0;
     }
 
-    // Scroll to the session
+    setActiveSessionIndex(upcomingSessionIndex);
+
+    // Scroll to the session - Using requestAnimationFrame for smoother scrolling
     if (upcomingSessionIndex !== -1) {
-      const sessionElement = document.getElementById(`session-${upcomingSessionIndex}`);
-      if (sessionElement) {
+      requestAnimationFrame(() => {
+        const sessionElement = document.getElementById(`session-${upcomingSessionIndex}`);
         const container = document.getElementById('sessions-container');
-        if (container) {
+        if (sessionElement && container) {
+          // Calculate the position to center the element in the viewport
+          const containerHeight = container.clientHeight;
+          const elementHeight = sessionElement.clientHeight;
+          const elementTop = sessionElement.offsetTop;
+          const scrollPosition = elementTop - containerHeight / 2 + elementHeight / 2;
+
           container.scrollTo({
-            top: sessionElement.offsetTop - 20,
+            top: Math.max(0, scrollPosition),
             behavior: 'smooth',
           });
         }
-      }
+      });
     }
-  };
+  }, [activeTabData, activeTab]);
 
-  // Auto-scroll to current time when tab changes, removed unnecessary dependencies
+  // Auto-scroll to current time when tab changes
   useEffect(() => {
-    // Small delay to ensure the DOM is updated
-    const timeoutId = setTimeout(() => {
+    if (!activeTabData || activeTab === 'day1') return; // Skip for day1 or if no data
+
+    // Using requestAnimationFrame instead of setTimeout
+    const frameId = requestAnimationFrame(() => {
       scrollToCurrentTimeSlot();
-    }, 300);
-
-    // Clean up timeout to prevent memory leaks
-    return () => clearTimeout(timeoutId);
-  }, [activeTab]);
-
-  // Check if a session is current
-  const isCurrentSession = (sessionTime: string) => {
-    const currentTime = new Date().toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
     });
-    return currentTime === sessionTime;
-  };
+
+    // Clean up
+    return () => cancelAnimationFrame(frameId);
+  }, [activeTabData, scrollToCurrentTimeSlot, activeTab]);
+
+  // Handle session click - toggle active state and scroll to session
+  const handleSessionClick = useCallback((index: number) => {
+    setActiveSessionIndex((prevIndex) => (prevIndex === index ? -1 : index));
+
+    // Scroll to the clicked session after state update
+    requestAnimationFrame(() => {
+      const sessionElement = document.getElementById(`session-${index}`);
+      const container = document.getElementById('sessions-container');
+      if (sessionElement && container) {
+        // Calculate the position to center the element in the viewport
+        const containerHeight = container.clientHeight;
+        const elementHeight = sessionElement.clientHeight;
+        const elementTop = sessionElement.offsetTop;
+        const scrollPosition = elementTop - containerHeight / 2 + elementHeight / 2;
+
+        container.scrollTo({
+          top: Math.max(0, scrollPosition),
+          behavior: 'smooth',
+        });
+      }
+    });
+  }, []);
+
+  // Memoize the tab buttons rendering to prevent unnecessary recalculation
+  const tabButtons = useMemo(
+    () =>
+      schedule.map((day) => {
+        // Extract date from day data
+        const dateStr = day.fullName ? day.fullName.match(/\b(\w+ \d+)/i)?.[0] : '';
+
+        return (
+          <motion.button
+            key={day.id}
+            onClick={() => setActiveTab(day.id)}
+            className={`px-2.5 md:px-3.5 py-1.5 text-primaryDark font-medium relative text-sm md:text-base snap-center ${
+              activeTab === day.id ? 'text-gold font-bold' : 'hover:text-brightGold'
+            }`}
+            whileHover={{ y: -2 }}
+            whileTap={{ y: 0 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+          >
+            <div className="flex flex-col">
+              <span>{day.label}</span>
+              {dateStr && <span className="text-xs text-gray-600">{dateStr}</span>}
+            </div>
+            {activeTab === day.id && (
+              <motion.div
+                className="absolute bottom-0 left-0 w-full h-1 bg-gold"
+                layoutId="underline"
+                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+              />
+            )}
+          </motion.button>
+        );
+      }),
+    [schedule, activeTab, setActiveTab],
+  );
+
+  // Memoized sessions rendering to prevent unnecessary recalculation
+  const sessionsList = useMemo(() => {
+    if (!activeTabData?.sessions || activeTabData.sessions.length === 0) {
+      return (
+        <div className="text-center py-8">
+          {activeTab === 'day1' ? (
+            <div className="space-y-3">
+              <p className="text-primary font-medium italic">
+                Stay tuned for the schedule! Details will be finalized and updated soon.
+              </p>
+              <p className="text-gray-500 text-sm">Check back for exciting sessions and presenters.</p>
+            </div>
+          ) : (
+            <p className="text-gray-500 italic">No sessions scheduled for this day.</p>
+          )}
+        </div>
+      );
+    }
+
+    return (
+      <div className="space-y-1.5">
+        {activeTab === 'day1' && (
+          <div className="bg-gold/10 p-3 mb-3 rounded-lg text-center">
+            <p className="text-primary font-medium italic">
+              Stay tuned for the schedule! Details will be finalized and updated soon.
+            </p>
+          </div>
+        )}
+        {activeTabData.sessions.map((session, index) => {
+          // Only show expand state when clicked (activeSessionIndex)
+          const isActive = activeSessionIndex === index;
+
+          // Only show highlighted current time sessions for days other than Day 1
+          // Completely disable the highlighting for Day 1
+          const isCurrentTimeSession = activeTab !== 'day1' && isCurrentSession(session.time);
+
+          return (
+            <motion.div
+              key={`${session.time}-${index}`}
+              custom={index}
+              variants={animations.sessionVariants}
+              initial="hidden"
+              animate="visible"
+              id={`session-${index}`}
+              onClick={() => handleSessionClick(index)}
+              className={`p-2 md:p-3 border-b border-b-primary border-dashed transition-colors duration-200 cursor-pointer hover:bg-primary/5 ${
+                isCurrentTimeSession ? 'bg-gold/10' : ''
+              } ${isActive && activeTab !== 'day1' ? 'bg-primary/10' : ''}`}
+            >
+              <div className="flex flex-col justify-between font-marcellus">
+                <div className="mb-1 text-left">
+                  <div className="flex justify-between items-center">
+                    <p className="text-primary font-bold text-base md:text-lg">{session.time}</p>
+                    <div className="text-xs px-2 py-0.5 rounded bg-primary/10 text-primary">
+                      {session.location.startsWith('http') ? 'Online' : session.location}
+                    </div>
+                  </div>
+                  <h4 className="text-primaryDark text-sm md:text-base font-bold mt-1">{session.title}</h4>
+
+                  {isActive && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="mt-2"
+                    >
+                      {session.description && (
+                        <p className="text-gray-700 text-xs md:text-sm mt-1">{session.description}</p>
+                      )}
+
+                      {session.location.startsWith('http') && (
+                        <a
+                          href={session.location}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block mt-2 text-xs md:text-sm underline hover:text-primary transition-colors"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          Join Online Session
+                        </a>
+                      )}
+
+                      {session.speaker && (
+                        <div className="mt-2 text-xs md:text-sm text-gray-600">
+                          <span className="font-medium text-primary italic">{session.speaker.name}</span>
+                          {session.speaker.title && <span> - {session.speaker.title}</span>}
+                        </div>
+                      )}
+                    </motion.div>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+    );
+  }, [activeTabData, isCurrentSession, activeSessionIndex, handleSessionClick, activeTab]);
 
   return (
     <motion.section
       id="schedule"
-      className="bg-primaryLight relative z-10 px-4 md:px-6 py-12 md:py-16 overflow-hidden"
+      className="bg-primaryLight relative z-10 px-3 md:px-4 py-8 md:py-12 overflow-hidden"
       initial="hidden"
       animate={isLoaded ? 'visible' : 'hidden'}
-      variants={containerVariants}
+      variants={animations.containerVariants}
     >
       <div className="mx-auto max-w-5xl text-center px-1 md:px-0">
         {/* Decorative element */}
-        <div className="relative w-24 h-1 bg-primary mb-6 mx-auto">
-          <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 w-2 h-2 rounded-full bg-primary"></div>
+        <div className="relative w-20 h-0.5 bg-primary mb-4 mx-auto">
+          <div className="absolute -top-1.5 left-1/2 transform -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-primary"></div>
         </div>
 
         {/* Heading & Subtitle */}
         <motion.h2
-          className="font-[Marcellus] text-[38px] md:text-[45px] lg:text-[50px] leading-tight text-center mb-10 text-black"
-          variants={itemVariants}
+          className="font-[Marcellus] text-[32px] md:text-[38px] lg:text-[42px] leading-tight text-center mb-6 text-black"
+          variants={animations.itemVariants}
         >
           Dallas Yoga Fest 2025 Schedule
         </motion.h2>
-        <motion.p className="text-base md:text-lg mb-4 md:mb-6 text-primary" variants={itemVariants}>
+        <motion.p className="text-sm md:text-base mb-3 md:mb-4 text-primary" variants={animations.itemVariants}>
           Join us for transformative experiences designed to nourish your body, mind, and spirit.
         </motion.p>
 
-        {/* Tabs Navigation - Mobile-friendly with all days visible and dates */}
+        {/* Tabs Navigation - Memoized */}
         <motion.div
-          className="flex border-b border-gold mb-6 justify-center overflow-x-auto pb-1 whitespace-nowrap hide-scrollbar"
-          variants={itemVariants}
+          className="flex border-b border-gold mb-4 justify-center overflow-x-auto pb-1 whitespace-nowrap hide-scrollbar snap-x"
+          variants={animations.itemVariants}
         >
-          {schedule.map((day) => {
-            // Extract date from day data
-            const dateStr = day.fullName ? day.fullName.match(/\b(\w+ \d+)/i)?.[0] : '';
-
-            return (
-              <motion.button
-                key={day.id}
-                onClick={() => setActiveTab(day.id)}
-                className={`px-3 md:px-4 py-2 text-primaryDark font-medium relative text-sm md:text-xl snap-center ${
-                  activeTab === day.id ? 'text-gold font-bold' : 'hover:text-brightGold'
-                }`}
-                whileHover={{ y: -2 }}
-                whileTap={{ y: 0 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-              >
-                <div className="flex flex-col">
-                  <span>{day.label}</span>
-                  {dateStr && <span className="text-xs md:text-sm text-gray-600">{dateStr}</span>}
-                </div>
-                {activeTab === day.id && (
-                  <motion.div
-                    className="absolute bottom-0 left-0 w-full h-1 bg-gold"
-                    layoutId="underline"
-                    transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                  />
-                )}
-              </motion.button>
-            );
-          })}
+          {tabButtons}
         </motion.div>
 
         {/* Content Display - Card Layout */}
@@ -224,85 +358,156 @@ const DaySchedule = () => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            variants={imageVariants}
+            variants={animations.imageVariants}
             className="rounded-lg overflow-hidden"
           >
             <div className="flex flex-col md:flex-row items-center">
-              {/* Left side - Event details - Made larger */}
-              <div className="md:w-3/5 p-4 md:p-8 flex flex-col justify-center">
-                <h2 className="text-3xl md:text-4xl text-gray-800 font-serif mb-2">{activeTabData?.fullName}</h2>
+              {/* Left side - Event details */}
+              <div className="md:w-3/5 p-3 md:p-5 flex flex-col justify-center">
+                <h2 className="text-xl md:text-2xl text-gray-800 font-serif mb-2">{activeTabData?.fullName}</h2>
 
-                <div id="sessions-container" className="my-4 pt-4 max-h-[500px] overflow-y-auto pr-2 clean-scroll">
-                  {activeTabData?.sessions && activeTabData.sessions.length > 0 ? (
-                    <div className="space-y-3">
-                      {activeTabData.sessions.map((session, index) => (
-                        <motion.div
-                          key={`${session.time}-${index}`}
-                          custom={index}
-                          variants={sessionVariants}
-                          initial="hidden"
-                          animate="visible"
-                          id={`session-${index}`}
-                          className={`p-3 md:p-4 border-b border-b-primary border-dashed ${
-                            isCurrentSession(session.time) ? 'bg-gold/10' : ''
-                          }`}
+                <div className="relative">
+                  <div
+                    id="sessions-container"
+                    className="my-2 pt-2 max-h-[600px] overflow-y-auto pr-2 fancy-scroll relative"
+                  >
+                    {/* Top scroll arrow - Only show if not day1 */}
+                    {activeTab !== 'day1' && (
+                      <div className="sticky top-0 w-full flex justify-center z-10 pointer-events-none">
+                        <div
+                          className="bg-primaryLight/80 rounded-full p-1 shadow-sm opacity-70 pointer-events-auto cursor-pointer"
+                          onClick={() => {
+                            const container = document.getElementById('sessions-container');
+                            if (container) {
+                              container.scrollBy({ top: -200, behavior: 'smooth' });
+                            }
+                          }}
                         >
-                          <div className="flex flex-col md:flex-row md:items-start justify-between font-marcellus">
-                            <div className="mb-2 md:mb-0 text-left">
-                              {/* Highlighted time */}
-                              <p className="text-primary font-bold text-lg md:text-xl">{session.time}</p>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="h-4 w-4 text-primary"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={1.5}
+                              d="M5 10l7-7m0 0l7 7m-7-7v18"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    )}
 
-                              {/* Highlighted name */}
-                              <h4 className="text-primaryDark text-base md:text-lg font-bold">{session.title}</h4>
+                    {sessionsList}
 
-                              {/* Highlighted location */}
-                              <p className="text-gray-700 text-sm md:text-base font-medium">
-                                {session.location.startsWith('http') ? (
-                                  <a
-                                    href={session.location}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="underline hover:text-primary transition-colors"
-                                  >
-                                    View Link
-                                  </a>
-                                ) : (
-                                  session.location
-                                )}
-                              </p>
+                    {/* Bottom scroll arrow - Only show if not day1 */}
+                    {activeTab !== 'day1' && (
+                      <div className="sticky bottom-0 w-full flex justify-center z-10 pointer-events-none">
+                        <div
+                          className="bg-primaryLight/80 rounded-full p-1 shadow-sm opacity-70 pointer-events-auto cursor-pointer"
+                          onClick={() => {
+                            const container = document.getElementById('sessions-container');
+                            if (container) {
+                              container.scrollBy({ top: 200, behavior: 'smooth' });
+                            }
+                          }}
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="h-4 w-4 text-primary"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={1.5}
+                              d="M19 14l-7 7m0 0l-7-7m7 7V3"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    )}
+                  </div>
 
-                              {session.description && (
-                                <p className="text-gray-700 text-xs md:text-sm mt-1 line-clamp-2">
-                                  {session.description}
-                                </p>
-                              )}
-
-                              {session.speaker && (
-                                <div className="mt-1 text-xs md:text-sm text-gray-600">
-                                  <span className="font-medium text-primary italic">{session.speaker.name}</span>
-                                  {session.speaker.title && <span> - {session.speaker.title}</span>}
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-gray-500 italic">No sessions scheduled for this day.</p>
+                  {/* Scroll indicators - gradient overlays - Only show if not day1 */}
+                  {activeTab !== 'day1' && (
+                    <>
+                      <div className="absolute top-0 left-0 w-full h-6 bg-gradient-to-b from-primaryLight to-transparent pointer-events-none"></div>
+                      <div className="absolute bottom-0 left-0 w-full h-6 bg-gradient-to-t from-primaryLight to-transparent pointer-events-none"></div>
+                    </>
                   )}
                 </div>
+
+                {/* Scroll helper buttons - Only show if not day1 */}
+                {activeTab !== 'day1' && (
+                  <div className="flex justify-center space-x-2 mt-3">
+                    <button
+                      onClick={() => {
+                        const container = document.getElementById('sessions-container');
+                        if (container) {
+                          container.scrollBy({ top: -200, behavior: 'smooth' });
+                        }
+                      }}
+                      className="p-1 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors"
+                      aria-label="Scroll up"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-4 w-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+                      </svg>
+                    </button>
+                    <button
+                      onClick={scrollToCurrentTimeSlot}
+                      className="px-2 py-1 text-xs rounded-full bg-gold/20 hover:bg-gold/30 text-gold transition-colors"
+                      aria-label="Scroll to current time"
+                    >
+                      Current Time
+                    </button>
+                    <button
+                      onClick={() => {
+                        const container = document.getElementById('sessions-container');
+                        if (container) {
+                          container.scrollBy({ top: 200, behavior: 'smooth' });
+                        }
+                      }}
+                      className="p-1 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors"
+                      aria-label="Scroll down"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-4 w-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                  </div>
+                )}
               </div>
 
-              {/* Right side - Image with reduced size */}
-              <div className="w-full md:w-2/5 mt-4 md:mt-0 relative flex items-center justify-center">
-                <div className="relative rounded-[20px] md:rounded-[30px] overflow-hidden">
-                  <img
-                    src={activeTabData?.image || defaultImage}
-                    alt={`${activeTabData?.fullName} Yoga Session`}
-                    className="max-h-[350px] w-full md:w-auto object-cover"
-                    loading="lazy"
-                  />
+              {/* Right side - Image with increased height, centered vertically */}
+              <div className="w-full md:w-2/5 mt-3 md:mt-0 relative flex items-center justify-center md:h-full">
+                <div className="relative rounded-[20px] md:rounded-[50px] overflow-hidden w-full max-w-xs mx-auto my-auto">
+                  <div className="aspect-[3/4] w-full relative max-h-[450px]">
+                    <img
+                      src={activeTabData?.image || defaultImage}
+                      alt={`${activeTabData?.fullName || 'Yoga'} Session`}
+                      className="absolute inset-0 w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -310,9 +515,8 @@ const DaySchedule = () => {
         </AnimatePresence>
       </div>
 
-      {/* Custom styles to handle scrolling without backgrounds */}
+      {/* Optimized CSS */}
       <style jsx>{`
-        /* Hide scrollbar but keep functionality */
         .hide-scrollbar::-webkit-scrollbar {
           display: none;
         }
@@ -321,40 +525,107 @@ const DaySchedule = () => {
           -ms-overflow-style: none;
           scrollbar-width: none;
           scroll-snap-type: x mandatory;
+          overscroll-behavior-x: contain;
         }
 
         .snap-center {
           scroll-snap-align: center;
         }
 
-        /* Clean scroll styles without backgrounds */
-        .clean-scroll::-webkit-scrollbar {
-          width: 5px;
+        .snap-x {
+          scroll-snap-type: x mandatory;
         }
 
-        .clean-scroll::-webkit-scrollbar-thumb {
-          background: rgba(189, 155, 96, 0.4);
+        .fancy-scroll {
+          scrollbar-width: thin;
+          scrollbar-color: rgba(189, 155, 96, 0.5) transparent;
+          scroll-behavior: smooth;
+          overscroll-behavior: contain;
+          position: relative;
+        }
+
+        .fancy-scroll::-webkit-scrollbar {
+          width: 6px;
+        }
+
+        .fancy-scroll::-webkit-scrollbar-thumb {
+          background: rgba(189, 155, 96, 0.5);
           border-radius: 10px;
-          transition: background 0.3s;
+          transition: all 0.3s;
         }
 
-        .clean-scroll::-webkit-scrollbar-thumb:hover {
-          background: rgba(189, 155, 96, 0.7);
+        .fancy-scroll::-webkit-scrollbar-thumb:hover {
+          background: rgba(189, 155, 96, 0.8);
         }
 
-        .clean-scroll::-webkit-scrollbar-track {
-          background: transparent;
+        .fancy-scroll::-webkit-scrollbar-track {
+          background: rgba(189, 155, 96, 0.1);
+          border-radius: 10px;
         }
 
-        /* Mobile optimizations */
         @media (max-width: 768px) {
-          .clean-scroll::-webkit-scrollbar {
-            width: 2px;
+          .fancy-scroll::-webkit-scrollbar {
+            width: 4px;
           }
+        }
+
+        /* Scroll progress - smooth transition */
+        .fancy-scroll::-webkit-scrollbar-thumb {
+          box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.1);
+          animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+          0% {
+            box-shadow: 0 0 0 0 rgba(189, 155, 96, 0.4);
+          }
+          70% {
+            box-shadow: 0 0 0 5px rgba(189, 155, 96, 0);
+          }
+          100% {
+            box-shadow: 0 0 0 0 rgba(189, 155, 96, 0);
+          }
+        }
+
+        /* For more responsive layout on different screen sizes */
+        @media (max-width: 768px) {
+          .fancy-scroll::-webkit-scrollbar {
+            width: 4px;
+          }
+
+          .fancy-scroll {
+            padding-right: 4px;
+          }
+
+          .sticky > div {
+            transform: scale(0.9);
+          }
+        }
+
+        @media (max-width: 640px) {
+          .hide-scrollbar {
+            padding-bottom: 2px;
+          }
+
+          .sticky > div {
+            transform: scale(0.8);
+          }
+        }
+
+        /* Fade in/out effect for scroll arrows */
+        .fancy-scroll .sticky > div {
+          transition:
+            opacity 0.3s ease,
+            transform 0.2s ease;
+        }
+
+        .fancy-scroll .sticky > div:hover {
+          opacity: 0.9;
+          transform: scale(1.1);
         }
       `}</style>
     </motion.section>
   );
 };
 
-export default DaySchedule;
+export default React.memo(DaySchedule);
