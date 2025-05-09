@@ -77,7 +77,7 @@ const VendorsLinksSection = () => {
         >
           {/* Healthy Cooking Contest */}
           <motion.div
-            className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 group"
+            className="bg-white/50 rounded-3xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 group"
             variants={itemVariants}
           >
             <div className="p-6 h-full flex flex-col">
@@ -112,7 +112,7 @@ const VendorsLinksSection = () => {
 
           {/* Vendors - Health Expo */}
           <motion.div
-            className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 group"
+            className="bg-white/50 rounded-3xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 group"
             variants={itemVariants}
           >
             <div className="p-6 h-full flex flex-col">
@@ -150,7 +150,7 @@ const VendorsLinksSection = () => {
 
           {/* Volunteers */}
           <motion.div
-            className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 group"
+            className="bg-white/50 rounded-3xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 group"
             variants={itemVariants}
           >
             <div className="p-6 h-full flex flex-col">
