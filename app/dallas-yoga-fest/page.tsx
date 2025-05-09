@@ -1,4 +1,5 @@
-import PageServer, { metadata } from './page.server'; // Import server-side metadata
+import { metadata } from './page.server';
+
 import PageClient from './page.client'; // Import client-side component
 
 export { metadata };
