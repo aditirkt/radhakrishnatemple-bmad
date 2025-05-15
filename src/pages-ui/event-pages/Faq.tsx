@@ -1,5 +1,4 @@
 'use client';
-
 import React, { useState } from 'react';
 
 // Define the structure of a FAQ item
@@ -9,10 +8,11 @@ interface FAQItem {
   Answer: string;
 }
 
+// Updated interface to accept any object with a potential FAQ property
 interface FAQSectionProps {
   eventData: {
     FAQ?: FAQItem[];
-    [key: string]: unknown; // Replaced any with unknown
+    [key: string]: unknown; // Allows both EventData and EnhancedEventData
   };
 }
 

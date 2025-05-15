@@ -4,7 +4,7 @@ import React from 'react';
 
 import Image from 'next/image';
 
-import MothersDaySpecial from './MothersDay';
+//import MothersDaySpecial from './MothersDay';
 
 // Interface for the data structure expected by the component
 interface ContentItem {
@@ -158,18 +158,13 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
             ))}
           </div>
         </section>
-        {/* Skeleton for Mother's Day Special - will only show when appropriate */}
-        <div className="py-12 bg-pink-50">
-          <div className="h-8 bg-gray-200 rounded w-1/2 mx-auto animate-pulse"></div>
-        </div>
       </>
     );
   }
 
   // If there's no content, don't render the highlights section, but still check for Mother's Day
-  if (processedContent.length === 0) {
-    return <MothersDaySpecial />;
-  }
+  // //return <MothersDaySpecial />;
+  // }
 
   return (
     <>
@@ -296,8 +291,8 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
         )}
       </section>
 
-      {/* Add the Mother's Day Special section - it will only render when appropriate */}
-      {eventSlug === 'mothers-day' && <MothersDaySpecial />}
+      {/* Add the Mother's Day Special section - it will only render when appropriate 
+      {eventSlug === 'mothers-day' && <MothersDaySpecial />}*/}
     </>
   );
 }

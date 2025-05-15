@@ -2,8 +2,9 @@
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
-import { getEventBySlug } from '@/api/events';
-import { EventState, EventContextType, EventData } from '@/types/event';
+import { getEventBySlug, getEnhancedEventBySlug } from '@/api/events';
+
+import { EventState, EventContextType, EventData, EnhancedEventData } from '@/types/event';
 
 // Initial empty state
 const initialEventState: EventState = {
@@ -21,7 +22,7 @@ const initialEventState: EventState = {
   WhatsAppGroupUrl: null,
   ContactEmail: '',
   ContactPhoneNumber: '',
-  Content: [], // Add the missing required Content property
+  Content: [],
 };
 
 // Create context
@@ -31,11 +32,11 @@ const EventContext = createContext<EventContextType | undefined>(undefined);
 interface EventProviderProps {
   children: ReactNode;
   eventSlug: string;
-  initialData?: EventData; // Using EventData instead of EventState
+  initialData?: EventData | EnhancedEventData; // Support both data types
 }
 
 // Function to transform EventData to EventState
-const convertToEventState = (data: EventData): EventState => ({
+const convertToEventState = (data: EventData | EnhancedEventData): EventState => ({
   ...data,
   isLoading: false,
   error: null,
@@ -47,7 +48,7 @@ export const EventProvider: React.FC<EventProviderProps> = ({ children, eventSlu
     initialData ? convertToEventState(initialData) : initialEventState,
   );
 
-  // Function to fetch event data
+  // Function to fetch event data - use enhanced version if available
   const fetchEventData = async () => {
     if (!eventSlug) {
       setEventData({
@@ -66,7 +67,17 @@ export const EventProvider: React.FC<EventProviderProps> = ({ children, eventSlu
     setEventData((prev) => ({ ...prev, isLoading: true, error: null }));
 
     try {
-      const data = await getEventBySlug(eventSlug);
+      // Try to use the enhanced fetch first
+      let data: EventData | EnhancedEventData | null;
+
+      try {
+        data = await getEnhancedEventBySlug(eventSlug);
+      } catch (enhancedError) {
+        console.error('Error with enhanced fetch, falling back to standard fetch:', enhancedError);
+        // Fall back to standard fetch if enhanced fetch fails
+        data = await getEventBySlug(eventSlug);
+      }
+
       if (data) {
         setEventData(convertToEventState(data));
       } else {
@@ -92,9 +103,6 @@ export const EventProvider: React.FC<EventProviderProps> = ({ children, eventSlu
     void (async () => {
       await fetchEventData();
     })();
-
-    // Alternatively, you could use:
-    // void fetchEventData();
   }, [eventSlug]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Check if we have a valid event
