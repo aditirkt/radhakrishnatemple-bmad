@@ -11,9 +11,10 @@ import { format, parseISO } from 'date-fns';
 
 import { EventData, LiveStreamScheduleItem } from '@/types/event';
 
-// Enhanced EventData interface that can include liveStreamSchedule from parent
+// Enhanced EventData interface that includes Details property
 interface EnhancedEventData extends EventData {
-  // No need to explicitly require TimeZone here since we've added it to EventData
+  Details?: string; // Adding the Details property as optional
+  Description?: string; // Also adding Description as optional
 }
 
 export default function ScheduleSection({ eventData }: { eventData: EnhancedEventData }) {
@@ -22,6 +23,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
     eventData.liveStreamSchedule || null,
   );
   const [isLoading, setIsLoading] = useState(!eventData.liveStreamSchedule);
+  const [eventDescription, setEventDescription] = useState<string | undefined>(eventData.Details);
 
   // Fetch livestream schedule data only if not already provided
   useEffect(() => {
@@ -64,6 +66,11 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
         // Set the livestream schedule if available
         if (liveStream && liveStream.Schedule && liveStream.Schedule.length > 0) {
           setLiveStreamSchedule(liveStream.Schedule as LiveStreamScheduleItem[]);
+
+          // Set the event description from LiveStreams.Description if available
+          if (liveStream.Description && !eventDescription) {
+            setEventDescription(liveStream.Description);
+          }
         }
       } catch (error) {
         console.error('Error fetching livestream data:', error);
@@ -78,7 +85,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
     } else {
       setIsLoading(false);
     }
-  }, [eventData.EventURLSlug, eventData.liveStreamSchedule]);
+  }, [eventData.EventURLSlug, eventData.liveStreamSchedule, eventDescription]);
 
   // Check for mobile viewport on component mount and resize
   useEffect(() => {
@@ -103,7 +110,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
 
     // For simplified design, we don't need the LTProgramSchedule
     // Just use venue and date/time information from the eventData
-    const timeSlots: { time: string; events: string[]; date: string }[] = [];
+    const timeSlots: { time: string; events: string[]; date: string; details?: string }[] = [];
     // Fix: Provide default value for dateString
     const dateString: string = eventData.EventTitle || 'Event'; // Add default value
     const eventVenue = eventData.Venue?.address || '';
@@ -127,11 +134,12 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
           formattedTime = `${format(startDate, 'h:mm a')} ${timezone}`;
         }
 
-        // Create a single time slot with the event title
+        // Create a single time slot with the event title and details
         timeSlots.push({
           time: formattedTime,
           events: [eventData.EventTitle || 'Event'], // Add default value
           date: formattedDate,
+          details: eventDescription, // Add event description
         });
       } catch (error) {
         console.error('Error formatting date/time:', error);
@@ -143,7 +151,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
 
   // Process livestream schedule data
   const processLiveStreamSchedule = () => {
-    const timeSlots: { time: string; events: string[]; date: string }[] = [];
+    const timeSlots: { time: string; events: string[]; date: string; details?: string }[] = [];
     // Fix: Initialize with empty string
     const dateString: string = eventData.EventTitle || 'Event';
     const eventVenue = eventData.Venue?.address || '';
@@ -151,8 +159,8 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
     try {
       // Format the date if we have it
       if (liveStreamSchedule && liveStreamSchedule.length > 0) {
-        // Process each schedule item with date - removing unused firstSlot variable
-        liveStreamSchedule.forEach((slot) => {
+        // Process each schedule item with date
+        liveStreamSchedule.forEach((slot, index) => {
           if (slot.StartTime && slot.Date) {
             let timeString = '';
             let slotDateString = ''; // Renamed to avoid conflict
@@ -191,6 +199,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                 time: timeString,
                 events: [eventTitle],
                 date: slotDateString,
+                details: slot.Details || (index === 0 ? eventDescription : undefined), // Use slot.Details or fallback to event description for the first slot
               });
             } catch (error) {
               console.error('Error formatting time:', error);
@@ -203,6 +212,11 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
       timeSlots.sort((a, b) => {
         return new Date(a.date).getTime() - new Date(b.date).getTime();
       });
+
+      // If we have a general event description and no details in the first slot, add it
+      if (timeSlots.length > 0 && !timeSlots[0].details && eventDescription) {
+        timeSlots[0].details = eventDescription;
+      }
     } catch (error) {
       console.error('Error processing livestream schedule data:', error);
     }
@@ -296,7 +310,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                   {timeSlots.map((slot, index) => (
                     <div
                       key={index}
-                      className="flex min-h-[180px] flex-col justify-between rounded-lg bg-primaryLight p-4 sm:p-6"
+                      className="flex min-h-[180px] flex-col justify-between rounded-[50px] bg-primaryLight p-4 sm:p-6"
                     >
                       <div>
                         <h5 className="mb-2 text-2xl font-semibold text-primary sm:mb-3 sm:text-3xl md:text-4xl">
@@ -314,7 +328,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                     </div>
                   ))}
 
-                  <div className="flex min-h-[140px] flex-col justify-between rounded-lg bg-primaryLight p-4 sm:min-h-[180px] sm:p-6">
+                  <div className="flex min-h-[140px] flex-col justify-between rounded-[50px] bg-primaryLight p-4 sm:min-h-[180px] sm:p-6">
                     <div>
                       <h5 className="mb-2 text-2xl font-semibold text-primary sm:mb-3 sm:text-3xl md:text-4xl">
                         Venue
@@ -347,13 +361,23 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                 className="relative h-64 overflow-hidden rounded-[50px] shadow-xl transition-all duration-700 ease-out hover:scale-105 sm:h-80 md:h-full"
               >
                 <img
-                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/registration.jpg`}
+                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/schedule-main-2.jpg`}
                   alt="Event Celebration"
-                  className="h-96 w-full object-cover"
+                  className="h-64 sm:h-80 md:h-96 w-full object-cover object-bottom"
                 />
               </motion.div>
             </div>
           </div>
+
+          {/* Event Details Section */}
+          {(timeSlots[0]?.details || eventDescription) && (
+            <div className="mt-8 rounded-[50px] bg-primaryLight p-6">
+              <h3 className="mb-4 text-2xl font-semibold text-primary">Event Details</h3>
+              <div className="prose max-w-none text-primaryDark">
+                <div dangerouslySetInnerHTML={{ __html: timeSlots[0]?.details || eventDescription || '' }} />
+              </div>
+            </div>
+          )}
         </div>
       </section>
     );
@@ -361,7 +385,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
 
   // Original design for more than 2 time slots - Webflow inspired design
   return (
-    <section className="bg-white py-16 text-black" id="schedule">
+    <section className="bg-white50 py-16 text-black" id="schedule">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Clean, modern header */}
         <div className="mb-16 text-center">
@@ -374,9 +398,9 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
           {/* Left column - Modern Image */}
           <div className="w-full lg:w-5/12">
             <div className="relative mb-10">
-              <div className="aspect-[3/4] overflow-hidden rounded-[50px]">
+              <div className="aspect-[4/3] md:aspect-[3/4] overflow-hidden rounded-[50px]">
                 <img
-                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/registration.jpg`}
+                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/schedule-main.jpg`}
                   alt="Event Celebration"
                   className="size-full object-cover transition-transform duration-700 hover:scale-105"
                 />
@@ -491,15 +515,19 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                         transition={{ duration: 0.3, ease: 'easeInOut' }}
                         className="overflow-hidden"
                       >
-                        <div className="border-t border-gray-100 p-6 pt-0">
+                        <div className="border-t border-gray-100 p-6 pt-3">
                           <div className="pl-20">
                             <div className="prose max-w-none text-gray-700">
-                              {slot.events.length > 1 ? (
+                              {slot.details ? (
+                                <div dangerouslySetInnerHTML={{ __html: slot.details }} />
+                              ) : slot.events.length > 1 ? (
                                 <ul className="space-y-2 pl-4 list-disc">
                                   {slot.events.map((event, i) => (
                                     <li key={i}>{event}</li>
                                   ))}
                                 </ul>
+                              ) : index === 0 && eventDescription ? (
+                                <div dangerouslySetInnerHTML={{ __html: eventDescription }} />
                               ) : (
                                 <p>
                                   Join us for this special event at Radha Krishna Temple of Dallas. We look forward to
