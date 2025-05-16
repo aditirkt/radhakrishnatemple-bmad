@@ -17,6 +17,12 @@ interface EnhancedEventData extends EventData {
   Description?: string; // Also adding Description as optional
 }
 
+// Interface for LiveStream API response data
+interface LiveStreamData {
+  Schedule: LiveStreamScheduleItem[];
+  Description?: string;
+}
+
 export default function ScheduleSection({ eventData }: { eventData: EnhancedEventData }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [liveStreamSchedule, setLiveStreamSchedule] = useState<LiveStreamScheduleItem[] | null>(
@@ -61,7 +67,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
         );
 
         const responseData = await response.json();
-        const liveStream = responseData.data?.[0]?.attributes?.LiveStreams?.data?.attributes;
+        const liveStream = responseData.data?.[0]?.attributes?.LiveStreams?.data?.attributes as LiveStreamData;
 
         // Set the livestream schedule if available
         if (liveStream && liveStream.Schedule && liveStream.Schedule.length > 0) {
@@ -69,7 +75,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
 
           // Set the event description from LiveStreams.Description if available
           if (liveStream.Description && !eventDescription) {
-            setEventDescription(liveStream.Description);
+            setEventDescription(liveStream.Description as string);
           }
         }
       } catch (error) {
@@ -86,6 +92,8 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
       setIsLoading(false);
     }
   }, [eventData.EventURLSlug, eventData.liveStreamSchedule, eventDescription]);
+
+  // Rest of your component stays the same...
 
   // Check for mobile viewport on component mount and resize
   useEffect(() => {
