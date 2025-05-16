@@ -2,8 +2,16 @@ import type { Metadata } from 'next';
 
 import { ToastContainer } from 'react-toastify';
 
+import { Marcellus } from 'next/font/google';
+
 import '../src/styles/globals.css';
 import { Layout } from '@/components/layout';
+
+const marcellus = Marcellus({
+  subsets: ['latin'],
+  weight: '400', // Marcellus only has one weight
+  variable: '--font-marcellus',
+});
 
 export const metadata: Metadata = {
   title: 'Radha Krishna Temple in Dallas | Hindu Temple in Dallas',
@@ -15,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${marcellus.className}`}>
       <head>
         {/* Google Tag Manager */}
         <script

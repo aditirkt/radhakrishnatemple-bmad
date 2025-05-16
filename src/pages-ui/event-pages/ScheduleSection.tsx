@@ -397,7 +397,9 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Clean, modern header */}
         <div className="mb-16 text-center">
-          <span className="mb-3 block text-sm font-medium uppercase tracking-widest text-primary">Event Schedule</span>
+          <span className="mb-3 block text-sm font-medium uppercase tracking-widest text-primary font-sans">
+            Event Schedule
+          </span>
           <h2 className="mb-5 font-[Marcellus] text-[38px] leading-tight text-gray-900 md:text-[48px]">{dateString}</h2>
           <div className="mx-auto h-0.5 w-24 border-t-2 border-primary"></div>
         </div>
@@ -525,7 +527,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                       >
                         <div className="border-t border-gray-100 p-6 pt-3">
                           <div className="pl-20">
-                            <div className="prose max-w-none text-gray-700">
+                            <div className="prose max-w-none text-gray-700 font-sans">
                               {slot.details ? (
                                 <div dangerouslySetInnerHTML={{ __html: slot.details }} />
                               ) : slot.events.length > 1 ? (

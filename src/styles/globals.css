@@ -148,6 +148,10 @@ body {
   }
 }
 
+.font-marcellus {
+  font-family: 'Marcellus', serif;
+}
+
 .block-scroll {
   height: 100vh;
   position: relative;

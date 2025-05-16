@@ -364,7 +364,7 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
           {!isEventPassed && (
             <Link
               href="#register"
-              className="border border-white bg-white text-primary text-center uppercase tracking-wider rounded-md px-8 sm:px-12 py-3 font-marcellus text-base sm:text-lg transition duration-300 hover:bg-primary hover:text-white w-full sm:w-auto shadow-lg hover:shadow-xl"
+              className="border border-white bg-white text-primary font-sans text-center uppercase tracking-wider rounded-md px-8 sm:px-12 py-3 font-marcellus text-base sm:text-lg transition duration-300 hover:bg-primary hover:text-white w-full sm:w-auto shadow-lg hover:shadow-xl"
             >
               Register Now
             </Link>
@@ -372,7 +372,7 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
 
           <Link
             href="#schedule"
-            className="border border-primary rounded-md text-white text-center uppercase tracking-wider bg-transparent px-8 sm:px-12 py-3 font-marcellus text-base sm:text-lg transition duration-300 hover:bg-primary hover:border-primary w-full sm:w-auto shadow-lg"
+            className="border border-primary rounded-md text-white font-sans text-center uppercase tracking-wider bg-transparent px-8 sm:px-12 py-3 font-marcellus text-base sm:text-lg transition duration-300 hover:bg-primary hover:border-primary w-full sm:w-auto shadow-lg"
           >
             Schedule
           </Link>
