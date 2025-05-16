@@ -32,11 +32,15 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
   const [title, setTitle] = useState<string>('');
   const [desc, setDesc] = useState<string>('');
 
+  function isSeva(obj: unknown): obj is Seva {
+    return typeof obj === 'object' && obj !== null && 'id' in obj;
+  }
+
   // Initialize sevas from context data if available
   useEffect(() => {
     if (contextEventData && contextEventData.EventSevas) {
       const uuid = contextEventData.uuid;
-      const sevas = contextEventData.EventSevas;
+      const sevas = (contextEventData.EventSevas as unknown[]).filter(isSeva);
 
       // Set the sevas data using context data
       setSevasData({

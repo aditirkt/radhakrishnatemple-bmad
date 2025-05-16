@@ -1,4 +1,3 @@
-// types/event.ts
 export type VenueType = {
   city: string;
   address: string;
@@ -35,7 +34,6 @@ export type ScheduleDay = {
   SubEventsSchedules: SubEventSchedule[];
 };
 
-// Define LiveStreamScheduleItem type
 export type LiveStreamScheduleItem = {
   id: number;
   Date: string;
@@ -58,7 +56,6 @@ export type LiveStreamScheduleItem = {
 // Note: We're NOT defining Seva here to avoid type conflicts
 // Import Seva from '@/pages-ui/donation-page/sevas-donations/types' instead
 
-// Update EventData to include the new properties
 export type EventData = {
   Content?:
     | {
@@ -95,17 +92,13 @@ export type EventData = {
   ContactPhoneNumber: string;
   EventURLSlug?: string;
   EventType?: string[];
-  // Add LTProgramSchedule to the EventData type
   LTProgramSchedule?: ScheduleDay[];
-  // Add TimeZone property to fix the type error
   TimeZone?: string;
-
-  // Add new properties that we're extracting from LiveStreams
   liveStreamSchedule?: LiveStreamScheduleItem[];
   LiveStreamTitle?: string;
   LiveStreamDescription?: string;
-  EventSevas?: any[]; // Use any[] to avoid type conflicts
-  SponsorsInfo?: any; // You may want to define a more specific type
+  EventSevas?: unknown[]; // Changed from any[] to unknown[]
+  SponsorsInfo?: unknown; // Changed from any to unknown
 };
 
 export type EventState = EventData & {

@@ -12,17 +12,13 @@ import Sponsorship from '@/pages-ui/event-pages/sponsorship';
 import Footer from '@/pages-ui/layout/Footer';
 import RegistrationForm from '@/pages-ui/event-pages/Registration';
 import FAQSection from '@/pages-ui/event-pages/Faq';
-// Import with proper name to fix import/no-named-as-default warning
 import GalleryComponent from '@/pages-ui/event-pages/Gallery';
 import SponsorsSection from '@/pages-ui/layout/Sponsors';
 import ScheduleSection from '@/pages-ui/event-pages/ScheduleSection';
-import UpcomingEvents from '@/pages-ui/event-pages/UpcomingEvents';
-import { EventData } from '@/types/event'; // Make sure this path is correct
+import UpcomingEvents from '@/pages-ui/event-pages/UpcomingEvents'; // Or use { UpcomingEvents } if it's a named export
+import { EventData } from '@/types/event';
 
 import { EventDataProvider } from '@/modules/events/context/EventContext';
-
-// Import AOS dynamically to avoid React hooks rule violation
-import dynamic from 'next/dynamic';
 
 // Define a type for the AOS library
 interface AosType {
@@ -35,29 +31,21 @@ interface EventPageClientProps {
 }
 
 export default function EventPageClient({ eventSlug, eventData: initialData }: EventPageClientProps) {
-  // Guard against null/undefined initialData
+  // Always call hooks at the top level!
+  useEffect(() => {
+    const initAos = async (): Promise<void> => {
+      if (typeof window !== 'undefined') {
+        const aosModule = await import('aos');
+        const aos = aosModule.default as AosType;
+        aos.init({ duration: 800, once: true });
+      }
+    };
+    void initAos();
+  }, []);
+
   if (!initialData) {
     return <div>No event data available</div>;
   }
-
-  // Initialize AOS if it's being used
-  useEffect(() => {
-    // Import AOS dynamically inside the effect to avoid React hooks rule violation
-    const initAos = async (): Promise<void> => {
-      if (typeof window !== 'undefined') {
-        // Dynamically import AOS
-        const aosModule = await import('aos');
-        const aos = aosModule.default as AosType;
-
-        aos.init({
-          duration: 800,
-          once: true,
-        });
-      }
-    };
-
-    void initAos();
-  }, []);
 
   return (
     <EventDataProvider initialEventData={initialData} eventSlug={eventSlug}>
@@ -75,7 +63,6 @@ export default function EventPageClient({ eventSlug, eventData: initialData }: E
           }}
         />
         <ScheduleSection eventData={initialData} />
-        {/* Use a type adapter to properly format the data for HighlightsSection */}
         <HighlightsSection
           eventData={{
             ...initialData,
@@ -83,7 +70,7 @@ export default function EventPageClient({ eventSlug, eventData: initialData }: E
               ...item,
               SelectedTabContent: item.SelectedTabContent?.map((tab, index) => ({
                 ...tab,
-                id: `tab-${index}`, // Add the required id property
+                id: `tab-${index}`,
               })),
             })),
           }}

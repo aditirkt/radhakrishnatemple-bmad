@@ -87,10 +87,6 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
       return window.innerWidth < 768;
     };
 
-    // Set initial value
-    const isMobile = checkMobile();
-    // Can use isMobile here if needed
-
     // Add event listener for resize
     window.addEventListener('resize', checkMobile);
 

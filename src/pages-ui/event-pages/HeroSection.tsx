@@ -6,6 +6,7 @@ import Link from 'next/link';
 
 import { FaCalendarAlt, FaClock } from 'react-icons/fa';
 import { format, parseISO, isPast, isToday } from 'date-fns';
+
 import { useEventData } from '@/modules/events/context/EventContext';
 import { LiveStreamScheduleItem } from '@/types/event'; // Import the type from the central type definition
 
@@ -42,10 +43,6 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
 
   // Track event status
   const [isEventPassed, setIsEventPassed] = useState(false);
-  // We'll keep these state variables but mark them with underscore to indicate
-  // they're used in the effect but not directly rendered
-  const [_isEventToday, setIsEventToday] = useState(false);
-  const [_isUpcoming, setIsUpcoming] = useState(false);
 
   // State for schedule data - use context data if available
   const [localLiveStreamSchedule, setLocalLiveStreamSchedule] = useState<LiveStreamScheduleItem[] | null>(
@@ -58,8 +55,6 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
   // State for formatted date and time
   const [formattedDate, setFormattedDate] = useState('');
   const [formattedTime, setFormattedTime] = useState('');
-  // Mark with underscore since it's used in the effect but not directly rendered
-  const [_nextEventDate, setNextEventDate] = useState<Date | null>(null);
 
   // Update local schedule when context data changes
   useEffect(() => {
@@ -131,7 +126,6 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
       const hours12 = centralHours % 12;
       // Handle noon and midnight correctly
       const displayHours = hours12 === 0 ? 12 : hours12;
-
       // Create formatted time string with proper padding
       const formattedTime = `${displayHours}:${minutes.toString().padStart(2, '0')} ${period}`;
 
@@ -191,7 +185,6 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
               // Format start time and end time
               const formattedStartTime = formatTimeString(item.StartTime);
               let timeDisplay = '';
-
               if (item.EndTIme) {
                 const formattedEndTime = formatTimeString(item.EndTIme);
                 timeDisplay = `${formattedStartTime} - ${formattedEndTime} ${timeZone}`;
@@ -245,7 +238,6 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
           const currentDate = new Date(); // Use current date if not provided
 
           nextDate = currentDate;
-
           // Format date
           setFormattedDate(format(currentDate, 'EEEE, MMMM d, yyyy'));
 
@@ -269,18 +261,12 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
 
     // Set event status if we have a next date
     if (nextDate) {
-      setNextEventDate(nextDate);
-
       // Check event status
       try {
         // These status variables are used for UI conditions
         const eventPassed = isPast(nextDate) && !isToday(nextDate);
-        const eventIsToday = isToday(nextDate);
-        const eventIsUpcoming = !isPast(nextDate) || eventIsToday;
 
         setIsEventPassed(eventPassed);
-        setIsEventToday(eventIsToday);
-        setIsUpcoming(eventIsUpcoming);
       } catch (error) {
         console.error('Error checking event status:', error);
       }
