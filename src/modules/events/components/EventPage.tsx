@@ -1,164 +1,113 @@
+//EventPage.tsx
+
 'use client';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import LoadingPage from '@/pages-ui/layout/LoadingPage';
+import EventPageClient from '@/modules/events/components/EventPageClient';
+import { EventData } from '@/types/event';
 
-import { useState, useEffect } from 'react';
+// Function to fetch event data
+async function getEventData(slug: string): Promise<EventData | null> {
+  try {
+    const baseUrl = process.env.NEXT_PUBLIC_STRAPI_URL || 'https://prod-strapi.jkyog.org/api';
 
-import AOS from 'aos';
-import 'aos/dist/aos.css';
-import { EventData, EnhancedEventData } from '@/types/event';
-import { EventProvider } from '@/modules/events/context/EventContext';
-import HeroSection from '@/pages-ui/event-pages/HeroSection';
-import DescriptionSection from '@/pages-ui/event-pages/DescriptionSection';
-import HighlightsSection from '@/pages-ui/event-pages/Highlights';
-import ScheduleSection from '@/pages-ui/event-pages/ScheduleSection';
-import RegistrationForm from '@/pages-ui/event-pages/Registration';
-import Gallery from '@/pages-ui/event-pages/Gallery';
-import FAQSection from '@/pages-ui/event-pages/Faq';
-import SponsorsSection from '@/pages-ui/layout/Sponsors';
-import Navbar from '@/pages-ui/layout/Navbar';
-import Footer from '@/pages-ui/layout/Footer';
-import Sponsorship from '@/pages-ui/event-pages/sponsorship';
-import UpcomingEvents from '@/pages-ui/event-pages/UpcomingEvents';
+    // Create a comprehensive query that includes all the data needed by child components
+    // This eliminates the need for additional API calls in child components
+    const query =
+      `${baseUrl}/appevents?filters[EventURLSlug][$eq]=${slug}` +
+      `&populate[Content][populate][CarouselContent][populate]=*` +
+      `&populate[Content][populate][SelectedTabContent][populate]=*` +
+      `&populate[Content][populate][Images][populate]=*` +
+      `&populate[Content][populate][Video][populate]=*` +
+      `&populate[RelatedEvents][populate]=*` +
+      `&populate[LiveStreams][populate][Schedule][populate]=*` +
+      `&populate[LiveStreams][populate][EventSevas][populate][SponsorsList]=*` +
+      `&populate[LiveStreams][populate][SponsorsInfo][populate]=*` +
+      `&populate[LTProgramSchedule][populate][SubEventsSchedules][populate]=*` +
+      `&populate[LTProgramHighlights][populate]=*` +
+      `&populate[LTProgramStats][populate]=*` +
+      `&populate[PostLTProgramSupport][populate][Video][populate]=*` +
+      `&populate[FAQ][populate]=*` +
+      `&populate[PastEventGlimpses][populate][Videos][populate][Video][populate]=*` +
+      `&populate[PastEventGlimpses][populate][Images][populate]=*` +
+      `&populate[SeoContent][populate]=*` +
+      `&populate[Testimonials][populate]=*` +
+      `&populate[Lyrics][populate]=*` +
+      `&populate[BannerVideo][populate]=*` +
+      `&populate[Venue][populate]=*`;
 
-// IMPORTANT: Update interface to explicitly accept only EventData | EnhancedEventData | undefined
-// This matches what we'll pass from page.tsx
-interface EventPageProps {
-  eventSlug: string;
-  initialData?: EventData | EnhancedEventData; // No null, just undefined
+    const response = await fetch(query);
+
+    if (!response.ok) {
+      console.error(`API request failed with status: ${response.status}`);
+      return null;
+    }
+
+    const data = await response.json();
+
+    // Extract the event data from the response
+    const eventData = data?.data?.[0]?.attributes as EventData;
+
+    if (eventData) {
+      // Add default TimeZone value if not provided by the API
+      eventData.TimeZone = eventData.TimeZone || 'CST';
+
+      // Extract LiveStream data for child components
+      const liveStream = data?.data?.[0]?.attributes?.LiveStreams?.data?.attributes;
+
+      if (liveStream) {
+        // Add LiveStream Schedule to eventData to prevent duplicate API calls
+        eventData.liveStreamSchedule = liveStream.Schedule || [];
+
+        // Add other LiveStream data needed by child components
+        eventData.LiveStreamTitle = liveStream.Title || '';
+        eventData.LiveStreamDescription = liveStream.Description || '';
+        eventData.EventSevas = liveStream.EventSevas || [];
+        eventData.SponsorsInfo = liveStream.SponsorsInfo || null;
+      }
+
+      return eventData;
+    }
+
+    return null;
+  } catch (err) {
+    console.error('Error fetching event data:', err);
+    return null;
+  }
 }
 
-export default function EventPage({ eventSlug, initialData }: EventPageProps) {
-  // Initialize AOS for animations
+export default function EventPage({ eventSlug }: { eventSlug: string }) {
+  const [eventData, setEventData] = useState<EventData | null>(null);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
-    AOS.init({
-      once: true,
-      disable: 'phone',
-      duration: 750,
-    });
-  }, []);
-
-  return (
-    <EventProvider eventSlug={eventSlug} initialData={initialData}>
-      <div className="bg-white50 font-marcellus">
-        <Navbar />
-        <EventContent eventSlug={eventSlug} initialData={initialData} />
-        <Footer />
-      </div>
-    </EventProvider>
-  );
-}
-
-// Define a utility function to safely transform EventData for FAQSection
-function prepareEventDataForFAQ(
-  data: EnhancedEventData | EventData | undefined,
-): { FAQ?: Array<{ id?: number; Question: string; Answer: string }>; [key: string]: unknown } | null {
-  if (!data) return null;
-  // Return a properly structured object
-  return {
-    ...data,
-    // Transform FAQ if needed
-  };
-}
-
-// Create a function to prepare data for DescriptionSection
-function prepareDescriptionData(data: any): any {
-  if (!data)
-    return {
-      EventTitle: 'Event',
-      EventDescription: '',
-      StartTime: '',
-      EndTime: null,
-      Venue: undefined,
+    const fetchEvent = async () => {
+      setLoading(true);
+      const data = await getEventData(eventSlug);
+      setEventData(data);
+      setLoading(false);
     };
 
-  return {
-    EventTitle: data.EventTitle || 'Event',
-    EventDescription: data.EventDescription || '',
-    StartTime: data.StartTime || '',
-    EndTime: data.EndTime || null,
-    Venue: data.Venue,
-    Content: data.Content,
-  };
-}
+    // Handle the Promise properly to fix the floating promise
+    void (async () => {
+      if (eventSlug) await fetchEvent();
+    })();
+  }, [eventSlug]);
 
-// Separate component for content to use context hook
-function EventContent({ eventSlug, initialData }: EventPageProps) {
-  const [hasRegistration, setHasRegistration] = useState(initialData?.IsRegistration || false);
-  const [uuid, setUuid] = useState(initialData?.uuid || '');
+  if (loading) return <LoadingPage />;
 
-  // Set initial values from initialData if available
-  useEffect(() => {
-    if (initialData) {
-      setHasRegistration(initialData.IsRegistration || false);
-      setUuid(initialData.uuid || '');
-    }
-  }, [initialData]);
+  if (!eventData) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center p-4 text-center">
+        <h1 className="text-2xl font-bold text-primary mb-4">Event Not Found</h1>
+        <p className="text-gray-600 mb-6">We couldn&apos;t find any event with the slug: {eventSlug}</p>
+        <Link href="/" className="rounded bg-primary text-white px-4 py-2 transition hover:bg-primary-dark">
+          Return to Home
+        </Link>
+      </div>
+    );
+  }
 
-  // Check if initialData has enhanced properties
-  const hasEnhancedData = (data: any): data is EnhancedEventData => {
-    return data && (data.liveStreamSchedule || data.sponsorshipData);
-  };
-
-  const isEnhancedData = initialData && hasEnhancedData(initialData);
-
-  // Prepare data for components that require specific structures
-  const descriptionData = prepareDescriptionData(initialData);
-
-  return (
-    <>
-      {initialData && (
-        <>
-          <HeroSection eventData={initialData} />
-          <DescriptionSection eventData={descriptionData} eventSlug={eventSlug} />
-        </>
-      )}
-
-      <HighlightsSection />
-
-      {/* Pass enhanced data to ScheduleSection if available */}
-      {isEnhancedData ? (
-        <ScheduleSection eventData={initialData as EnhancedEventData} />
-      ) : (
-        <ScheduleSection
-          eventData={{
-            Content: undefined,
-            EventDescription: '',
-            EventSubtitle: '',
-            StartTime: '',
-            EndTime: null,
-            Venue: undefined,
-            uuid: '',
-            EventTitle: '',
-            IsRegistration: false,
-            BannerURL: '',
-            WhatsAppGroupUrl: null,
-            ContactEmail: '',
-            ContactPhoneNumber: '',
-            EventURLSlug: eventSlug,
-            EventType: undefined,
-            LTProgramSchedule: undefined,
-          }}
-        />
-      )}
-
-      {/* Pass enhanced data to Sponsorship if available */}
-      {isEnhancedData && (initialData as EnhancedEventData).sponsorshipData ? (
-        <Sponsorship eventSlug={eventSlug} preloadedData={(initialData as EnhancedEventData).sponsorshipData} />
-      ) : (
-        <Sponsorship eventSlug={eventSlug} />
-      )}
-
-      {hasRegistration && <RegistrationForm uuid={uuid} />}
-
-      {/* Use the existing data for Gallery */}
-      <Gallery eventData={initialData} />
-
-      {/* Use the utility function to prepare data for FAQSection */}
-      {initialData && prepareEventDataForFAQ(initialData) && (
-        <FAQSection eventData={prepareEventDataForFAQ(initialData)!} />
-      )}
-
-      <UpcomingEvents />
-      <SponsorsSection />
-    </>
-  );
+  return <EventPageClient eventSlug={eventSlug} eventData={eventData} />;
 }

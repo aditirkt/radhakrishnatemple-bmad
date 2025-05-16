@@ -1,10 +1,15 @@
+//ScheduleSection.tsx
+
 'use client';
 
 import { useState, useEffect } from 'react';
-import { FaClock, FaCalendarAlt, FaMapMarkerAlt } from 'react-icons/fa';
+
+import { FaClock, FaMapMarkerAlt } from 'react-icons/fa';
 import { AnimatePresence, motion } from 'framer-motion';
 import { format, parseISO } from 'date-fns';
+
 import { EventData } from '@/types/event';
+
 import qs from 'qs';
 
 interface LiveStreamScheduleItem {
@@ -28,17 +33,16 @@ interface LiveStreamScheduleItem {
 
 // Enhanced EventData interface that can include liveStreamSchedule from parent
 interface EnhancedEventData extends EventData {
+  // No need to explicitly require TimeZone here since we've added it to EventData
   liveStreamSchedule?: LiveStreamScheduleItem[];
 }
 
 export default function ScheduleSection({ eventData }: { eventData: EnhancedEventData }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const [isMobile, setIsMobile] = useState(false);
   const [liveStreamSchedule, setLiveStreamSchedule] = useState<LiveStreamScheduleItem[] | null>(
     eventData.liveStreamSchedule || null,
   );
   const [isLoading, setIsLoading] = useState(!eventData.liveStreamSchedule);
-  const [error, setError] = useState<Error | null>(null);
 
   // Fetch livestream schedule data only if not already provided
   useEffect(() => {
@@ -80,11 +84,10 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
 
         // Set the livestream schedule if available
         if (liveStream && liveStream.Schedule && liveStream.Schedule.length > 0) {
-          setLiveStreamSchedule(liveStream.Schedule);
+          setLiveStreamSchedule(liveStream.Schedule as LiveStreamScheduleItem[]);
         }
       } catch (error) {
         console.error('Error fetching livestream data:', error);
-        setError(error instanceof Error ? error : new Error('Failed to fetch livestream data'));
       } finally {
         setIsLoading(false);
       }
@@ -92,7 +95,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
 
     // Only fetch if we have an EventURLSlug and don't already have the data
     if (eventData.EventURLSlug && !eventData.liveStreamSchedule) {
-      fetchLiveStreamData();
+      void fetchLiveStreamData();
     } else {
       setIsLoading(false);
     }
@@ -101,7 +104,8 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
   // Check for mobile viewport on component mount and resize
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
+      // We're not using the result, but keeping the function to avoid breaking the code
+      window.innerWidth < 768;
     };
 
     // Set initial value
@@ -125,8 +129,8 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
     // Just use venue and date/time information from the eventData
     const timeSlots: { time: string; events: string[]; date: string }[] = [];
     // Fix: Provide default value for dateString
-    let dateString: string = eventData.EventTitle || 'Event'; // Add default value
-    let eventVenue = eventData.Venue?.address || '';
+    const dateString: string = eventData.EventTitle || 'Event'; // Add default value
+    const eventVenue = eventData.Venue?.address || '';
 
     // Format the date and time from eventData
     let formattedDate = '';
@@ -165,24 +169,13 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
   const processLiveStreamSchedule = () => {
     const timeSlots: { time: string; events: string[]; date: string }[] = [];
     // Fix: Initialize with empty string
-    let dateString: string = '';
-    let eventVenue = '';
+    const dateString: string = eventData.EventTitle || 'Event';
+    const eventVenue = eventData.Venue?.address || '';
 
     try {
       // Format the date if we have it
       if (liveStreamSchedule && liveStreamSchedule.length > 0) {
         const firstSlot = liveStreamSchedule[0];
-
-        // Extract venue information if available
-        if (firstSlot.Venue) {
-          eventVenue = firstSlot.Venue.address || '';
-        } else {
-          eventVenue = eventData.Venue?.address || '';
-        }
-
-        // Fix: Provide default value for dateString
-        // Display the upcoming events text in the dateString
-        dateString = eventData.EventTitle || 'Event'; // Add default value
 
         // Process each schedule item with date
         liveStreamSchedule.forEach((slot) => {
@@ -225,8 +218,8 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                 events: [eventTitle],
                 date: slotDateString,
               });
-            } catch (e) {
-              console.error('Error formatting time:', e);
+            } catch (error) {
+              console.error('Error formatting time:', error);
             }
           }
         });
@@ -243,112 +236,14 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
     return { timeSlots, dateString, eventVenue };
   };
 
-  // Process LTProgramSchedule data (original logic)
-  const processLTProgramSchedule = () => {
-    const timeSlots: { time: string; events: string[] }[] = [];
-    // Fix: Initialize with empty string
-    let dateString: string = '';
-    let eventVenue = '';
-
-    // If no LTProgramSchedule, return empty data
-    if (!eventData.LTProgramSchedule || eventData.LTProgramSchedule.length === 0) {
-      return { timeSlots, dateString, eventVenue };
-    }
-
-    try {
-      // Get the first day
-      const day = eventData.LTProgramSchedule[0];
-
-      // Extract venue if available
-      eventVenue = day.Location || '';
-
-      // Format the date (e.g., "April 29, Tuesday CST")
-      try {
-        const date = parseISO(day.StartDate);
-        // Display the date directly with CST label
-        dateString = format(date, 'MMMM d, EEEE') + ' CST';
-      } catch (e) {
-        console.error('Error formatting date:', e);
-        dateString = 'Event Day CST';
-      }
-
-      // Process each SubEventsSchedule
-      const eventsByTime: Record<string, string[]> = {};
-
-      for (const schedule of day.SubEventsSchedules || []) {
-        if (schedule && schedule.SubEvents) {
-          for (const event of schedule.SubEvents) {
-            let timeString = '';
-
-            try {
-              // Format times directly without conversion
-              const startTime = parseISO(event.StartTime);
-              const formattedStartTime = format(startTime, 'h:mm a');
-
-              if (event.EndTime) {
-                const endTime = parseISO(event.EndTime);
-                const formattedEndTime = format(endTime, 'h:mm a');
-                timeString = `${formattedStartTime} - ${formattedEndTime} CST`;
-              } else {
-                timeString = `${formattedStartTime} CST`;
-              }
-
-              // Group events by time slot
-              if (!eventsByTime[timeString]) {
-                eventsByTime[timeString] = [];
-              }
-
-              eventsByTime[timeString].push(event.Name);
-            } catch (e) {
-              console.error('Error formatting time:', e);
-            }
-          }
-        }
-      }
-
-      // Convert to array and sort by time
-      Object.keys(eventsByTime).forEach((timeSlot) => {
-        timeSlots.push({
-          time: timeSlot,
-          events: eventsByTime[timeSlot],
-        });
-      });
-
-      // Sort time slots by time
-      timeSlots.sort((a, b) => {
-        // Convert time to 24-hour format for proper sorting
-        const getTimeValue = (time: string) => {
-          const [timeRange] = time.split(' - ');
-          const [hours, minutes] = timeRange.split(':');
-          let hour = parseInt(hours);
-          const isPM = timeRange.toLowerCase().includes('pm');
-
-          if (isPM && hour !== 12) {
-            hour += 12;
-          } else if (!isPM && hour === 12) {
-            hour = 0;
-          }
-
-          return hour * 60 + parseInt(minutes);
-        };
-
-        return getTimeValue(a.time) - getTimeValue(b.time);
-      });
-    } catch (error) {
-      console.error('Error processing schedule data:', error);
-    }
-
-    return { timeSlots, dateString, eventVenue };
-  };
-
   // Process the appropriate schedule data
   const { timeSlots, dateString, eventVenue } = processScheduleData();
 
   // If still loading, show a loading state
   if (isLoading) {
     return (
-      <section className="py-8 bg-white50 text-black px-4 sm:px-6" id="schedule">
-        <div className="max-w-6xl mx-auto text-center">
+      <section className="bg-white50 px-4 py-8 text-black sm:px-6" id="schedule">
+        <div className="mx-auto max-w-6xl text-center">
           <p>Loading schedule...</p>
         </div>
       </section>
@@ -367,19 +262,19 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
   // Render the alternative design for 2 or fewer time slots
   if (useSimplifiedDesign) {
     return (
-      <section className="py-8 bg-white50 text-black px-4 sm:px-6" id="schedule">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-stretch">
+      <section className="bg-white50 px-4 py-8 text-black sm:px-6" id="schedule">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col items-stretch gap-6 md:flex-row md:gap-8">
             {/* Mobile-friendly schedule content */}
             <div className="w-full md:w-1/2">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="h-full flex flex-col"
+                className="flex h-full flex-col"
               >
                 <div className="mb-6 text-center md:text-left">
-                  <h2 className="font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight">
+                  <h2 className="font-[Marcellus] text-[32px] leading-tight md:text-[40px] lg:text-[45px]">
                     {(() => {
                       try {
                         // Get date from appropriate source
@@ -415,28 +310,28 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                         } else {
                           return 'Event Schedule';
                         }
-                      } catch (e) {
-                        console.error('Error formatting date with ordinal:', e);
+                      } catch (error) {
+                        console.error('Error formatting date with ordinal:', error);
                         return 'Event Day';
                       }
                     })()}
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 md:mb-auto">
+                <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mb-auto">
                   {timeSlots.map((slot, index) => (
                     <div
                       key={index}
-                      className="bg-primaryLight p-4 sm:p-6 rounded-lg flex flex-col justify-between min-h-[180px]"
+                      className="flex min-h-[180px] flex-col justify-between rounded-lg bg-primaryLight p-4 sm:p-6"
                     >
                       <div>
-                        <h5 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-primary mb-2 sm:mb-3">
+                        <h5 className="mb-2 text-2xl font-semibold text-primary sm:mb-3 sm:text-3xl md:text-4xl">
                           Time
                         </h5>
-                        <p className="text-base sm:text-lg font-medium">{slot.time}</p>
-                        <div className="mt-2 sm:mt-3 space-y-1">
+                        <p className="text-base font-medium sm:text-lg">{slot.time}</p>
+                        <div className="mt-2 space-y-1 sm:mt-3">
                           {slot.events.map((event, i) => (
-                            <p key={i} className="text-md sm:text-base text-primaryDark">
+                            <p key={i} className="text-md text-primaryDark sm:text-base">
                               {event}
                             </p>
                           ))}
@@ -445,9 +340,9 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                     </div>
                   ))}
 
-                  <div className="bg-primaryLight p-4 sm:p-6 rounded-lg flex flex-col justify-between min-h-[140px] sm:min-h-[180px]">
+                  <div className="flex min-h-[140px] flex-col justify-between rounded-lg bg-primaryLight p-4 sm:min-h-[180px] sm:p-6">
                     <div>
-                      <h5 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-primary mb-2 sm:mb-3">
+                      <h5 className="mb-2 text-2xl font-semibold text-primary sm:mb-3 sm:text-3xl md:text-4xl">
                         Venue
                       </h5>
                       <a
@@ -458,9 +353,9 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                         }
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-md sm:text-lg text-primaryDark hover:text-primary underline transition-colors flex items-start break-words"
+                        className="flex items-start break-words text-md text-primaryDark underline transition-colors hover:text-primary sm:text-lg"
                       >
-                        <FaMapMarkerAlt className="mr-2 mt-1 flex-shrink-0" />
+                        <FaMapMarkerAlt className="mr-2 mt-1 shrink-0" />
                         <span>{eventVenue || '1450 North Watters Road, Allen, TX'}</span>
                       </a>
                     </div>
@@ -470,17 +365,17 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
             </div>
 
             {/* Mobile-friendly image */}
-            <div className="w-full md:w-1/2 mb-6 md:mb-0">
+            <div className="mb-6 w-full md:mb-0 md:w-1/2">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
-                className="relative rounded-[50px] overflow-hidden shadow-xl h-64 sm:h-80 md:h-full transform transition-all duration-700 ease-out hover:scale-105"
+                className="relative h-64 overflow-hidden rounded-[50px] shadow-xl transition-all duration-700 ease-out hover:scale-105 sm:h-80 md:h-full"
               >
                 <img
                   src={process.env.NEXT_PUBLIC_IMAGE_URL + '/images/registration.jpg'}
                   alt="Event Celebration"
-                  className="w-full h-96 object-cover"
+                  className="h-96 w-full object-cover"
                 />
               </motion.div>
             </div>
@@ -492,16 +387,16 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
 
   // Original design for more than 2 time slots - Webflow inspired design
   return (
-    <section className="py-16 bg-white text-black" id="schedule">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+    <section className="bg-white py-16 text-black" id="schedule">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Clean, modern header */}
         <div className="mb-16 text-center">
-          <span className="text-sm uppercase tracking-widest text-primary font-medium block mb-3">Event Schedule</span>
-          <h2 className="font-[Marcellus] text-[38px] md:text-[48px] leading-tight text-gray-900 mb-5">{dateString}</h2>
-          <div className="w-24 h-0.5 border-t-2 border-primary mx-auto"></div>
+          <span className="mb-3 block text-sm font-medium uppercase tracking-widest text-primary">Event Schedule</span>
+          <h2 className="mb-5 font-[Marcellus] text-[38px] leading-tight text-gray-900 md:text-[48px]">{dateString}</h2>
+          <div className="mx-auto h-0.5 w-24 border-t-2 border-primary"></div>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-10 lg:gap-20">
+        <div className="flex flex-col gap-10 lg:flex-row lg:gap-20">
           {/* Left column - Modern Image */}
           <div className="w-full lg:w-5/12">
             <div className="relative mb-10">
@@ -509,20 +404,20 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                 <img
                   src={process.env.NEXT_PUBLIC_IMAGE_URL + '/images/registration.jpg'}
                   alt="Event Celebration"
-                  className="w-full h-full object-cover transition-transform hover:scale-105 duration-700"
+                  className="size-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>
             </div>
 
             {/* Venue card with clean design */}
-            <div className="bg-gray-50 rounded-[50px] p-8 lg:p-6 border border-dashed border-gray-200">
+            <div className="rounded-[50px] border border-dashed border-gray-200 bg-gray-50 p-8 lg:p-6">
               <div className="flex items-start gap-6">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <div className="size-12 flex shrink-0 items-center justify-center rounded-full bg-primary/10">
                   <FaMapMarkerAlt className="text-primary" size={20} />
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Venue</h3>
-                  <p className="text-gray-600 text-base mb-4">{eventVenue || '1450 North Watters Road, Allen, TX'}</p>
+                  <h3 className="mb-2 text-xl font-semibold text-gray-900">Venue</h3>
+                  <p className="mb-4 text-base text-gray-600">{eventVenue || '1450 North Watters Road, Allen, TX'}</p>
                   <a
                     href={
                       eventData.Venue?.latitude && eventData.Venue?.longitude
@@ -531,7 +426,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                     }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-primary text-sm font-medium hover:text-primary/80 transition-colors"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80"
                   >
                     View on Map
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -555,23 +450,23 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
               {timeSlots.map((slot, index) => (
                 <div
                   key={index}
-                  className="border border-dashed border-gray-200 rounded-[50px] overflow-hidden bg-white transition-all hover:border-primary/30 hover:shadow-sm"
+                  className="overflow-hidden rounded-[50px] border border-dashed border-gray-200 bg-white transition-all hover:border-primary/30 hover:shadow-sm"
                 >
                   <div
-                    className="flex items-center justify-between p-6 cursor-pointer"
+                    className="flex cursor-pointer items-center justify-between p-6"
                     onClick={() => setOpenIndex(openIndex === index ? null : index)}
                     aria-expanded={openIndex === index}
                     aria-controls={`schedule-content-${index}`}
                   >
                     <div className="flex items-center gap-5">
                       <div className="flex flex-col items-center">
-                        <div className="w-16 h-16 rounded-full bg-primary/10 flex flex-col items-center justify-center">
-                          <span className="text-md text-primary uppercase font-bold">
+                        <div className="size-16 flex flex-col items-center justify-center rounded-full bg-primary/10">
+                          <span className="text-md font-bold uppercase text-primary">
                             {(() => {
                               try {
                                 const date = new Date(slot.date);
                                 return format(date, 'MMM');
-                              } catch (e) {
+                              } catch {
                                 return 'DATE';
                               }
                             })()}
@@ -581,7 +476,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                               try {
                                 const date = new Date(slot.date);
                                 return format(date, 'd');
-                              } catch (e) {
+                              } catch {
                                 return '--';
                               }
                             })()}
@@ -589,15 +484,15 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                         </div>
                       </div>
                       <div>
-                        <div className="flex items-center gap-2 text-gray-600 text-md font-bold">
+                        <div className="flex items-center gap-2 text-md font-bold text-gray-600">
                           <FaClock size={14} />
                           <span>{slot.time}</span>
                         </div>
                       </div>
                     </div>
                     <button
-                      className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ${
-                        openIndex === index ? 'bg-primary text-white rotate-180' : 'bg-gray-100 text-gray-600'
+                      className={`size-9 flex items-center justify-center rounded-full transition-all duration-300 ${
+                        openIndex === index ? 'rotate-180 bg-primary text-white' : 'bg-gray-100 text-gray-600'
                       }`}
                     >
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -622,11 +517,11 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                         transition={{ duration: 0.3, ease: 'easeInOut' }}
                         className="overflow-hidden"
                       >
-                        <div className="p-6 pt-0 border-t border-gray-100">
+                        <div className="border-t border-gray-100 p-6 pt-0">
                           <div className="pl-20">
                             <div className="prose max-w-none text-gray-700">
                               {slot.events.length > 1 ? (
-                                <ul className="space-y-2 list-disc pl-4">
+                                <ul className="space-y-2 pl-4 list-disc">
                                   {slot.events.map((event, i) => (
                                     <li key={i}>{event}</li>
                                   ))}
@@ -648,8 +543,8 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
             </div>
 
             <div className="mt-10 text-center">
-              <div className="inline-block border border-dashed border-gray-200 rounded-[30px] px-8 py-6">
-                <p className="text-gray-600 mb-0">
+              <div className="inline-block rounded-[30px] border border-dashed border-gray-200 px-8 py-6">
+                <p className="mb-0 text-gray-600">
                   We look forward to seeing you at our upcoming events. Join us for a spiritually enriching experience.
                 </p>
               </div>

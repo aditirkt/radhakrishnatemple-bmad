@@ -1,7 +1,9 @@
-// [eventSlug]/page.tsx
+//app/[eventSlug]/page.tsx
+
 import { Metadata } from 'next';
+
 import Script from 'next/script';
-import { getEnhancedEventBySlug } from '@/api/events';
+
 import EventPage from '@/modules/events/components/EventPage';
 
 // Define proper types for our data structures
@@ -121,10 +123,6 @@ export default async function Page({ params }: Props) {
     return null;
   }
 
-  // Get enhanced event data with combined schedule and sponsorship info
-  const enhancedEventData = await getEnhancedEventBySlug(eventSlug);
-
-  // Fetch metadata for schema.org (using original fetch for backward compatibility)
   const meta = await fetchEventMeta(eventSlug);
   const event = meta.event;
 
@@ -213,9 +211,8 @@ export default async function Page({ params }: Props) {
       <Script id="schema-script" type="application/ld+json">
         {JSON.stringify(schemas.length > 1 ? schemas : schemas[0])}
       </Script>
-
-      {/* Pass both eventSlug and the enhanced event data to the EventPage component */}
-      <EventPage eventSlug={eventSlug} initialData={enhancedEventData || undefined} />
+      {/* We're only passing eventSlug prop as per component definition */}
+      <EventPage eventSlug={eventSlug} />
     </>
   );
 }

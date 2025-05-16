@@ -1,6 +1,11 @@
+//sponsorship.tsx
+
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
+
+import { useEventData } from '@/modules/events/context/EventContext';
+
 import qs from 'qs';
 
 import { SevaOpportunities } from '../donation-page/sevas-donations/seva-opportunities';
@@ -14,32 +19,49 @@ type SevasData = {
   eventSlug: string;
 };
 
-// Define type for preloaded data
-type SponsorshipPreloadedData = {
-  sevas: Seva[];
-  paymentHistory: SevaOpportunitiesPaymentHistory[];
-  title: string;
-  desc: string;
-};
-
 type SponsorshipProps = {
   eventSlug: string;
-  preloadedData?: SponsorshipPreloadedData; // Make this optional
 };
 
-export default function Sponsorship({ eventSlug, preloadedData }: SponsorshipProps) {
-  const [sevasData, setSevasData] = useState<SevasData | null>(
-    preloadedData ? { uuid: '', sevas: preloadedData.sevas, eventSlug } : null,
-  );
-  const [paymentHistory, setPaymentHistory] = useState<SevaOpportunitiesPaymentHistory[]>(
-    preloadedData?.paymentHistory || [],
-  );
-  const [title, setTitle] = useState<string>(preloadedData?.title || '');
-  const [desc, setDesc] = useState<string>(preloadedData?.desc || '');
+export default function Sponsorship({ eventSlug }: SponsorshipProps) {
+  // Get shared data from context
+  const { eventData: contextEventData, isLoading: contextLoading } = useEventData();
+
+  const [sevasData, setSevasData] = useState<SevasData | null>(null);
+  const [paymentHistory, setPaymentHistory] = useState<SevaOpportunitiesPaymentHistory[]>([]);
+  const [title, setTitle] = useState<string>('');
+  const [desc, setDesc] = useState<string>('');
+
+  // Initialize sevas from context data if available
+  useEffect(() => {
+    if (contextEventData && contextEventData.EventSevas) {
+      const uuid = contextEventData.uuid;
+      const sevas = contextEventData.EventSevas;
+
+      // Set the sevas data using context data
+      setSevasData({
+        uuid,
+        sevas,
+        eventSlug,
+      });
+
+      // Set title and description from context if available
+      if (contextEventData.LiveStreamTitle) {
+        setTitle(contextEventData.LiveStreamTitle);
+      }
+
+      if (contextEventData.LiveStreamDescription) {
+        setDesc(contextEventData.LiveStreamDescription);
+      }
+
+      // Fetch payment history for the sevas
+      void fetchPaymentHistory(sevas.map(({ id }) => id));
+    }
+  }, [contextEventData, eventSlug]);
 
   const fetchEvent = async (slug: string): Promise<void> => {
-    // If we already have preloaded data, skip the fetch
-    if (preloadedData) {
+    // Skip if we already have the data from context
+    if (contextEventData?.EventSevas && !contextLoading) {
       return;
     }
 
@@ -71,7 +93,7 @@ export default function Sponsorship({ eventSlug, preloadedData }: SponsorshipPro
 
     try {
       const response = await fetch(
-        process.env.NEXT_PUBLIC_STRAPI_URL + '/appevents?' + qs.stringify(query, { encodeValuesOnly: true }),
+        process.env.NEXT_PUBLIC_STRAPI_URL + '/api/appevents?' + qs.stringify(query, { encodeValuesOnly: true }),
       );
 
       const { data } = (await response.json()) as { data: EventData[] };
@@ -95,11 +117,6 @@ export default function Sponsorship({ eventSlug, preloadedData }: SponsorshipPro
   };
 
   const fetchPaymentHistory = async (ids: number[]): Promise<void> => {
-    // Skip fetching if we have preloaded data
-    if (preloadedData) {
-      return;
-    }
-
     try {
       const response = await api.post<SevaOpportunitiesPaymentHistory[]>('/seva-opportunities/payment-history', {
         sevaIds: ids,
@@ -111,36 +128,14 @@ export default function Sponsorship({ eventSlug, preloadedData }: SponsorshipPro
   };
 
   useEffect(() => {
-    if (!sevasData && eventSlug && !preloadedData) {
+    if (!sevasData && eventSlug) {
       void fetchEvent(eventSlug);
     }
-  }, [sevasData, eventSlug, preloadedData]);
-
-  // Filter excluded sevas
-  const excludedSevas = [
-    'navchandi havan participation',
-    'navchandi havan pramukh yajman',
-    'durga maa saari',
-    'mata ki chunri',
-    'poornahuti and aarti',
-    'durgashtami havan group participation',
-    'mata ka shringaar for a day',
-  ];
-
-  // Function to filter sevas
-  const filterSevas = (sevas: Seva[]) => {
-    return sevas.filter((seva) => !excludedSevas.includes(seva.Title?.trim().toLowerCase() ?? ''));
-  };
-
-  // Function to filter payment history
-  const filterPaymentHistory = (history: SevaOpportunitiesPaymentHistory[]) => {
-    return history.filter((payment) => !excludedSevas.includes(payment.sevaOpportunity?.trim().toLowerCase() ?? ''));
-  };
+  }, [sevasData, eventSlug]);
 
   return (
     <div className="flex flex-col items-center py-16" id="seva">
-      {/* Display content if we have data from either source */}
-      {(sevasData || preloadedData) && (
+      {sevasData && (
         <>
           <div>
             <h2 className="mb-12 text-center font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-primaryDark">
@@ -160,9 +155,31 @@ export default function Sponsorship({ eventSlug, preloadedData }: SponsorshipPro
           </div>
 
           <SevaOpportunities
-            slug={sevasData?.eventSlug || eventSlug}
-            eventSevas={filterSevas(sevasData?.sevas || preloadedData?.sevas || [])}
-            sevaOpportunitiesPaymentHistory={filterPaymentHistory(paymentHistory)}
+            slug={sevasData.eventSlug}
+            eventSevas={sevasData.sevas.filter(
+              (seva) =>
+                ![
+                  'navchandi havan participation',
+                  'navchandi havan pramukh yajman',
+                  'durga maa saari',
+                  'mata ki chunri',
+                  'poornahuti and aarti',
+                  'durgashtami havan group participation',
+                  'mata ka shringaar for a day',
+                ].includes(seva.Title?.trim().toLowerCase() ?? ''),
+            )}
+            sevaOpportunitiesPaymentHistory={paymentHistory.filter(
+              (payment) =>
+                ![
+                  'navchandi havan participation',
+                  'navchandi havan pramukh yajman',
+                  'durga maa saari',
+                  'mata ki chunri',
+                  'poornahuti and aarti',
+                  'durgashtami havan group participation',
+                  'mata ka shringaar for a day',
+                ].includes(payment.sevaOpportunity?.trim().toLowerCase() ?? ''),
+            )}
           />
 
           {eventSlug === 'akshaya-tritiya' && (

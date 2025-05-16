@@ -4,8 +4,6 @@ import React from 'react';
 
 import Image from 'next/image';
 
-//import MothersDaySpecial from './MothersDay';
-
 // Interface for the data structure expected by the component
 interface ContentItem {
   __component: string;
@@ -56,6 +54,7 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
   // Client-side state for processed content with proper typing
   const [processedContent, setProcessedContent] = useState<ProcessedContentItem[]>([]);
   const [isClient, setIsClient] = useState(false);
+  const [hasContent, setHasContent] = useState(false);
 
   // Process HTML content on the client side only
   useEffect(() => {
@@ -131,6 +130,8 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
     });
 
     setProcessedContent(processed);
+    // Set hasContent based on whether we have any processed content
+    setHasContent(processed.length > 0);
   }, [eventData, eventSlug]);
 
   // Determine layout based on content properties
@@ -139,160 +140,157 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
   const hasImages = processedContent.some((item) => item.Image?.data?.attributes?.url);
   const useGridLayout = !hasImages;
 
-  // Use a skeleton loader for server-side rendering to prevent hydration issues
+  // If there's no content, don't render anything
+  if (isClient && !hasContent) {
+    return null;
+  }
+
+  // Updated skeleton loader with improved styling - only show if we're expecting content
   if (!isClient) {
     return (
-      <>
-        <section className="py-12 sm:py-16 bg-white text-darkGray50 text-center" id="highlights">
-          <h2 className="font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight">
-            Special Highlights
-          </h2>
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
-            {[1, 2, 3, 4, 5, 6].map((item) => (
-              <div key={item} className="flex flex-col items-center text-center p-4">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gray-200 rounded-full animate-pulse"></div>
-                <div className="h-5 sm:h-6 bg-gray-200 rounded w-3/4 mt-3 sm:mt-4 animate-pulse"></div>
-                <div className="h-3 sm:h-4 bg-gray-200 rounded w-full mt-2 animate-pulse"></div>
-                <div className="h-3 sm:h-4 bg-gray-200 rounded w-5/6 mt-1 animate-pulse"></div>
+      <section className="bg-white py-12 text-center text-darkGray50 sm:py-16" id="highlights">
+        <h2 className="mb-6 font-[Marcellus] text-[32px] leading-tight text-primary md:mb-10 md:text-[40px] lg:text-[45px]">
+          Special Highlights
+        </h2>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          {/* Shimmer effect */}
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3">
+            {[1, 2, 3].map((item) => (
+              <div key={item} className="overflow-hidden rounded-lg bg-white p-6 shadow-md">
+                <div className="mx-auto mb-4 h-16 w-16 animate-pulse rounded-full bg-gray-200 sm:h-20 sm:w-20"></div>
+                <div className="mx-auto mb-3 h-6 w-3/4 animate-pulse rounded bg-gray-200"></div>
+                <div className="mx-auto mb-2 h-4 w-full animate-pulse rounded bg-gray-100"></div>
+                <div className="mx-auto mb-2 h-4 w-5/6 animate-pulse rounded bg-gray-100"></div>
+                <div className="mx-auto h-4 w-4/6 animate-pulse rounded bg-gray-100"></div>
               </div>
             ))}
           </div>
-        </section>
-      </>
+        </div>
+      </section>
     );
   }
 
-  // If there's no content, don't render the highlights section, but still check for Mother's Day
-  // //return <MothersDaySpecial />;
-  // }
-
   return (
-    <>
-      <section className="py-12 sm:py-16 bg-white text-darkGray50 text-center" id="highlights">
-        <h2 className="mb-6 md:mb-12 text-center font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-primary">
-          Special Highlights
-        </h2>
+    <section className="bg-white py-12 text-center text-darkGray50 sm:py-16" id="highlights">
+      <h2 className="mb-6 text-center font-[Marcellus] text-[32px] leading-tight text-primary md:mb-12 md:text-[40px] lg:text-[45px]">
+        Special Highlights
+      </h2>
 
-        {useGridLayout ? (
-          // Grid layout for most events
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-            {processedContent.map((item, index) => (
-              <div
-                key={item.id || index}
-                className="flex flex-col items-center text-center p-4 hover:shadow-lg rounded-lg transition-shadow duration-300"
-              >
-                <div className="w-16 h-16 sm:w-20 sm:h-20 relative">
-                  <Image
-                    src={
-                      item.Image?.data?.attributes?.url ||
-                      process.env.NEXT_PUBLIC_IMAGE_URL + '/images/default-icon.png'
-                    }
-                    alt={item.Title}
-                    width={80}
-                    height={80}
-                    className="object-cover"
-                    unoptimized
-                  />
-                </div>
-                <h3 className="text-lg sm:text-xl font-semibold text-gold mt-3 sm:mt-4">{item.Title}</h3>
-                <div
-                  className="text-black mt-2 font-sans text-base sm:text-lg"
-                  dangerouslySetInnerHTML={{ __html: item.formattedHTMLDescription || item.Description || '' }}
+      {useGridLayout ? (
+        // Grid layout for most events
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:grid-cols-2 sm:px-6 md:grid-cols-3">
+          {processedContent.map((item, index) => (
+            <div
+              key={item.id || index}
+              className="flex flex-col items-center rounded-lg p-4 text-center transition-shadow duration-300 hover:shadow-lg"
+            >
+              <div className="relative h-16 w-16 sm:h-20 sm:w-20">
+                <Image
+                  src={
+                    item.Image?.data?.attributes?.url || process.env.NEXT_PUBLIC_IMAGE_URL + '/images/default-icon.png'
+                  }
+                  alt={item.Title}
+                  width={80}
+                  height={80}
+                  className="object-cover"
+                  unoptimized
                 />
               </div>
-            ))}
-          </div>
-        ) : (
-          // Column layout for Akshaya Tritiya and special events
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            {processedContent.map((item, index) => (
+              <h3 className="mt-3 text-lg font-semibold text-gold sm:mt-4 sm:text-xl">{item.Title}</h3>
               <div
-                key={item.id || index}
-                className="flex flex-col md:flex-row items-center justify-between mb-8 sm:mb-12 pb-8 sm:pb-12 border-b border-gold"
-              >
-                {/* On mobile, always show content first, then image */}
-                <div className="w-full md:hidden mb-6">
-                  <h3 className="text-2xl sm:text-3xl font-bold text-center text-primaryDark mb-4 relative">
-                    <span className="block">{item.Title}</span>
-                    <span
-                      className="block text-base sm:text-lg font-normal font-sans text-gray-600 mt-1 italic px-2"
-                      dangerouslySetInnerHTML={{ __html: item.formattedHTMLDescription || item.Description || '' }}
-                    />
-                  </h3>
-                </div>
-
-                {/* For desktop view, alternate layout */}
-                {index % 2 === 0 ? (
-                  <>
-                    {/* Image on the left for even items (desktop only) */}
-                    {item.Image?.data?.attributes?.url && (
-                      <div className="w-full sm:w-4/5 md:w-1/2 overflow-hidden rounded-[30px] md:rounded-[50px] shadow-md">
-                        <div className="relative w-full h-56 sm:h-64 md:h-80 transform transition-all duration-700 ease-out hover:scale-105">
-                          <Image
-                            src={item.Image.data.attributes.url}
-                            alt={item.Title}
-                            fill
-                            className="object-cover"
-                            sizes="(max-width: 768px) 100vw, 50vw"
-                            unoptimized={true}
-                          />
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Content on the right for even items (desktop only) */}
-                    <div className="hidden md:block md:w-1/2 md:pl-8">
-                      <h3 className="text-3xl font-bold text-start text-primaryDark mb-5 relative pl-4 border-l-4 border-[#c99b24]">
-                        <span className="block transform transition-all duration-300 hover:translate-x-1">
-                          {item.Title}
-                        </span>
-                        <span
-                          className="block text-lg font-normal font-sans text-gray-600 mt-1 italic"
-                          dangerouslySetInnerHTML={{ __html: item.formattedHTMLDescription || item.Description || '' }}
-                        />
-                      </h3>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    {/* Content on the left for odd items (desktop only) */}
-                    <div className="hidden md:block md:w-1/2 md:pr-8">
-                      <h3 className="text-3xl font-bold text-end text-primaryDark mb-5 relative pr-4 border-r-4 border-[#c99b24]">
-                        <span className="block transform transition-all duration-300 hover:translate-x-1">
-                          {item.Title}
-                        </span>
-                        <span
-                          className="block text-lg font-normal font-sans text-gray-600 mt-1 italic"
-                          dangerouslySetInnerHTML={{ __html: item.formattedHTMLDescription || item.Description || '' }}
-                        />
-                      </h3>
-                    </div>
-
-                    {/* Image on the right for odd items (desktop only) */}
-                    {item.Image?.data?.attributes?.url && (
-                      <div className="w-full sm:w-4/5 md:w-1/2 overflow-hidden rounded-[30px] md:rounded-[50px] shadow-md">
-                        <div className="relative w-full h-56 sm:h-64 md:h-80 transform transition-all duration-700 ease-out hover:scale-105">
-                          <Image
-                            src={item.Image.data.attributes.url}
-                            alt={item.Title}
-                            fill
-                            className="object-cover"
-                            sizes="(max-width: 768px) 100vw, 50vw"
-                            unoptimized={true}
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </>
-                )}
+                className="mt-2 font-sans text-base text-black sm:text-lg"
+                dangerouslySetInnerHTML={{ __html: item.formattedHTMLDescription || item.Description || '' }}
+              />
+            </div>
+          ))}
+        </div>
+      ) : (
+        // Column layout for Akshaya Tritiya and special events
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          {processedContent.map((item, index) => (
+            <div
+              key={item.id || index}
+              className="mb-8 flex flex-col items-center justify-between border-b border-gold pb-8 sm:mb-12 sm:pb-12 md:flex-row"
+            >
+              {/* On mobile, always show content first, then image */}
+              <div className="mb-6 w-full md:hidden">
+                <h3 className="relative mb-4 text-center text-2xl font-bold text-primaryDark sm:text-3xl">
+                  <span className="block">{item.Title}</span>
+                  <span
+                    className="mt-1 block px-2 font-sans text-base font-normal italic text-gray-600 sm:text-lg"
+                    dangerouslySetInnerHTML={{ __html: item.formattedHTMLDescription || item.Description || '' }}
+                  />
+                </h3>
               </div>
-            ))}
-          </div>
-        )}
-      </section>
 
-      {/* Add the Mother's Day Special section - it will only render when appropriate 
-      {eventSlug === 'mothers-day' && <MothersDaySpecial />}*/}
-    </>
+              {/* For desktop view, alternate layout */}
+              {index % 2 === 0 ? (
+                <>
+                  {/* Image on the left for even items (desktop only) */}
+                  {item.Image?.data?.attributes?.url && (
+                    <div className="w-full overflow-hidden rounded-[30px] shadow-md sm:w-4/5 md:w-1/2 md:rounded-[50px]">
+                      <div className="relative h-56 w-full transition-all duration-700 ease-out hover:scale-105 sm:h-64 md:h-80">
+                        <Image
+                          src={item.Image.data.attributes.url}
+                          alt={item.Title}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          unoptimized={true}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Content on the right for even items (desktop only) */}
+                  <div className="hidden pl-8 md:block md:w-1/2">
+                    <h3 className="relative mb-5 border-l-4 border-[#c99b24] pl-4 text-start text-3xl font-bold text-primaryDark">
+                      <span className="block transform transition-all duration-300 hover:translate-x-1">
+                        {item.Title}
+                      </span>
+                      <span
+                        className="mt-1 block font-sans text-lg font-normal italic text-gray-600"
+                        dangerouslySetInnerHTML={{ __html: item.formattedHTMLDescription || item.Description || '' }}
+                      />
+                    </h3>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {/* Content on the left for odd items (desktop only) */}
+                  <div className="hidden pr-8 md:block md:w-1/2">
+                    <h3 className="relative mb-5 border-r-4 border-[#c99b24] pr-4 text-end text-3xl font-bold text-primaryDark">
+                      <span className="block transform transition-all duration-300 hover:translate-x-1">
+                        {item.Title}
+                      </span>
+                      <span
+                        className="mt-1 block font-sans text-lg font-normal italic text-gray-600"
+                        dangerouslySetInnerHTML={{ __html: item.formattedHTMLDescription || item.Description || '' }}
+                      />
+                    </h3>
+                  </div>
+
+                  {/* Image on the right for odd items (desktop only) */}
+                  {item.Image?.data?.attributes?.url && (
+                    <div className="w-full overflow-hidden rounded-[30px] shadow-md sm:w-4/5 md:w-1/2 md:rounded-[50px]">
+                      <div className="relative h-56 w-full transition-all duration-700 ease-out hover:scale-105 sm:h-64 md:h-80">
+                        <Image
+                          src={item.Image.data.attributes.url}
+                          alt={item.Title}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          unoptimized={true}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }

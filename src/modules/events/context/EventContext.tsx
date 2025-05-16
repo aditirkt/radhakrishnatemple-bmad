@@ -1,128 +1,134 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
-import { getEventBySlug, getEnhancedEventBySlug } from '@/api/events';
+import qs from 'qs';
 
-import { EventState, EventContextType, EventData, EnhancedEventData } from '@/types/event';
+import { EventData } from '@/types/event';
 
-// Initial empty state
-const initialEventState: EventState = {
-  EventDescription: '',
-  EventSubtitle: '',
-  StartTime: '',
-  EndTime: null,
-  Venue: undefined,
-  isLoading: true,
-  error: null,
-  uuid: '',
-  EventTitle: '',
-  IsRegistration: false,
-  BannerURL: '',
-  WhatsAppGroupUrl: null,
-  ContactEmail: '',
-  ContactPhoneNumber: '',
-  Content: [],
-};
-
-// Create context
-const EventContext = createContext<EventContextType | undefined>(undefined);
-
-// Props for context provider
-interface EventProviderProps {
-  children: ReactNode;
-  eventSlug: string;
-  initialData?: EventData | EnhancedEventData; // Support both data types
+// Define the shape of our context
+interface EventContextProps {
+  eventData: EventData | null;
+  liveStreamSchedule: any[] | null;
+  isLoading: boolean;
+  error: string | null;
 }
 
-// Function to transform EventData to EventState
-const convertToEventState = (data: EventData | EnhancedEventData): EventState => ({
-  ...data,
-  isLoading: false,
+// Create the context with default values
+const EventContext = createContext<EventContextProps>({
+  eventData: null,
+  liveStreamSchedule: null,
+  isLoading: true,
   error: null,
 });
 
-// Event provider component
-export const EventProvider: React.FC<EventProviderProps> = ({ children, eventSlug, initialData }) => {
-  const [eventData, setEventData] = useState<EventState>(
-    initialData ? convertToEventState(initialData) : initialEventState,
-  );
+// Create a provider component
+export const EventDataProvider = ({
+  children,
+  initialEventData,
+  eventSlug,
+}: {
+  children: ReactNode;
+  initialEventData: EventData;
+  eventSlug: string;
+}) => {
+  const [eventData, setEventData] = useState<EventData>(initialEventData);
+  const [liveStreamSchedule, setLiveStreamSchedule] = useState<any[] | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(!initialEventData.liveStreamSchedule);
+  const [error, setError] = useState<string | null>(null);
 
-  // Function to fetch event data - use enhanced version if available
-  const fetchEventData = async () => {
-    if (!eventSlug) {
-      setEventData({
-        ...initialEventState,
-        isLoading: false,
-        error: 'No event specified',
-      });
-      return;
-    }
-
-    // Skip fetching if initialData was already provided
-    if (initialData) {
-      return;
-    }
-
-    setEventData((prev) => ({ ...prev, isLoading: true, error: null }));
-
-    try {
-      // Try to use the enhanced fetch first
-      let data: EventData | EnhancedEventData | null;
-
-      try {
-        data = await getEnhancedEventBySlug(eventSlug);
-      } catch (enhancedError) {
-        console.error('Error with enhanced fetch, falling back to standard fetch:', enhancedError);
-        // Fall back to standard fetch if enhanced fetch fails
-        data = await getEventBySlug(eventSlug);
-      }
-
-      if (data) {
-        setEventData(convertToEventState(data));
-      } else {
-        setEventData({
-          ...initialEventState,
-          isLoading: false,
-          error: `Event "${eventSlug}" not found`,
-        });
-      }
-    } catch (error) {
-      console.error('Error fetching event data:', error);
-      setEventData({
-        ...initialEventState,
-        isLoading: false,
-        error: 'Failed to load event data. Please try again later.',
-      });
-    }
-  };
-
-  // Fetch data on mount or slug change
+  // Fetch the liveStreamSchedule data only once at the provider level
   useEffect(() => {
-    // Fix the floating promise by using an immediately invoked async function
-    void (async () => {
-      await fetchEventData();
-    })();
-  }, [eventSlug]); // eslint-disable-line react-hooks/exhaustive-deps
+    // If we already have the data from props, no need to fetch
+    if (initialEventData.liveStreamSchedule) {
+      setLiveStreamSchedule(initialEventData.liveStreamSchedule);
+      setIsLoading(false);
+      return;
+    }
 
-  // Check if we have a valid event
-  const isValidEvent = Boolean(eventData.EventTitle && !eventData.error);
+    const fetchLiveStreamData = async () => {
+      try {
+        // Create the query object based on EventURLSlug
+        const query = {
+          filters: {
+            EventURLSlug: {
+              $eq: eventSlug || '',
+            },
+          },
+          fields: ['uuid', 'LiveStreams'],
+          populate: {
+            LiveStreams: {
+              populate: {
+                Schedule: {
+                  populate: '*',
+                },
+                EventSevas: {
+                  populate: {
+                    SponsorsList: '*',
+                  },
+                },
+                SponsorsInfo: {
+                  populate: '*',
+                },
+              },
+            },
+          },
+        };
 
-  // Context value
-  const value: EventContextType = {
-    eventData,
-    refreshEvent: fetchEventData,
-    isValidEvent,
-  };
+        // Make the API request
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/appevents?${qs.stringify(query, { encodeValuesOnly: true })}`,
+        );
 
-  return <EventContext.Provider value={value}>{children}</EventContext.Provider>;
+        if (!response.ok) {
+          throw new Error(`API request failed with status: ${response.status}`);
+        }
+
+        const responseData = await response.json();
+        const liveStream = responseData.data?.[0]?.attributes?.LiveStreams?.data?.attributes;
+
+        // Update the event data with the liveStream data
+        if (liveStream) {
+          // Extract the schedule
+          const schedule = liveStream.Schedule || [];
+          setLiveStreamSchedule(schedule);
+
+          // Update the eventData with additional information from liveStream
+          setEventData((prevData) => ({
+            ...prevData,
+            liveStreamSchedule: schedule,
+            // Add any other liveStream properties you need
+            LiveStreamTitle: liveStream.Title || '',
+            LiveStreamDescription: liveStream.Description || '',
+            EventSevas: liveStream.EventSevas || [],
+            SponsorsInfo: liveStream.SponsorsInfo || null,
+          }));
+        }
+      } catch (error) {
+        console.error('Error fetching livestream data:', error);
+        setError(error instanceof Error ? error.message : 'Unknown error occurred');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    // Only fetch if we have an EventURLSlug and don't already have the data
+    if (eventSlug && !initialEventData.liveStreamSchedule) {
+      void fetchLiveStreamData();
+    } else {
+      setIsLoading(false);
+    }
+  }, [eventSlug, initialEventData.liveStreamSchedule]);
+
+  // Provide the state to all children
+  return (
+    <EventContext.Provider value={{ eventData, liveStreamSchedule, isLoading, error }}>
+      {children}
+    </EventContext.Provider>
+  );
 };
 
-// Custom hook to use event context
-export const useEvent = (): EventContextType => {
-  const context = useContext(EventContext);
-  if (context === undefined) {
-    throw new Error('useEvent must be used within an EventProvider');
-  }
-  return context;
-};
+// Create a custom hook for consuming the context
+export const useEventData = () => useContext(EventContext);
+
+export default EventContext;

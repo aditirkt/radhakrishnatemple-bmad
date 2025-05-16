@@ -1,9 +1,10 @@
+//EventPageClient.tsx
+
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 
 import 'aos/dist/aos.css';
-import AOS from 'aos';
 
 import Navbar from '@/pages-ui/layout/Navbar';
 import HeroSection from '@/pages-ui/event-pages/HeroSection';
@@ -13,87 +14,80 @@ import Sponsorship from '@/pages-ui/event-pages/sponsorship';
 import Footer from '@/pages-ui/layout/Footer';
 import RegistrationForm from '@/pages-ui/event-pages/Registration';
 import FAQSection from '@/pages-ui/event-pages/Faq';
+// Import with proper name to fix import/no-named-as-default warning
 import GalleryComponent from '@/pages-ui/event-pages/Gallery';
 import SponsorsSection from '@/pages-ui/layout/Sponsors';
 import ScheduleSection from '@/pages-ui/event-pages/ScheduleSection';
-import { EventData, EnhancedEventData } from '@/types/event';
-import { prepareDescriptionData } from '@/types/description'; // Import the helper function
 import UpcomingEvents from '@/pages-ui/event-pages/UpcomingEvents';
-//import { getEnhancedEventBySlug } from '@/api/events';
+import { EventData } from '@/types/event'; // Make sure this path is correct
 
-// Updated interface to include initialData
+import { EventDataProvider } from '@/modules/events/context/EventContext';
+
+// Optional: Import AOS for animations if you're using it
+let AOS: any;
+if (typeof window !== 'undefined') {
+  AOS = require('aos');
+}
+
 interface EventPageClientProps {
   eventSlug: string;
-  eventData: EventData | EnhancedEventData; // Accept both types
+  eventData: EventData;
 }
 
 export default function EventPageClient({ eventSlug, eventData: initialData }: EventPageClientProps) {
-  // Use state to handle initial data
-  const [eventData, setEventData] = useState<EventData | EnhancedEventData | null>(initialData || null);
-  const [isLoading, setIsLoading] = useState(false);
-
-  // Initialize AOS for animations on mount
-  useEffect(() => {
-    AOS.init({
-      once: true,
-      disable: 'phone',
-      duration: 750,
-    });
-  }, []);
-
-  // Check if this is an enhanced event data object
-  const isEnhancedData = (data: EventData | EnhancedEventData): data is EnhancedEventData => {
-    return (
-      (data as EnhancedEventData).liveStreamSchedule !== undefined ||
-      (data as EnhancedEventData).sponsorshipData !== undefined
-    );
-  };
-
-  // Guard against null/undefined eventData
-  if (!eventData) {
+  // Guard against null/undefined initialData
+  if (!initialData) {
     return <div>No event data available</div>;
   }
 
-  // Prepare the data for DescriptionSection
-  const descriptionData = prepareDescriptionData(eventData);
+  // Initialize AOS if it's being used
+  useEffect(() => {
+    if (AOS) {
+      AOS.init({
+        duration: 800,
+        once: true,
+      });
+    }
+  }, []);
 
   return (
-    <div className="bg-white50 font-marcellus">
-      <Navbar />
-      <HeroSection eventData={eventData} />
-      <DescriptionSection eventSlug={eventSlug} eventData={descriptionData} />
-
-      {/* Pass the appropriate data to ScheduleSection */}
-      <ScheduleSection eventData={eventData} />
-
-      {/* Use a type adapter to properly format the data for HighlightsSection */}
-      <HighlightsSection
-        eventData={{
-          ...eventData,
-          Content: eventData.Content?.map((item) => ({
-            ...item,
-            SelectedTabContent: item.SelectedTabContent?.map((tab, index) => ({
-              ...tab,
-              id: `tab-${index}`, // Add the required id property
+    <EventDataProvider initialEventData={initialData} eventSlug={eventSlug}>
+      <div className="bg-white50 font-marcellus">
+        <Navbar />
+        <HeroSection eventData={initialData} />
+        <DescriptionSection
+          eventSlug={eventSlug}
+          eventData={{
+            EventTitle: initialData.EventTitle,
+            EventDescription: initialData.EventDescription,
+            StartTime: initialData.StartTime,
+            EndTime: initialData.EndTime ?? undefined,
+            Venue: initialData.Venue,
+          }}
+        />
+        <ScheduleSection eventData={initialData} />
+        {/* Use a type adapter to properly format the data for HighlightsSection */}
+        <HighlightsSection
+          eventData={{
+            ...initialData,
+            Content: initialData.Content?.map((item) => ({
+              ...item,
+              SelectedTabContent: item.SelectedTabContent?.map((tab, index) => ({
+                ...tab,
+                id: `tab-${index}`, // Add the required id property
+              })),
             })),
-          })),
-        }}
-        eventSlug={eventSlug}
-      />
-
-      {/* Use preloaded data for Sponsorship if available */}
-      {isEnhancedData(eventData) && eventData.sponsorshipData ? (
-        <Sponsorship eventSlug={eventSlug} preloadedData={eventData.sponsorshipData} />
-      ) : (
+          }}
+          eventSlug={eventSlug}
+        />
         <Sponsorship eventSlug={eventSlug} />
-      )}
-
-      {eventData.IsRegistration && <RegistrationForm uuid={eventData.uuid || ''} />}
-      <GalleryComponent eventSlug={eventSlug} eventData={eventData} />
-      <UpcomingEvents />
-      <FAQSection eventData={eventData} />
-      <SponsorsSection />
-      <Footer />
-    </div>
+        {initialData.IsRegistration && <RegistrationForm uuid={initialData.uuid} />}
+        <GalleryComponent eventSlug={eventSlug} eventData={initialData} />
+        <UpcomingEvents />
+        <FAQSection eventData={initialData} />
+        <SponsorsSection />
+        <Footer />
+      </div>
+    </EventDataProvider>
   );
 }

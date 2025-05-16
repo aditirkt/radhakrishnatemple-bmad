@@ -7,8 +7,11 @@ import React from 'react';
 import Link from 'next/link';
 
 import { FaCalendarAlt, FaClock } from 'react-icons/fa';
+import { format, parseISO, isPast, isToday } from 'date-fns';
 
-import { format, parseISO } from 'date-fns';
+import { useEventData } from '@/modules/events/context/EventContext';
+
+import { LiveStreamScheduleItem } from '@/types/event'; // Import the type from the central type definition
 
 // Define props interface
 export interface HeroSectionProps {
@@ -18,12 +21,17 @@ export interface HeroSectionProps {
     BannerURL?: string;
     ImageURL?: string;
     StartTime?: string;
-    EndTime?: string | null; // Change here to accept null
+    EndTime?: string | null;
     TimeZone?: string;
+    EventURLSlug?: string;
+    liveStreamSchedule?: LiveStreamScheduleItem[];
   };
 }
 
 export default function HeroSection({ eventData }: HeroSectionProps) {
+  // Get shared data from context
+  const { liveStreamSchedule, isLoading: contextLoading } = useEventData();
+
   // Extract values from props with fallbacks
   const title = eventData?.EventTitle || 'Celebration';
   const subtitle = eventData?.EventSubtitle || 'At Radha Krishna Temple of Dallas';
@@ -36,28 +44,244 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
   // Initialize background position for mobile cropping
   const [bgPosition, setBgPosition] = useState('center center');
 
-  // Format date and time information if available
-  let formattedDate = '';
-  let formattedTime = '';
-  const timezone = eventData?.TimeZone || 'CST';
+  // Track event status
+  const [isEventPassed, setIsEventPassed] = useState(false);
+  const [isEventToday, setIsEventToday] = useState(false);
+  const [isUpcoming, setIsUpcoming] = useState(false);
 
-  if (eventData?.StartTime) {
-    try {
-      const startDate = parseISO(eventData.StartTime);
-      formattedDate = format(startDate, 'EEEE, MMMM d, yyyy');
+  // State for schedule data - use context data if available
+  const [localLiveStreamSchedule, setLocalLiveStreamSchedule] = useState<LiveStreamScheduleItem[] | null>(
+    eventData?.liveStreamSchedule || null,
+  );
 
-      if (eventData.EndTime) {
-        const startTime = format(startDate, 'h:mm a');
-        const endDate = parseISO(eventData.EndTime);
-        const endTime = format(endDate, 'h:mm a');
-        formattedTime = `${startTime} - ${endTime} ${timezone}`;
-      } else {
-        formattedTime = `${format(startDate, 'h:mm a')} ${timezone}`;
-      }
-    } catch (error) {
-      console.error('Error formatting date/time:', error);
+  // Use context loading state if we're waiting for liveStreamSchedule
+  const [isLoading, setIsLoading] = useState(!eventData?.liveStreamSchedule && contextLoading);
+
+  // State for formatted date and time
+  const [formattedDate, setFormattedDate] = useState('');
+  const [formattedTime, setFormattedTime] = useState('');
+  const [nextEventDate, setNextEventDate] = useState<Date | null>(null);
+
+  // Update local schedule when context data changes
+  useEffect(() => {
+    if (liveStreamSchedule) {
+      setLocalLiveStreamSchedule(liveStreamSchedule);
+      setIsLoading(false);
     }
-  }
+  }, [liveStreamSchedule]);
+
+  // Format time string from HH:MM:SS to 12-hour format
+  const formatTimeString = (timeString: string): string => {
+    if (!timeString.includes(':')) return timeString;
+
+    try {
+      const [hoursStr, minutesStr] = timeString.split(':');
+      const hours = parseInt(hoursStr, 10);
+      const minutes = parseInt(minutesStr, 10);
+
+      if (isNaN(hours) || isNaN(minutes)) return timeString;
+
+      const period = hours >= 12 ? 'PM' : 'AM';
+      const hours12 = hours % 12 || 12; // Convert to 12-hour format
+
+      return `${hours12}:${minutes.toString().padStart(2, '0')} ${period}`;
+    } catch (error) {
+      console.error('Error formatting time string:', error);
+      return timeString;
+    }
+  };
+
+  // Manual time conversion - only use for ISO format strings
+  const convertUTCToCentralTime = (
+    isoString: string,
+  ): {
+    date: Date;
+    formattedTime: string;
+    timezoneSuffix: string;
+  } => {
+    try {
+      // Parse UTC ISO string
+      const date = parseISO(isoString);
+
+      // Get UTC hours and minutes
+      const utcHours = date.getUTCHours();
+      const minutes = date.getUTCMinutes();
+
+      // Determine if within DST (rough approximation)
+      const month = date.getUTCMonth();
+      const isDST = month > 2 && month < 11;
+
+      // Convert hours to Central Time (UTC-6 for CST, UTC-5 for CDT)
+      const offset = isDST ? 5 : 6;
+      let centralHours = utcHours - offset;
+
+      // Adjust for day change if needed
+      const dayDiff = centralHours < 0 ? -1 : 0;
+      if (centralHours < 0) centralHours += 24;
+
+      // Create a display date
+      const displayDate = new Date(date);
+      if (dayDiff !== 0) {
+        displayDate.setUTCDate(displayDate.getUTCDate() + dayDiff);
+      }
+
+      // Determine am/pm - after correcting the hours
+      const period = centralHours >= 12 ? 'PM' : 'AM';
+
+      // Convert to 12-hour format correctly
+      const hours12 = centralHours % 12;
+      // Handle noon and midnight correctly
+      const displayHours = hours12 === 0 ? 12 : hours12;
+
+      // Create formatted time string with proper padding
+      const formattedTime = `${displayHours}:${minutes.toString().padStart(2, '0')} ${period}`;
+
+      return {
+        date: displayDate,
+        formattedTime,
+        timezoneSuffix: isDST ? 'CDT' : 'CST',
+      };
+    } catch (error) {
+      console.error('Error converting UTC to Central Time:', error);
+      return {
+        date: new Date(),
+        formattedTime: '',
+        timezoneSuffix: 'CST',
+      };
+    }
+  };
+
+  // Find the next upcoming event date from schedule
+  useEffect(() => {
+    // Skip if still loading
+    if (isLoading) return;
+
+    let foundNextEvent = false;
+    let nextDate: Date | null = null;
+
+    // Check schedule items first
+    if (localLiveStreamSchedule && localLiveStreamSchedule.length > 0) {
+      // Sort schedule items by date
+      const sortedSchedule = [...localLiveStreamSchedule].sort((a, b) => {
+        const dateA = new Date(a.Date).getTime();
+        const dateB = new Date(b.Date).getTime();
+        return dateA - dateB;
+      });
+
+      // Find the first future event
+      for (const item of sortedSchedule) {
+        try {
+          if (item.Date && item.StartTime) {
+            // Create date object for comparison
+            const startDate = parseISO(item.Date);
+
+            // Format event date for display
+            const displayDate = format(startDate, 'EEEE, MMMM d, yyyy');
+
+            // Check if this event is in the future or today
+            if (!isPast(startDate) || isToday(startDate)) {
+              nextDate = startDate;
+
+              // Set formatted date
+              setFormattedDate(displayDate);
+
+              // Format time display
+              // Check if item has TimeZone
+              const timeZone = item.TimeZone || 'CST';
+
+              // Format start time and end time
+              const formattedStartTime = formatTimeString(item.StartTime);
+              let timeDisplay = '';
+
+              if (item.EndTIme) {
+                const formattedEndTime = formatTimeString(item.EndTIme);
+                timeDisplay = `${formattedStartTime} - ${formattedEndTime} ${timeZone}`;
+              } else {
+                timeDisplay = `${formattedStartTime} ${timeZone}`;
+              }
+
+              setFormattedTime(timeDisplay);
+              foundNextEvent = true;
+              break;
+            }
+          }
+        } catch (error) {
+          console.error('Error parsing schedule date:', error, item);
+        }
+      }
+    }
+
+    // Fallback to event start date if no future schedule item found
+    if (!foundNextEvent && eventData?.StartTime) {
+      try {
+        // Check if it's an ISO date (contains 'T' or 'Z')
+        if (eventData.StartTime.includes('T') || eventData.StartTime.includes('Z')) {
+          // Convert the StartTime ISO string to Central Time
+          const {
+            date: startTimeCentral,
+            formattedTime: startTimeFormatted,
+            timezoneSuffix,
+          } = convertUTCToCentralTime(eventData.StartTime);
+
+          nextDate = startTimeCentral;
+
+          // Format date
+          setFormattedDate(format(startTimeCentral, 'EEEE, MMMM d, yyyy'));
+
+          // Format time
+          let timeDisplay = startTimeFormatted;
+
+          if (eventData.EndTime) {
+            const { formattedTime: endTimeFormatted } = convertUTCToCentralTime(eventData.EndTime);
+            timeDisplay = `${startTimeFormatted} - ${endTimeFormatted} ${timezoneSuffix}`;
+          } else {
+            timeDisplay = `${startTimeFormatted} ${timezoneSuffix}`;
+          }
+
+          setFormattedTime(timeDisplay);
+        } else {
+          // Handle time directly (it's already in the correct format)
+          // Parse the date from the event data
+          const timezone = eventData.TimeZone || 'CST';
+          const currentDate = new Date(); // Use current date if not provided
+
+          nextDate = currentDate;
+
+          // Format date
+          setFormattedDate(format(currentDate, 'EEEE, MMMM d, yyyy'));
+
+          // Format time display
+          const formattedStartTime = formatTimeString(eventData.StartTime);
+          let timeDisplay = '';
+
+          if (eventData.EndTime) {
+            const formattedEndTime = formatTimeString(eventData.EndTime);
+            timeDisplay = `${formattedStartTime} - ${formattedEndTime} ${timezone}`;
+          } else {
+            timeDisplay = `${formattedStartTime} ${timezone}`;
+          }
+
+          setFormattedTime(timeDisplay);
+        }
+      } catch (error) {
+        console.error('Error parsing event start date:', error);
+      }
+    }
+
+    // Set event status if we have a next date
+    if (nextDate) {
+      setNextEventDate(nextDate);
+
+      // Check event status
+      try {
+        setIsEventPassed(isPast(nextDate) && !isToday(nextDate));
+        setIsEventToday(isToday(nextDate));
+        setIsUpcoming(!isPast(nextDate) || isToday(nextDate));
+      } catch (error) {
+        console.error('Error checking event status:', error);
+      }
+    }
+  }, [localLiveStreamSchedule, isLoading, eventData?.StartTime, eventData?.EndTime, eventData?.TimeZone]);
 
   // Handle responsive images
   useEffect(() => {
@@ -91,7 +315,7 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
 
     // Clean up event listener
     return () => window.removeEventListener('resize', handleResize);
-  }, [eventData]);
+  }, [eventData, defaultDesktopBanner, defaultMobileBanner]);
 
   return (
     <section
@@ -112,35 +336,50 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
         <h1 className="text-3xl sm:text-5xl font-bold mb-4 leading-tight text-shadow-lg font-marcellus">{title}</h1>
         <p className="text-lg sm:text-xl mb-5 text-shadow-md opacity-90">{subtitle}</p>
 
-        {/* Date and Time Information - NEW ADDITION */}
-        {(formattedDate || formattedTime) && (
-          <div className="mb-8 flex flex-col items-center">
-            <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-center mb-1">
-              {formattedDate && (
-                <div className="flex items-center bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 text-white">
-                  <FaCalendarAlt className="mr-2 text-primary" />
-                  <span className="text-sm sm:text-base font-medium">{formattedDate}</span>
-                </div>
-              )}
-
-              {formattedTime && (
-                <div className="flex items-center bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 text-white">
-                  <FaClock className="mr-2 text-primary" />
-                  <span className="text-sm sm:text-base font-medium">{formattedTime}</span>
-                </div>
-              )}
-            </div>
+        {/* Event Status Banner */}
+        {isEventPassed && (
+          <div className="mb-4 bg-gray-600/80 backdrop-blur-sm text-white rounded-full px-6 py-2 inline-block">
+            <span className="font-medium">This event has passed</span>
           </div>
+        )}
+
+        {/* Date and Time Information */}
+        {isLoading ? (
+          <div className="mb-8 flex flex-col items-center">
+            <div className="text-white text-opacity-80">Loading schedule...</div>
+          </div>
+        ) : (
+          (formattedDate || formattedTime) && (
+            <div className="mb-8 flex flex-col items-center">
+              <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-center mb-1">
+                {formattedDate && (
+                  <div className="flex items-center bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 text-white">
+                    <FaCalendarAlt className="mr-2 text-primary" />
+                    <span className="text-sm sm:text-base font-medium">{formattedDate}</span>
+                  </div>
+                )}
+                {formattedTime && (
+                  <div className="flex items-center bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 text-white">
+                    <FaClock className="mr-2 text-primary" />
+                    <span className="text-sm sm:text-base font-medium">{formattedTime}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          )
         )}
 
         {/* Buttons - Centered */}
         <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-4 sm:space-y-0 items-center justify-center">
-          <Link
-            href="#register"
-            className="border border-white bg-white text-primary text-center uppercase tracking-wider rounded-md px-8 sm:px-12 py-3 font-marcellus text-base sm:text-lg transition duration-300 hover:bg-primary hover:text-white w-full sm:w-auto shadow-lg hover:shadow-xl"
-          >
-            Register Now
-          </Link>
+          {!isEventPassed && (
+            <Link
+              href="#register"
+              className="border border-white bg-white text-primary text-center uppercase tracking-wider rounded-md px-8 sm:px-12 py-3 font-marcellus text-base sm:text-lg transition duration-300 hover:bg-primary hover:text-white w-full sm:w-auto shadow-lg hover:shadow-xl"
+            >
+              Register Now
+            </Link>
+          )}
+
           <Link
             href="#schedule"
             className="border border-primary rounded-md text-white text-center uppercase tracking-wider bg-transparent px-8 sm:px-12 py-3 font-marcellus text-base sm:text-lg transition duration-300 hover:bg-primary hover:border-primary w-full sm:w-auto shadow-lg"

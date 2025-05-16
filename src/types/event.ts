@@ -1,3 +1,4 @@
+// types/event.ts
 export type VenueType = {
   city: string;
   address: string;
@@ -34,54 +35,8 @@ export type ScheduleDay = {
   SubEventsSchedules: SubEventSchedule[];
 };
 
-export type ContentComponent = {
-  __component: string;
-  Title: string;
-  SelectedTabContent?: Array<{
-    id?: string; // Added id as optional for compatibility
-    Title: string;
-    Description: string;
-    Image?: {
-      data?: {
-        attributes?: { url?: string };
-      };
-    };
-  }>;
-};
-
-export type FAQItem = {
-  id?: number;
-  Question: string;
-  Answer: string;
-};
-
-// Modified EventData to include index signature
-export interface EventData {
-  Title?: any;
-  TimeZone?: string;
-  Content?: ContentComponent[];
-  EventDescription?: string;
-  EventSubtitle?: string;
-  StartTime?: string;
-  EndTime?: string | null;
-  Venue?: VenueType;
-  uuid?: string;
-  EventTitle?: string;
-  IsRegistration?: boolean;
-  BannerURL?: string;
-  WhatsAppGroupUrl?: string | null;
-  ContactEmail?: string;
-  ContactPhoneNumber?: string;
-  EventURLSlug?: string;
-  EventType?: string[];
-  LTProgramSchedule?: ScheduleDay[];
-  FAQ?: FAQItem[];
-  // Add index signature to allow for additional properties
-  [key: string]: unknown;
-}
-
-// LiveStream schedule item type
-export interface LiveStreamScheduleItem {
+// Define LiveStreamScheduleItem type
+export type LiveStreamScheduleItem = {
   id: number;
   Date: string;
   StartTime: string;
@@ -98,22 +53,61 @@ export interface LiveStreamScheduleItem {
     latitude?: number;
     longitude?: number;
   };
-}
+};
 
-// Enhanced event data interface extends EventData
-export interface EnhancedEventData extends EventData {
+// Note: We're NOT defining Seva here to avoid type conflicts
+// Import Seva from '@/pages-ui/donation-page/sevas-donations/types' instead
+
+// Update EventData to include the new properties
+export type EventData = {
+  Content?:
+    | {
+        __component: string;
+        Title: string;
+        SelectedTabContent?:
+          | {
+              Title: string;
+              Description: string;
+              Image?:
+                | {
+                    data?:
+                      | {
+                          attributes?: { url?: string | undefined } | undefined;
+                        }
+                      | undefined;
+                  }
+                | undefined;
+            }[]
+          | undefined;
+      }[]
+    | undefined;
+  EventDescription: string;
+  EventSubtitle: string;
+  StartTime: string;
+  EndTime: string | null;
+  Venue: VenueType | undefined;
+  uuid: string;
+  EventTitle: string;
+  IsRegistration: boolean;
+  BannerURL: string;
+  WhatsAppGroupUrl: string | null;
+  ContactEmail: string;
+  ContactPhoneNumber: string;
+  EventURLSlug?: string;
+  EventType?: string[];
+  // Add LTProgramSchedule to the EventData type
+  LTProgramSchedule?: ScheduleDay[];
+  // Add TimeZone property to fix the type error
+  TimeZone?: string;
+
+  // Add new properties that we're extracting from LiveStreams
   liveStreamSchedule?: LiveStreamScheduleItem[];
-  sponsorshipData?: {
-    sevas: any[];
-    paymentHistory: any[]; // Use actual type from utilities
-    title: string;
-    desc: string;
-  };
-  // Ensure index signature is maintained
-  [key: string]: unknown;
-}
+  LiveStreamTitle?: string;
+  LiveStreamDescription?: string;
+  EventSevas?: any[]; // Use any[] to avoid type conflicts
+  SponsorsInfo?: any; // You may want to define a more specific type
+};
 
-// For EventContext types
 export type EventState = EventData & {
   isLoading: boolean;
   error: string | null;
