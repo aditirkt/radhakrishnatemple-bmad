@@ -4,12 +4,24 @@ import { createContext, useContext, useState, useEffect, ReactNode } from 'react
 
 import qs from 'qs';
 
-import { EventData } from '@/types/event';
+import { EventData, LiveStreamScheduleItem } from '@/types/event';
+// Import the Seva type from the actual file it's defined in
+import { Seva } from '@/pages-ui/donation-page/sevas-donations/types';
+
+// Define types for data from the API
+interface LiveStreamData {
+  Schedule?: LiveStreamScheduleItem[];
+  Title?: string;
+  Description?: string;
+  EventSevas?: Seva[];
+  SponsorsInfo?: Record<string, unknown> | null;
+  [key: string]: unknown;
+}
 
 // Define the shape of our context
 interface EventContextProps {
   eventData: EventData | null;
-  liveStreamSchedule: any[] | null;
+  liveStreamSchedule: LiveStreamScheduleItem[] | null;
   isLoading: boolean;
   error: string | null;
 }
@@ -33,7 +45,7 @@ export const EventDataProvider = ({
   eventSlug: string;
 }) => {
   const [eventData, setEventData] = useState<EventData>(initialEventData);
-  const [liveStreamSchedule, setLiveStreamSchedule] = useState<any[] | null>(null);
+  const [liveStreamSchedule, setLiveStreamSchedule] = useState<LiveStreamScheduleItem[] | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(!initialEventData.liveStreamSchedule);
   const [error, setError] = useState<string | null>(null);
 
@@ -85,7 +97,9 @@ export const EventDataProvider = ({
         }
 
         const responseData = await response.json();
-        const liveStream = responseData.data?.[0]?.attributes?.LiveStreams?.data?.attributes;
+        const liveStream = responseData.data?.[0]?.attributes?.LiveStreams?.data?.attributes as
+          | LiveStreamData
+          | undefined;
 
         // Update the event data with the liveStream data
         if (liveStream) {

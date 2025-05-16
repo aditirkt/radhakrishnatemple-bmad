@@ -4,9 +4,9 @@
 
 import { useState, useEffect } from 'react';
 
-import { useEventData } from '@/modules/events/context/EventContext';
-
 import qs from 'qs';
+
+import { useEventData } from '@/modules/events/context/EventContext';
 
 import { SevaOpportunities } from '../donation-page/sevas-donations/seva-opportunities';
 import { EventData, Seva } from '../donation-page/sevas-donations/types';

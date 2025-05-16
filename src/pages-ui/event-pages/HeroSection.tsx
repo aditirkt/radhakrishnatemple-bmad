@@ -1,16 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 import Link from 'next/link';
 
 import { FaCalendarAlt, FaClock } from 'react-icons/fa';
 import { format, parseISO, isPast, isToday } from 'date-fns';
-
 import { useEventData } from '@/modules/events/context/EventContext';
-
 import { LiveStreamScheduleItem } from '@/types/event'; // Import the type from the central type definition
 
 // Define props interface
@@ -46,8 +42,10 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
 
   // Track event status
   const [isEventPassed, setIsEventPassed] = useState(false);
-  const [isEventToday, setIsEventToday] = useState(false);
-  const [isUpcoming, setIsUpcoming] = useState(false);
+  // We'll keep these state variables but mark them with underscore to indicate
+  // they're used in the effect but not directly rendered
+  const [_isEventToday, setIsEventToday] = useState(false);
+  const [_isUpcoming, setIsUpcoming] = useState(false);
 
   // State for schedule data - use context data if available
   const [localLiveStreamSchedule, setLocalLiveStreamSchedule] = useState<LiveStreamScheduleItem[] | null>(
@@ -60,7 +58,8 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
   // State for formatted date and time
   const [formattedDate, setFormattedDate] = useState('');
   const [formattedTime, setFormattedTime] = useState('');
-  const [nextEventDate, setNextEventDate] = useState<Date | null>(null);
+  // Mark with underscore since it's used in the effect but not directly rendered
+  const [_nextEventDate, setNextEventDate] = useState<Date | null>(null);
 
   // Update local schedule when context data changes
   useEffect(() => {
@@ -274,9 +273,14 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
 
       // Check event status
       try {
-        setIsEventPassed(isPast(nextDate) && !isToday(nextDate));
-        setIsEventToday(isToday(nextDate));
-        setIsUpcoming(!isPast(nextDate) || isToday(nextDate));
+        // These status variables are used for UI conditions
+        const eventPassed = isPast(nextDate) && !isToday(nextDate);
+        const eventIsToday = isToday(nextDate);
+        const eventIsUpcoming = !isPast(nextDate) || eventIsToday;
+
+        setIsEventPassed(eventPassed);
+        setIsEventToday(eventIsToday);
+        setIsUpcoming(eventIsUpcoming);
       } catch (error) {
         console.error('Error checking event status:', error);
       }

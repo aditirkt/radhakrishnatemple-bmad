@@ -1,10 +1,15 @@
 //EventPage.tsx
 
 'use client';
+
 import { useEffect, useState } from 'react';
+
 import Link from 'next/link';
+
 import LoadingPage from '@/pages-ui/layout/LoadingPage';
+
 import EventPageClient from '@/modules/events/components/EventPageClient';
+
 import { EventData } from '@/types/event';
 
 // Function to fetch event data

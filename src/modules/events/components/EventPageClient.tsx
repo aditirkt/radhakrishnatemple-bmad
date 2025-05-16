@@ -1,8 +1,6 @@
-//EventPageClient.tsx
-
 'use client';
 
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 
 import 'aos/dist/aos.css';
 
@@ -23,10 +21,12 @@ import { EventData } from '@/types/event'; // Make sure this path is correct
 
 import { EventDataProvider } from '@/modules/events/context/EventContext';
 
-// Optional: Import AOS for animations if you're using it
-let AOS: any;
-if (typeof window !== 'undefined') {
-  AOS = require('aos');
+// Import AOS dynamically to avoid React hooks rule violation
+import dynamic from 'next/dynamic';
+
+// Define a type for the AOS library
+interface AosType {
+  init: (options: { duration: number; once: boolean; [key: string]: unknown }) => void;
 }
 
 interface EventPageClientProps {
@@ -42,12 +42,21 @@ export default function EventPageClient({ eventSlug, eventData: initialData }: E
 
   // Initialize AOS if it's being used
   useEffect(() => {
-    if (AOS) {
-      AOS.init({
-        duration: 800,
-        once: true,
-      });
-    }
+    // Import AOS dynamically inside the effect to avoid React hooks rule violation
+    const initAos = async (): Promise<void> => {
+      if (typeof window !== 'undefined') {
+        // Dynamically import AOS
+        const aosModule = await import('aos');
+        const aos = aosModule.default as AosType;
+
+        aos.init({
+          duration: 800,
+          once: true,
+        });
+      }
+    };
+
+    void initAos();
   }, []);
 
   return (

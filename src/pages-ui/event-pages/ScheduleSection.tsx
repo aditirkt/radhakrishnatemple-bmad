@@ -1,40 +1,19 @@
-//ScheduleSection.tsx
-
 'use client';
 
 import { useState, useEffect } from 'react';
 
-import { FaClock, FaMapMarkerAlt } from 'react-icons/fa';
-import { AnimatePresence, motion } from 'framer-motion';
-import { format, parseISO } from 'date-fns';
-
-import { EventData } from '@/types/event';
-
 import qs from 'qs';
 
-interface LiveStreamScheduleItem {
-  id: number;
-  Date: string;
-  StartTime: string;
-  EndTIme?: string; // Note: API uses "EndTIme" not "EndTime"
-  TimeZone?: string;
-  Details?: string;
-  Venue?: {
-    city?: string;
-    address?: string;
-    country?: {
-      name?: string;
-      shortName?: string;
-    };
-    latitude?: number;
-    longitude?: number;
-  };
-}
+import { FaClock, FaMapMarkerAlt } from 'react-icons/fa';
+import { AnimatePresence, motion } from 'framer-motion';
+
+import { format, parseISO } from 'date-fns';
+
+import { EventData, LiveStreamScheduleItem } from '@/types/event';
 
 // Enhanced EventData interface that can include liveStreamSchedule from parent
 interface EnhancedEventData extends EventData {
   // No need to explicitly require TimeZone here since we've added it to EventData
-  liveStreamSchedule?: LiveStreamScheduleItem[];
 }
 
 export default function ScheduleSection({ eventData }: { eventData: EnhancedEventData }) {
@@ -76,7 +55,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
 
         // Make the API request
         const response = await fetch(
-          process.env.NEXT_PUBLIC_STRAPI_URL + '/appevents?' + qs.stringify(query, { encodeValuesOnly: true }),
+          `${process.env.NEXT_PUBLIC_STRAPI_URL}/appevents?${qs.stringify(query, { encodeValuesOnly: true })}`,
         );
 
         const responseData = await response.json();
@@ -104,12 +83,13 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
   // Check for mobile viewport on component mount and resize
   useEffect(() => {
     const checkMobile = () => {
-      // We're not using the result, but keeping the function to avoid breaking the code
-      window.innerWidth < 768;
+      // Use the result to avoid unused expression warning
+      return window.innerWidth < 768;
     };
 
     // Set initial value
-    checkMobile();
+    const isMobile = checkMobile();
+    // Can use isMobile here if needed
 
     // Add event listener for resize
     window.addEventListener('resize', checkMobile);
@@ -175,9 +155,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
     try {
       // Format the date if we have it
       if (liveStreamSchedule && liveStreamSchedule.length > 0) {
-        const firstSlot = liveStreamSchedule[0];
-
-        // Process each schedule item with date
+        // Process each schedule item with date - removing unused firstSlot variable
         liveStreamSchedule.forEach((slot) => {
           if (slot.StartTime && slot.Date) {
             let timeString = '';
@@ -373,7 +351,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                 className="relative h-64 overflow-hidden rounded-[50px] shadow-xl transition-all duration-700 ease-out hover:scale-105 sm:h-80 md:h-full"
               >
                 <img
-                  src={process.env.NEXT_PUBLIC_IMAGE_URL + '/images/registration.jpg'}
+                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/registration.jpg`}
                   alt="Event Celebration"
                   className="h-96 w-full object-cover"
                 />
@@ -402,7 +380,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
             <div className="relative mb-10">
               <div className="aspect-[3/4] overflow-hidden rounded-[50px]">
                 <img
-                  src={process.env.NEXT_PUBLIC_IMAGE_URL + '/images/registration.jpg'}
+                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/registration.jpg`}
                   alt="Event Celebration"
                   className="size-full object-cover transition-transform duration-700 hover:scale-105"
                 />
