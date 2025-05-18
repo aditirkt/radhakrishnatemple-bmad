@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+
 import { useUserStore } from './../../zustand/user-store';
 import useScheduleData from './scheduleData';
 
@@ -201,7 +202,8 @@ const RegistrationForm = () => {
         setSelectAll(false);
       } else {
         const error = await response.json();
-        setFeedback(error.message || 'Registration failed. Please try again.');
+        const errorMessage: string = error.message || 'Registration failed. Please try again.';
+        setFeedback(errorMessage);
       }
     } catch {
       setFeedback('An error occurred. Please try again later.');
