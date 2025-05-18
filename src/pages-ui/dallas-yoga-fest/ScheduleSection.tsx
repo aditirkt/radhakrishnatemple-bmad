@@ -226,9 +226,7 @@ const DaySchedule = () => {
         <div className="text-center py-8">
           {activeTab === 'day1' ? (
             <div className="space-y-3">
-              <p className="text-primary font-medium italic">
-                Stay tuned for the schedule! Details will be finalized and updated soon.
-              </p>
+              <p className="text-primary font-medium italic">Stay tuned for the schedule!</p>
               <p className="text-gray-500 text-sm">Check back for exciting sessions and presenters.</p>
             </div>
           ) : (
@@ -240,13 +238,6 @@ const DaySchedule = () => {
 
     return (
       <div className="space-y-1.5">
-        {activeTab === 'day1' && (
-          <div className="bg-gold/10 p-3 mb-3 rounded-lg text-center">
-            <p className="text-primary font-medium italic">
-              Stay tuned for the schedule! Details will be finalized and updated soon.
-            </p>
-          </div>
-        )}
         {activeTabData.sessions.map((session, index) => {
           // Only show expand state when clicked (activeSessionIndex)
           const isActive = activeSessionIndex === index;

@@ -92,7 +92,7 @@ export default function Sponsorship() {
       <div className="relative mb-20 text-center">
         <div className="absolute left-1/2 top-0 h-1 w-16 -translate-x-1/2 transform bg-primary/30 sm:w-24 md:w-32"></div>
         <h2
-          className="mt-8 font-serif text-4xl font-bold text-primary md:text-5xl lg:text-6xl"
+          className="mt-8 font-marcellus text-4xl font-bold text-primary md:text-5xl lg:text-6xl"
           data-aos="fade-up"
           data-aos-duration="800"
         >

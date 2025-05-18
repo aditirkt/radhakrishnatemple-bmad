@@ -44,8 +44,8 @@ const HeroSection = () => {
           <img src={`${baseURL}/dallas-yoga-fest/dyf-logo.PNG`} alt="Dallas Yoga Fest Logo" width={200} height={200} />
         </div>
 
-        <h1 className="text-4xl sm:text-6xl font-bold mb-4">Dallas Yoga Fest 2025</h1>
-        <p className="text-lg sm:text-2xl font-semibold mb-4">at Radha Krishna Temple, Allen, TX</p>
+        <h1 className="text-4xl sm:text-6xl font-bold mb-4 font-marcellus">Dallas Yoga Fest 2025</h1>
+        <p className="text-lg sm:text-2xl font-semibold mb-4 font-marcellus">at Radha Krishna Temple, Allen, TX</p>
 
         <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-4 sm:space-y-0 items-center justify-center mt-14">
           <Link

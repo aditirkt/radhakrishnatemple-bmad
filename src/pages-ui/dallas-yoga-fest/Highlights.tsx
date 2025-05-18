@@ -7,6 +7,7 @@ type HighlightItem = {
   image: string;
   signupLink?: string;
   carousel?: string[];
+  timeSlot?: string;
 };
 
 export default function ProgramHighlights() {
@@ -15,10 +16,40 @@ export default function ProgramHighlights() {
 
   const programItems: HighlightItem[] = [
     {
+      id: 'swamiji-book-launch',
+      title: "Swamiji's Book Launch",
+      description: "Be part of the special unveiling of Swami Mukundananda's latest spiritual literature.",
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/book-launch.webp`,
+    },
+    {
+      id: 'ayurveda-workshop',
+      title: 'Protect Your Health through Ayurveda',
+      description: 'Learn Ayurveda, Panchakarma & Yoga with HoD Dr. Harsha Panchakarma.',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/ayurveda.webp`,
+    },
+    {
+      id: 'dance-yoga',
+      title: 'Dance Yoga',
+      description: 'Experience the fusion of dance and yoga with Vivek and Monika.',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/dance-yoga.webp`,
+    },
+    {
       id: 'keynote-address',
       title: 'Enlightening Keynote by Swamiji',
       description: "Join Swami Mukundananda's inspirational talk on body-mind-soul integration.",
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/swamiji-keynote.webp`,
+    },
+    {
+      id: 'diabetes-therapy',
+      title: 'Diabetes Yoga Therapy Workshop',
+      description: 'Sunday workshop with Satish Gupta & Chat Ganesh on yoga for diabetes management.',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/diabetes-workshop.webp`,
+    },
+    {
+      id: 'special-menu',
+      title: 'Special Healthy Menu',
+      description: 'Enjoy nutritious and delicious meals at the Yugal Kunj Canteen throughout the event.',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/healthy-menu.jpg`,
     },
     {
       id: 'sound-healing',
@@ -28,7 +59,7 @@ export default function ProgramHighlights() {
     },
     {
       id: 'surya-namaskar',
-      title: '108 Surya Namaskar Challenge',
+      title: 'Surya Namaskar Sessions',
       description: 'Sunrise session for spiritual transformation and vitality.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/108-surya-namaskar.webp`,
     },
@@ -40,7 +71,7 @@ export default function ProgramHighlights() {
     },
     {
       id: 'mantra-chanting',
-      title: 'Hare Rama Maha Mantra Chanting',
+      title: 'Hare Nam Maha Mantra Chanting',
       description: 'Sacred sound vibrations at the Prayer Hall.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/mahamantra-chanting.webp`,
     },
@@ -61,7 +92,7 @@ export default function ProgramHighlights() {
     },
     {
       id: 'cooking-contest',
-      title: ' Holistic & Healthy Cooking',
+      title: 'Healthy Cooking Contest',
       description: 'Showcase culinary skills with pure, wholesome ingredients.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-1.webp`,
       timeSlot: 'Sun, Jun 22 • 11 AM',
@@ -124,7 +155,7 @@ export default function ProgramHighlights() {
   const baseURL = process.env.NEXT_PUBLIC_IMAGE_URL;
 
   return (
-    <div className="bg-gradient-to-b from-primaryLight/40 to-primaryLight/70">
+    <div className="bg-gradient-to-b from-primaryLight/40 to-primaryLight/70 font-marcellus">
       <section id="highlights" className="relative pt-16">
         {/* Subtle background pattern */}
         <div className="absolute inset-0 overflow-hidden">
@@ -140,11 +171,7 @@ export default function ProgramHighlights() {
           {/* Section header */}
           <div className="relative mb-16 text-center">
             <div className="mx-auto h-0.5 w-16 bg-primary/40" data-aos="fade-up" data-aos-duration="600"></div>
-            <h2
-              className="mt-6 font-serif text-4xl lg:text-5xl font-bold text-primary"
-              data-aos="fade-up"
-              data-aos-duration="800"
-            >
+            <h2 className="mt-6 text-4xl lg:text-5xl font-bold text-primary" data-aos="fade-up" data-aos-duration="800">
               Program Highlights
             </h2>
             <p
@@ -212,7 +239,7 @@ export default function ProgramHighlights() {
             </div>
           </section>
 
-          {/* Main highlights - 3 per row, center-aligned if only 2 events */}
+          {/* Main highlights */}
           <section className="relative">
             {/* Subtle background pattern */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -224,25 +251,28 @@ export default function ProgramHighlights() {
               />
             </div>
             <div className="relative z-10 container mx-auto px-2 max-w-7xl">
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-                {programItems.map((item) => (
-                  <div
-                    key={item.id}
-                    className="rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group bg-white/80 backdrop-blur-sm flex flex-col"
-                  >
-                    <div className="aspect-[4/3] overflow-hidden">
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                      />
+              {/* Center alignment wrapper */}
+              <div className="flex justify-center">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mx-auto">
+                  {programItems.map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group bg-white/80 backdrop-blur-sm flex flex-col"
+                    >
+                      <div className="aspect-[4/3] overflow-hidden">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="p-3 flex-1 flex flex-col text-center">
+                        <h3 className="text-md font-bold text-primary mb-1 leading-tight">{item.title}</h3>
+                        <p className="text-sm text-gray-600 line-clamp-3 font-sans mt-4">{item.description}</p>
+                      </div>
                     </div>
-                    <div className="p-3 flex-1 flex flex-col">
-                      <h3 className="text-sm font-bold text-primary mb-1 leading-tight">{item.title}</h3>
-                      <p className="text-xs text-gray-600 line-clamp-3">{item.description}</p>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
           </section>
@@ -252,7 +282,7 @@ export default function ProgramHighlights() {
             <div className="relative text-center">
               <div className="mx-auto h-0.5 w-16" data-aos="fade-up" data-aos-duration="600"></div>
               <h2
-                className="mt-6 font-serif text-4xl lg:text-5xl font-bold text-primary"
+                className="mt-6 text-4xl lg:text-5xl font-bold text-primary"
                 data-aos="fade-up"
                 data-aos-duration="800"
               >

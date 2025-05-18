@@ -42,7 +42,7 @@ const SponsorsSection: React.FC = () => {
     if (isPaused) return;
 
     let animationId: number;
-    const speed = 1.5; // Much faster speed (10x the previous slow value)
+    const speed = 2; // Much faster speed (10x the previous slow value)
 
     const animate = () => {
       setPosition((prev) => {
@@ -64,10 +64,10 @@ const SponsorsSection: React.FC = () => {
   }, [isPaused, totalWidth]);
 
   return (
-    <section className="bg-gradient-to-b from-white to-gray-50 py-16 overflow-hidden">
+    <section className="bg-white50 py-16 overflow-hidden">
       <div className="container mx-auto px-4 mb-12">
-        <h2 className="text-4xl font-bold text-center mb-12 tracking-tight text-primaryDark">
-          SPONSORS & COMMUNITY PARTNERS
+        <h2 className="text-4xl font-marcellus font-bold text-center mb-12 tracking-tight text-primaryDark">
+          SPONSORS
         </h2>
 
         {/* Carousel container */}

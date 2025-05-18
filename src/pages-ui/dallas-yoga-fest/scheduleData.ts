@@ -35,16 +35,15 @@ export const useScheduleData = () => {
         image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/opening-ceremony-3.webp`,
         sessions: [
           {
-            time: '06:00 PM - 08:00 PM',
-            title: 'Opening Ceremony with Swami Mukundananda',
+            time: '06:00 PM',
+            title: 'Opening Ceremony: Diya Lighting & Cultural Performance',
             location: 'Prayer Hall',
             isOnline: false,
             speaker: {
               name: 'Swami Mukundananda',
               title: 'Global Spiritual Leader and JKYog Founder',
             },
-            description:
-              'Join us for the vibrant inauguration of Dallas Yoga Fest 2025, celebrating wellness, mindfulness, and community.',
+            description: 'Diya lighting and cultural performance for the grand opening of 2025 Dallas Yoga Fest.',
           },
         ],
       },
@@ -53,39 +52,44 @@ export const useScheduleData = () => {
         label: 'DAY 2',
         fullName: 'Saturday, June 21',
         dayIndex: 2,
-        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/schedule-day-2.webp`,
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/schedule-2.webp`,
         sessions: [
+          // Yoga
           {
             time: '07:00 AM',
-            title: 'Happy Morning Yoga',
+            title: 'Happy Morning Yoga with Kerry and Lhakpa',
             location: 'Temple Grandstair Outdoor',
             isOnline: false,
-            description:
-              'Start your day with invigorating outdoor yoga sessions on the temple grand stair, embracing the morning sun and fresh air.',
+            description: 'Sunrise Yoga for All is composed of a flow of Asanas. Suitable for beginners of all levels.',
           },
+          // Meditation and Pranayama
           {
             time: '08:00 AM',
-            title: 'Meditation',
-            location: 'CICE 2nd Floor Practice Hall',
-            isOnline: false,
-            description: 'Engage in a peaceful meditation session to center your mind and prepare for the day ahead.',
-          },
-          {
-            time: '08:30 AM',
-            title: 'Welcoming: Health Fair & Health Talks',
-            location: 'Lecture Hall/CICE 1st Floor',
-            isOnline: false,
-            description:
-              'Participate in our Health Fair featuring various health talks by experts, offering insights into holistic well-being.',
-          },
-          {
-            time: '08:30 AM',
-            title: 'Rise & Flow: Yoga with Jay',
+            title: 'Meditation Session',
             location: 'CICE 2nd Floor Practice Hall',
             isOnline: false,
             description:
-              'Join Jay for a dynamic yoga session focusing on rising energy and flowing movements to invigorate your body.',
+              'A meditation session designed to quiet the mind and center the soul. This guided practice will help participants connect with their breath, release stress, and cultivate inner peace. Suitable for all levels.',
           },
+          // Health Fair
+          {
+            time: '09:00 AM - 12:00 PM',
+            title: 'Health Fair: Blood Drive, CPR, Free Screening & Consultation',
+            location: 'CICE 1st Floor',
+            isOnline: false,
+            description:
+              'Participate in our Health Fair including Blood Drive, CPR, and free health screening and consultation.',
+          },
+          // Yoga
+          {
+            time: '08:30 AM',
+            title: 'Rise & Flow Yoga with Jay',
+            location: 'CICE 2nd Floor Practice Hall',
+            isOnline: false,
+            description:
+              'Sync your breath with ease pose to find balance between effort and ease in yogasanas. Suitable for yogis of all levels.',
+          },
+          // Meditation and Pranayama
           {
             time: '09:15 AM',
             title: 'Breath Work with Oksana',
@@ -95,8 +99,18 @@ export const useScheduleData = () => {
               name: 'Oksana',
               title: 'Breathwork Specialist',
             },
-            description: 'Master effective breathing techniques designed to calm your mind and soothe your body.',
+            description:
+              'Experience tranquility with our Breath Class to Reduce Stress! Master effective breathing techniques designed to calm your mind and soothe your body.',
           },
+          // Health Talks
+          {
+            time: '10:00 AM',
+            title: 'Panel Discussion - 1',
+            location: 'Lecture Hall/CICE 1st Floor',
+            isOnline: false,
+            description: 'Panel Discussion - details to be announced.',
+          },
+          // Yoga
           {
             time: '10:00 AM',
             title: 'Strength & Stretch with Shreyansh',
@@ -106,8 +120,10 @@ export const useScheduleData = () => {
               name: 'Shreyansh',
               title: 'Yoga Instructor',
             },
-            description: 'Enhance your strength and flexibility with Shreyansh in this comprehensive yoga session.',
+            description:
+              'Dynamic yoga class designed to strengthen your body and focus your mind. Suitable for all levels.',
           },
+          // Meditation and Pranayama
           {
             time: '10:45 AM',
             title: 'Breathe and Be: Pranayam with Erin',
@@ -118,8 +134,9 @@ export const useScheduleData = () => {
               title: 'Pranayama Instructor',
             },
             description:
-              'Experience the calming effects of pranayama with Erin, focusing on breath control and inner peace.',
+              'Learn a portion of the traditional ashtanga pranayama sequence followed by a short, seated meditation.',
           },
+          // Yoga
           {
             time: '11:30 AM',
             title: 'Ashtanga Basics: Breathe & Move with Dean',
@@ -129,12 +146,21 @@ export const useScheduleData = () => {
               name: 'Dean',
               title: 'Ashtanga Yoga Instructor',
             },
-            description: 'Learn the basics of Ashtanga yoga with Dean, focusing on breathing techniques and movement.',
+            description:
+              'Learn the fundamentals of ashtanga yoga as a breathing, moving, and focusing practice suitable for any age or body type.',
           },
-
+          // Health Talks
+          {
+            time: '12:00 PM',
+            title: 'Panel Discussion - 2',
+            location: 'Lecture Hall/CICE 1st Floor',
+            isOnline: false,
+            description: 'Panel Discussion - details to be announced.',
+          },
+          // Yoga
           {
             time: '12:15 PM',
-            title: 'Ignite & Align',
+            title: 'Ignite & Align with Con',
             location: 'CICE 2nd Floor Practice Hall',
             isOnline: false,
             speaker: {
@@ -142,12 +168,13 @@ export const useScheduleData = () => {
               title: 'Yoga Instructor',
             },
             description:
-              'Join Con for a session designed to ignite your inner energy and align your physical and mental states.',
+              'Vinyasa yoga class, designed to ignite your energy and elevate your practice, regardless of your experience level!',
           },
-
+          // Swami Mukundananda Keynote
           {
             time: '01:00 PM',
-            title: 'Enlightening Keynote by Swami Mukundananda',
+            title:
+              'Keynote & Book Launch by Swami Mukundananda - Yoga for Harmonizing Your Body, Mind and Soul with the Universe',
             location: 'CICE 1st Hall',
             isOnline: false,
             speaker: {
@@ -155,73 +182,89 @@ export const useScheduleData = () => {
               title: 'Global Spiritual Leader and JKYog Founder',
             },
             description:
-              'Join us for an enlightening keynote address by Swami Mukundananda, sharing insights on spirituality and wellness.',
+              'Keynote and book launch by Swami Mukundananda on harmonizing body, mind, and soul with the universe.',
           },
+          // Ayurveda
           {
-            time: '02:00 PM',
-            title: 'Ayurvedic Workshop',
+            time: '02:15 PM',
+            title: 'Protect your Health through Ayurveda, Panchakarma & Yoga',
             location: 'Lecture Hall/CICE 1st Floor',
             isOnline: false,
-            description: 'Ayurvedic workshop exploring traditional healing practices.',
+            description:
+              'Learn how to protect your health from lifestyle disorders like Diabetes, Blood pressure, heart ailments, thyroid, hormonal, and other issues, through Ayurveda, Panchakarma, and Yoga.',
           },
+          // Yoga
           {
             time: '02:00 PM',
             title: 'Wise Moves Chair Yoga with Dr. Shroff',
             location: 'CICE 2nd Floor Practice Hall',
             isOnline: false,
-            description: 'Chair Yoga session with Dr. Shroff designed for accessibility and comfort.',
+            description:
+              'Wise Moves Chair Yoga is perfect for all ages and abilities. This session blends mindful movement, breathwork, and light stretching using the support of a chair, promoting mobility, balance, and relaxation.',
           },
           {
             time: '02:45 PM',
-            title: 'Kriya Yoga or Pranayam',
+            title: 'Yoga Flow for Focus & Concentration with Ananda',
             location: 'CICE 2nd Floor Practice Hall',
             isOnline: false,
-            description: 'Session focused on Kriya Yoga or Pranayama breathing techniques.',
+            description:
+              'Yoga class for those who want to deepen the practice of many different yoga asanas systemically. Recommended for those who have some yoga practice.',
           },
+          // Yoga
           {
             time: '03:30 PM',
+            title: "Babaji's Kriya Yoga with Sreedhar ji",
+            location: 'CICE 2nd Floor Practice Hall',
+            isOnline: false,
+            description:
+              "Learn the first 18 of the 144 kriyas in Babaji's Kriya Yoga. Fundamental elements promote health and lead to stress-free life.",
+          },
+          // Kids & Families
+          {
+            time: '03:00 PM',
             title: 'Animal Adventures Kids & Family Fun Yoga with Dr. Shroff',
             location: 'Lecture Hall/CICE 1st Floor',
             isOnline: false,
             description:
-              'Fun Yoga for kids and families with Dr. Shroff, incorporating animal poses and playful movements.',
+              'Get ready to roar, hop, and stretch! This playful yoga session takes kids and families on a wild journey through the animal kingdom.',
           },
+          // Dance
           {
-            time: '03:30 PM',
-            title: 'Yoga Vyasa',
-            location: 'CICE 2nd Floor Practice Hall',
-            isOnline: false,
-            description: 'Traditional yoga session in the Vyasa tradition.',
-          },
-          {
-            time: '04:00 PM',
-            title: 'Dance in Devotion - Vivek',
+            time: '03:45 PM',
+            title: 'Devotional Beats: Bhakti Flow through Sacred Dance',
             location: 'Lecture Hall/CICE 1st Floor',
             isOnline: false,
-            description: 'Devotional dance session with Vivek, expressing spirituality through movement.',
+            description:
+              'Experience the perfect fusion of fitness and spirituality with our exclusive Dance Fitness Class featuring BollyX instructors, Monika and Vivek. Open for all ages.',
           },
+          // Yoga
           {
             time: '04:15 PM',
-            title: 'Face Yoga & Pranayama',
+            title: 'Face Yoga & Pranayama with Sagar ji',
             location: 'CICE 2nd Floor Practice Hall',
             isOnline: false,
-            description: 'Face Yoga and Pranayama techniques with Sagar ji for facial relaxation and rejuvenation.',
+            description:
+              'Face Yoga mindfully exercises the various muscles and acupressure points on our face to improve appearance and reverse the effects of ageing.',
           },
-
+          // Meditation and Pranayama
           {
             time: '05:00 PM',
-            title: 'Meditation',
+            title: 'Heart Centered Meditation & Breathing',
             location: 'CICE 2nd Floor Practice Hall',
             isOnline: false,
-            description: 'Guided meditation session for inner peace and mindfulness.',
+            description:
+              'Experience a deeply nourishing journey into the heart through guided meditation and conscious breathing. Open for all ages.',
           },
+          // Sound Healing
           {
             time: '05:30 PM',
-            title: 'Sound Healing Concert',
+            title: 'Sound Healing Concert: Vibration of Peace',
             location: 'Lecture Hall/CICE 1st Floor',
             isOnline: false,
-            description: 'Immersive sound healing concert featuring therapeutic vibrations and frequencies.',
+            description:
+              'Using instruments like crystal bowls, gongs, chimes, and vocal tones, this sound healing concert creates a meditative space for deep rest and energetic alignment.',
           },
+          // Chanting
           {
             time: '07:00 PM',
             title: 'Hare Nam Maha Mantra Chanting',
@@ -236,57 +279,53 @@ export const useScheduleData = () => {
         label: 'DAY 3',
         fullName: 'Sunday, June 22',
         dayIndex: 3,
-        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/108-surya-namaskar.webp`,
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/schedule-3.webp`,
         sessions: [
+          // Yoga
           {
             time: '07:00 AM',
-            title: '108 Surya Namaskar',
+            title: 'Outdoor Temple Grandstair - 108 Surya Namaskar',
             location: 'Outdoor Temple Grandstair',
             isOnline: false,
-            description: 'Outdoor Surya Namaskar session with 108 sun salutations at the Temple Grandstair.',
+            description:
+              'Take the 108 Sun Salutation Challenge! In this session, Devi will guide you gradually how to start and how to bring out your best potential physically and mentally.',
           },
-
+          // Yoga
           {
             time: '09:00 AM',
-            title: 'Nauli: Theory and Practice',
+            title: 'Nauli: Theory and Practice with Jason',
             location: 'Wellness Center',
             isOnline: false,
-            description: 'Theory and practice of Nauli with Jason, exploring this advanced yogic cleansing technique.',
+            description:
+              "Nauli is part of the Indian medicine system Ayurveda and has been used for centuries in yoga practices. In this workshop, you'll learn its origins and uses. You'll also learn how to teach yourself nauli.",
           },
+          // Swami Mukundananda Satsang
           {
-            time: '10:30 AM - 12:30 PM',
-            title: 'Satsang with Swami Mukundananda',
+            time: '10:30 AM',
+            title: 'Sunday Satsang with Swami Mukundananda',
             location: 'Prayer Hall',
             isOnline: false,
-            description: 'Spiritual discourse and gathering with Swami Mukundananda in the Prayer Hall.',
+            speaker: {
+              name: 'Swami Mukundananda',
+              title: 'Global Spiritual Leader and JKYog Founder',
+            },
+            description: 'Spiritual discourse and gathering with Swami Mukundananda.',
           },
+          // Contest
           {
-            time: '11:00 AM',
-            title: 'Contest Displays – Holistic & Healthy Cooking',
+            time: '09:00 AM',
+            title: 'Holistic and Healthy Cooking Contest',
             location: 'CICE 1st Floor',
             isOnline: false,
-            description: "Displays for Holistic & Healthy Cooking contest featuring participants' creations.",
+            description: 'Holistic and Healthy Cooking contest - details to be announced.',
           },
+          // Health Talks
           {
-            time: '12:30 PM',
-            title: 'Tasting',
-            location: 'CICE 1st Floor',
+            time: '01:45 PM',
+            title: 'Diabetes Awareness - Yoga with Vyasa',
+            location: 'Lecture Hall/CICE 1st Floor',
             isOnline: false,
-            description: 'Tasting session for the Holistic & Healthy Cooking contest entries.',
-          },
-          {
-            time: '01:00 PM',
-            title: 'Ayurveda Cooking Workshop & Healthy Juice',
-            location: 'CICE 1st Floor',
-            isOnline: false,
-            description: 'Ayurveda cooking workshop and healthy juice making demonstration.',
-          },
-          {
-            time: '02:00 PM',
-            title: 'Awards & Concluding Remarks',
-            location: 'CICE 1st Floor',
-            isOnline: false,
-            description: 'Awards ceremony for contest winners and concluding remarks for Dallas Yoga Fest 2025.',
+            description: 'Session on diabetes awareness and yoga - details to be announced.',
           },
         ],
       },

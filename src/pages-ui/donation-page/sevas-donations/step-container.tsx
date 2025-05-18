@@ -213,16 +213,19 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
             />
           )}
           {activeStep !== 5 && (
-            <div className="mt-8 flex w-full flex-col-reverse justify-between gap-3 sm:flex-row">
-              <Button
-                text="Back"
-                variant="outlined"
-                type="button"
-                classes="px-10"
-                color="secondary"
-                disabled={activeStep === 1}
-                onClick={previousStep}
-              />
+            <div
+              className={`mt-8 flex w-full ${activeStep === 1 ? 'justify-center' : 'flex-col-reverse justify-between gap-3 sm:flex-row'}`}
+            >
+              {activeStep !== 1 && (
+                <Button
+                  text="Back"
+                  variant="outlined"
+                  type="button"
+                  classes="px-10"
+                  color="secondary"
+                  onClick={previousStep}
+                />
+              )}
               <Button
                 text={activeStep === 3 ? (loading ? 'Processing...' : 'Go to payment') : 'Pay Now'}
                 type="button"

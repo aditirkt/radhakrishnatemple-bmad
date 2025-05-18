@@ -57,8 +57,8 @@ const DescriptionSection = () => {
   return (
     <>
       <section ref={sectionRef} className="relative z-10 bg-white50 px-6 py-16">
-        <div className="mx-auto max-w-5xl text-center">
-          <h2 className="mb-8 font-marcellus text-3xl font-bold text-gold md:text-4xl">Dallas Yoga Fest 2025</h2>
+        <div className="mx-auto max-w-5xl text-center font-marcellus">
+          <h2 className="mb-8 text-3xl font-bold text-gold md:text-4xl">Dallas Yoga Fest 2025</h2>
           <div ref={textRef} className="mx-auto max-w-6xl space-y-6 text-lg text-primaryDark md:text-xl">
             <p className="leading-relaxed">
               Dallas Yoga Fest 2025, hosted at the Radha Krishna Temple of Dallas for the 11th consecutive year, is a

@@ -25,6 +25,44 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${marcellus.className}`}>
       <head>
+        <script type="application/ld+json">
+          {`
+           {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Radha Krishna Temple",
+            "url": "https://www.radhakrishnatemple.net/",
+            "image": "https://www.radhakrishnatemple.net/images/schedule-main.jpg",
+            "logo": "https://www.radhakrishnatemple.net/sites/default/files/logo.png",
+            "description": "Radha Krishna Temple is a spiritual and cultural center dedicated to devotion, community service, and spiritual enlightenment through various events and activities.",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "1450 N Watters Rd",
+              "addressLocality": "Allen",
+              "addressRegion": "TX",
+              "postalCode": "75013",
+              "addressCountry": "US"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+1-469-795-9130",
+              "contactType": "customer service",
+              "email": "info@radhakrishnatemple.net"
+            },
+            "sameAs": [
+              "https://www.facebook.com/RadhakrishnaTempleOfDallas/",
+              "https://twitter.com/RKT_Dallas",
+              "https://www.instagram.com/radhakrishnatemple/",
+              "https://www.youtube.com/c/RadhaKrishnaTemple"
+            ],
+            "foundingDate": "2017",
+            "founder": {
+              "@type": "Person",
+              "name": "Swami Mukundananda"
+            }
+          }
+          `}
+        </script>
         {/* Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{

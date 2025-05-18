@@ -69,47 +69,12 @@ const VendorsLinksSection = () => {
 
         {/* Sign-up cards */}
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto"
+          className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
         >
-          {/* Healthy Cooking Contest */}
-          <motion.div
-            className="bg-white/50 rounded-3xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 group"
-            variants={itemVariants}
-          >
-            <div className="p-6 h-full flex flex-col">
-              <div className="w-16 h-16 mb-4 flex items-center justify-center bg-primary/10 rounded-full mx-auto">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-8 w-8 text-primary"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-primary mb-2 text-center">Healthy Cooking Contest</h3>
-              <p className="text-gray-700 text-sm mb-6 text-center flex-grow">
-                Showcase your culinary skills with healthy, conscious cooking. Join our competition and share your
-                nutritious recipes with the community.
-              </p>
-              <div className="mt-auto text-center">
-                <a
-                  href="https://rktdallas.live/cooking-contest"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md"
-                >
-                  Sign Up
-                </a>
-              </div>
-            </div>
-          </motion.div>
-
           {/* Vendors - Health Expo */}
           <motion.div
             className="bg-white/50 rounded-3xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 group"
@@ -138,12 +103,14 @@ const VendorsLinksSection = () => {
                 enthusiasts and wellness seekers. Healthy food available for purchase.
               </p>
               <div className="mt-auto text-center">
-                <button
-                  className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-gray-200 text-gray-600 cursor-not-allowed"
-                  disabled
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLScSG8s6hv3V2tURPuWsYGUg_o6AG2A8SKReOv1KcZOIUOXt5w/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md"
                 >
-                  <span>Stay tuned for signup link</span>
-                </button>
+                  Sign Up
+                </a>
               </div>
             </div>
           </motion.div>

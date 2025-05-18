@@ -1,145 +1,219 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const ExperienceDYFSection = () => {
-  // List of experience tips - breaking down long strings to avoid syntax errors
+  // State to track which accordion item is open (only one at a time)
+  const [openItem, setOpenItem] = useState<string | null>(null);
+
+  // Toggle accordion item
+  const toggleItem = (id: string) => {
+    setOpenItem((prev) => (prev === id ? null : id));
+  };
+
+  // List of experience tips
   const experienceTips = [
     {
       id: 'arrive-early',
-      tip: 'Arrive Early: Since parking is on a first-come, first-serve basis, arriving early ensures you get a good spot and allows you to attend the opening and all sessions especially on Saturday (June 22) without rushing.',
+      title: 'Arrive Early',
+      tip: 'Since parking is on a first-come, first-serve basis, arriving early ensures you get a good spot and allows you to attend the opening and all sessions especially on Saturday (June 22) without rushing.',
     },
     {
       id: 'comfortable-clothing',
-      tip: 'Wear Comfortable Clothing: Dress comfortably in yoga attire suitable for indoor and outdoor yoga sessions (on June 22nd and 23rd). Layers are a good idea to adapt to changing weather conditions or temperature changes inside and outside the buildings.',
+      title: 'Wear Comfortable Clothing',
+      tip: 'Dress comfortably in yoga attire suitable for indoor and outdoor yoga sessions (on June 22nd and 23rd). Layers are a good idea to adapt to changing weather conditions or temperature changes inside and outside the buildings.',
     },
     {
       id: 'footwear',
-      tip: 'Comfortable Footwear: Wear comfortable shoes that are easy to slip on and off as you move between indoor and outdoor events from one room to another in the same building. Some buildings require you to leave your shoes outside. You can keep them in the shoe room across from the main entrance.',
+      title: 'Comfortable Footwear',
+      tip: 'Wear comfortable shoes that are easy to slip on and off as you move between indoor and outdoor events from one room to another in the same building. Some buildings require you to leave your shoes outside. You can keep them in the shoe room across from the main entrance.',
     },
     {
       id: 'yoga-mat',
-      tip: 'Bring a Yoga Mat: Feel free to bring your yoga mat to ensure you start sessions on time. In case you forget, no worries, mats will be available for sale!',
+      title: 'Bring a Yoga Mat',
+      tip: 'Feel free to bring your yoga mat to ensure you start sessions on time. In case you forget, no worries, mats will be available for sale!',
     },
     {
       id: 'hydrate',
-      tip: 'Stay Hydrated: Bring a reusable water bottle to keep yourself hydrated throughout the day. Water stations will be available to refill your water bottle.',
+      title: 'Stay Hydrated',
+      tip: 'Bring a reusable water bottle to keep yourself hydrated throughout the day. Water stations will be available to refill your water bottle.',
     },
     {
       id: 'plan-schedule',
-      tip: `Plan Your Schedule: Register on the event website ahead of time, review the schedule, and plan which sessions, talks, and activities you want to attend to make the most of your time. Different days have different start and end times. Make sure you check each day's schedule to plan your day well.`,
+      title: 'Plan Your Schedule',
+      tip: `Register on the event website ahead of time, review the schedule, and plan which sessions, talks, and activities you want to attend to make the most of your time. Different days have different start and end times. Make sure you check each day's schedule to plan your day well.`,
     },
     {
       id: 'participate',
-      tip: 'Participate in Different Sessions: Take advantage of the large variety of yoga, Pranayam, and meditation sessions offered. Try different styles and teachers to broaden your experience.',
+      title: 'Participate in Different Sessions',
+      tip: 'Take advantage of the large variety of yoga, Pranayam, and meditation sessions offered. Try different styles and teachers to broaden your experience.',
     },
     {
       id: 'take-notes',
-      tip: `Take Notes: Bring a notebook or use a note-taking app to jot down key points from talks by medical experts and doctors, Ayurvedic workshop, Swami Mukundananda ji's Keynote Address, healthy cooking recipes, the health fair, and other knowledge-based and insightful sessions.`,
+      title: 'Take Notes',
+      tip: `Bring a notebook or use a note-taking app to jot down key points from talks by medical experts and doctors, Ayurvedic workshop, Swami Mukundananda ji's Keynote Address, healthy cooking recipes, the health fair, and other knowledge-based and insightful sessions.`,
     },
     {
       id: 'inner-healing',
-      tip: `Use Opportunities for Inner Healing: Use special experiences like the Sound Healing Concert, meditations, Mahamantra Chanting, and Satsang with Swamiji to heal your inner self to seek peace, contentment, and harmony in life. These can provide unexpected benefits and enjoyment.`,
+      title: 'Use Opportunities for Inner Healing',
+      tip: `Use special experiences like the Sound Healing Concert, meditations, Mahamantra Chanting, and Satsang with Swamiji to heal your inner self to seek peace, contentment, and harmony in life. These can provide unexpected benefits and enjoyment.`,
     },
     {
       id: 'community',
-      tip: 'Engage with the Community: Take the time to meet new people and engage with fellow attendees. This can enrich your experience and provide a sense of community.',
+      title: 'Engage with the Community',
+      tip: 'Take the time to meet new people and engage with fellow attendees. This can enrich your experience and provide a sense of community.',
     },
     {
       id: 'personal-space',
-      tip: 'Maintain and Respect Personal Space: Yoga events can be crowded. Be mindful of personal space and practice etiquette in shared spaces to ensure everyone has a pleasant experience.',
+      title: 'Maintain and Respect Personal Space',
+      tip: 'Yoga events can be crowded. Be mindful of personal space and practice etiquette in shared spaces to ensure everyone has a pleasant experience.',
     },
     {
       id: 'cuisine',
-      tip: 'Delightful Cuisine: While visiting the Radha Krishna Temple of Dallas for this one-of-a-kind Yoga Fest, take advantage of the most amazing Indian cuisine at the Yugal Kunj Canteen. The taste of India to ignite your palate is available just for you!',
+      title: 'Delightful Cuisine',
+      tip: 'While visiting the Radha Krishna Temple of Dallas for this one-of-a-kind Yoga Fest, take advantage of the most amazing Indian cuisine at the Yugal Kunj Canteen. The taste of India to ignite your palate is available just for you!',
     },
   ];
 
-  // Animation variants - optimized for performance
+  // Animation variants - optimized for performance and speed
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.05, // Reduced from 0.1 for faster loading
-        delayChildren: 0.2, // Reduced from 0.3 for faster loading
+        staggerChildren: 0.03, // Faster staggering
+        delayChildren: 0.1, // Less delay
       },
     },
   };
 
   const itemVariants = {
-    hidden: { y: 10, opacity: 0 }, // Reduced from y: 20 for subtler animation
+    hidden: { y: 5, opacity: 0 }, // Smaller y movement
     visible: {
       y: 0,
       opacity: 1,
-      transition: { type: 'spring', stiffness: 70, damping: 8 }, // Optimized spring physics
+      transition: { type: 'spring', stiffness: 100, damping: 10, duration: 0.3 }, // Faster spring
+    },
+  };
+
+  const contentVariants = {
+    hidden: { height: 0, opacity: 0 },
+    visible: {
+      height: 'auto',
+      opacity: 1,
+      transition: {
+        height: {
+          type: 'spring',
+          stiffness: 150,
+          damping: 15,
+          duration: 0.15,
+        },
+        opacity: { duration: 0.1 },
+      },
     },
   };
 
   return (
-    <section id="experience-dyf" className="bg-white50 py-12 md:py-20 overflow-hidden relative isolate">
-      {/* Background pattern - isolated with z-index */}
+    <section id="experience-dyf" className="bg-primaryLight py-8 md:py-12 overflow-hidden relative isolate">
+      {/* Background pattern */}
       <div className="absolute inset-0 opacity-5 -z-10" aria-hidden="true" />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
+      <div className="container mx-auto px-3 md:px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
-          {/* Section Header - Optimized */}
-          <div className="text-center mb-8 md:mb-12">
-            <div className="relative w-16 md:w-24 h-1 bg-primary mb-4 md:mb-6 mx-auto">
+          {/* Section Header - More compact */}
+          <div className="text-center mb-6 md:mb-8">
+            <div className="relative w-12 md:w-16 h-1 bg-primary mb-3 md:mb-4 mx-auto">
               <div className="absolute -top-1.5 left-1/2 transform -translate-x-1/2 w-2 h-2 rounded-full bg-primary"></div>
             </div>
             <motion.h2
-              className="font-[Marcellus] text-primaryDark text-3xl md:text-5xl lg:text-6xl mb-4 md:mb-6"
-              initial={{ opacity: 0, y: 15 }} // Reduced y value
+              className="font-[Marcellus] text-primaryDark text-2xl md:text-4xl lg:text-5xl mb-3 md:mb-4"
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }} // Optimized viewport trigger
-              transition={{ duration: 0.5 }} // Faster animation
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5 }}
             >
               How to <span className="text-primary">Experience DYF</span>
             </motion.h2>
             <motion.p
-              className="text-sm md:text-lg max-w-3xl mx-auto text-black mb-6 md:mb-10 px-2"
+              className="text-xs md:text-base max-w-3xl mx-auto text-black mb-4 md:mb-6 px-2"
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: 0.1 }} // Faster animation with less delay
+              transition={{ duration: 0.5, delay: 0.1 }}
             >
               You can have the best experience at this amazing Dallas Yoga Fest by keeping these simple but important
               things in mind:
             </motion.p>
           </div>
 
-          {/* Tips Grid - Optimized with lazy loading strategy */}
+          {/* More compact two-column Accordion */}
           <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6"
+            className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3"
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: '-100px' }} // More aggressive lazy loading
+            viewport={{ once: true, margin: '-100px' }}
           >
             {experienceTips.map((tip) => (
               <motion.div
                 key={tip.id}
                 variants={itemVariants}
-                className="bg-white rounded-2xl p-4 md:p-6 shadow-sm hover:shadow-md transition-all duration-200 flex items-start"
+                className="bg-white rounded-lg shadow-sm overflow-hidden transition-all duration-200 h-fit"
                 style={{
-                  willChange: 'transform, opacity', // Performance optimization
-                  backfaceVisibility: 'hidden', // Reduces paint complexity
+                  willChange: 'transform, opacity',
+                  backfaceVisibility: 'hidden',
                 }}
               >
-                {/* Icon based on tip type */}
-                <div className="flex-shrink-0 mr-3 md:mr-4">
-                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <TipIcon tipId={tip.id} />
+                {/* Compact Accordion Header */}
+                <button
+                  onClick={() => toggleItem(tip.id)}
+                  className="w-full p-2 md:p-3 flex items-center justify-between text-left hover:bg-primary/5 transition-colors duration-200"
+                  aria-expanded={openItem === tip.id}
+                  aria-controls={`content-${tip.id}`}
+                >
+                  <div className="flex items-center">
+                    <div className="flex-shrink-0 mr-2 md:mr-3">
+                      <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                        <TipIcon tipId={tip.id} />
+                      </div>
+                    </div>
+                    <h3 className="text-xs md:text-sm font-semibold text-primary">{tip.title}</h3>
                   </div>
-                </div>
-                <div>
-                  <p className="text-sm md:text-base text-gray-700">
-                    <strong className="text-primary">{tip.tip.split(':')[0]}:</strong>
-                    {tip.tip.split(':')[1]}
-                  </p>
-                </div>
+                  <div className="flex-shrink-0 ml-1">
+                    <div
+                      className={`transform transition-transform duration-200 ${openItem === tip.id ? 'rotate-180' : 'rotate-0'}`}
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-4 w-4 md:h-5 md:w-5 text-primary"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
+                  </div>
+                </button>
+
+                {/* Accordion Content */}
+                <AnimatePresence>
+                  {openItem === tip.id && (
+                    <motion.div
+                      id={`content-${tip.id}`}
+                      initial="hidden"
+                      animate="visible"
+                      exit="hidden"
+                      variants={contentVariants}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-3 pb-2 md:pb-3 pt-0 border-t border-gray-100">
+                        <p className="text-xs md:text-sm pl-10 md:pl-12 text-gray-700 py-2">{tip.tip}</p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </motion.div>
             ))}
           </motion.div>
@@ -151,13 +225,13 @@ const ExperienceDYFSection = () => {
 
 // Custom Icon component based on tip type
 const TipIcon = ({ tipId }: { tipId: string }) => {
-  // Choose icon based on tip id - Optimized SVGs with consistent sizing
+  // Choose icon based on tip id - smaller icons for more compact design
   switch (tipId) {
     case 'arrive-early':
       return (
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className="h-5 w-5 md:h-6 md:w-6 text-primary"
+          className="h-4 w-4 md:h-5 md:w-5 text-primary"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -170,7 +244,7 @@ const TipIcon = ({ tipId }: { tipId: string }) => {
       return (
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className="h-5 w-5 md:h-6 md:w-6 text-primary"
+          className="h-4 w-4 md:h-5 md:w-5 text-primary"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"

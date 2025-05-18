@@ -1,27 +1,87 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-
 import { useUserStore } from './../../zustand/user-store';
+import useScheduleData from './scheduleData';
+
+// Helper to categorize sessions (kept the same)
+const categorizeSession = (title: string): string => {
+  const t = title.toLowerCase();
+  if (t.includes('yoga')) return 'Yoga';
+  if (t.includes('meditation') || t.includes('pranayam') || t.includes('breath')) return 'Meditation & Pranayama';
+  if (
+    t.includes('health') ||
+    t.includes('panel') ||
+    t.includes('diabetes') ||
+    t.includes('screening') ||
+    t.includes('cpr') ||
+    t.includes('blood')
+  )
+    return 'Health Talks & Fair';
+  if (t.includes('kid') || t.includes('family')) return 'Kids & Family Programs';
+  if (
+    t.includes('sound') ||
+    t.includes('chanting') ||
+    t.includes('dance') ||
+    t.includes('contest') ||
+    t.includes('ayurveda') ||
+    t.includes('keynote') ||
+    t.includes('satsang') ||
+    t.includes('opening')
+  )
+    return 'Special Events';
+  return 'Other';
+};
 
 const RegistrationForm = () => {
   const { accountDetails } = useUserStore();
+  const schedule = useScheduleData();
+
+  // Flatten all sessions and group by category (more concise implementation)
+  const allSessions = schedule.flatMap((day) =>
+    day.sessions.map((session) => ({
+      ...session,
+      day: day.fullName,
+    })),
+  );
+
+  // Get unique categories
+  const categories = Array.from(new Set(allSessions.map((s) => categorizeSession(s.title))));
+
+  // Group sessions by category
+  const sessionsByCategory: Record<string, { label: string; value: string }[]> = {};
+  categories.forEach((cat) => {
+    sessionsByCategory[cat] = allSessions
+      .filter((s) => categorizeSession(s.title) === cat)
+      .map((s) => ({
+        label: `${s.title} (${s.day}, ${s.time})`,
+        value: `${s.title} (${s.day}, ${s.time})`,
+      }));
+  });
+
+  // State for selected sessions and form data
+  const [selectedSessions, setSelectedSessions] = useState<string[]>([]);
+  const [selectAll, setSelectAll] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [feedback, setFeedback] = useState('');
+  const [showWhatsAppLink, setShowWhatsAppLink] = useState(false);
+
+  // Form state initialized with user data when available
   const [formData, setFormData] = useState({
-    firstName: accountDetails.firstName || '',
-    lastName: accountDetails.lastName || '',
-    email: accountDetails.email || '',
-    phone: accountDetails.phoneNumber || '',
-    city: accountDetails.city || '',
+    firstName: accountDetails?.firstName || '',
+    lastName: accountDetails?.lastName || '',
+    email: accountDetails?.email || '',
+    phone: accountDetails?.phoneNumber || '',
+    city: accountDetails?.city || '',
     countryCode: '+1',
     joinWhatsApp: true,
   });
-  const [feedback, setFeedback] = useState('');
-  const [showWhatsAppLink, setShowWhatsAppLink] = useState(false);
-  // const [formHeight, setFormHeight] = useState(0);
-  const [imageHeight, setImageHeight] = useState<number | undefined>(undefined);
 
+  // References
   const formRef = useRef<HTMLFormElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [imageHeight, setImageHeight] = useState<number | undefined>(undefined);
 
   const countryCodes = [
     { code: '+1', label: 'United States' },
@@ -31,19 +91,7 @@ const RegistrationForm = () => {
     { code: '+81', label: 'Japan' },
   ];
 
-  useEffect(() => {
-    const updateHeight = () => {
-      if (formRef.current) {
-        const formHeight = formRef.current.offsetHeight;
-        setImageHeight(formHeight);
-      }
-    };
-
-    updateHeight();
-    window.addEventListener('resize', updateHeight);
-    return () => window.removeEventListener('resize', updateHeight);
-  }, []);
-
+  // Effect to update form data when account details change
   useEffect(() => {
     if (accountDetails) {
       setFormData({
@@ -58,13 +106,55 @@ const RegistrationForm = () => {
     }
   }, [accountDetails]);
 
+  // Effect to adjust image height to match form
+  useEffect(() => {
+    const updateHeight = () => {
+      if (formRef.current) {
+        const formHeight = formRef.current.offsetHeight;
+        setImageHeight(formHeight);
+      }
+    };
+
+    updateHeight();
+    window.addEventListener('resize', updateHeight);
+    return () => window.removeEventListener('resize', updateHeight);
+  }, []);
+
+  // Effect to handle clicking outside the dropdown
+  useEffect(() => {
+    if (!isDropdownOpen) return;
+
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+    };
+  }, [isDropdownOpen]);
+
+  // Handle session selection
+  const handleSessionChange = (value: string, checked: boolean) => {
+    setSelectedSessions((prev) => (checked ? [...prev, value] : prev.filter((v) => v !== value)));
+  };
+
+  // Handle select all toggle
+  const handleSelectAll = (checked: boolean) => {
+    setSelectAll(checked);
+    setSelectedSessions(checked ? allSessions.map((s) => `${s.title} (${s.day}, ${s.time})`) : []);
+  };
+
+  // Form field handler
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
     const finalValue = type === 'checkbox' ? (e.target as HTMLInputElement).checked : value;
-
     setFormData({ ...formData, [name]: finalValue });
   };
 
+  // Form submit handler
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFeedback('Submitting...');
@@ -84,6 +174,7 @@ const RegistrationForm = () => {
         email: formData.email,
         phoneNumber: formattedPhone,
         city: formData.city,
+        comment: selectedSessions.length ? `Selected sessions: ${selectedSessions.join('; ')}` : '',
       },
     };
 
@@ -106,9 +197,10 @@ const RegistrationForm = () => {
           countryCode: '+1',
           joinWhatsApp: true,
         });
+        setSelectedSessions([]);
+        setSelectAll(false);
       } else {
         const error = await response.json();
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
         setFeedback(error.message || 'Registration failed. Please try again.');
       }
     } catch {
@@ -116,14 +208,144 @@ const RegistrationForm = () => {
     }
   };
 
+  // Multi-select dropdown component (simplified)
+  const SessionsMultiSelect = () => {
+    // Count selected sessions
+    const selectedCount = selectedSessions.length;
+
+    return (
+      <div className="mb-6">
+        <label className="mb-2 block text-lg font-semibold text-white">Select Sessions</label>
+
+        {/* Dropdown Container */}
+        <div className="relative w-full" ref={dropdownRef}>
+          {/* Dropdown Button */}
+          <button
+            type="button"
+            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+            className="flex w-full items-center justify-between rounded-lg bg-white px-4 py-3 text-gray-800 shadow hover:bg-gray-50 focus:outline-none"
+          >
+            <span className="truncate">
+              {selectedCount > 0
+                ? `${selectedCount} Session${selectedCount !== 1 ? 's' : ''} Selected`
+                : 'Select sessions to attend'}
+            </span>
+            <svg
+              className={`h-5 w-5 text-gray-500 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          {/* Selected Pills (show below dropdown when closed) */}
+          {!isDropdownOpen && selectedCount > 0 && (
+            <div className="mt-2 flex flex-wrap gap-2">
+              {selectedSessions.slice(0, 3).map((session) => (
+                <div
+                  key={session}
+                  className="flex items-center rounded-full bg-white bg-opacity-20 px-3 py-1 text-sm text-white"
+                >
+                  <span className="mr-1 max-w-xs truncate">{session.split('(')[0]}</span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleSessionChange(session, false);
+                    }}
+                    className="text-white hover:text-gray-200"
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+              {selectedCount > 3 && (
+                <div className="rounded-full bg-white bg-opacity-20 px-3 py-1 text-sm text-white">
+                  +{selectedCount - 3} more
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Dropdown Menu */}
+          {isDropdownOpen && (
+            <div className="absolute z-10 mt-1 w-full rounded-lg bg-white shadow-lg">
+              {/* Header with Select All */}
+              <div className="sticky top-0 border-b border-gray-200 bg-white p-3">
+                <div className="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="selectAllSessions"
+                    checked={selectAll}
+                    onChange={(e) => handleSelectAll(e.target.checked)}
+                    className="h-5 w-5 cursor-pointer rounded border-gray-300 text-primaryDark"
+                  />
+                  <label
+                    htmlFor="selectAllSessions"
+                    className="ml-2 cursor-pointer select-none font-medium text-gray-700"
+                  >
+                    Select All Sessions
+                  </label>
+                </div>
+              </div>
+
+              {/* Session Categories & Options */}
+              <div className="max-h-64 overflow-y-auto p-3">
+                {categories.map((cat) => (
+                  <div key={cat} className="mb-4 last:mb-0">
+                    <h3 className="mb-2 font-semibold text-gray-800">{cat}</h3>
+                    <div className="ml-2 space-y-2">
+                      {sessionsByCategory[cat].map((option) => (
+                        <div key={option.value} className="flex items-center">
+                          <input
+                            type="checkbox"
+                            id={option.value}
+                            checked={selectedSessions.includes(option.value)}
+                            onChange={(e) => handleSessionChange(option.value, e.target.checked)}
+                            className="h-5 w-5 cursor-pointer rounded border-gray-300 text-primaryDark"
+                          />
+                          <label
+                            htmlFor={option.value}
+                            className="ml-2 cursor-pointer select-none text-sm text-gray-700"
+                          >
+                            {option.label}
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Footer with Close button */}
+              <div className="sticky bottom-0 border-t border-gray-200 bg-white p-3">
+                <button
+                  type="button"
+                  onClick={() => setIsDropdownOpen(false)}
+                  className="w-full rounded bg-primaryDark py-2 text-sm font-medium text-white hover:bg-opacity-90"
+                >
+                  Done
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+
   return (
     <section className="rounded-b-3xl bg-primary py-12 shadow-xl" id="register">
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center px-6 py-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center font-marcellus justify-center px-6 py-8">
         <h1 className="mb-10 text-center text-5xl font-bold text-white md:text-6xl">Register Now</h1>
 
         <div className="flex w-full flex-col gap-20 md:flex-row">
           <div className="w-full md:w-1/2">
             <form className="space-y-6" onSubmit={handleSubmit} ref={formRef}>
+              <h2 className="text-2xl font-semibold text-white">Contact Information</h2>
+
               {/* First Name */}
               <div className="flex flex-col space-y-2">
                 <label htmlFor="firstName" className="font-semibold text-white">
@@ -188,6 +410,9 @@ const RegistrationForm = () => {
                   required
                 />
               </div>
+
+              {/* Session Selection */}
+              <SessionsMultiSelect />
 
               {/* Country Code & Phone */}
               <div className="flex flex-col space-y-2">
@@ -258,6 +483,7 @@ const RegistrationForm = () => {
                   </a>
                 </p>
               </div>
+
               {/* Submit */}
               <div className="pt-4">
                 <button
@@ -284,6 +510,7 @@ const RegistrationForm = () => {
               </div>
             )}
           </div>
+
           {/* Image Column */}
           <div className="w-full md:w-1/2">
             <div className="flex items-center justify-center">
