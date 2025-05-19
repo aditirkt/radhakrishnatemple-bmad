@@ -322,7 +322,7 @@ export default function ProgramHighlights() {
                     {specialEvents[0].timeSlot}
                   </div>
                   <Link
-                    href="/dallas-yoga-fest/health-fair"
+                    href="/DallasYogaFest/health-fair"
                     className="inline-flex items-center px-5 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md group w-fit text-sm md:text-base"
                   >
                     Learn More
