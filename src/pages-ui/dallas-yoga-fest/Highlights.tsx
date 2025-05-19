@@ -29,8 +29,8 @@ export default function ProgramHighlights() {
     },
     {
       id: 'dance-yoga',
-      title: 'Dance Yoga',
-      description: 'Experience the fusion of dance and yoga with Vivek and Monika.',
+      title: 'Devotional Beats: Bhakti Flow through Scared Dance',
+      description: 'Experience he perfect fusion of fitness and spirituality with Vivek and Monika.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/dance-yoga.webp`,
     },
     {
@@ -59,7 +59,7 @@ export default function ProgramHighlights() {
     },
     {
       id: 'surya-namaskar',
-      title: 'Surya Namaskar Sessions',
+      title: '108 Surya Namaskar & various yoga',
       description: 'Sunrise session for spiritual transformation and vitality.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/108-surya-namaskar.webp`,
     },

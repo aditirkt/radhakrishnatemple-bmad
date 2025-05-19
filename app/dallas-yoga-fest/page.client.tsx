@@ -20,6 +20,7 @@ import Gallery from '@/pages-ui/dallas-yoga-fest/Gallery';
 import VendorsLinksSection from '@/pages-ui/dallas-yoga-fest/Vendors';
 import ExperienceDYFSection from '@/pages-ui/dallas-yoga-fest/ExperienceDYF';
 import CommunityPartnersSection from '@/pages-ui/layout/CommunityPartners';
+import TeacherBio from '@/pages-ui/dallas-yoga-fest/TeacherBios';
 
 export default function PageClient() {
   useEffect(() => {
@@ -69,6 +70,7 @@ export default function PageClient() {
 
       <VendorsLinksSection />
       <Sponsorship />
+      <TeacherBio />
       <SponsorsSection />
       <CommunityPartnersSection />
       <ExperienceDYFSection />

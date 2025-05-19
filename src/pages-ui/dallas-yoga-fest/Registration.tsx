@@ -341,13 +341,11 @@ const RegistrationForm = () => {
   return (
     <section className="rounded-b-3xl bg-primary py-12 shadow-xl" id="register">
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center font-marcellus justify-center px-6 py-8">
-        <h1 className="mb-10 text-center text-5xl font-bold text-white md:text-6xl">Register Now</h1>
+        <h1 className="mb-10 text-center text-5xl font-marcellus font-bold text-white md:text-6xl">Register Now</h1>
 
         <div className="flex w-full flex-col gap-20 md:flex-row">
           <div className="w-full md:w-1/2">
             <form className="space-y-6" onSubmit={handleSubmit} ref={formRef}>
-              <h2 className="text-2xl font-semibold text-white">Contact Information</h2>
-
               {/* First Name */}
               <div className="flex flex-col space-y-2">
                 <label htmlFor="firstName" className="font-semibold text-white">
@@ -515,16 +513,15 @@ const RegistrationForm = () => {
 
           {/* Image Column */}
           <div className="w-full md:w-1/2">
-            <div className="flex items-center justify-center">
+            <div className="flex items-center justify-center ">
               <img
                 ref={imageRef}
                 src={process.env.NEXT_PUBLIC_IMAGE_URL + `/dallas-yoga-fest/registration-image.webp`}
                 alt="Event Registration"
-                className="rounded-[50px] shadow-lg"
+                className="rounded-[50px] shadow-lg h-80 md:h-full"
                 width={500}
                 height={imageHeight}
                 style={{
-                  height: imageHeight ? `${imageHeight}px` : 'auto',
                   objectFit: 'cover',
                 }}
               />

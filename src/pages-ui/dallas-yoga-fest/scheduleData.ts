@@ -279,7 +279,7 @@ export const useScheduleData = () => {
         label: 'DAY 3',
         fullName: 'Sunday, June 22',
         dayIndex: 3,
-        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/schedule-3.webp`,
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/schedule-3.jpg`,
         sessions: [
           // Yoga
           {
