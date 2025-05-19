@@ -426,7 +426,7 @@ const DaySchedule = () => {
                     )}
                   </div>
 
-                  {/* Scroll indicators - gradient overlays - Only show if not day1 */}
+                  {/* Scroll indicators - gradient overlays - Only show if not day one */}
                   {activeTab !== 'day1' && (
                     <>
                       <div className="absolute top-0 left-0 w-full h-6 bg-gradient-to-b from-primaryLight to-transparent pointer-events-none"></div>
