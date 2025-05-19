@@ -500,7 +500,7 @@ const YogaTeachers = () => {
                   <p className="text-primaryDark mb-5 leading-relaxed text-sm">{selectedTeacher.bio}</p>
 
                   <h3 className="text-xl font-serif text-primaryDark mb-4 flex items-center">
-                    <span className="inline-block w-6 h-6 rounded-full bg-primary text-white mr-2 flex items-center justify-center">
+                    <span className="w-6 h-6 rounded-full bg-primary text-white mr-2 flex items-center justify-center">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         className="h-3 w-3"

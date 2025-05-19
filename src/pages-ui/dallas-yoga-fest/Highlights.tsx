@@ -160,7 +160,7 @@ export default function ProgramHighlights() {
         {/* Subtle background pattern */}
         <div className="absolute inset-0 overflow-hidden">
           <div
-            className="absolute inset-0 bg-contain bg-center bg-no-repeat opacity-15"
+            className="absolute inset-0 bg-contain bg-bottom bg-no-repeat opacity-15"
             style={{
               backgroundImage: `url(${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/sketch-bg.png)`,
             }}
@@ -402,7 +402,7 @@ export default function ProgramHighlights() {
                 data-aos="fade-up"
                 data-aos-duration="800"
                 data-aos-delay="100"
-                className="flex flex-col md:flex-row rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300"
+                className="flex flex-col md:flex-row rounded-[50px] overflow-hidden hover:shadow-xl transition-all duration-300"
               >
                 {/* Event Carousel - Left on desktop, first on mobile */}
                 <div className="md:w-1/2 h-60 md:h-80 order-2 md:order-1 rounded-[50px] overflow-hidden">

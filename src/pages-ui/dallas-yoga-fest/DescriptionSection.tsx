@@ -12,6 +12,14 @@ const DescriptionSection = () => {
   const textRef = useRef(null);
   const sectionRef = useRef(null);
 
+  const mandalaImages = {
+    mandala1: process.env.NEXT_PUBLIC_IMAGE_URL + '/dallas-yoga-fest/mandala-1.png',
+
+    mandala2: process.env.NEXT_PUBLIC_IMAGE_URL + '/dallas-yoga-fest/mandala-2.png',
+
+    mandala3: process.env.NEXT_PUBLIC_IMAGE_URL + '/dallas-yoga-fest/mandala-3.png',
+  };
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -57,6 +65,15 @@ const DescriptionSection = () => {
   return (
     <>
       <section ref={sectionRef} className="relative z-10 bg-white50 px-6 py-16">
+        <div className="absolute top-2 left-10 w-64 h-64 z-0 animate-spin-slow" style={{ opacity: 0.2 }}>
+          <img src={mandalaImages.mandala3} alt="Mandala" className="w-full h-full" />
+        </div>
+        <div className="absolute bottom-40 right-10 w-80 h-80 z-0 animate-spin-slower" style={{ opacity: 0.2 }}>
+          <img src={mandalaImages.mandala2} alt="Mandala" className="w-full h-full" />
+        </div>
+        <div className="absolute -bottom-40 -left-20 w-96 h-96 z-0 animate-spin-slowest" style={{ opacity: 0.2 }}>
+          <img src={mandalaImages.mandala1} alt="Mandala" className="w-full h-full" />
+        </div>
         <div className="mx-auto max-w-5xl text-center font-marcellus">
           <h2 className="mb-8 text-3xl font-bold text-gold md:text-4xl">Dallas Yoga Fest 2025</h2>
           <div ref={textRef} className="mx-auto max-w-6xl space-y-6 text-lg text-primaryDark md:text-xl">

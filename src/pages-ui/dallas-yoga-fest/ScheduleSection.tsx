@@ -286,7 +286,7 @@ const DaySchedule = () => {
                           href={session.location}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-2 text-xs md:text-sm underline hover:text-primary transition-colors"
+                          className="inline-block mt-2 text-xs md:text-sm underline hover:text-primary transition-colors"
                           onClick={(e) => e.stopPropagation()}
                         >
                           Join Online Session
@@ -426,7 +426,7 @@ const DaySchedule = () => {
                     )}
                   </div>
 
-                  {/* Scroll indicators - gradient overlays - Only show if not day one */}
+                  {/* Scroll indicators - gradient overlays - Only show if not day1 */}
                   {activeTab !== 'day1' && (
                     <>
                       <div className="absolute top-0 left-0 w-full h-6 bg-gradient-to-b from-primaryLight to-transparent pointer-events-none"></div>
