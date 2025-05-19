@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+
 import Link from 'next/link';
-import Image from 'next/image';
 
 const HealthFair: React.FC = () => {
   // Carousel state and functions (similar to the Gallery component)
@@ -104,11 +104,10 @@ const HealthFair: React.FC = () => {
                       activeSlide === index ? 'opacity-100 z-10' : 'opacity-0 z-0'
                     }`}
                   >
-                    <Image
-                      src={`${baseURL}/dallas-yoga-fest/${image}`}
+                    <img
+                      src={`${baseURL}/DallasYogaFest/${image}`}
                       alt={`Health Fair - image ${index + 1}`}
                       className="size-full object-cover transition-transform duration-500 ease-out hover:scale-105"
-                      fill
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   </div>
