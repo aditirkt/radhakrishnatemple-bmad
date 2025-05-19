@@ -171,7 +171,7 @@ const HealthFair: React.FC = () => {
                   <div className="mr-2 h-5 w-1 rounded bg-primary/50"></div>
                   <span className="text-xs font-medium uppercase tracking-wider text-primary/80">Event Details</span>
                 </div>
-                <h3 className="mb-4 text-xl font-bold text-primary">FREE COMMUNITY: Health Is Wealth</h3>
+                <h3 className="mb-4 text-xl font-bold text-primary">FREE COMMUNITY: Health Is Wealth - HEALTH FAIR</h3>
                 <p className="mb-3 text-gray-700">
                   <span className="font-semibold">Date/Time:</span> Saturday, June 21, 2025 - 9:00 AM – 12:00 PM
                 </p>
@@ -179,9 +179,9 @@ const HealthFair: React.FC = () => {
                   <span className="font-semibold">Venue:</span> CICE - Main Hall at Radha Krishna Temple, 1450 N.
                   Watters Rd. Allen, TX 75013
                 </p>
-                {/* <div className="mt-4">
+                <div className="mt-4">
                   <Link
-                    href="/health-fair-signup"
+                    href="https://www.radhakrishnatemple.net/DallasYogaFest#register"
                     className="inline-flex items-center rounded-full bg-primary px-5 py-2 text-white shadow-md transition-colors group hover:bg-primary/90"
                   >
                     <span className="mr-2">Sign Up</span>
@@ -195,7 +195,7 @@ const HealthFair: React.FC = () => {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
                   </Link>
-                </div>*/}
+                </div>
               </div>
 
               <div className="rounded-3xl bg-white/80 p-6 shadow-md backdrop-blur-sm transition-all duration-300 hover:shadow-lg">
@@ -205,7 +205,7 @@ const HealthFair: React.FC = () => {
                     Blood Draw Test Drive
                   </span>
                 </div>
-                <h3 className="mb-2 text-xl font-bold text-primary">Blood Draw Test Drive - 2 weeks before</h3>
+                <h3 className="mb-2 text-xl font-bold text-primary">Blood Draw Test Drive </h3>
                 <p className="mb-4 text-gray-700">
                   We will hold a blood draw for the community two weeks before and a free consultation two weeks later
                   at the health fair.
@@ -214,7 +214,7 @@ const HealthFair: React.FC = () => {
                   <span className="font-semibold">Date/Time:</span> June 8th 7:00 AM - Helium testing
                 </p>
                 <div className="mt-2">
-                  {/* <a
+                  <a
                     href="https://rktdallas.live/blood-test"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -230,7 +230,7 @@ const HealthFair: React.FC = () => {
                     >
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
-                  </a>*/}
+                  </a>
                 </div>
               </div>
             </div>
