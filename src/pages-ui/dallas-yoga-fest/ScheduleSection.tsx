@@ -286,7 +286,7 @@ const DaySchedule = () => {
                           href={session.location}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-block mt-2 text-xs md:text-sm underline hover:text-primary transition-colors"
+                          className="mt-2 text-xs md:text-sm underline hover:text-primary transition-colors"
                           onClick={(e) => e.stopPropagation()}
                         >
                           Join Online Session
