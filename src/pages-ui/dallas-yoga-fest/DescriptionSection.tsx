@@ -65,10 +65,13 @@ const DescriptionSection = () => {
   return (
     <>
       <section ref={sectionRef} className="relative z-10 bg-white50 px-6 py-16">
-        <div className="absolute top-2 left-10 w-64 h-64 z-0 animate-spin-slow" style={{ opacity: 0.2 }}>
+        <div className="absolute top-2 w-64 h-64 z-0 animate-spin-slow" style={{ opacity: 0.2 }}>
           <img src={mandalaImages.mandala3} alt="Mandala" className="w-full h-full" />
         </div>
-        <div className="absolute bottom-40 right-10 w-80 h-80 z-0 animate-spin-slower" style={{ opacity: 0.2 }}>
+        <div
+          className="absolute bottom-40 hidden md:block right-10 w-80 h-80 z-0 animate-spin-slower"
+          style={{ opacity: 0.2 }}
+        >
           <img src={mandalaImages.mandala2} alt="Mandala" className="w-full h-full" />
         </div>
         <div className="absolute -bottom-40 -left-20 w-96 h-96 z-0 animate-spin-slowest" style={{ opacity: 0.2 }}>
@@ -76,7 +79,7 @@ const DescriptionSection = () => {
         </div>
         <div className="mx-auto max-w-5xl text-center font-marcellus">
           <h2 className="mb-8 text-3xl font-bold text-gold md:text-4xl">Dallas Yoga Fest 2025</h2>
-          <div ref={textRef} className="mx-auto max-w-6xl space-y-6 text-lg text-primaryDark md:text-xl">
+          <div ref={textRef} className="mx-auto max-w-6xl space-y-6 text-sm text-primaryDark md:text-lg">
             <p className="leading-relaxed">
               Dallas Yoga Fest 2025, hosted at the Radha Krishna Temple of Dallas for the 11th consecutive year, is a
               <span className="text-primary"> FREE</span> three-day wellness celebration scheduled from June 20th to

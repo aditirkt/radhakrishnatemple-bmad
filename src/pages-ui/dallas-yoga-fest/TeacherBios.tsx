@@ -350,10 +350,19 @@ const YogaTeachers = () => {
   return (
     <div className="min-h-screen overflow-hidden relative bg-primaryLight font-marcellus">
       {/* Background Mandalas */}
-      <div className="absolute top-10 left-10 w-64 h-64 z-0 animate-spin-slow" style={{ opacity: 0.2 }}>
+      <div className="absolute top-10 left-10 hidden md:block w-64 h-64 z-0 animate-spin-slow" style={{ opacity: 0.2 }}>
         <img src={mandalaImages.mandala3} alt="Mandala" className="w-full h-full" />
       </div>
-      <div className="absolute bottom-40 right-10 w-80 h-80 z-0 animate-spin-slower" style={{ opacity: 0.2 }}>
+      <div
+        className="absolute top-10 right-10 w-96 h-96 hidden md:block z-0 animate-spin-slowest"
+        style={{ opacity: 0.2 }}
+      >
+        <img src={mandalaImages.mandala1} alt="Mandala" className="w-full h-full" />
+      </div>
+      <div
+        className="absolute bottom-40 hidden md:block right-10 w-80 h-80 z-0 animate-spin-slower"
+        style={{ opacity: 0.2 }}
+      >
         <img src={mandalaImages.mandala2} alt="Mandala" className="w-full h-full" />
       </div>
       <div className="absolute -bottom-20 -left-20 w-96 h-96 z-0 animate-spin-slowest" style={{ opacity: 0.2 }}>

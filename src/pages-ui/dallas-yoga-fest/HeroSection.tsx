@@ -46,7 +46,17 @@ const HeroSection = () => {
 
         <h1 className="text-4xl sm:text-6xl font-bold mb-4 font-marcellus">Dallas Yoga Fest 2025</h1>
         <p className="text-lg sm:text-2xl font-semibold mb-4 font-marcellus">at Radha Krishna Temple, Allen, TX</p>
+        {/* International Day of Yoga Badge */}
 
+        <div className="w-full mb-4 mx-auto">
+          <div className="w-32 h-1 bg-primary mx-auto my-2"></div>
+          <div className="flex justify-center items-center ">
+            <h2 className="text-xl font-marcellus font-bold text-white text-center">
+              {' '}
+              Celebrating International Day of Yoga • June 21, 2025
+            </h2>
+          </div>
+        </div>
         <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-4 sm:space-y-0 items-center justify-center mt-14">
           <Link
             href="#register"

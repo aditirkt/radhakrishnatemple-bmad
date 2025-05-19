@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 type HighlightItem = {
   id: string;
@@ -320,6 +321,12 @@ export default function ProgramHighlights() {
                   <div className="mb-4 inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm">
                     {specialEvents[0].timeSlot}
                   </div>
+                  <Link
+                    href="/dallas-yoga-fest/health-fair"
+                    className="inline-flex items-center px-5 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md group w-fit text-sm md:text-base"
+                  >
+                    Learn More
+                  </Link>
                 </div>
 
                 {/* Event Carousel - Right */}
