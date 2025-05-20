@@ -42,9 +42,10 @@ export default function ProgramHighlights() {
     },
     {
       id: 'diabetes-therapy',
-      title: 'Diabetes Yoga Therapy Workshop',
-      description: 'Sunday workshop with Satish Gupta & Chat Ganesh on yoga for diabetes management.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/diabetes-workshop.webp`,
+      title: 'Yoga SVYASA: The Role of Yoga Managing Diabetes and improving Heart Health',
+      description:
+        'Learn evidence-informed science and practical techniques you can use daily to support your health and well-being.',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/diabetes-workshop-svyasa.webp`,
     },
     {
       id: 'special-menu',

@@ -415,7 +415,7 @@ const YogaTeachers = () => {
 
               {/* Fixed height heading container */}
               <div className="w-full mb-4 mx-auto">
-                <div className="flex justify-center items-center h-[5vh]">
+                <div className="flex justify-center items-center h-[7.5vh] md:h-[5vh]">
                   <h2 className="text-xl font-serif text-primaryDark text-center">{teacher.name}</h2>
                 </div>
                 {/* Decorative line */}
