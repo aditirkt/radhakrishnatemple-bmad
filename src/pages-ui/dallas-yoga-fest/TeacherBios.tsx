@@ -378,7 +378,7 @@ const YogaTeachers = () => {
         </div>
         <h2 className="text-5xl font-serif font-light mb-6 text-primaryDark">Meet our Teachers</h2>
         <div className="w-24 h-1 mx-auto mb-6 bg-primary"></div>
-        <p className="text-xl max-w-2xl mx-auto font-light leading-relaxed mb-12 text-primaryDark">
+        <p className="text-xl max-w-2xl mx-auto font-light leading-relaxed text-primaryDark">
           Meet the enlightened souls guiding our festival journey
         </p>
       </div>
@@ -389,11 +389,11 @@ const YogaTeachers = () => {
           {teacherData.map((teacher, index) => (
             <div
               key={teacher.id}
-              className={`animate-fade-in group flex flex-col items-center justify-start transform transition-all duration-300 hover:-translate-y-1 cursor-pointer`}
+              className={`animate-fade-in group flex flex-col items-center border border-dashed rounded-[50px] shadow-sm hover:shadow-md justify-start transform transition-all duration-300 hover:-translate-y-1 cursor-pointer`}
               onClick={() => openModal(teacher)}
               style={{ animationDelay: `${index * 50}ms` }}
             >
-              <div className="relative w-32 h-32 mb-3">
+              <div className="relative w-32 h-32 my-3">
                 <div className="absolute inset-0 rounded-full bg-gradient-to-br from-gold to-brightGold opacity-20 group-hover:opacity-30 transition-opacity duration-300"></div>
                 <div className="absolute inset-0.5 rounded-full overflow-hidden border-2 border-primary/20">
                   {/* Teacher image or fallback icon */}
@@ -415,7 +415,7 @@ const YogaTeachers = () => {
 
               {/* Fixed height heading container */}
               <div className="w-full mb-4 mx-auto">
-                <div className="flex justify-center items-center h-20">
+                <div className="flex justify-center items-center h-[5vh]">
                   <h2 className="text-xl font-serif text-primaryDark text-center">{teacher.name}</h2>
                 </div>
                 {/* Decorative line */}
@@ -431,7 +431,7 @@ const YogaTeachers = () => {
 
               <p className="text-primary text-xs text-center mb-2.5">{teacher.sessions[0].time}</p>
 
-              <div className="flex items-center justify-center text-primary bg-white rounded-full px-3 py-1 shadow-sm group-hover:bg-primary group-hover:text-white transition-all duration-300">
+              <div className="flex items-center justify-center text-primary bg-white rounded-full px-3 py-1 mb-2 shadow-sm group-hover:bg-primary group-hover:text-white transition-all duration-300">
                 <span className="text-xs font-medium">View</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -458,11 +458,11 @@ const YogaTeachers = () => {
             <div className="relative">
               <button
                 onClick={closeModal}
-                className="absolute top-4 right-4 text-white bg-primary hover:bg-brightGold rounded-full p-1.5 transition-colors duration-300 z-10"
+                className="absolute top-1 right-1 text-white bg-primary hover:bg-brightGold shadow-md rounded-full p-1 transition-colors duration-300 z-10"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5"
+                  className="h-3 w-3"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
