@@ -42,9 +42,8 @@ export default function ProgramHighlights() {
     },
     {
       id: 'diabetes-therapy',
-      title: 'Yoga SVYASA: The Role of Yoga Managing Diabetes and improving Heart Health',
-      description:
-        'Learn evidence-informed science and practical techniques you can use daily to support your health and well-being.',
+      title: 'Yoga SVYASA: The Role of Yoga Managing Diabetes & improving Heart Health',
+      description: 'Join our workshop to learn simple yoga for better heart and diabetes health.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/diabetes-workshop-svyasa.webp`,
     },
     {
