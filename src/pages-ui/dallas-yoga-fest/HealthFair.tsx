@@ -81,7 +81,7 @@ const HealthFair = () => {
     [activeSlide, totalSlides, changeSlide],
   );
 
-  const goToSlide = useCallback((i: any) => changeSlide(i), [changeSlide]);
+  const goToSlide = useCallback((i: number) => changeSlide(i), [changeSlide]);
 
   return (
     <div className="bg-primaryDark min-h-screen font-marcellus">
