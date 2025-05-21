@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import MenuModal from './MenuModal'; // Import the newly created MenuModal component
 
 type HighlightItem = {
   id: string;
@@ -9,11 +10,14 @@ type HighlightItem = {
   signupLink?: string;
   carousel?: string[];
   timeSlot?: string;
+  showModal?: boolean; // Added property to indicate if item should show a modal
 };
 
 export default function ProgramHighlights() {
   // State for carousel
   const [activeSlide, setActiveSlide] = useState<Record<string, number>>({});
+  // State for menu modal
+  const [isMenuModalOpen, setIsMenuModalOpen] = useState(false);
 
   const programItems: HighlightItem[] = [
     {
@@ -51,6 +55,7 @@ export default function ProgramHighlights() {
       title: 'Special Healthy Menu',
       description: 'Enjoy nutritious and delicious meals at the Yugal Kunj Canteen throughout the event.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/healthy-menu.jpg`,
+      showModal: true, // This item will show a modal when clicked
     },
     {
       id: 'sound-healing',
@@ -151,6 +156,13 @@ export default function ProgramHighlights() {
       ...prev,
       [id]: (prev[id] - 1 + maxSlides) % maxSlides,
     }));
+  };
+
+  // Handle program item click
+  const handleProgramItemClick = (item: HighlightItem) => {
+    if (item.showModal) {
+      setIsMenuModalOpen(true);
+    }
   };
 
   const baseURL = process.env.NEXT_PUBLIC_IMAGE_URL;
@@ -258,7 +270,10 @@ export default function ProgramHighlights() {
                   {programItems.map((item) => (
                     <div
                       key={item.id}
-                      className="rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group bg-white/80 backdrop-blur-sm flex flex-col"
+                      className={`rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group bg-white/80 backdrop-blur-sm flex flex-col ${
+                        item.showModal ? 'cursor-pointer' : ''
+                      }`}
+                      onClick={() => handleProgramItemClick(item)}
                     >
                       <div className="aspect-[4/3] overflow-hidden">
                         <img
@@ -270,6 +285,15 @@ export default function ProgramHighlights() {
                       <div className="p-3 flex-1 flex flex-col text-center">
                         <h3 className="text-md font-bold text-primary mb-1 leading-tight">{item.title}</h3>
                         <p className="text-sm text-gray-600 line-clamp-3 font-sans mt-4">{item.description}</p>
+
+                        {/* Show "View Menu" button for special menu item */}
+                        {item.showModal && (
+                          <div className="mt-3">
+                            <button className="text-xs px-3 py-1 bg-primary/10 text-primary rounded-full hover:bg-primary/20 transition-colors">
+                              View Menu
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -531,6 +555,9 @@ export default function ProgramHighlights() {
           </section>
         </div>
       </section>
+
+      {/* Menu Modal */}
+      <MenuModal isOpen={isMenuModalOpen} onClose={() => setIsMenuModalOpen(false)} />
     </div>
   );
 }
