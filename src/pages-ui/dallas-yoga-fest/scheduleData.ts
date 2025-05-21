@@ -317,15 +317,15 @@ export const useScheduleData = () => {
             title: 'Holistic and Healthy Cooking Contest',
             location: 'CICE 1st Floor',
             isOnline: false,
-            description: 'Holistic and Healthy Cooking contest - details to be announced.',
+            description: 'Holistic and Healthy Cooking contest',
           },
           // Health Talks
           {
             time: '01:45 PM',
-            title: 'Diabetes Awareness - Yoga with Vyasa',
+            title: 'Yoga SVYASA: The Role of Yoga Managing Diabetes & improving Heart Health',
             location: 'Lecture Hall/CICE 1st Floor',
             isOnline: false,
-            description: 'Session on diabetes awareness and yoga - details to be announced.',
+            description: 'Session on  Managing Diabetes & improving Heart Health',
           },
         ],
       },

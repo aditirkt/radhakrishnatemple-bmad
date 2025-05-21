@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
+
 import Link from 'next/link';
+
 import MenuModal from './MenuModal'; // Import the newly created MenuModal component
 
 type HighlightItem = {
