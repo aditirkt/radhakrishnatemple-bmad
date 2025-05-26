@@ -36,7 +36,7 @@ export default function ProgramHighlights() {
     },
     {
       id: 'dance-yoga',
-      title: 'Devotional Beats: Bhakti Flow through Scared Dance',
+      title: 'Devotional Beats: Bhakti Flow through Sacred Dance',
       description: 'Experience he perfect fusion of fitness and spirituality with Vivek and Monika.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/dance-yoga.webp`,
     },

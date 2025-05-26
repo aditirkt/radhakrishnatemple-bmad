@@ -92,7 +92,7 @@ const teacherData: Teacher[] = [
   {
     id: 4,
     name: 'Jason Levitt',
-    bio: 'Jason Levitt learned nauli in San Francisco in 2006 and has been practicing yoga for over twenty-five years. Is there such a thing as a nauli "expect"? If there is, he\'d like to meet them.',
+    bio: 'Jason Levitt learned nauli in San Francisco in 2006 and has been practicing yoga for over twenty-five years. Is there such a thing as a nauli "expert"? If there is, he\'d like to meet them.',
     sessions: [
       {
         topic: 'Learn the powerful yogic cleansing Nauli: Theory and Practice',
@@ -140,7 +140,7 @@ const teacherData: Teacher[] = [
     bio: "Introducing Monika, a multi-talented BollyX instructor who captivates audiences with her vibrant dance routines. Beyond the dance floor, she mesmerizes with her soulful voice and skillful guitar playing at concerts. A devout devotee of Radha Krishna, Monika's artistic talents are infused with divine devotion, creating a harmonious blend of music, dance, and spirituality.",
     sessions: [
       {
-        topic: 'Devotional beats: Bhakti Flow through Scared Dance',
+        topic: 'Devotional beats: Bhakti Flow through Sacred Dance',
         time: 'June 21, 3:45 PM',
         description:
           'Experience the perfect fusion of fitness and spirituality with our exclusive Dance Fitness Class featuring BollyX instructors Monika and Vivek. Get ready to groove to the beats of devotional songs as you burn calories, tone your body, and uplift your soul. Join us for an energetic and soulful workout session like never before!',
