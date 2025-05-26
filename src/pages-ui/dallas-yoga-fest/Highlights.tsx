@@ -103,7 +103,7 @@ export default function ProgramHighlights() {
       title: 'Healthy Cooking Contest',
       description: 'Showcase culinary skills with pure, wholesome ingredients.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-1.webp`,
-      timeSlot: 'Sun, Jun 22 • 11 AM',
+      timeSlot: 'Sun, Jun 22 • 9 AM',
       signupLink: 'https://rktdallas.live/cooking-contest',
       carousel: [
         `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-1.webp`,
