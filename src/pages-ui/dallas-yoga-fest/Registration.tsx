@@ -162,7 +162,7 @@ const RegistrationForm = () => {
     setShowWhatsAppLink(false);
 
     if (formData.joinWhatsApp) {
-      window.open('https://rktdallas.live/JoinWhatsApp/RKTInspirations', '_blank');
+      window.open('https://chat.whatsapp.com/IpDx6sGG9im5vhFbrdrRIY', '_blank');
     }
 
     const formattedPhone = `${formData.countryCode}${formData.phone}`;
@@ -500,12 +500,12 @@ const RegistrationForm = () => {
             {showWhatsAppLink && (
               <div className="mt-2 text-center">
                 <a
-                  href="https://rktdallas.live/JoinWhatsApp/RKTInspirations"
+                  href="https://chat.whatsapp.com/IpDx6sGG9im5vhFbrdrRIY"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-green-100 hover:underline"
                 >
-                  Click here to join WhatsApp
+                  Stay Connected – Join the WhatsApp Group for Yoga Sessions & Updates
                 </a>
               </div>
             )}
