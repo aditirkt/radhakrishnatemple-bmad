@@ -251,7 +251,7 @@ const teacherData: Teacher[] = [
           'Immerse yourself in a soothing sonic journey designed to calm the mind, relax the body, and uplift the spirit. Using instruments like crystal bowls, gongs, chimes, and vocal tones, this sound healing concert creates a meditative space for deep rest and energetic alignment. Let the healing vibrations wash over you and restore balance from within.',
       },
     ],
-    contact: 'Ph: 469-500-7785',
+    contact: 'Email: sound@sonic7chakras.com',
     image: process.env.NEXT_PUBLIC_IMAGE_URL + '/dallas-yoga-fest/teachers/Etani.jpg',
   },
   {
