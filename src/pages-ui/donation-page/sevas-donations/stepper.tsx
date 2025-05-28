@@ -1,8 +1,8 @@
-import { FC, useEffect, useState } from 'react';
+import { FC } from 'react';
 
 import Image from 'next/image';
 
-import { useBreakpoint } from './hooks/use-breakpoint';
+//import { useBreakpoint } from './hooks/use-breakpoint';
 
 interface StepperProps {
   steps: string[];
