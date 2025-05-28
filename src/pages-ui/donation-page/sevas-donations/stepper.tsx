@@ -12,26 +12,26 @@ interface StepperProps {
 }
 
 export const Stepper: FC<StepperProps> = ({ steps, activeStep, className, id }) => {
-  const isMobile = useBreakpoint();
-  const [isMounted, setIsMounted] = useState(false);
+  //const isMobile = useBreakpoint();
+  //const [isMounted, setIsMounted] = useState(false);
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  //useEffect(() => {
+  //setIsMounted(true);
+  //}, []);
 
-  useEffect(() => {
-    if (isMobile && isMounted) {
-      const stepElement = document.getElementById(`stepper-step-${activeStep}-${id}`);
-
-      if (stepElement) {
-        stepElement.scrollIntoView({
-          behavior: 'smooth',
-          block: 'center',
-          inline: 'nearest',
-        });
-      }
-    }
-  }, [activeStep, isMobile, isMounted, id]);
+  // REMOVED: The useEffect that was causing auto-scroll on mobile
+  // useEffect(() => {
+  //   if (isMobile && isMounted) {
+  //     const stepElement = document.getElementById(`stepper-step-${activeStep}-${id}`);
+  //     if (stepElement) {
+  //       stepElement.scrollIntoView({
+  //         behavior: 'smooth',
+  //         block: 'center',
+  //         inline: 'nearest',
+  //       });
+  //     }
+  //   }
+  // }, [activeStep, isMobile, isMounted, id]);
 
   return (
     <div className="w-full overflow-hidden lg:overflow-auto">
