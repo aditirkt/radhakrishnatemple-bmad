@@ -190,7 +190,7 @@ export const SevaTable = ({ eventSevas, selectedItems, setSelectedItems, amount 
               key={eventSeva.id}
               className={`seva-card bg-white rounded-lg shadow-lg overflow-hidden ${
                 isTablet ? 'h-64' : 'h-auto md:h-64'
-              } ${getCardWidth()} cursor-pointer transition-all duration-300 ${
+              } ${getCardWidth()} transition-all duration-300 ${
                 isSelected ? 'ring-2 ring-gold transform selected' : 'hover:shadow-xl'
               }`}
               style={{
@@ -202,13 +202,13 @@ export const SevaTable = ({ eventSevas, selectedItems, setSelectedItems, amount 
                 <div className="flex justify-between items-start h-32 overflow-hidden">
                   <div className="flex-1 flex items-start">
                     <Radio
-                      className="border-gold mt-1 pointer"
+                      className="border-gold mt-1"
                       checked={isSelected}
                       onClick={handleSelectItem}
                       onChange={() => {}}
                       text={''}
                     />
-                    <div className="flex flex-col" onClick={handleSelectItem}>
+                    <div className="flex flex-col cursor-pointer" onClick={handleSelectItem}>
                       <span className="text-sm lg:text-lg text-primaryDark font-bold ml-2 mr-2">
                         {eventSeva?.Title}
                       </span>
@@ -217,7 +217,10 @@ export const SevaTable = ({ eventSevas, selectedItems, setSelectedItems, amount 
                   </div>
                 </div>
                 {/* Price section with consistent spacing - remove the onClick here */}
-                <div className="flex-1 flex flex-col items-center justify-center" onClick={handleSelectItem}>
+                <div
+                  className="flex-1 flex flex-col items-center justify-center cursor-pointer"
+                  onClick={handleSelectItem}
+                >
                   <div className="w-1/2 h-[5px] bg-gray-200 mb-3"></div>
                   <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">${eventSeva.Price}</p>
                 </div>
