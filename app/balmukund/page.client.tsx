@@ -4,13 +4,14 @@ import { useEffect } from 'react';
 
 import Head from 'next/head';
 
+import Script from 'next/script';
+
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
 import Navbar from '@/pages-ui/layout/Navbar';
 import HeroSection from '@/pages-ui/balmukund/HeroSection';
 import Footer from '@/pages-ui/layout/Footer';
-
 import SponsorsSection from '@/pages-ui/layout/Sponsors';
 import ClassesSection from '@/pages-ui/balmukund/ClassesSection';
 import ContactSection from '@/pages-ui/balmukund/ContactSection';
@@ -22,7 +23,6 @@ import FAQSection from '@/pages-ui/balmukund/FAQSection';
 import HighlightsSection from '@/pages-ui/balmukund/HighlightsSection';
 import ScheduleSection from '@/pages-ui/balmukund/ScheduleSection';
 import ImageCarousel from '@/pages-ui/balmukund/ImageCarousel';
-import Script from 'next/script';
 import BooksSection from '@/pages-ui/balmukund/BooksSection';
 
 export default function PageClient() {
