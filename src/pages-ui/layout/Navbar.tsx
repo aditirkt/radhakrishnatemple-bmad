@@ -70,7 +70,7 @@ const Navbar = () => {
         },
         {
           title: 'Dallas Yoga Fest',
-          href: 'https://www.radhakrishnatemple.net/DallasYogaFest',
+          href: 'https://www.radhakrishnatemple.net/dallas-yoga-fest',
         },
         {
           title: 'Sanskriti',
