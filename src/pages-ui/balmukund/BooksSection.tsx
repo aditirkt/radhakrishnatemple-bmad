@@ -6,25 +6,25 @@ const books = [
   {
     title: 'Mahabharat',
     description: 'An engaging retelling of the great Indian epic, perfect for young readers',
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/mahabharat.jpg`,
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/Mahabharat.jpg`,
     link: 'https://www.jkyog.org/giftshop/product-details/7602380963885',
   },
   {
     title: 'My Best Friend Krishna',
     description: 'A heartwarming story about friendship and devotion to Lord Krishna',
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/my-best-friend-krishna.jpg`,
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/My-Best-Friend-Krishna.webp`,
     link: 'https://www.jkyog.org/giftshop/product-details/7602380931117',
   },
   {
     title: 'Wisdom Book',
     description: 'A collection of spiritual wisdom and teachings for children',
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/wisdom-book.jpg`,
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/wisdombook_cover.webp`,
     link: 'https://www.jkyog.org/giftshop/product-details/7602381389869',
   },
   {
     title: 'My Wisdom Book',
     description: 'Personal wisdom journal for children to record their spiritual journey',
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/my-wisdom-book.jpg`,
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/My_Wisdom_Book.webp`,
     link: 'https://www.jkyog.org/giftshop/product-details/7602381520941',
   },
 ];
@@ -87,20 +87,15 @@ export default function BooksSection() {
               href={book.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative bg-white rounded-[40px] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500"
+              className="group relative bg-white rounded-[10px] overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{ y: -10 }}
+              whileHover={{ y: -5 }}
             >
-              <div className="relative h-72 w-full">
-                <Image
-                  src={book.image}
-                  alt={book.title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                />
+              <div className="relative aspect-[3/4] w-full">
+                <Image src={book.image} alt={book.title} fill className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6">
                   <div className="flex items-center gap-3 mb-3">

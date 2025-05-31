@@ -10,7 +10,7 @@ const notes = [
 
 export default function NotesSection() {
   return (
-    <section className="py-24 bg-gradient-to-b from-white to-milky relative overflow-hidden">
+    <section className="py-24 bg-gradient-to-b from-primaryLight to-milky relative overflow-hidden">
       {/* Decorative Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div

@@ -1,6 +1,6 @@
 export default function LocationSection() {
   return (
-    <section className="py-16 bg-milky">
+    <section className="py-16 bg-primaryLight">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl md:text-4xl font-marcellus text-heading text-center mb-12">Location</h2>
         <div className="max-w-2xl mx-auto">
