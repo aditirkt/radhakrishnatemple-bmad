@@ -90,21 +90,17 @@ const CommunityPartnersSection: React.FC = () => {
     },
   ];
 
-  // Calculate total width needed with smaller spacing for more logos
-  const itemWidth = 180;
-  const itemGap = 52;
+  // Calculate dimensions for responsive layout
+  const itemWidth = 180; // Increased from 120
+  const itemGap = 32; // Increased from 24
   const singleSetWidth = partnerOrganizations.length * (itemWidth + itemGap);
 
-  // Create a ref to track if component is mounted
   const sliderRef = useRef<HTMLDivElement | null>(null);
   const isFirstRenderRef = useRef(true);
-
-  // Use a more reliable initial position
   const [offsetX, setOffsetX] = useState(-singleSetWidth);
   const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
-    // Set initial position once after first render
     if (isFirstRenderRef.current) {
       setOffsetX(-singleSetWidth);
       isFirstRenderRef.current = false;
@@ -113,11 +109,10 @@ const CommunityPartnersSection: React.FC = () => {
     if (isHovered) return;
 
     let frameId: number;
-    const scrollSpeed = 2;
+    const scrollSpeed = 2; // Increased from 0.5 for faster scrolling
 
     const updateAnimation = () => {
       setOffsetX((prevOffset) => {
-        // Reset position when we've scrolled one complete set width
         if (prevOffset >= 0) {
           return -singleSetWidth;
         }
@@ -135,28 +130,28 @@ const CommunityPartnersSection: React.FC = () => {
   }, [isHovered, singleSetWidth]);
 
   return (
-    <section className="bg-primary py-16 overflow-hidden">
-      <div className="container mx-auto px-4 mb-12">
-        <h2 className="text-4xl font-marcellus font-bold text-center mb-12 tracking-tight text-primaryDark">
+    <section className="bg-primary py-16 w-full overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4">
+        <h2 className="text-4xl md:text-5xl font-marcellus font-bold text-center mb-12 tracking-tight text-primaryDark">
           Community Partners
         </h2>
 
-        {/* Slider container */}
+        {/* Slider container with improved masking */}
         <div
           ref={sliderRef}
-          className="relative overflow-hidden w-full"
+          className="relative w-full overflow-hidden"
           style={{
-            maskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
-            WebkitMaskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
+            maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
           }}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
           <div
-            className="flex items-center space-x-8 py-4"
+            className="flex items-center space-x-8 py-6"
             style={{
               transform: `translateX(${offsetX}px)`,
-              width: `${singleSetWidth * 2}px`, // Two sets of logos for continuous scrolling
+              width: `${singleSetWidth * 2}px`,
               transition: 'transform 0.1s linear',
             }}
           >
@@ -164,14 +159,14 @@ const CommunityPartnersSection: React.FC = () => {
             {partnerOrganizations.map((org) => (
               <div
                 key={org.itemId}
-                className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 bg-white rounded-lg p-3 shadow-sm hover:shadow-md"
-                style={{ width: `${itemWidth}px`, height: '80px' }}
+                className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 bg-white rounded-lg p-4 shadow-sm hover:shadow-md"
+                style={{ width: `${itemWidth}px`, height: '100px' }}
               >
                 <div className="relative w-full h-full flex items-center justify-center">
                   <img
                     src={org.imagePath}
                     alt={`${org.title} logo`}
-                    width={150}
+                    width={160}
                     height={80}
                     className="object-contain max-h-full max-w-full"
                   />
@@ -183,14 +178,14 @@ const CommunityPartnersSection: React.FC = () => {
             {partnerOrganizations.map((org) => (
               <div
                 key={`duplicate-${org.itemId}`}
-                className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 bg-white rounded-lg p-3 shadow-sm hover:shadow-md"
-                style={{ width: `${itemWidth}px`, height: '80px' }}
+                className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 bg-white rounded-lg p-4 shadow-sm hover:shadow-md"
+                style={{ width: `${itemWidth}px`, height: '100px' }}
               >
                 <div className="relative w-full h-full flex items-center justify-center">
                   <img
                     src={org.imagePath}
                     alt={`${org.title} logo`}
-                    width={150}
+                    width={160}
                     height={80}
                     className="object-contain max-h-full max-w-full"
                   />

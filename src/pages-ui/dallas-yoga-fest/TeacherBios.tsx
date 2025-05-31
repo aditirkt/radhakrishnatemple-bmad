@@ -267,7 +267,7 @@ const teacherData: Teacher[] = [
       },
     ],
     contact: 'Ph: 817-291-9675',
-    image: process.env.NEXT_PUBLIC_IMAGE_URL + '/dallas-yoga-fest/teachers/Kerry.jpg',
+    image: process.env.NEXT_PUBLIC_IMAGE_URL + '/dallas-yoga-fest/teachers/Kerry.jpeg',
   },
   {
     id: 16,
@@ -402,7 +402,7 @@ const YogaTeachers = () => {
                       <img
                         src={teacher.image}
                         alt={teacher.name}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 rounded-full"
+                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110 rounded-full"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-primary">
@@ -477,7 +477,7 @@ const YogaTeachers = () => {
                     <img
                       src={selectedTeacher.image}
                       alt={selectedTeacher.name}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
                     />
                   </div>
                   <h2 className="text-2xl font-serif text-primaryDark text-center mb-2">{selectedTeacher.name}</h2>

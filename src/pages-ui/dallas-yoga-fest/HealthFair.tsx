@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 const carouselImages = [
   'health-fair-1.webp',
@@ -37,6 +38,7 @@ const bloodTestPanels = [
 ];
 
 const HealthFair = () => {
+  const router = useRouter();
   // Carousel state
   const [activeSlide, setActiveSlide] = useState(0);
   const totalSlides = carouselImages.length;
@@ -86,17 +88,17 @@ const HealthFair = () => {
   return (
     <div className="bg-primaryDark min-h-screen font-marcellus">
       {/* Hero Section with Parallax Effect */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-24 md:pt-32 pb-16 md:pb-20 overflow-hidden mt-5">
         <div className="absolute inset-0 z-0 opacity-20">
           <div className="absolute inset-0 bg-gradient-to-b from-primaryDark/50 to-primaryDark"></div>
         </div>
 
         <div className="container mx-auto max-w-7xl px-4 relative z-10">
-          {/* Back Button */}
-          <div className="mb-10">
-            <Link
-              href="/dallas-yoga-fest"
-              className="inline-flex items-center rounded-full bg-primary/20 px-5 py-2.5 text-white shadow-lg hover:bg-primary/30 transition-all duration-300 group"
+          {/* Back Button - Fixed and Enhanced */}
+          <div className="mb-8 md:mb-10 relative z-50">
+            <button
+              onClick={() => router.back()}
+              className="inline-flex items-center rounded-full bg-white/10 px-4 md:px-5 py-2 md:py-2.5 text-white shadow-lg hover:bg-white/20 transition-all duration-300 group backdrop-blur-sm cursor-pointer"
             >
               <svg
                 className="mr-2 h-5 w-5 group-hover:-translate-x-1 transition-transform duration-300"
@@ -106,34 +108,34 @@ const HealthFair = () => {
               >
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
-              Back to Dallas Yoga Fest
-            </Link>
+              <span className="text-sm md:text-base">Back to Dallas Yoga Fest</span>
+            </button>
           </div>
 
-          {/* Header */}
-          <div className="mb-20 text-center">
-            <div className="mx-auto h-1 w-24 bg-primary/60 mb-8 rounded-full"></div>
-            <h1 className="text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight">
+          {/* Header - Enhanced for Mobile */}
+          <div className="mb-12 md:mb-20 text-center">
+            <div className="mx-auto h-1 w-16 md:w-24 bg-primary/60 mb-6 md:mb-8 rounded-full"></div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6 tracking-tight">
               <span className="relative inline-block">
                 <span className="relative z-10">Health Fair & Blood Drive</span>
               </span>
             </h1>
-            <p className="mt-6 mx-auto max-w-2xl text-xl text-white/90 leading-relaxed">
+            <p className="mt-4 md:mt-6 mx-auto max-w-2xl text-lg md:text-xl text-white/90 leading-relaxed px-4">
               Join us for a day of wellness, free health screenings, a comprehensive blood test drive, and a community
               blood donation.
             </p>
           </div>
 
-          {/* Main Content - Rearranged for better flow */}
-          <div className="mx-auto grid max-w-6xl gap-12">
+          {/* Main Content - Enhanced Layout */}
+          <div className="mx-auto grid max-w-6xl gap-8 md:gap-12">
             {/* Featured Section - Carousel and Blood Test info */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-              {/* Enhanced Carousel */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 items-stretch">
+              {/* Enhanced Carousel - More Mobile Friendly */}
               <div
-                className="relative overflow-hidden rounded-3xl shadow-2xl border-4 border-white/20 bg-white/5 backdrop-blur-sm transition-all duration-500 hover:border-white/30 group"
-                style={{ minHeight: 450 }}
+                className="relative overflow-hidden rounded-2xl md:rounded-3xl shadow-2xl border-2 md:border-4 border-white/20 bg-white/5 backdrop-blur-sm transition-all duration-500 hover:border-white/30 group"
+                style={{ minHeight: '300px', maxHeight: '450px' }}
               >
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/50 opacity-60 z-10 rounded-3xl"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/50 opacity-60 z-10 rounded-2xl md:rounded-3xl"></div>
 
                 <div className="relative h-full w-full">
                   {carouselImages.map((image, idx) => (
@@ -147,41 +149,41 @@ const HealthFair = () => {
                         src={`${baseURL}/dallas-yoga-fest/${image}`}
                         alt={`Health Fair - image ${idx + 1}`}
                         className="w-full h-full object-cover rounded-2xl transition-transform duration-700"
-                        style={{ minHeight: 450 }}
+                        style={{ minHeight: '300px', maxHeight: '450px' }}
                         sizes="(max-width: 768px) 100vw, 50vw"
                       />
                     </div>
                   ))}
 
-                  {/* Enhanced Carousel Controls */}
-                  <div className="absolute inset-0 z-20 flex items-center justify-between px-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  {/* Enhanced Carousel Controls - Always Visible on Mobile */}
+                  <div className="absolute inset-0 z-20 flex items-center justify-between px-2 md:px-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
                     <button
                       onClick={prevSlide}
-                      className="rounded-full bg-black/40 p-3 text-white hover:bg-primary transition-all duration-300 transform hover:-translate-x-1"
+                      className="rounded-full bg-black/40 p-2 md:p-3 text-white hover:bg-primary transition-all duration-300 transform hover:-translate-x-1"
                       aria-label="Previous slide"
                     >
-                      <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className="h-4 w-4 md:h-5 md:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                       </svg>
                     </button>
                     <button
                       onClick={nextSlide}
-                      className="rounded-full bg-black/40 p-3 text-white hover:bg-primary transition-all duration-300 transform hover:translate-x-1"
+                      className="rounded-full bg-black/40 p-2 md:p-3 text-white hover:bg-primary transition-all duration-300 transform hover:translate-x-1"
                       aria-label="Next slide"
                     >
-                      <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className="h-4 w-4 md:h-5 md:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
                     </button>
                   </div>
 
-                  {/* Enhanced Dots */}
-                  <div className="absolute inset-x-0 bottom-6 z-20 flex justify-center space-x-3">
+                  {/* Enhanced Dots - More Visible on Mobile */}
+                  <div className="absolute inset-x-0 bottom-4 md:bottom-6 z-20 flex justify-center space-x-2 md:space-x-3">
                     {carouselImages.map((_, idx) => (
                       <button
                         key={idx}
-                        className={`h-2.5 rounded-full shadow-lg transition-all duration-300 ${
-                          activeSlide === idx ? 'w-8 bg-primary' : 'w-2.5 bg-white/70 hover:bg-white'
+                        className={`h-2 md:h-2.5 rounded-full shadow-lg transition-all duration-300 ${
+                          activeSlide === idx ? 'w-6 md:w-8 bg-primary' : 'w-2 md:w-2.5 bg-white/70 hover:bg-white'
                         }`}
                         onClick={() => goToSlide(idx)}
                         aria-label={`Go to slide ${idx + 1}`}
@@ -191,19 +193,19 @@ const HealthFair = () => {
                 </div>
               </div>
 
-              {/* Event Info - Redesigned Card */}
-              <div className="flex flex-col gap-8">
+              {/* Event Info - Enhanced Card */}
+              <div className="flex flex-col gap-6 md:gap-8">
                 {/* Health Fair Details */}
-                <div className="rounded-3xl bg-white/90 p-8 shadow-xl backdrop-blur-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                <div className="rounded-2xl md:rounded-3xl bg-white/90 p-6 md:p-8 shadow-xl backdrop-blur-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
                   <div className="flex items-center mb-4">
                     <div className="mr-3 h-6 w-1.5 rounded-full bg-primary"></div>
                     <span className="text-xs font-bold uppercase tracking-widest text-primary/90">Event Details</span>
                   </div>
-                  <h3 className="mb-4 text-2xl font-bold text-primary">FREE Community Health Fair</h3>
-                  <ul className="mb-6 text-gray-700 space-y-3">
+                  <h3 className="mb-4 text-xl md:text-2xl font-bold text-primary">FREE Community Health Fair</h3>
+                  <ul className="mb-6 text-gray-700 space-y-4">
                     <li className="flex items-start">
                       <svg
-                        className="mr-2 h-5 w-5 mt-0.5 text-primary/70"
+                        className="mr-2 h-5 w-5 mt-0.5 text-primary/70 flex-shrink-0"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -222,7 +224,7 @@ const HealthFair = () => {
                     </li>
                     <li className="flex items-start">
                       <svg
-                        className="mr-2 h-5 w-5 mt-0.5 text-primary/70"
+                        className="mr-2 h-5 w-5 mt-0.5 text-primary/70 flex-shrink-0"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -248,20 +250,6 @@ const HealthFair = () => {
                       </div>
                     </li>
                   </ul>
-                  <Link
-                    href="https://www.radhakrishnatemple.net/dallas-yoga-fest#register"
-                    className="inline-flex items-center rounded-full bg-primary px-6 py-3 text-white shadow-lg hover:bg-primary/90 transition-all duration-300 group"
-                  >
-                    <span className="mr-2 font-medium">Sign Up Now</span>
-                    <svg
-                      className="h-5 w-5 group-hover:translate-x-1 transition-transform duration-300"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
-                  </Link>
                 </div>
               </div>
             </div>

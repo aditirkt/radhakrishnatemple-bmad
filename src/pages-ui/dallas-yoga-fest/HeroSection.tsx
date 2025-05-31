@@ -17,26 +17,22 @@ const HeroSection = () => {
 
   return (
     <section
-      className="relative h-screen flex items-center justify-center bg-white50 rounded-b-[50px] overflow-hidden"
+      className="relative h-screen flex items-center justify-center bg-white50 overflow-hidden"
       aria-label="Dallas Yoga Fest Hero Section"
     >
       {/* Background Video */}
       {bgVideo && (
-        <video
-          className="absolute inset-0 w-full h-full object-cover opacity-100 rounded-b-[50px]"
-          autoPlay
-          loop
-          muted
-          playsInline
-        >
-          <source src={bgVideo} type="video/mp4" />
-          <source src={bgVideo.replace('.mp4', '.webm')} type="video/webm" />
-          Your browser does not support the video tag.
-        </video>
+        <div className="absolute inset-0 w-full h-full overflow-hidden">
+          <video className="absolute inset-0 w-full h-full object-cover" autoPlay loop muted playsInline>
+            <source src={bgVideo} type="video/mp4" />
+            <source src={bgVideo.replace('.mp4', '.webm')} type="video/webm" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
       )}
 
       {/* Overlay */}
-      <div className="absolute inset-0 bg-black bg-opacity-40 z-10 rounded-b-[50px]" />
+      <div className="absolute inset-0 bg-black bg-opacity-40 z-10" />
 
       {/* Content */}
       <div className="relative z-20 text-white text-center px-6 sm:px-12 max-w-4xl mx-auto">

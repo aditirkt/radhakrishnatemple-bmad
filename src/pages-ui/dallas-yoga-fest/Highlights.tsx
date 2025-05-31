@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-
 import Link from 'next/link';
-
-import MenuModal from './MenuModal'; // Import the newly created MenuModal component
+import { motion, AnimatePresence } from 'framer-motion';
+import { X, ChevronLeft, ChevronRight, Clock, MapPin, Calendar } from 'lucide-react';
+import MenuModal from './MenuModal';
 
 type HighlightItem = {
   id: string;
@@ -12,76 +12,253 @@ type HighlightItem = {
   signupLink?: string;
   carousel?: string[];
   timeSlot?: string;
-  showModal?: boolean; // Added property to indicate if item should show a modal
+  showModal?: boolean;
+  detailedDescription?: string;
+  location?: string;
+  date?: string;
+  duration?: string;
+  instructor?: string;
+};
+
+// Modal component for program highlights
+const ProgramModal = ({ isOpen, onClose, item }: { isOpen: boolean; onClose: () => void; item: HighlightItem }) => {
+  if (!isOpen) return null;
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+        onClick={onClose}
+      >
+        <motion.div
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.9, opacity: 0 }}
+          className="relative bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/80 hover:bg-white transition-colors"
+          >
+            <X className="w-6 h-6 text-gray-600" />
+          </button>
+
+          <div className="relative aspect-video w-full">
+            <img src={item.image} alt={item.title} className="object-cover w-full h-full rounded-t-3xl" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+            <div className="absolute bottom-6 left-6 right-6">
+              <h2 className="text-3xl font-bold text-white mb-2">{item.title}</h2>
+              {item.timeSlot && (
+                <div className="flex items-center gap-2 text-white/90">
+                  <Clock className="w-4 h-4" />
+                  <span>{item.timeSlot}</span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="p-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 text-gray-700">
+              {item.date && (
+                <div className="flex items-center gap-3">
+                  <Calendar className="w-5 h-5 text-primary" />
+                  <div>
+                    <p className="text-sm text-gray-500">Date</p>
+                    <p className="font-medium">{item.date}</p>
+                  </div>
+                </div>
+              )}
+              {item.location && (
+                <div className="flex items-center gap-3">
+                  <MapPin className="w-5 h-5 text-primary" />
+                  <div>
+                    <p className="text-sm text-gray-500">Location</p>
+                    <p className="font-medium">{item.location}</p>
+                  </div>
+                </div>
+              )}
+              {item.duration && (
+                <div className="flex items-center gap-3">
+                  <Clock className="w-5 h-5 text-primary" />
+                  <div>
+                    <p className="text-sm text-gray-500">Duration</p>
+                    <p className="font-medium">{item.duration}</p>
+                  </div>
+                </div>
+              )}
+              {item.instructor && (
+                <div className="flex items-center gap-3">
+                  <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center">
+                    <span className="text-xs text-primary">👤</span>
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-500">Instructor</p>
+                    <p className="font-medium">{item.instructor}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="prose max-w-none">
+              <p className="text-gray-600 mb-6">{item.detailedDescription || item.description}</p>
+            </div>
+
+            {item.signupLink && (
+              <div className="mt-8">
+                <a
+                  href={item.signupLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
+                >
+                  Sign Up Now
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </a>
+              </div>
+            )}
+          </div>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
+  );
 };
 
 export default function ProgramHighlights() {
-  // State for carousel
   const [activeSlide, setActiveSlide] = useState<Record<string, number>>({});
-  // State for menu modal
   const [isMenuModalOpen, setIsMenuModalOpen] = useState(false);
+  const [selectedProgram, setSelectedProgram] = useState<HighlightItem | null>(null);
 
   const programItems: HighlightItem[] = [
     {
       id: 'swamiji-book-launch',
       title: "Swamiji's Book Launch",
       description: "Be part of the special unveiling of Swami Mukundananda's latest spiritual literature.",
+      detailedDescription:
+        "Join us for this momentous occasion as we celebrate the launch of Swami Mukundananda's latest spiritual literature. The event will include a book reading, Q&A session, and book signing opportunity.",
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/book-launch.webp`,
+      date: 'June 20th',
+      timeSlot: '4:00 PM - 5:30 PM',
+      location: 'Main Hall',
+      duration: '1.5 hours',
     },
     {
       id: 'ayurveda-workshop',
       title: 'Protect Your Health through Ayurveda',
       description: 'Learn Ayurveda, Panchakarma & Yoga with HoD Dr. Harsha Panchakarma.',
+      detailedDescription:
+        'Discover the ancient wisdom of Ayurveda and its practical applications in modern life. Learn how to protect your health from lifestyle disorders through the combined practices of Ayurveda, Panchakarma, and Yoga.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/ayurveda.webp`,
+      date: 'June 21st',
+      timeSlot: '2:15 PM',
+      location: 'Wellness Center',
+      duration: '1.5 hours',
+      instructor: 'Dr. Harsha Panchakarma',
     },
     {
-      id: 'dance-yoga',
+      id: 'devotional-dance',
       title: 'Devotional Beats: Bhakti Flow through Sacred Dance',
-      description: 'Experience he perfect fusion of fitness and spirituality with Vivek and Monika.',
+      description: 'Experience the perfect fusion of fitness and spirituality with Vivek and Monika.',
+      detailedDescription:
+        'Experience the perfect fusion of fitness and spirituality in this unique dance class. Led by BollyX instructors Monika and Vivek, this session combines traditional devotional movements with modern fitness elements.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/dance-yoga.webp`,
+      date: 'June 21st',
+      timeSlot: '3:45 PM',
+      location: 'Dance Hall',
+      duration: '1 hour',
+      instructor: 'Monika and Vivek',
     },
     {
       id: 'keynote-address',
       title: 'Enlightening Keynote by Swamiji',
       description: "Join Swami Mukundananda's inspirational talk on body-mind-soul integration.",
+      detailedDescription:
+        'Experience an enlightening keynote address by Swami Mukundananda on the profound connection between body, mind, and soul. This session will offer practical insights for achieving harmony in daily life.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/swamiji-keynote.webp`,
+      date: 'June 21st',
+      timeSlot: '1:00 PM',
+      location: 'Main Hall',
+      duration: '1.5 hours',
+      instructor: 'Swami Mukundananda',
     },
     {
       id: 'diabetes-therapy',
       title: 'Yoga SVYASA: The Role of Yoga Managing Diabetes & improving Heart Health',
       description: 'Join our workshop to learn simple yoga for better heart and diabetes health.',
+      detailedDescription:
+        'Yoga is known to support diabetes managment by improving insulin sensitivity and reducing stress. It also benefits heart health by promoting circulation and relaxation. This workhsop includes a simple, easy-to-follow talk and gentle yoga practice suitable for all levels. Learn evidence-informed science and practical techniques you can use daily to support your health and well-being. ',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/diabetes-workshop-svyasa.webp`,
+      date: 'June 21st',
+      timeSlot: '10:00 AM',
+      location: 'Wellness Center',
+      duration: '1.5 hours',
+      instructor: 'Smitha Mallaiah and Vishwarup N',
     },
     {
       id: 'special-menu',
       title: 'Special Healthy Menu',
       description: 'Enjoy nutritious and delicious meals at the Yugal Kunj Canteen throughout the event.',
+      detailedDescription:
+        'Experience a specially curated menu of nutritious and delicious meals at the Yugal Kunj Canteen. Our menu is designed to complement your yoga practice and promote overall wellness.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/healthy-menu.jpg`,
-      showModal: true, // This item will show a modal when clicked
+      date: 'June 20-22',
+      timeSlot: 'All Day',
+      location: 'Yugal Kunj Canteen',
+      showModal: true,
     },
     {
       id: 'sound-healing',
       title: 'Sound Healing Concert',
       description: 'Experience healing Himalayan Singing Bowls for deep relaxation.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest//sound-healing.webp`,
+      detailedDescription:
+        'Immerse yourself in the healing vibrations of Himalayan Singing Bowls. This transformative sound healing session creates a sacred space for deep rest and energetic alignment.',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/sound-healing.webp`,
+      date: 'June 21st',
+      timeSlot: '5:30 PM',
+      location: 'Main Hall',
+      duration: '1.5 hours',
+      instructor: 'Etani',
     },
     {
       id: 'surya-namaskar',
       title: '108 Surya Namaskar & various yoga',
       description: 'Sunrise session for spiritual transformation and vitality.',
+      detailedDescription:
+        'Join us for this transformative sunrise session featuring 108 Sun Salutations. This powerful practice combines physical exercise with spiritual elements for complete transformation.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/108-surya-namaskar.webp`,
+      date: 'June 22nd',
+      timeSlot: '7:00 AM',
+      location: 'Outdoor Temple Grandstair',
+      duration: '2 hours',
+      instructor: 'Devi',
     },
     {
-      id: 'breath-work',
+      id: 'meditation-pranayam',
       title: 'Meditation & Pranayam Sessions',
       description: 'Powerful breathing techniques to enhance practice and reduce stress.',
+      detailedDescription:
+        'Learn powerful breathing techniques and meditation practices that can transform your life. This session focuses on stress reduction and enhanced spiritual practice through conscious breathing.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/breath-work-workshop.webp`,
+      date: 'June 21st',
+      timeSlot: '8:00 AM',
+      location: 'Meditation Hall',
+      duration: '1 hour',
+      instructor: 'Erin',
     },
     {
       id: 'mantra-chanting',
       title: 'Hare Nam Maha Mantra Chanting',
-      description: 'Sacred sound vibrations at the Prayer Hall.',
+      description: 'Join us for a powerful session of Hare Krishna Maha Mantra chanting.',
+      detailedDescription:
+        'Experience the transformative power of the Hare Krishna Maha Mantra in this special chanting session. Join the community in creating divine vibrations that uplift the soul.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/mahamantra-chanting.webp`,
+      date: 'June 21st',
+      timeSlot: '7:00 PM',
+      location: 'Main Hall',
+      duration: '1 hour',
     },
   ];
 
@@ -164,6 +341,8 @@ export default function ProgramHighlights() {
   const handleProgramItemClick = (item: HighlightItem) => {
     if (item.showModal) {
       setIsMenuModalOpen(true);
+    } else {
+      setSelectedProgram(item);
     }
   };
 
@@ -256,50 +435,44 @@ export default function ProgramHighlights() {
 
           {/* Main highlights */}
           <section className="relative">
-            {/* Subtle background pattern */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <div
-                className="absolute inset-0 bg-contain bg-center bg-no-repeat opacity-5"
-                style={{
-                  backgroundImage: `url(${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/sketch-bg.png)`,
-                }}
-              />
-            </div>
-            <div className="relative z-10 container mx-auto px-2 max-w-7xl">
-              {/* Center alignment wrapper */}
-              <div className="flex justify-center">
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mx-auto">
-                  {programItems.map((item) => (
-                    <div
-                      key={item.id}
-                      className={`rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group bg-white/80 backdrop-blur-sm flex flex-col ${
-                        item.showModal ? 'cursor-pointer' : ''
-                      }`}
-                      onClick={() => handleProgramItemClick(item)}
-                    >
-                      <div className="aspect-[4/3] overflow-hidden">
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                        />
-                      </div>
-                      <div className="p-3 flex-1 flex flex-col text-center">
-                        <h3 className="text-md font-bold text-primary mb-1 leading-tight">{item.title}</h3>
-                        <p className="text-sm text-gray-600 line-clamp-3 font-sans mt-4">{item.description}</p>
-
-                        {/* Show "View Menu" button for special menu item */}
-                        {item.showModal && (
-                          <div className="mt-3">
-                            <button className="text-xs px-3 py-1 bg-primary/10 text-primary rounded-full hover:bg-primary/20 transition-colors">
-                              View Menu
-                            </button>
-                          </div>
-                        )}
+            <div className="relative z-10 container mx-auto px-4 max-w-7xl">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                {programItems.map((item) => (
+                  <motion.div
+                    key={item.id}
+                    className="group relative bg-white rounded-[50px] overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer border-2 border-dashed border-primary/30 flex flex-col"
+                    onClick={() => handleProgramItemClick(item)}
+                    whileHover={{ y: -5 }}
+                  >
+                    <div className="aspect-[4/3] overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0" />
+                    </div>
+                    <div className="p-4 flex flex-col flex-grow">
+                      <h3 className="text-lg font-bold text-primary mb-2">{item.title}</h3>
+                      <p className="text-gray-600 text-sm  mb-3">{item.description}</p>
+                      <div className="mt-auto text-sm text-primary border-t border-primary/10 pt-3">
+                        <div className="flex items-center gap-1">
+                          <Calendar className="w-4 h-4" />
+                          <span>{item.date}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Clock className="w-4 h-4" />
+                          <span>{item.timeSlot}</span>
+                        </div>
                       </div>
                     </div>
-                  ))}
-                </div>
+                    <div className="absolute top-3 right-3">
+                      <div className="bg-white/90 p-1.5 rounded-full shadow-lg">
+                        <ChevronRight className="w-4 h-4 text-primary" />
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
               </div>
             </div>
           </section>
@@ -560,6 +733,13 @@ export default function ProgramHighlights() {
 
       {/* Menu Modal */}
       <MenuModal isOpen={isMenuModalOpen} onClose={() => setIsMenuModalOpen(false)} />
+
+      {/* Program Details Modal */}
+      <ProgramModal
+        isOpen={!!selectedProgram}
+        onClose={() => setSelectedProgram(null)}
+        item={selectedProgram || programItems[0]}
+      />
     </div>
   );
 }
