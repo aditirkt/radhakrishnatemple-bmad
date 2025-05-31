@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from 'react';
+
 import Link from 'next/link';
+
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Clock, MapPin, Calendar } from 'lucide-react';
+
+import { X, ChevronRight, Clock, MapPin, Calendar } from 'lucide-react';
+
 import MenuModal from './MenuModal';
 
 type HighlightItem = {
