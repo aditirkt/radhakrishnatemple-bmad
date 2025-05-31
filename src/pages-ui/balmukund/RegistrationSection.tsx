@@ -122,7 +122,7 @@ export default function RegistrationSection() {
               transition={{ duration: 0.6 }}
             >
               <Image
-                src="/images/balmukund/registration-main.jpg"
+                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/registration-main.jpg`}
                 alt="Bal Mukund Registration"
                 fill
                 className="object-cover"

@@ -69,7 +69,12 @@ export default function FAQSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <Image src="/images/balmukund/faq-main.jpg" alt="Bal Mukund Students" fill className="object-cover" />
+              <Image
+                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/faq-main.jpg`}
+                alt="Bal Mukund Students"
+                fill
+                className="object-cover"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
             </motion.div>
 

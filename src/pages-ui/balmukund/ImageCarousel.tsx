@@ -4,27 +4,27 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const images = [
   {
-    src: '/images/balmukund/carousel-1.jpg',
+    src: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/carousel-1.jpg`,
     alt: 'Bal Mukund students in class',
     caption: 'Students learning Vedic wisdom',
   },
   {
-    src: '/images/balmukund/carousel-2.jpg',
+    src: '/balmukund/carousel-2.jpg',
     alt: 'Bal Mukund cultural activities',
     caption: 'Cultural activities and performances',
   },
   {
-    src: '/images/balmukund/carousel-3.jpg',
+    src: '/balmukund/carousel-3.jpg',
     alt: 'Bal Mukund meditation session',
     caption: 'Meditation and mindfulness practice',
   },
   {
-    src: '/images/balmukund/carousel-4.jpg',
+    src: '/balmukund/carousel-4.jpg',
     alt: 'Bal Mukund group activities',
     caption: 'Group activities and team building',
   },
   {
-    src: '/images/balmukund/carousel-5.jpg',
+    src: '/balmukund/carousel-5.jpg',
     alt: 'Bal Mukund celebrations',
     caption: 'Special celebrations and events',
   },

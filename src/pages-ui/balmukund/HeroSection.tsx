@@ -53,11 +53,10 @@ export default function HeroSection() {
         />
       </motion.div>
       <Image
-        src="/images/balmukund-hero.jpg"
-        alt="Bal Mukund Classes"
+        src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund-hero.jpg`}
+        alt="Bal Mukund Program"
         fill
-        className="object-cover mix-blend-overlay"
-        priority
+        className="object-cover"
       />
       <div className="relative z-20 container mx-auto px-4 h-full flex flex-col justify-center items-center text-center">
         <motion.div

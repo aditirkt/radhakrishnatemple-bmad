@@ -6,25 +6,25 @@ const books = [
   {
     title: 'Mahabharat',
     description: 'An engaging retelling of the great Indian epic, perfect for young readers',
-    image: '/images/balmukund/books/mahabharat.jpg',
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/mahabharat.jpg`,
     link: 'https://www.jkyog.org/giftshop/product-details/7602380963885',
   },
   {
     title: 'My Best Friend Krishna',
     description: 'A heartwarming story about friendship and devotion to Lord Krishna',
-    image: '/images/balmukund/books/my-best-friend-krishna.jpg',
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/my-best-friend-krishna.jpg`,
     link: 'https://www.jkyog.org/giftshop/product-details/7602380931117',
   },
   {
     title: 'Wisdom Book',
     description: 'A collection of spiritual wisdom and teachings for children',
-    image: '/images/balmukund/books/wisdom-book.jpg',
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/wisdom-book.jpg`,
     link: 'https://www.jkyog.org/giftshop/product-details/7602381389869',
   },
   {
     title: 'My Wisdom Book',
     description: 'Personal wisdom journal for children to record their spiritual journey',
-    image: '/images/balmukund/books/my-wisdom-book.jpg',
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/my-wisdom-book.jpg`,
     link: 'https://www.jkyog.org/giftshop/product-details/7602381520941',
   },
 ];
