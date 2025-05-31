@@ -73,20 +73,7 @@ export default function PageClient() {
       <ScheduleSection />
       <LocationSection />
       <NotesSection />
-      <FAQSection
-        eventData={{
-          location: {
-            name: 'Radha Krishna Temple',
-            address: {
-              streetAddress: '',
-              city: 'Allen',
-              state: 'TX',
-              zip: '',
-              country: 'US',
-            },
-          },
-        }}
-      />
+      <FAQSection />
       <ContactSection />
 
       <SponsorsSection />
