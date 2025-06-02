@@ -1,4 +1,4 @@
-import { Gift, Clock, Calendar, ArrowRight } from 'lucide-react';
+import { Gift, Calendar, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 

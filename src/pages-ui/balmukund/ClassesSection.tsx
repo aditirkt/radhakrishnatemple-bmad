@@ -1,4 +1,4 @@
-import { BookOpen, Users, Clock } from 'lucide-react';
+import { BookOpen, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const container = {
