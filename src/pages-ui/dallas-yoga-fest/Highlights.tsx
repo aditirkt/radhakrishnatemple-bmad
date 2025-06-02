@@ -138,16 +138,17 @@ export default function ProgramHighlights() {
 
   const programItems: HighlightItem[] = [
     {
-      id: 'swamiji-book-launch',
-      title: "Swamiji's Book Launch",
-      description: "Be part of the special unveiling of Swami Mukundananda's latest spiritual literature.",
+      id: 'swamiji-keynote',
+      title: "Swamiji's Enlightening Keynote & Book Launch",
+      description: 'Join Swami Mukundananda for an inspiring keynote address and special book launch event.',
       detailedDescription:
-        "Join us for this momentous occasion as we celebrate the launch of Swami Mukundananda's latest spiritual literature. The event will include a book reading, Q&A session, and book signing opportunity.",
+        'Experience an enlightening keynote address by Swami Mukundananda on harmonizing body, mind, and soul with the universe, followed by the special launch of his latest spiritual literature. The event will include a book reading, Q&A session, and book signing opportunity.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/book-launch.webp`,
-      date: 'June 20th',
-      timeSlot: '4:00 PM - 5:30 PM',
+      date: 'June 21st',
+      timeSlot: '1:00 PM',
       location: 'Main Hall',
       duration: '1.5 hours',
+      instructor: 'Swami Mukundananda',
     },
     {
       id: 'ayurveda-workshop',
@@ -175,19 +176,7 @@ export default function ProgramHighlights() {
       duration: '1 hour',
       instructor: 'Monika and Vivek',
     },
-    {
-      id: 'keynote-address',
-      title: 'Enlightening Keynote by Swamiji',
-      description: "Join Swami Mukundananda's inspirational talk on body-mind-soul integration.",
-      detailedDescription:
-        'Experience an enlightening keynote address by Swami Mukundananda on the profound connection between body, mind, and soul. This session will offer practical insights for achieving harmony in daily life.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/swamiji-keynote.webp`,
-      date: 'June 21st',
-      timeSlot: '1:00 PM',
-      location: 'Main Hall',
-      duration: '1.5 hours',
-      instructor: 'Swami Mukundananda',
-    },
+
     {
       id: 'diabetes-therapy',
       title: 'Yoga SVYASA: The Role of Yoga Managing Diabetes & improving Heart Health',
@@ -440,11 +429,11 @@ export default function ProgramHighlights() {
           {/* Main highlights */}
           <section className="relative">
             <div className="relative z-10 container mx-auto px-4 max-w-7xl">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 justify-items-center justify-center">
                 {programItems.map((item) => (
                   <motion.div
                     key={item.id}
-                    className="group relative bg-white rounded-[50px] overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer border-2 border-dashed border-primary/30 flex flex-col"
+                    className="group relative bg-white rounded-[50px] overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer border-2 border-dashed border-primary/30 flex flex-col w-full max-w-sm"
                     onClick={() => handleProgramItemClick(item)}
                     whileHover={{ y: -5 }}
                   >
@@ -476,6 +465,10 @@ export default function ProgramHighlights() {
                       </div>
                     </div>
                   </motion.div>
+                ))}
+                {/* Add invisible placeholders to center the last row if needed */}
+                {Array.from({ length: (5 - (programItems.length % 5)) % 5 }).map((_, idx) => (
+                  <div key={`placeholder-${idx}`} className="w-full max-w-sm invisible" />
                 ))}
               </div>
             </div>
