@@ -178,17 +178,17 @@ export default function ProgramHighlights() {
     },
 
     {
-      id: 'diabetes-therapy',
+      id: 'yoga-svyasa',
       title: 'Yoga SVYASA: The Role of Yoga Managing Diabetes & improving Heart Health',
       description: 'Join our workshop to learn simple yoga for better heart and diabetes health.',
       detailedDescription:
         'Yoga is known to support diabetes managment by improving insulin sensitivity and reducing stress. It also benefits heart health by promoting circulation and relaxation. This workhsop includes a simple, easy-to-follow talk and gentle yoga practice suitable for all levels. Learn evidence-informed science and practical techniques you can use daily to support your health and well-being. ',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/diabetes-workshop-svyasa.webp`,
-      date: 'June 21st',
-      timeSlot: '10:00 AM',
-      location: 'Wellness Center',
-      duration: '1.5 hours',
-      instructor: 'Smitha Mallaiah and Vishwarup N',
+      date: 'June 22nd',
+      timeSlot: '1:45 PM',
+      location: 'Lecture Hall/CICE 1st Floor',
+      duration: '2 hours',
+      instructor: 'Smitha Mallaiah and Vishwarup N.',
     },
     {
       id: 'special-menu',
@@ -197,8 +197,8 @@ export default function ProgramHighlights() {
       detailedDescription:
         'Experience a specially curated menu of nutritious and delicious meals at the Yugal Kunj Canteen. Our menu is designed to complement your yoga practice and promote overall wellness.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/healthy-menu.jpg`,
-      date: 'June 20-22',
-      timeSlot: 'All Day',
+      date: 'June 22nd',
+      timeSlot: '9:00 AM',
       location: 'Yugal Kunj Canteen',
       showModal: true,
     },
@@ -230,16 +230,15 @@ export default function ProgramHighlights() {
     },
     {
       id: 'meditation-pranayam',
-      title: 'Meditation & Pranayam Sessions',
-      description: 'Powerful breathing techniques to enhance practice and reduce stress.',
+      title: 'Yoga, Meditation, Breath Work & More',
+      description:
+        'Experience a variety of yoga exercises, meditation sessions, breath work, and more throughout the event.',
       detailedDescription:
-        'Learn powerful breathing techniques and meditation practices that can transform your life. This session focuses on stress reduction and enhanced spiritual practice through conscious breathing.',
+        'Experience a variety of yoga exercises, meditation sessions, breath work, and more throughout the event. Yoga sessions are provided by Kerry, Lhakpa, Erin, Con, Oksana, Jason Levitt, Dean, Jay, and others. Check the schedule and teacher bios for more details on each instructor and their unique offerings.',
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/breath-work-workshop.webp`,
       date: 'June 21st',
       timeSlot: '8:00 AM',
       location: 'Meditation Hall',
-      duration: '1 hour',
-      instructor: 'Erin',
     },
     {
       id: 'mantra-chanting',
