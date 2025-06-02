@@ -18,7 +18,7 @@ export default function FAQSection() {
     {
       question: 'Are there any discounts available?',
       answer:
-        'Yes, there is an early bird discount of $25 if you register before June 20th, 2024. There is also a $25 renewal discount for returning students who register and pay in full by June 10th, 2024.',
+        'Yes, there is a $25 renewal discount for returning students who register and pay in full by June 10th, 2024.',
     },
     {
       question: 'What are the class timings?',
@@ -70,7 +70,7 @@ export default function FAQSection() {
               transition={{ duration: 0.6 }}
             >
               <Image
-                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/faq-main.jpg`}
+                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/FAQ.jpeg`}
                 alt="Bal Mukund Students"
                 fill
                 className="object-cover"

@@ -69,13 +69,13 @@ export default function PageClient() {
       <ClassesSection />
       <ImageCarousel />
       <RegistrationSection />
-      <BooksSection />
+
       <ScheduleSection />
       <LocationSection />
       <NotesSection />
       <FAQSection />
       <ContactSection />
-
+      <BooksSection />
       <SponsorsSection />
 
       <Footer />

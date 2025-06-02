@@ -28,27 +28,15 @@ export default function RegistrationSection() {
               <div className="bg-white p-6 md:p-8 rounded-[30px] shadow-lg border border-primary/10">
                 <div className="space-y-8">
                   {/* Pricing Information */}
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div className="text-center">
-                      <div className="inline-flex items-center gap-2 bg-primaryLight px-4 py-2 rounded-full mb-4">
-                        <Gift className="w-5 h-5 text-primary" />
-                        <span className="font-satoshi-medium text-primary-text">Includes Starter Kit</span>
-                      </div>
-                      <p className="text-4xl font-marcellus text-heading mb-2">$400</p>
-                      <p className="text-primary-text font-satoshi-regular">
-                        (includes Balmukund bag, folder, pencil pouch, printed material etc.)
-                      </p>
+                  <div className="text-center">
+                    <div className="inline-flex items-center gap-2 bg-primaryLight px-4 py-2 rounded-full mb-4">
+                      <Gift className="w-5 h-5 text-primary" />
+                      <span className="font-satoshi-medium text-primary-text">Includes Starter Kit</span>
                     </div>
-                    <div className="text-center">
-                      <div className="inline-flex items-center gap-2 bg-primaryLight px-4 py-2 rounded-full mb-4">
-                        <Clock className="w-5 h-5 text-primary" />
-                        <span className="font-satoshi-medium text-primary-text">Early Bird Offer</span>
-                      </div>
-                      <p className="text-3xl font-marcellus text-primary mb-2">$375</p>
-                      <p className="text-primary-text font-satoshi-regular">
-                        (EARLY BIRD DISCOUNT until June 20th, 2024)
-                      </p>
-                    </div>
+                    <p className="text-4xl font-marcellus text-heading mb-2">$400</p>
+                    <p className="text-primary-text font-satoshi-regular">
+                      (includes Balmukund bag, folder, pencil pouch, printed material etc.)
+                    </p>
                   </div>
 
                   {/* Session Registration Links */}
@@ -122,7 +110,7 @@ export default function RegistrationSection() {
               transition={{ duration: 0.6 }}
             >
               <Image
-                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/registration-main.jpg`}
+                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/registration.jpeg`}
                 alt="Bal Mukund Registration"
                 fill
                 className="object-cover"

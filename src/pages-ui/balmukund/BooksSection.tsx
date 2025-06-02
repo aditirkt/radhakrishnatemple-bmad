@@ -75,8 +75,8 @@ export default function BooksSection() {
           </div>
           <h2 className="text-4xl md:text-5xl font-marcellus text-heading mb-6">Spiritual Books for Children</h2>
           <p className="text-primary-text font-satoshi-regular max-w-2xl mx-auto text-lg">
-            Explore these wonderful books from JK Yog that complement the Bal Mukund program and nurture spiritual
-            growth
+            Explore these wonderful books from JK Yog that complement the Bal Mukund program. These books are optional
+            reading material and not required for the classes.
           </p>
         </motion.div>
 

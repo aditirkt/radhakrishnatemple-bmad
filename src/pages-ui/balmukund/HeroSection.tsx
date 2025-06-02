@@ -5,8 +5,8 @@ import { motion } from 'framer-motion';
 // Hero Section Component
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[80vh] w-full overflow-hidden bg-primaryLight pt-24">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-gold/20 z-10" />
+    <section className="relative min-h-screen w-full overflow-hidden bg-primaryLight pt-24">
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/40 via-primary/30 to-gold/30 z-10" />
       <motion.div
         className="absolute inset-0"
         initial={{ opacity: 0 }}
@@ -53,14 +53,14 @@ export default function HeroSection() {
         />
       </motion.div>
       <Image
-        src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund-hero.jpg`}
+        src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/balmukund.jpeg`}
         alt="Bal Mukund Program"
         fill
         className="object-cover"
       />
       <div className="relative z-20 container mx-auto px-4 h-full flex flex-col justify-center items-center text-center">
         <motion.div
-          className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm text-primary px-4 py-2 rounded-full text-sm font-satoshi-medium my-12"
+          className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm text-primary px-4 py-2 rounded-full text-sm font-satoshi-medium my-12 shadow-lg"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -69,16 +69,16 @@ export default function HeroSection() {
           Character Building Program
         </motion.div>
         <motion.h1
-          className="text-4xl md:text-6xl font-marcellus text-heading mb-6"
+          className="text-4xl md:text-6xl font-marcellus text-white mb-6 drop-shadow-lg"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
           Bal Mukund
-          <span className="block text-primary">Classes</span>
+          <span className="block text-white">Classes</span>
         </motion.h1>
         <motion.p
-          className="text-xl md:text-2xl font-satoshi-regular text-primary-text max-w-2xl mb-8"
+          className="text-xl md:text-2xl font-satoshi-regular text-white max-w-2xl mb-8 drop-shadow-lg"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
@@ -92,7 +92,7 @@ export default function HeroSection() {
           transition={{ duration: 0.6, delay: 0.8 }}
         >
           <motion.div
-            className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full"
+            className="flex items-center gap-2 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -110,7 +110,7 @@ export default function HeroSection() {
         >
           <a href="https://www.tickettailor.com/events/balmukund/1693655" target="_blank" rel="noopener noreferrer">
             <motion.button
-              className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-satoshi-medium hover:bg-primary/90 transition-colors"
+              className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-satoshi-medium hover:bg-primary/90 transition-colors shadow-lg"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -120,7 +120,7 @@ export default function HeroSection() {
           </a>
           <a href="http://tickettailor.com/events/balmukund/1661553" target="_blank" rel="noopener noreferrer">
             <motion.button
-              className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-satoshi-medium hover:bg-primary/90 transition-colors"
+              className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-satoshi-medium hover:bg-primary/90 transition-colors shadow-lg"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -130,7 +130,7 @@ export default function HeroSection() {
           </a>
           <a href="https://app.tickettailor.com/events/balmukund/1661549" target="_blank" rel="noopener noreferrer">
             <motion.button
-              className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-satoshi-medium hover:bg-primary/90 transition-colors"
+              className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-satoshi-medium hover:bg-primary/90 transition-colors shadow-lg"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

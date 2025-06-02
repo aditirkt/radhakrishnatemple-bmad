@@ -20,31 +20,31 @@ export default function ClassesSection() {
   const classes = [
     {
       name: 'My Best Friend Krishna',
-      years: 'Year 1 & Year 2',
+      years: 'Batch 1 & Batch 2',
       age: 'Ages 5-6 yrs',
       icon: <BookOpen className="w-8 h-8 text-primary" />,
     },
     {
       name: 'Ramayan',
-      years: 'Year 1 & Year 2',
+      years: 'Batch 1 & Batch 2',
       age: 'Ages 7-8 yrs',
       icon: <BookOpen className="w-8 h-8 text-primary" />,
     },
     {
       name: '24 Avatars of Vishnu',
-      years: 'Year 1 & Year 2',
+      years: 'Batch 1 & Batch 2',
       age: 'Ages 9-10 yrs',
       icon: <BookOpen className="w-8 h-8 text-primary" />,
     },
     {
       name: 'Mahabharat',
-      years: 'Year 1 & Year 2',
+      years: 'Batch 1 & Batch 2',
       age: 'Ages 11-12 yrs',
       icon: <BookOpen className="w-8 h-8 text-primary" />,
     },
     {
       name: 'The Essence of Hinduism',
-      years: 'Year 1',
+      years: 'Batch 1',
       age: 'Age 13+ yrs',
       icon: <BookOpen className="w-8 h-8 text-primary" />,
     },
@@ -70,14 +70,6 @@ export default function ClassesSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <motion.div
-              className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Clock className="w-5 h-5 text-primary" />
-              <span className="font-satoshi-medium text-primary-text">2 Year Program</span>
-            </motion.div>
             <motion.div
               className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full"
               whileHover={{ scale: 1.05 }}
