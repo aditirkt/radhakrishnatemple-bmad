@@ -30,12 +30,12 @@ const testimonials = [
   },
   {
     quote:
-      'An Exceptional Spiritual Journey for Young Minds. The BalMukund classes at the Radha Krishna Temple of Allen are nothing short of transformative for children. This well-structured program focuses deeply on spirituality and mythology, guiding young minds through a journey that fosters not only spiritual growth but also the development of well-rounded, compassionate individuals. The curriculum is ingeniously designed, beginning with "My Best Friend Krishna" and progressing through the teachings of the Ramayana, Mahabharata, the 24 Avatars, and the Essence of Hinduism. This thoughtful progression ensures that children build a strong foundation in spiritual knowledge, which is seamlessly transitioned into youth seva, teaching them the value of service to others. One of the most impressive aspects of BalMukund is its emphasis on learning shlokas, which connects children with their rich heritage and the childhood stories of their parents. This connection not only strengthens familial bonds but also instills a deep sense of pride in their cultural identity. The program also provides numerous opportunities for children to showcase their knowledge, which boosts their confidence and encourages continuous learning. It\'s heartwarming to see the values of integrity, peace, inclusion, and much more being taught through such a dynamic, volunteer-run organization. Overall, BalMukund is an incredible platform that nurtures young souls, guiding them to become good citizens with a strong moral compass, all while keeping them rooted in the timeless wisdom of Hinduism.',
+      "An Exceptional Spiritual Journey for Young Minds. The BalMukund classes at the Radha Krishna Temple of Allen are nothing short of transformative for children. This well-structured program focuses deeply on spirituality and mythology, guiding young minds through a journey that fosters not only spiritual growth but also the development of well-rounded, compassionate individuals. The curriculum is ingeniously designed, beginning with &quot;My Best Friend Krishna&quot; and progressing through the teachings of the Ramayana, Mahabharata, the 24 Avatars, and the Essence of Hinduism. This thoughtful progression ensures that children build a strong foundation in spiritual knowledge, which is seamlessly transitioned into youth seva, teaching them the value of service to others. One of the most impressive aspects of BalMukund is its emphasis on learning shlokas, which connects children with their rich heritage and the childhood stories of their parents. This connection not only strengthens familial bonds but also instills a deep sense of pride in their cultural identity. The program also provides numerous opportunities for children to showcase their knowledge, which boosts their confidence and encourages continuous learning. It's heartwarming to see the values of integrity, peace, inclusion, and much more being taught through such a dynamic, volunteer-run organization. Overall, BalMukund is an incredible platform that nurtures young souls, guiding them to become good citizens with a strong moral compass, all while keeping them rooted in the timeless wisdom of Hinduism.",
     name: 'Vaishali Thakkar (2024)',
   },
   {
     quote:
-      "As a parent to see my daughter gain values, knowledge, and friendships through BalMukund is most valuable. She has been able to apply her learnings in her daily life be it doing Yoga daily or leading all the major pujas in our family. BalMukund has helped her develop a strong moral foundation and a deep sense of respect for our traditions. What stood out for me about BalMukund was the dedication of teachers who are volunteers and their passion to impart Vedic wisdom to our next generation. Their approach to nurture and ensuring that each child feels valued and supported in their learning journey inspired me to be part of the group. For the past 7 years have been a part of the BalMukund teachers' group and enjoying learning & teaching. The sense of community fostered by BalMukund is special. I wholeheartedly recommend the program to any parent seeking a meaningful and enriching educational experience for their children.",
+      'As a parent to see my daughter gain values, knowledge, and friendships through BalMukund is most valuable. She has been able to apply her learnings in her daily life be it doing Yoga daily or leading all the major pujas in our family. BalMukund has helped her develop a strong moral foundation and a deep sense of respect for our traditions. What stood out for me about BalMukund was the dedication of teachers who are volunteers and their passion to impart Vedic wisdom to our next generation. Their approach to nurture and ensuring that each child feels valued and supported in their learning journey inspired me to be part of the group. For the past 7 years have been a part of the BalMukund teachers&apos; group and enjoying learning & teaching. The sense of community fostered by BalMukund is special. I wholeheartedly recommend the program to any parent seeking a meaningful and enriching educational experience for their children.',
     name: 'Anonymous (2024)',
   },
 ];
@@ -74,7 +74,7 @@ export default function TestimonialsSection() {
               onClick={() => setSelected(idx)}
             >
               <p className="text-primary-text font-satoshi-regular text-base mb-6 line-clamp-4">
-                "{testimonial.quote}"
+                &quot;{testimonial.quote}&quot;
               </p>
               <div className="mt-auto flex justify-between items-end">
                 <span className="font-satoshi-medium text-primary text-sm">{testimonial.name}</span>
@@ -106,7 +106,9 @@ export default function TestimonialsSection() {
                 >
                   <X className="w-5 h-5 text-primary" />
                 </button>
-                <p className="text-primary-text font-satoshi-regular text-lg mb-6">"{testimonials[selected].quote}"</p>
+                <p className="text-primary-text font-satoshi-regular text-lg mb-6">
+                  &quot;{testimonials[selected].quote}&quot;
+                </p>
                 <div className="text-right">
                   <span className="font-satoshi-medium text-primary text-base">{testimonials[selected].name}</span>
                 </div>

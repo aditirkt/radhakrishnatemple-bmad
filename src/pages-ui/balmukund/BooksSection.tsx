@@ -1,6 +1,5 @@
-import { Book, ExternalLink, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
-import Image from 'next/image';
 
 const books = [
   {
