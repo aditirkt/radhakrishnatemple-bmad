@@ -13,7 +13,7 @@ export default function FAQSection() {
     },
     {
       question: 'What is included in the registration fee?',
-      answer: 'The registration fee includes a Balmukund bag, folder, pencil pouch, and printed materials.',
+      answer: 'The registration fee includes Balmukund bag, t-shirt, folder, pencil pouch, printed material etc.',
     },
     {
       question: 'Are there any discounts available?',
@@ -28,7 +28,7 @@ export default function FAQSection() {
   ];
 
   return (
-    <section className="py-24 bg-gradient-to-b from-milky to-white relative overflow-hidden">
+    <section className="py-24 bg-primaryLight relative overflow-hidden">
       {/* Decorative Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div

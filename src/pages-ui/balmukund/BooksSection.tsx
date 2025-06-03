@@ -7,25 +7,21 @@ const books = [
     title: 'Mahabharat',
     description: 'An engaging retelling of the great Indian epic, perfect for young readers',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/Mahabharat.jpg`,
-    link: 'https://www.jkyog.org/giftshop/product-details/7602380963885',
   },
   {
     title: 'My Best Friend Krishna',
     description: 'A heartwarming story about friendship and devotion to Lord Krishna',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/My-Best-Friend-Krishna.webp`,
-    link: 'https://www.jkyog.org/giftshop/product-details/7602380931117',
   },
   {
     title: 'Wisdom Book',
     description: 'A collection of spiritual wisdom and teachings for children',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/wisdombook_cover.webp`,
-    link: 'https://www.jkyog.org/giftshop/product-details/7602381389869',
   },
   {
     title: 'My Wisdom Book',
     description: 'Personal wisdom journal for children to record their spiritual journey',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/My_Wisdom_Book.webp`,
-    link: 'https://www.jkyog.org/giftshop/product-details/7602381520941',
   },
 ];
 
@@ -75,74 +71,25 @@ export default function BooksSection() {
           </div>
           <h2 className="text-4xl md:text-5xl font-marcellus text-heading mb-6">Spiritual Books for Children</h2>
           <p className="text-primary-text font-satoshi-regular max-w-2xl mx-auto text-lg">
-            Explore these wonderful books from JK Yog that complement the Bal Mukund program. These books are optional
-            reading material and not required for the classes.
+            Explore these wonderful books from JK Yog that complement the Bal Mukund program.
           </p>
         </motion.div>
-
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {books.map((book, index) => (
-            <motion.a
+            <motion.div
               key={index}
-              href={book.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative bg-white rounded-[10px] overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300"
+              className="bg-white rounded-2xl p-8 shadow-lg border border-primary/10 hover:shadow-2xl transition-all duration-500 flex flex-col items-center"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{ y: -5 }}
             >
-              <div className="relative aspect-[3/4] w-full">
-                <Image src={book.image} alt={book.title} fill className="object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="bg-white/90 p-2 rounded-full">
-                      <Book className="w-6 h-6 text-primary" />
-                    </div>
-                    <h3 className="text-white font-satoshi-bold text-xl">{book.title}</h3>
-                  </div>
-                  <p className="text-white/90 font-satoshi-regular text-sm line-clamp-2">{book.description}</p>
-                </div>
-              </div>
-              <div className="p-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-primary font-satoshi-medium">
-                    <span>View on JK Yog</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </div>
-                  <motion.div
-                    className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                  >
-                    <ExternalLink className="w-4 h-4 text-primary" />
-                  </motion.div>
-                </div>
-              </div>
-            </motion.a>
+              <img src={book.image} alt={book.title} className="w-32 h-44 object-cover rounded-xl mb-6" />
+              <h3 className="text-xl font-marcellus text-heading mb-2 text-center">{book.title}</h3>
+              <p className="text-primary-text font-satoshi-regular text-center text-base">{book.description}</p>
+            </motion.div>
           ))}
         </div>
-
-        <motion.div
-          className="text-center mt-16"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          <a
-            href="https://www.jkyog.org/giftshop/search?category=For%20Kids&filter=All&searchInput=none"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-primary text-white px-8 py-4 rounded-full hover:bg-primary/90 transition-all duration-300 shadow-lg hover:shadow-xl"
-          >
-            <span className="font-satoshi-medium text-lg">View All Kids Books</span>
-            <ExternalLink className="w-5 h-5" />
-          </a>
-        </motion.div>
       </div>
     </section>
   );

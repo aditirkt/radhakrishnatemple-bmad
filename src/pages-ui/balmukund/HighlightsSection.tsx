@@ -13,25 +13,27 @@ const highlights = [
     description: 'Ancient practices for physical wellbeing and mental clarity through guided sessions',
   },
   {
-    icon: Sparkles,
-    text: 'Festival Celebrations',
-    description: 'Experience the joy and meaning behind Indian spiritual festivals and traditions',
-  },
-  {
-    icon: Star,
-    text: 'Stories of Saints',
-    description: 'Journey through inspiring tales of great Indian saints and their divine teachings',
-  },
-  {
     icon: Book,
     text: 'Sacred Shlokas',
     description: 'Learn and understand powerful Sanskrit verses and their deep spiritual significance',
   },
   {
     icon: Gift,
-    text: 'Vedic Stories',
-    description: 'Timeless wisdom from ancient Vedic literature brought alive through storytelling',
+    text: 'Vedic Scriptures',
+    description: 'Timeless wisdom from ancient Vedic scriptures brought alive through storytelling',
   },
+  {
+    icon: Star,
+    text: 'Inspiring Stories',
+    description:
+      'Journey through tales from divine teachings of Indian saints focusing on values such as kindness, respect, etc.',
+  },
+  {
+    icon: Sparkles,
+    text: 'Festival Celebrations',
+    description: 'Experience the joy and meaning behind Indian spiritual festivals and traditions',
+  },
+
   {
     icon: Music,
     text: 'Divine Music',

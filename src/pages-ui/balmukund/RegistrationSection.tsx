@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 export default function RegistrationSection() {
   return (
-    <section className="py-16 bg-primaryLight relative overflow-hidden" id="register">
+    <section className="py-16 bg-white relative overflow-hidden" id="register">
       <div className="container mx-auto px-4">
         <motion.h2
           className="text-3xl md:text-4xl font-marcellus text-heading text-center mb-12"
@@ -35,7 +35,7 @@ export default function RegistrationSection() {
                     </div>
                     <p className="text-4xl font-marcellus text-heading mb-2">$400</p>
                     <p className="text-primary-text font-satoshi-regular">
-                      (includes Balmukund bag, folder, pencil pouch, printed material etc.)
+                      (includes Balmukund bag, t-shirt, folder, pencil pouch, printed material etc.)
                     </p>
                   </div>
 

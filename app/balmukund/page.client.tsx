@@ -12,10 +12,8 @@ import 'aos/dist/aos.css';
 import Navbar from '@/pages-ui/layout/Navbar';
 import HeroSection from '@/pages-ui/balmukund/HeroSection';
 import Footer from '@/pages-ui/layout/Footer';
-import SponsorsSection from '@/pages-ui/layout/Sponsors';
 import ClassesSection from '@/pages-ui/balmukund/ClassesSection';
 import ContactSection from '@/pages-ui/balmukund/ContactSection';
-import LocationSection from '@/pages-ui/balmukund/LocationSection';
 import NotesSection from '@/pages-ui/balmukund/NotesSection';
 import RegistrationSection from '@/pages-ui/balmukund/RegistrationSection';
 import DescriptionSection from '@/pages-ui/balmukund/DescriptionSection';
@@ -24,6 +22,7 @@ import HighlightsSection from '@/pages-ui/balmukund/HighlightsSection';
 import ScheduleSection from '@/pages-ui/balmukund/ScheduleSection';
 import ImageCarousel from '@/pages-ui/balmukund/ImageCarousel';
 import BooksSection from '@/pages-ui/balmukund/BooksSection';
+import TestimonialsSection from '@/pages-ui/balmukund/TestimonialsSection';
 
 export default function PageClient() {
   useEffect(() => {
@@ -69,14 +68,12 @@ export default function PageClient() {
       <ClassesSection />
       <ImageCarousel />
       <RegistrationSection />
-
       <ScheduleSection />
-      <LocationSection />
-      <NotesSection />
-      <FAQSection />
       <ContactSection />
+      <TestimonialsSection />
+      <NotesSection />
       <BooksSection />
-      <SponsorsSection />
+      <FAQSection />
 
       <Footer />
 

@@ -17,44 +17,11 @@ const item = {
 };
 
 export default function ClassesSection() {
-  const classes = [
-    {
-      name: 'My Best Friend Krishna',
-      years: 'Batch 1 & Batch 2',
-      age: 'Ages 5-6 yrs',
-      icon: <BookOpen className="w-8 h-8 text-primary" />,
-    },
-    {
-      name: 'Ramayan',
-      years: 'Batch 1 & Batch 2',
-      age: 'Ages 7-8 yrs',
-      icon: <BookOpen className="w-8 h-8 text-primary" />,
-    },
-    {
-      name: '24 Avatars of Vishnu',
-      years: 'Batch 1 & Batch 2',
-      age: 'Ages 9-10 yrs',
-      icon: <BookOpen className="w-8 h-8 text-primary" />,
-    },
-    {
-      name: 'Mahabharat',
-      years: 'Batch 1 & Batch 2',
-      age: 'Ages 11-12 yrs',
-      icon: <BookOpen className="w-8 h-8 text-primary" />,
-    },
-    {
-      name: 'The Essence of Hinduism',
-      years: 'Batch 1',
-      age: 'Age 13+ yrs',
-      icon: <BookOpen className="w-8 h-8 text-primary" />,
-    },
-  ];
-
   return (
     <section className="py-16 bg-primaryLight">
       <div className="container mx-auto px-4">
         <motion.h2
-          className="text-3xl md:text-4xl font-marcellus text-heading text-center mb-12"
+          className="text-3xl md:text-4xl font-marcellus text-heading text-center mb-4"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -62,6 +29,9 @@ export default function ClassesSection() {
         >
           Classes & Age Guidelines
         </motion.h2>
+        <p className="text-center text-primary-text font-satoshi-regular mb-8">
+          Every class below is a 2 year program.
+        </p>
         <div className="max-w-4xl mx-auto">
           <motion.div
             className="flex items-center justify-center gap-4 mb-8"
@@ -86,7 +56,13 @@ export default function ClassesSection() {
             whileInView="show"
             viewport={{ once: true }}
           >
-            {classes.map((classItem, index) => (
+            {[
+              { name: 'My Best Friend Krishna: Year 1 & Year 2', age: 'Ages 5-6 yrs' },
+              { name: 'Ramayan: Year 1 & Year 2', age: 'Ages 7-8 yrs' },
+              { name: '24 Avatars of Vishnu: Year 1 & Year 2', age: 'Ages 9-10 yrs' },
+              { name: 'Mahabharat: Year 1 & Year 2', age: 'Ages 11-12 yrs' },
+              { name: 'The Essence of Hinduism: Year 1', age: 'Age 13+ yrs' },
+            ].map((classItem, index) => (
               <motion.div
                 key={index}
                 variants={item}
@@ -102,13 +78,11 @@ export default function ClassesSection() {
                     whileHover={{ rotate: 360 }}
                     transition={{ duration: 0.5 }}
                   >
-                    {classItem.icon}
+                    <BookOpen className="w-8 h-8 text-primary" />
                   </motion.div>
                   <div>
                     <h3 className="text-xl font-marcellus text-heading mb-2">{classItem.name}</h3>
-                    <p className="text-primary-text font-satoshi-regular">
-                      {classItem.years}: {classItem.age}
-                    </p>
+                    <p className="text-primary-text font-satoshi-regular">{classItem.age}</p>
                   </div>
                 </div>
               </motion.div>
