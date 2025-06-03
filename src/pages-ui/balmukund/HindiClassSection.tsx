@@ -93,7 +93,10 @@ export default function HindiClassSection() {
           >
             <div className="flex items-center gap-3 text-primary">
               <Clock className="w-6 h-6" />
-              <span className="font-satoshi-medium text-lg">Every Sunday 2:00 PM - 3:00 PM CST</span>
+              <div>
+                <span className="font-satoshi-medium text-lg">Saturday 2:00 PM - 3:00 PM CST</span>
+                <p className="text-primary-text text-sm mt-1">Sunday 2:00 PM - 3:00 PM CST</p>
+              </div>
             </div>
 
             <div className="flex items-center gap-3 text-primary">

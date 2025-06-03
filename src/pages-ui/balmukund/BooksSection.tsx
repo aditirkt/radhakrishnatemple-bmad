@@ -3,30 +3,35 @@ import { motion } from 'framer-motion';
 
 const books = [
   {
+    title: 'Ramayan',
+    description: 'The timeless epic teaching values of dharma and devotion',
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/Ramayan.webp`,
+  },
+  {
     title: 'Mahabharat',
-    description: 'An engaging retelling of the great Indian epic, perfect for young readers',
+    description: 'An engaging retelling of the great Indian epic',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/Mahabharat.jpg`,
   },
   {
     title: 'My Best Friend Krishna',
-    description: 'A heartwarming story about friendship and devotion to Lord Krishna',
+    description: 'A heartwarming story about friendship and devotion',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/My-Best-Friend-Krishna.webp`,
   },
   {
-    title: 'Wisdom Book',
-    description: 'A collection of spiritual wisdom and teachings for children',
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/wisdombook_cover.webp`,
+    title: 'Bal-Mukund Character Building Series',
+    description: 'Set of 4 books with inspiring stories and moral values',
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/Inspirational_Stories_Set_of_4_books.webp`,
   },
   {
     title: 'My Wisdom Book',
-    description: 'Personal wisdom journal for children to record their spiritual journey',
+    description: '75 Sanskrit and Hindi verses with age-appropriate content',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/My_Wisdom_Book.webp`,
   },
 ];
 
 export default function BooksSection() {
   return (
-    <section className="py-24 bg-gradient-to-b from-milky to-white relative overflow-hidden">
+    <section className="py-32 bg-gradient-to-b from-milky to-white relative overflow-hidden">
       {/* Decorative Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -58,7 +63,7 @@ export default function BooksSection() {
 
       <div className="container mx-auto px-4 relative">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-20"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -73,19 +78,25 @@ export default function BooksSection() {
             Explore these wonderful books from JK Yog that complement the Bal Mukund program.
           </p>
         </motion.div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {books.map((book, index) => (
             <motion.div
               key={index}
-              className="bg-white rounded-2xl p-8 shadow-lg border border-primary/10 hover:shadow-2xl transition-all duration-500 flex flex-col items-center"
+              className="bg-white rounded-3xl p-4 shadow-lg border border-primary/5 hover:shadow-2xl transition-all duration-500 flex flex-col items-center h-[420px] group"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
             >
-              <img src={book.image} alt={book.title} className="w-32 h-44 object-cover rounded-xl mb-6" />
-              <h3 className="text-xl font-marcellus text-heading mb-2 text-center">{book.title}</h3>
-              <p className="text-primary-text font-satoshi-regular text-center text-base">{book.description}</p>
+              <div className="relative w-full h-[280px] mb-4 overflow-hidden rounded-2xl flex items-center justify-center">
+                <img
+                  src={book.image}
+                  alt={book.title}
+                  className="w-auto h-auto max-w-full max-h-full object-contain transition-transform duration-500 group-hover:scale-110"
+                />
+              </div>
+              <h3 className="text-lg font-marcellus text-heading mb-2 text-center">{book.title}</h3>
+              <p className="text-primary-text font-satoshi-regular text-center text-sm">{book.description}</p>
             </motion.div>
           ))}
         </div>
