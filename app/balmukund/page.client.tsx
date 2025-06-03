@@ -23,6 +23,7 @@ import ScheduleSection from '@/pages-ui/balmukund/ScheduleSection';
 import ImageCarousel from '@/pages-ui/balmukund/ImageCarousel';
 import BooksSection from '@/pages-ui/balmukund/BooksSection';
 import TestimonialsSection from '@/pages-ui/balmukund/TestimonialsSection';
+import HindiClassSection from '@/pages-ui/balmukund/HindiClassSection';
 
 export default function PageClient() {
   useEffect(() => {
@@ -66,9 +67,11 @@ export default function PageClient() {
       <DescriptionSection />
       <HighlightsSection />
       <ClassesSection />
+
       <ImageCarousel />
       <RegistrationSection />
       <ScheduleSection />
+      <HindiClassSection />
       <ContactSection />
       <TestimonialsSection />
       <NotesSection />

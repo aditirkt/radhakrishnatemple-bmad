@@ -16,11 +16,6 @@ export default function FAQSection() {
       answer: 'The registration fee includes Balmukund bag, t-shirt, folder, pencil pouch, printed material etc.',
     },
     {
-      question: 'Are there any discounts available?',
-      answer:
-        'Yes, there is a $25 renewal discount for returning students who register and pay in full by June 10th, 2024.',
-    },
-    {
       question: 'What are the class timings?',
       answer:
         'Classes are held every Sunday with two sessions: Session 1 from 9:00 AM to 10:45 AM and Session 2 from 11:00 AM to 1:00 PM.',
@@ -97,7 +92,7 @@ export default function FAQSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: index * 0.1 }}
-                    className="border border-primary/10 rounded-[30px] overflow-hidden bg-white"
+                    className="border border-dashed border-primary/10 rounded-[30px] overflow-hidden bg-white"
                   >
                     <button
                       onClick={() => setOpenIndex(openIndex === index ? null : index)}
