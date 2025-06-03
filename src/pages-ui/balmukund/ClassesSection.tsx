@@ -57,16 +57,16 @@ export default function ClassesSection() {
             viewport={{ once: true }}
           >
             {[
-              { name: 'My Best Friend Krishna: Year 1 & Year 2', age: 'Ages 5-6 yrs' },
-              { name: 'Ramayan: Year 1 & Year 2', age: 'Ages 7-8 yrs' },
-              { name: '24 Avatars of Vishnu: Year 1 & Year 2', age: 'Ages 9-10 yrs' },
-              { name: 'Mahabharat: Year 1 & Year 2', age: 'Ages 11-12 yrs' },
-              { name: 'The Essence of Hinduism: Year 1', age: 'Age 13+ yrs' },
+              { name: 'My Best Friend Krishna', year: 'Year 1 & Year 2', age: 'Ages 5-6 yrs' },
+              { name: 'Ramayan', year: 'Year 1 & Year 2', age: 'Ages 7-8 yrs' },
+              { name: '24 Avatars of Vishnu', year: 'Year 1 & Year 2', age: 'Ages 9-10 yrs' },
+              { name: 'Mahabharat', year: 'Year 1 & Year 2', age: 'Ages 11-12 yrs' },
+              { name: 'The Essence of Hinduism', year: 'Year 1', age: 'Age 13+ yrs' },
             ].map((classItem, index) => (
               <motion.div
                 key={index}
                 variants={item}
-                className="bg-white p-6 rounded-xl border border-primary/10 hover:shadow-md transition-all duration-300"
+                className="bg-white p-6 rounded-[50px] border border-primary/10 hover:shadow-md transition-all duration-300"
                 whileHover={{
                   scale: 1.02,
                   transition: { duration: 0.2 },
@@ -81,7 +81,8 @@ export default function ClassesSection() {
                     <BookOpen className="w-8 h-8 text-primary" />
                   </motion.div>
                   <div>
-                    <h3 className="text-xl font-marcellus text-heading mb-2">{classItem.name}</h3>
+                    <h3 className="text-xl font-marcellus text-heading mb-1">{classItem.name}</h3>
+                    <p className="text-primary font-satoshi-medium mb-2">{classItem.year}</p>
                     <p className="text-primary-text font-satoshi-regular">{classItem.age}</p>
                   </div>
                 </div>

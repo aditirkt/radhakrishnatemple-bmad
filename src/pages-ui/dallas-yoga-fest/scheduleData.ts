@@ -222,7 +222,7 @@ export const useScheduleData = () => {
           },
           {
             time: '03:00 PM',
-            title: 'Animal Adventures Kids & Family Fun Yoga with Dr. Shroff',
+            title: 'Animal Adventures Kids & Family Fun Yoga with Kerry',
             location: 'Lecture Hall/CICE 1st Floor',
             isOnline: false,
             description:

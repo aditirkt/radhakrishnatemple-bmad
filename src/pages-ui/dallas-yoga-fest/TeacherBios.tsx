@@ -43,12 +43,6 @@ const teacherData: Teacher[] = [
         description:
           'Gentle, accessible, and empowering — Wise Moves Chair Yoga is perfect for all ages and abilities. This session blends mindful movement, breathwork, and light stretching using the support of a chair, promoting mobility, balance, and relaxation. Ideal for beginners, seniors, or anyone looking for a grounded yoga experience.',
       },
-      {
-        topic: 'Animal Adventure: Kids and Family Yoga',
-        time: 'June 21, 3:00 PM',
-        description:
-          "Get ready to roar, hop, and stretch! This playful yoga session takes kids and families on a wild journey through the animal kingdom. With imaginative poses, storytelling, and plenty of giggles, it's the perfect way to move, bond, and spark creativity — no yoga experience needed, just bring your inner animal spirit!",
-      },
     ],
     contact: 'Ph: 432-352-0219',
     image: process.env.NEXT_PUBLIC_IMAGE_URL + '/dallas-yoga-fest/teachers/dr-shroff.jpeg',
@@ -265,9 +259,15 @@ const teacherData: Teacher[] = [
         description:
           'Sunrise Yoga for All class is composed of a flow of asanas using the classical sequence of breathing, gentle warm-up, standing, seated, prone and supine asanas. A complete practice for mind, body and soul. Suitable for beginners of all levels.',
       },
+      {
+        topic: 'Animal Adventure: Kids and Family Yoga',
+        time: 'June 21, 3:00 PM',
+        description:
+          "Get ready to roar, hop, and stretch! This playful yoga session takes kids and families on a wild journey through the animal kingdom. With imaginative poses, storytelling, and plenty of giggles, it's the perfect way to move, bond, and spark creativity — no yoga experience needed, just bring your inner animal spirit!",
+      },
     ],
     contact: 'Ph: 817-291-9675',
-    image: process.env.NEXT_PUBLIC_IMAGE_URL + '/dallas-yoga-fest/teachers/Kerry.jpeg',
+    image: process.env.NEXT_PUBLIC_IMAGE_URL + '/dallas-yoga-fest/teachers/Kerry.jpg',
   },
   {
     id: 16,
@@ -328,6 +328,36 @@ const teacherData: Teacher[] = [
     ],
     contact: 'Ph: 310-803-7696',
     image: process.env.NEXT_PUBLIC_IMAGE_URL + '/dallas-yoga-fest/teachers/Ananda.jpeg',
+  },
+  {
+    id: 20,
+    name: 'Vishwarup',
+    bio: 'Vishwarup holds an M.A. and M.Phil degree, along with E-RYT(500hr) and C-IAYT certifications. He serves as the Director of Swami Vivekananda Yoga Anusandhana Samsthana (SVYASA-USA) and operates "VYASA YOGA" in Houston, Texas. With extensive experience in yoga research and practice, he brings a wealth of knowledge to his teaching.',
+    sessions: [
+      {
+        topic: 'The Role of Yoga in Managing Diabetes and Improving Heart Health',
+        time: 'June 22, 10:00 AM',
+        description:
+          'Yoga is known to support diabetes management by improving insulin sensitivity and reducing stress. It also benefits heart health by promoting circulation and relaxation. This workshop includes a simple, easy-to-follow talk and a gentle yoga practice suitable for all levels. Learn evidence-informed science and practical techniques you can use daily to support your health and well-being.',
+      },
+    ],
+    contact: 'Email: vyasahouston@gmail.com',
+    image: process.env.NEXT_PUBLIC_IMAGE_URL + '/dallas-yoga-fest/teachers/Vishwarup.JPG',
+  },
+  {
+    id: 21,
+    name: 'Smitha Mallaiah',
+    bio: 'Smitha Mallaiah is a C-IAYT certified yoga therapist and holds an MSc in Yoga. She serves as a Senior Mind Body Interventionist at MD Anderson Cancer Center, UT-Houston. Her expertise combines scientific research with practical yoga applications, particularly in the field of integrative medicine and cancer care.',
+    sessions: [
+      {
+        topic: 'The Role of Yoga in Managing Diabetes and Improving Heart Health',
+        time: 'June 22, 10:00 AM',
+        description:
+          'Yoga is known to support diabetes management by improving insulin sensitivity and reducing stress. It also benefits heart health by promoting circulation and relaxation. This workshop includes a simple, easy-to-follow talk and a gentle yoga practice suitable for all levels. Learn evidence-informed science and practical techniques you can use daily to support your health and well-being.',
+      },
+    ],
+    contact: 'MD Anderson Cancer Center, UT-Houston',
+    image: process.env.NEXT_PUBLIC_IMAGE_URL + '/dallas-yoga-fest/teachers/smitha.jpg',
   },
 ];
 
@@ -402,7 +432,7 @@ const YogaTeachers = () => {
                       <img
                         src={teacher.image}
                         alt={teacher.name}
-                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110 rounded-full"
+                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110 rounded-full"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-primary">
@@ -477,7 +507,7 @@ const YogaTeachers = () => {
                     <img
                       src={selectedTeacher.image}
                       alt={selectedTeacher.name}
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-cover object-center"
                     />
                   </div>
                   <h2 className="text-2xl font-serif text-primaryDark text-center mb-2">{selectedTeacher.name}</h2>

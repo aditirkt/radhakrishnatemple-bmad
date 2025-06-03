@@ -244,9 +244,9 @@ const HealthFair = () => {
                       </svg>
                       <div>
                         <span className="font-semibold block text-gray-900">Venue:</span>
-                        <span>CICE - Main Hall, Radha Krishna Temple</span>
+                        <span>Prem Wellness & Yoga Center</span>
                         <br />
-                        <span>1450 N. Watters Rd, Allen, TX 75013</span>
+                        <span>1292 Bossy Boots Dr, Allen, TX 75013</span>
                       </div>
                     </li>
                   </ul>
@@ -411,6 +411,7 @@ const HealthFair = () => {
                   <span className="text-xs font-bold uppercase tracking-widest text-primary/80">Free Screenings</span>
                 </div>
                 <h3 className="mb-6 text-2xl font-bold text-primary">Health Screenings &amp; Information</h3>
+                <p className="text-gray-700 mb-6">Saturday, June 21, 2025 • 9:00 AM – 12:00 PM</p>
 
                 <div className="mb-6 grid grid-cols-2 gap-y-4">
                   {[
