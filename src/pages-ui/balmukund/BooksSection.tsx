@@ -3,6 +3,11 @@ import { motion } from 'framer-motion';
 
 const books = [
   {
+    title: 'My Best Friend Krishna',
+    description: 'A heartwarming story about friendship and devotion',
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/My-Best-Friend-Krishna.webp`,
+  },
+  {
     title: 'Ramayan',
     description: 'The timeless epic teaching values of dharma and devotion',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/Ramayan.webp`,
@@ -12,20 +17,17 @@ const books = [
     description: 'An engaging retelling of the great Indian epic',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/Mahabharat.jpg`,
   },
+
   {
-    title: 'My Best Friend Krishna',
-    description: 'A heartwarming story about friendship and devotion',
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/My-Best-Friend-Krishna.webp`,
-  },
-  {
-    title: 'Bal-Mukund Character Building Series',
+    title: 'Inspiring Stories for Children',
     description: 'Set of 4 books with inspiring stories and moral values',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/Inspirational_Stories_Set_of_4_books.webp`,
   },
   {
-    title: 'My Wisdom Book',
-    description: '75 Sanskrit and Hindi verses with age-appropriate content',
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/My_Wisdom_Book.webp`,
+    title: 'Essence of Hinduism',
+    description:
+      "Discover the divine knowledge and spiritual wisdom of India's ancient scriptures, offering keys to personal transformation and understanding of Hindu truths.",
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/books/Essence_of_Hinduisms.webp`,
   },
 ];
 
@@ -74,28 +76,28 @@ export default function BooksSection() {
             <span className="font-satoshi-medium text-primary">Recommended Reading</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-marcellus text-heading mb-6">Spiritual Books for Children</h2>
-          <p className="text-primary-text font-satoshi-regular max-w-2xl mx-auto text-lg">
+          <p className="text-primary-text font-satoshi-regular max-w-3xl mx-auto text-lg">
             Explore these wonderful books from JK Yog that complement the Bal Mukund program.
           </p>
         </motion.div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
           {books.map((book, index) => (
             <motion.div
               key={index}
-              className="bg-white rounded-3xl p-4 shadow-lg border border-primary/5 hover:shadow-2xl transition-all duration-500 flex flex-col items-center h-[420px] group"
+              className="bg-white rounded-3xl p-3 shadow-lg border border-primary/5 hover:shadow-2xl transition-all duration-500 flex flex-col items-center h-[400px] group"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
             >
-              <div className="relative w-full h-[280px] mb-4 overflow-hidden rounded-2xl flex items-center justify-center">
+              <div className="relative w-full h-[260px] mb-3 overflow-hidden rounded-2xl flex items-center justify-center">
                 <img
                   src={book.image}
                   alt={book.title}
                   className="w-auto h-auto max-w-full max-h-full object-contain transition-transform duration-500 group-hover:scale-110"
                 />
               </div>
-              <h3 className="text-lg font-marcellus text-heading mb-2 text-center">{book.title}</h3>
+              <h3 className="text-lg font-marcellus text-heading mb-1 text-center">{book.title}</h3>
               <p className="text-primary-text font-satoshi-regular text-center text-sm">{book.description}</p>
             </motion.div>
           ))}
