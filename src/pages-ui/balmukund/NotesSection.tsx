@@ -4,10 +4,6 @@ import Link from 'next/link';
 
 const notes = [
   {
-    text: 'A renewal discount of $25 is available for old students if they register for the program and pay in full by June 10th, 2024.',
-    isHighlighted: false,
-  },
-  {
     text: 'If you are enrolling more than one child, you are eligible for a sibling discount of $25. Please ',
     link: {
       text: 'submit it here',

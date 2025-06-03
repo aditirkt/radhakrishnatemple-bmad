@@ -35,10 +35,18 @@ export default function ScheduleSection() {
                 <h4 className="text-xl font-marcellus text-heading mb-4 text-center">Important Dates</h4>
                 <ul className="text-primary-text font-satoshi-regular space-y-2 text-center">
                   <li>
-                    <strong>First Day (Orientation):</strong> August 17th (Saturday) & August 18th (Sunday), 2024
+                    <strong>First Day of Bal Mukund / Parent Orientation:</strong>
+                    <br />
+                    Saturday, Aug 9, 2025: Meet & Greet
+                    <br />
+                    Sunday, Aug 10, 2025: Saraswati Pooja
                   </li>
                   <li>
-                    <strong>Last Day (Annual Day & Picnic):</strong> May 10th (Saturday) & May 11th (Sunday), 2025
+                    <strong>Last Day of Bal Mukund / Picnic:</strong>
+                    <br />
+                    Sunday, May 17, 2026: Varshik Utsav (Annual Day Program)
+                    <br />
+                    Sunday, May 24, 2026: Picnic (Tentative)
                   </li>
                 </ul>
               </div>
