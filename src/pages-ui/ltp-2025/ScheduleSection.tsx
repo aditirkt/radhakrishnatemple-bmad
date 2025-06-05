@@ -72,7 +72,7 @@ export default function ProgramSchedule() {
                 alt="Meet & Greet with Swamiji"
                 layout="fill"
                 objectFit="cover"
-                className="object-cover object-bottom rounded-lg"
+                className="object-cover rounded-lg"
                 priority
               />
             </div>
