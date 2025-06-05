@@ -237,32 +237,26 @@ export const UpcomingEvents = () => {
   }, [events]);
 
   // Helper functions
-  const formatDate = (startDate: string, endDate: string | null): string => {
-    const start = new Date(startDate);
-
-    const formatOptions: Intl.DateTimeFormatOptions = {
+  const formatDate = (startTime: string, endTime: string | null | undefined) => {
+    const start = new Date(startTime);
+    const formattedStart = start.toLocaleDateString('en-US', {
       month: 'long',
       day: 'numeric',
       year: 'numeric',
-    };
+    });
 
-    if (!endDate) {
-      return new Date(startDate).toLocaleDateString('en-US', formatOptions);
+    if (!endTime) {
+      return formattedStart;
     }
 
-    const end = new Date(endDate);
+    const end = new Date(endTime);
+    const formattedEnd = end.toLocaleDateString('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+    });
 
-    if (start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear()) {
-      return `${start.toLocaleDateString('en-US', {
-        month: 'long',
-        day: 'numeric',
-      })} - ${end.toLocaleDateString('en-US', {
-        day: 'numeric',
-        year: 'numeric',
-      })}`;
-    }
-
-    return `${start.toLocaleDateString('en-US', formatOptions)} - ${end.toLocaleDateString('en-US', formatOptions)}`;
+    return `${formattedStart} - ${formattedEnd}`;
   };
 
   // Function to truncate text
