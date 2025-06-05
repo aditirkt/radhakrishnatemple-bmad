@@ -70,7 +70,8 @@ const DescriptionSection = () => {
               a deep connection with God? Now is your chance!✨ Join the Life Transformation Program with Swami
               Mukundananda, a soul-stirring journey of self-discovery and divine awakening. Over seven extraordinary
               days, experience life-altering wisdom, devotional bliss, and practical techniques to overcome obstacles
-              and unlock your full potential.
+              and unlock your full potential. Join the <span className="font-bold text-primary">FREE</span> program to
+              experience true & lasting transformation.
             </p>
             <div className="pt-6 border-t border-primary/10">
               <h3 className="text-2xl font-semibold text-primary">
