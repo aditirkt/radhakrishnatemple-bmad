@@ -8,11 +8,11 @@ import qs from 'qs';
 
 import { SevaOpportunitiesPaymentHistory } from './../../utils/helpers';
 
-import { SevaOpportunities } from './sevas-donations/seva-opportunities';
+import { SevaOpportunities } from './../donation-page/sevas-donations/seva-opportunities';
 
-import { EventData, Seva } from './sevas-donations/types';
+import { EventData, Seva } from './../donation-page/sevas-donations/types';
 
-import { api } from './sevas-donations/api/axios';
+import { api } from './../donation-page/sevas-donations/api/axios';
 
 type SevasData = {
   uuid: string;
@@ -83,18 +83,21 @@ export default function Sponsorship() {
 
   useEffect(() => {
     if (!sevasData) {
-      void fetchEvent('chaitra-navratri');
+      void fetchEvent('dallas-ltp-2025');
     }
   }, [sevasData, fetchEvent]);
 
   return (
-    <div className="flex flex-col items-center py-16" data-aos="fade-right" id="seva">
-      <p className="text-gold font-cinzel max-w-4xl text-center text-base uppercase">
-        Your generous support helps us organize community events and maintain the temple’s activities.
+    <div className="flex flex-col items-center py-16 bg-white" data-aos="fade-right" id="seva">
+      <h2 data-aos="fade-up" className="text-center mb-6 text-4xl md:text-5xl font-marcellus text-primary">
+        Sponsorship Opportunities
+      </h2>
+      <p className="text-base text-black text-2xl md:text-2xl font-semibold font-lato max-w-4xl text-center">
+        Support Spiritual Growth & Life Transformation!
       </p>
       {sevasData ? (
         <SevaOpportunities
-          slug="chaitra-navratri"
+          slug="dallas-ltp-2025"
           eventSevas={sevasData.sevas}
           sevaOpportunitiesPaymentHistory={paymentHistory}
         />

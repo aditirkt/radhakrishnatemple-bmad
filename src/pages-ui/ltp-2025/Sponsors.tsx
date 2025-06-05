@@ -55,7 +55,7 @@ const SponsorsSection: React.FC = () => {
   return (
     <section className="bg-gradient-to-b from-white to-gray-50 py-16 overflow-hidden">
       <div className="container mx-auto px-4 mb-12">
-        <h2 className="text-4xl font-bold text-center mb-12 tracking-tight text-primaryDark">
+        <h2 className="text-5xl font-bold font-marcellus text-center mb-12 tracking-tight text-primaryDark">
           SPONSORS & COMMUNITY PARTNERS
         </h2>
 

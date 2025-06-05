@@ -37,12 +37,12 @@ const FAQSection = () => {
   ];
 
   return (
-    <section className="bg-whiteBeige p-8 font-sans">
+    <section className="bg-whiteBeige p-8">
       <div className="container mx-auto">
         <div className="flex flex-col md:flex-row">
           {/* Left side - FAQs heading */}
           <div className="w-full md:w-1/3 mb-8 md:mb-0">
-            <h2 className="text-5xl md:text-6xl font-bold text-brightGold">FAQs</h2>
+            <h2 className="text-5xl md:text-6xl font-bold font-marcellus text-brightGold">FAQs</h2>
             <p className="text-xl md:text-2xl text-gray-600 mt-2">Life Transformation Program</p>
           </div>
 
@@ -68,7 +68,7 @@ const FAQSection = () => {
                         />
                       </svg>
                     </div>
-                    <h3 className="text-xl md:text-2xl font-medium text-brightGold">{faq.question}</h3>
+                    <h3 className="text-xl md:text-3xl font-bold font-marcellus text-primary">{faq.question}</h3>
                   </button>
 
                   {activeIndex === index && (

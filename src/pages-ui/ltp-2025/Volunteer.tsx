@@ -89,8 +89,8 @@ export default function Volunteer() {
 
           {/* Center content */}
           <div className="flex flex-col items-center text-center">
-            <h6 className="mb-4 font-['Marcellus'] text-xl uppercase text-primary">Serve, Grow, Inspire!</h6>
-            <h2 className="mb-6 text-4xl font-bold text-gray-800 md:text-5xl">
+            <h6 className="mb-4 font-marcellus text-xl uppercase text-primary">Serve, Grow, Inspire!</h6>
+            <h2 className="mb-6 text-4xl font-bold font-marcellus text-gray-800 md:text-5xl">
               Volunteer For
               <br />
               Life

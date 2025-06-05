@@ -60,9 +60,11 @@ const DescriptionSection = () => {
     <>
       <section className="bg-white50 relative z-10 px-6 py-16">
         <div className="mx-auto max-w-5xl text-center">
-          <h2 className="mb-8 text-3xl font-bold text-gold md:text-4xl">Life transformation with Swami Mukundananda</h2>
+          <h2 className="mb-8 text-3xl font-bold font-marcellus text-gold md:text-4xl">
+            Life transformation with Swami Mukundananda
+          </h2>
 
-          <div className="mx-auto max-w-4xl space-y-6 text-lg text-primaryDark md:text-2xl">
+          <div className="mx-auto max-w-4xl space-y-6 text-lg text-primaryDark md:text-2xl font-marcellus">
             <p className="leading-relaxed">
               Are you seeking peace, purpose, and divine bliss in life? Have you longed for clarity, inner strength, and
               a deep connection with God? Now is your chance!✨ Join the Life Transformation Program with Swami
@@ -165,10 +167,10 @@ const DescriptionSection = () => {
         <div className="absolute inset-0 bg-black/50"></div>
 
         <div className="absolute bottom-8 left-8 max-w-2xl" ref={textRef}>
-          <h2 className="text-5xl font-bold leading-tight">
+          <h2 className="text-5xl font-bold font-marcellus leading-tight">
             About <br /> Swami Mukundananda
           </h2>
-          <p className="mt-4 text-2xl opacity-90">
+          <p className="mt-4 text-2xl font-marcellus opacity-90">
             Charismatic JKYog founder Swami Mukundananda, an alumnus of IIT/IIM, is a beloved spiritual leader for
             millions worldwide. He is deeply revered for his transformational divine wisdom and compassionate persona.
             Swamiji is a master yogi, an international authority on mind management, and the bestselling author of

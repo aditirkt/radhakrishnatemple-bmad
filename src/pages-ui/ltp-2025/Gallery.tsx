@@ -73,14 +73,14 @@ export function Gallery() {
       <div className="relative z-[1] mb-16">
         <div className="flex flex-col lg:flex-row justify-center items-center gap-6 lg:gap-8 mt-0 mx-auto text-primaryDark">
           <div className="max-w-[420px] text-center lg:text-left">
-            <h2 className="font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight">
+            <h2 className="font-marcellus text-[32px] md:text-[40px] lg:text-[45px] leading-tight">
               Cherished Moments
               <br />
               <span className="text-primary md:text-primary underline">of past</span> Events
             </h2>
           </div>
           <div className="max-w-[630px] text-center lg:text-left">
-            <p className="max-w-[533px] mt-0 mb-[54px] text-[18px] font-medium leading-[160%]">
+            <p className="max-w-[533px] mt-0 mb-[54px] text-[18px] font-medium font-marcellus leading-[160%]">
               Relive the inspiring moments from past Life Transformation Programs! Witness heartfelt experiences, divine
               wisdom, and impactful transformations that have touched countless lives. Explore the journey with us!
             </p>

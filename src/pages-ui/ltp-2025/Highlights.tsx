@@ -126,7 +126,9 @@ export default function ProgramHighlights() {
     <section id="LTP_Highlights" className="bg-gray-100 py-16" ref={sectionRef}>
       <div className="mx-auto flex max-w-6xl flex-col items-center px-4">
         <div className="mb-16 max-w-2xl text-center" data-aos="fade-up" data-aos-duration="800">
-          <h2 className="mb-12 text-center text-3xl font-bold text-primary md:text-4xl">Program Highlights</h2>
+          <h2 className="text-center mb-6 text-4xl md:text-5xl font-marcellus text-primary aos-init aos-animate">
+            Program Highlights
+          </h2>
         </div>
 
         <div className="grid w-full grid-cols-1 gap-8 md:grid-cols-2">
@@ -143,7 +145,7 @@ export default function ProgramHighlights() {
                 <Image src={highlight.image} alt={highlight.title} fill className="rounded-lg object-cover" />
               </div>
               <div className="flex flex-col items-start rounded-lg bg-white p-5 text-left">
-                <h4 className="mt-5 text-xl font-semibold text-primary">{highlight.title}</h4>
+                <h4 className="mt-5 text-xl font-semibold font-marcellus text-primary">{highlight.title}</h4>
                 <div className="mb-5 mt-0 text-sm text-gray-600">
                   {highlight.content.map((item, itemIndex) => (
                     <p key={itemIndex} className="mb-2">

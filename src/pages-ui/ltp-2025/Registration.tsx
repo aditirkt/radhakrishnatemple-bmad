@@ -119,7 +119,7 @@ const RegistrationForm = () => {
   return (
     <section className="rounded-b-3xl bg-primary py-12 shadow-xl" id="register">
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center px-6 py-8">
-        <h1 className="mb-10 text-center text-5xl font-bold text-white md:text-6xl">Register Now</h1>
+        <h1 className="mb-10 text-center text-5xl font-bold font-marcellus text-white md:text-6xl">Register Now</h1>
 
         <div className="flex w-full flex-col gap-20 md:flex-row">
           <div className="w-full md:w-1/2">
