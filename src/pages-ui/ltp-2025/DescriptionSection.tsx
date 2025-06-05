@@ -72,6 +72,12 @@ const DescriptionSection = () => {
               days, experience life-altering wisdom, devotional bliss, and practical techniques to overcome obstacles
               and unlock your full potential.
             </p>
+            <div className="pt-6 border-t border-primary/10">
+              <h3 className="text-2xl font-semibold text-primary">
+                Enlightening Discourses on 7 Divine Laws to Awaken Your Bestself
+              </h3>
+              <p className="text-xl text-gray-600 mt-2">Aug 2nd - Aug 8th • 7:15 PM - 9:00 PM</p>
+            </div>
           </div>
         </div>
 
