@@ -72,7 +72,7 @@ export default function ProgramSchedule() {
                 alt="Meet & Greet with Swamiji"
                 layout="fill"
                 objectFit="cover"
-                className="object-cover rounded-lg"
+                className="object-cover object-bottom rounded-lg"
                 priority
               />
             </div>
@@ -86,7 +86,7 @@ export default function ProgramSchedule() {
           className="flex flex-col md:flex-row items-start justify-between mb-12 pb-12 border-b border-primary"
         >
           <div className="md:w-1/2 pr-8">
-            <h3 className="text-3xl font-medium text-primaryDark mb-5">Yoga</h3>
+            <h3 className="text-3xl font-medium text-primaryDark mb-5">Yoga and Pranayam</h3>
 
             <p className="text-xl text-primary font-medium mb-4">Aug 7th - Aug 8th (Thursday - Friday)</p>
 
@@ -116,7 +116,7 @@ export default function ProgramSchedule() {
                 alt="Yoga"
                 layout="fill"
                 objectFit="cover"
-                className="object-cover rounded-lg"
+                className="object-cover object-bottom rounded-lg"
               />
             </div>
           </div>
@@ -126,7 +126,7 @@ export default function ProgramSchedule() {
         <div
           data-aos="fade-up"
           data-aos-delay="300"
-          className="flex flex-col md:flex-row items-start justify-between mb-12 pb-12 border-b border-primary"
+          className="flex flex-col md:flex-row items-start justify-between mb-12 pb-12"
         >
           <div className="md:w-1/2 pr-8">
             <h3 className="text-3xl font-medium text-primaryDark mb-5">Morning Walk with Swamiji</h3>
@@ -155,7 +155,7 @@ export default function ProgramSchedule() {
                 alt="Morning Walk with Swamiji"
                 layout="fill"
                 objectFit="cover"
-                className="object-cover rounded-lg"
+                className="object-cover object-bottom rounded-lg"
               />
             </div>
           </div>
