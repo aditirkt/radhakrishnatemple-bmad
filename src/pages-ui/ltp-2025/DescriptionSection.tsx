@@ -84,8 +84,8 @@ const DescriptionSection = () => {
           ${isInView ? '' : 'translate-x-5 translate-y-10 rotate-[-10deg]'}`}
             >
               <Image
-                src="/images/Yoga.JPG"
-                alt="Yoga Session"
+                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Yoga.JPG`}
+                alt="Yoga Practice"
                 width={400}
                 height={500}
                 className="rounded-lg object-cover hover:scale-105"
@@ -98,8 +98,8 @@ const DescriptionSection = () => {
           ${isInView ? '' : 'scale-110'}`}
             >
               <Image
-                src="/images/Swamiji.JPG"
-                alt="Event Audience"
+                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Swamiji.JPG`}
+                alt="Swamiji"
                 width={400}
                 height={500}
                 className="rounded-lg object-cover hover:scale-105"
@@ -112,9 +112,8 @@ const DescriptionSection = () => {
           ${isInView ? '' : '-translate-x-5 translate-y-10 rotate-[10deg]'}`}
             >
               <Image
-                // src={'/' + process.env.NEXT_PUBLIC_IMAGE_URL + `/images/Audience.JPG`}
-                src="/images/Audience.JPG"
-                alt="Cultural Event"
+                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Audience.JPG`}
+                alt="Audience"
                 width={400}
                 height={500}
                 className="rounded-lg object-cover hover:scale-105"

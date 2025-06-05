@@ -289,14 +289,11 @@ const RegistrationForm = () => {
             <div className="flex items-center justify-center">
               <img
                 ref={imageRef}
-                src="/images/SwamijiDancing.JPG"
-                alt="Event Registration"
-                className="rounded-xl shadow-lg"
-                width={500}
-                height={imageHeight}
+                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/SwamijiDancing.JPG`}
+                alt="Swamiji Dancing"
+                className="w-full h-full object-cover rounded-lg"
                 style={{
                   height: imageHeight ? `${imageHeight}px` : 'auto',
-                  objectFit: 'cover',
                 }}
               />
             </div>

@@ -278,7 +278,11 @@ export const CompactUpcomingEvents = () => {
                 {/* Event Image */}
                 <div className="relative w-full h-48">
                   <Image
-                    src={event.attributes.BannerURL || event.attributes.ImageURL || '/images/event-placeholder.jpg'}
+                    src={
+                      event.attributes.BannerURL ||
+                      event.attributes.ImageURL ||
+                      `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/event-placeholder.jpg`
+                    }
                     alt={event.attributes.EventTitle}
                     fill
                     className="object-cover"

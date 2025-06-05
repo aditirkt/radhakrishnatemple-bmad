@@ -63,7 +63,7 @@ export default function ProgramSchedule() {
           <div className="md:w-1/2 mt-6 md:mt-0 overflow-hidden rounded-lg group">
             <div className="relative w-full h-[300px] transform transition-transform duration-700 ease-out group-hover:scale-105 rounded-lg overflow-hidden bg-gray-100">
               <Image
-                src="/images/Schedule-3.JPG"
+                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Schedule-3.JPG`}
                 alt="Meet & Greet with Swamiji"
                 layout="fill"
                 objectFit="cover"
@@ -105,7 +105,7 @@ export default function ProgramSchedule() {
           <div className="md:w-1/2 mt-6 md:mt-0 overflow-hidden rounded-lg group">
             <div className="relative w-full h-[300px] transform transition-transform duration-700 ease-out group-hover:scale-105 rounded-lg overflow-hidden bg-gray-100">
               <Image
-                src="/images/Schedule-2.webp"
+                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Schedule-2.webp`}
                 alt="Yoga"
                 layout="fill"
                 objectFit="cover"
@@ -143,7 +143,7 @@ export default function ProgramSchedule() {
           <div className="md:w-1/2 mt-6 md:mt-0 overflow-hidden rounded-lg group">
             <div className="relative w-full h-[300px] transform transition-transform duration-700 ease-out group-hover:scale-105 rounded-lg overflow-hidden bg-gray-100">
               <Image
-                src="/images/Schedule-1.jpg"
+                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Schedule-1.jpg`}
                 alt="Morning Walk with Swamiji"
                 layout="fill"
                 objectFit="cover"

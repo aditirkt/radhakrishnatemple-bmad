@@ -48,15 +48,15 @@ export default function Volunteer() {
           {/* Left image group */}
           <div className="relative ml-auto hidden md:block">
             <Image
-              src="/images/Volunteer-1.jpg"
-              alt="Volunteers serving food"
+              src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Volunteer-1.jpg`}
+              alt="Volunteer Image 1"
               width={256}
               height={384}
               className="cta-image z-0 h-96 w-64 rounded-lg object-cover transition-transform duration-1000 ease-in-out"
             />
             <Image
-              src="/images/Volunteer-2.jpg"
-              alt="Volunteer activity"
+              src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Volunteer-2.jpg`}
+              alt="Volunteer Image 2"
               width={256}
               height={384}
               className="cta-image second absolute -left-16 top-12 z-10 h-96 w-64 rotate-[-10deg] rounded-lg object-cover transition-transform duration-1000 ease-in-out"
@@ -68,7 +68,7 @@ export default function Volunteer() {
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               <div className="group overflow-hidden rounded-2xl shadow-lg">
                 <Image
-                  src="/images/Volunteer-1.jpg"
+                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Volunteer-1.jpg`}
                   alt="Women singing kirtan with orange scarves"
                   width={500}
                   height={400}
@@ -77,7 +77,7 @@ export default function Volunteer() {
               </div>
               <div className="group overflow-hidden rounded-2xl shadow-lg">
                 <Image
-                  src="/images/Volunteer-2.jpg"
+                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Volunteer-2.jpg`}
                   alt="Swami Mukundananda leading kirtan"
                   width={500}
                   height={400}
@@ -114,15 +114,15 @@ export default function Volunteer() {
           {/* Right image group */}
           <div className="relative hidden justify-center md:block">
             <Image
-              src="/images/Volunteer-3.jpg"
-              alt="Volunteers at event"
+              src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Volunteer-3.jpg`}
+              alt="Volunteer Image 3"
               width={256}
               height={384}
               className="cta-image z-0 h-96 w-64 rounded-lg object-cover transition-transform duration-1000 ease-in-out"
             />
             <Image
-              src="/images/Volunteer-4.JPG"
-              alt="Volunteer activity"
+              src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Volunteer-4.JPG`}
+              alt="Volunteer Image 4"
               width={256}
               height={384}
               className="cta-image third absolute left-16 top-12 z-10 h-96 w-64 rotate-[10deg] rounded-lg object-cover transition-transform duration-1000 ease-in-out"
@@ -134,7 +134,7 @@ export default function Volunteer() {
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               <div className="group overflow-hidden rounded-2xl shadow-lg">
                 <Image
-                  src="/images/Volunteer-3.jpg"
+                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Volunteer-3.jpg`}
                   alt="Women singing kirtan with orange scarves"
                   width={500}
                   height={400}
@@ -143,7 +143,7 @@ export default function Volunteer() {
               </div>
               <div className="group overflow-hidden rounded-2xl shadow-lg">
                 <Image
-                  src="/images/Volunteer-4.JPG"
+                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Volunteer-4.JPG`}
                   alt="Swami Mukundananda leading kirtan"
                   width={500}
                   height={400}

@@ -5,16 +5,18 @@ import React from 'react';
 import Link from 'next/link';
 
 export default function HeroSection() {
-  const [bgVideo, setBgVideo] = useState('/videos/LTP_Intro_Website2-1-transcode.mp4');
+  const [bgVideo, setBgVideo] = useState(
+    `${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/LTP_Intro_Website2-1-transcode.mp4`,
+  );
 
   useEffect(() => {
     const handleResize = () => {
       // Currently the same video is set for both mobile and desktop
       // I'm keeping the logic in case you want different videos later
-      if (window.innerWidth < 640) {
-        setBgVideo('/videos/LTP_Intro_Website2-1-transcode.mp4');
+      if (window.innerWidth <= 768) {
+        setBgVideo(`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/LTP_Intro_Website2-1-transcode.mp4`);
       } else {
-        setBgVideo('/videos/LTP_Intro_Website2-1-transcode.mp4');
+        setBgVideo(`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/LTP_Intro_Website2-1-transcode.mp4`);
       }
     };
 
@@ -37,7 +39,10 @@ export default function HeroSection() {
         playsInline
       >
         <source src={bgVideo} type="video/mp4" />
-        <source src="/videos/LTP_Intro_Website2-1-transcode.webm" type="video/webm" />
+        <source
+          src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/LTP_Intro_Website2-1-transcode.webm`}
+          type="video/webm"
+        />
         Your browser does not support the video tag.
       </video>
 

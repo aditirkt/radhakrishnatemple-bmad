@@ -52,7 +52,7 @@ export default function ProgramHighlights() {
   const highlights: HighlightItem[] = [
     {
       id: 1,
-      image: '/images/Highlights-1.JPG',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-1.JPG`,
       title: 'Morning Walk & Q&A with Swamiji',
       content: [
         '🌿 Walk & Talk: one-on-one interaction with Swamiji in a serene outdoor setting',
@@ -63,7 +63,7 @@ export default function ProgramHighlights() {
     },
     {
       id: 2,
-      image: '/images/Highlights-2.JPG',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-2.JPG`,
       title: 'Yoga & Pranayam',
       content: [
         '🧘 Yoga for Mind & Body: Gentle yet powerful asanas for flexibility, strength, and inner balance',
@@ -73,7 +73,7 @@ export default function ProgramHighlights() {
     },
     {
       id: 3,
-      image: '/images/Highlights-3.jpg',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-3.jpg`,
       title: 'Meet & Greet with Swamiji',
       content: [
         "📖 Book Signing: Get your copy of Swamiji's bestselling books signed",
@@ -83,7 +83,7 @@ export default function ProgramHighlights() {
     },
     {
       id: 4,
-      image: '/images/Highlights-4.webp',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-4.webp`,
       title: 'Soul Stirring Kirtans',
       content: [
         'Heartfelt Devotion: Immerse yourself in melodious kirtans that uplift the soul and deepen your connection with the Divine.',
@@ -92,7 +92,7 @@ export default function ProgramHighlights() {
     },
     {
       id: 5,
-      image: '/images/Highlights-5.JPG',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-5.JPG`,
       title: 'Life Changing Discourses on Power of Thoughts',
       content: [
         '🧠 Harness the Power of Positive Thinking',
@@ -103,7 +103,7 @@ export default function ProgramHighlights() {
     },
     {
       id: 6,
-      image: '/images/Highlights-6.webp',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-6.webp`,
       title: 'Connect with Like Minded People',
       content: [
         'Meaningful Conversations – Engage with spiritually inclined individuals who share your interests.',
