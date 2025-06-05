@@ -92,7 +92,7 @@ export default function Sponsorship() {
       <h2 data-aos="fade-up" className="text-center mb-6 text-4xl md:text-5xl font-marcellus text-primary">
         Sponsorship Opportunities
       </h2>
-      <p className="text-base text-black text-2xl md:text-2xl font-semibold font-lato max-w-4xl text-center">
+      <p className="text-black text-2xl md:text-2xl font-semibold font-lato max-w-4xl text-center">
         Support Spiritual Growth & Life Transformation!
       </p>
       {sevasData ? (

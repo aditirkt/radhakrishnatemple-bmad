@@ -153,7 +153,7 @@ export const CompactUpcomingEvents = () => {
       }
     };
 
-    fetchUpcomingEvents();
+    void fetchUpcomingEvents();
   }, []);
 
   // Animation setup
@@ -238,11 +238,6 @@ export const CompactUpcomingEvents = () => {
     }
 
     return `${start.toLocaleDateString('en-US', formatOptions)} - ${end.toLocaleDateString('en-US', formatOptions)}`;
-  };
-
-  // Function to determine if venue address is available
-  const hasValidAddress = (venue?: EventVenue): boolean => {
-    return !!(venue && venue.address && venue.address.trim() !== '');
   };
 
   // Function to truncate text
