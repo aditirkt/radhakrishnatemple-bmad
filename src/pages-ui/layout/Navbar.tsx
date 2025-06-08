@@ -166,6 +166,10 @@ const Navbar = () => {
           title: 'Carnatic Music Classes',
           href: 'https://www.radhakrishnatemple.net/carnatic-music',
         },
+        {
+          title: 'Hindi Class',
+          href: 'https://www.radhakrishnatemple.net/balmukund#hindi-class',
+        },
       ],
     },
     {

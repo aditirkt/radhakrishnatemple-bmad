@@ -25,9 +25,12 @@ export default function ContactSection() {
                   <p className="text-primary-text font-satoshi-regular">469-795-9130</p>
                 </div>
               </div>
-              <button className="bg-primary hover:bg-gold text-white px-8 py-4 rounded-full font-satoshi-bold transition-all duration-300 transform hover:scale-105 shadow-lg">
+              <a
+                href="https://www.radhakrishnatemple.net/balmukund-questions"
+                className="bg-primary hover:bg-gold text-white px-8 py-4 rounded-full font-satoshi-bold transition-all duration-300 transform hover:scale-105 shadow-lg inline-block"
+              >
                 Submit Your Question
-              </button>
+              </a>
             </div>
           </div>
         </div>
