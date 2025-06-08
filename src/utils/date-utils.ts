@@ -1,9 +1,19 @@
 import { format, parseISO, isAfter, isBefore, isSameDay } from 'date-fns';
+
 import { EventData } from '@/types/event';
 
-export const formatEventDate = (date: string | Date): string => {
-  const parsedDate = typeof date === 'string' ? parseISO(date) : date;
-  return format(parsedDate, 'MMMM d, yyyy');
+export const formatEventDate = (startTime: string | Date, endTime?: string | null): string => {
+  const start = typeof startTime === 'string' ? parseISO(startTime) : startTime;
+  const formattedStart = format(start, 'MMMM d, yyyy');
+
+  if (!endTime) {
+    return formattedStart;
+  }
+
+  const end = parseISO(endTime);
+  const formattedEnd = format(end, 'MMMM d, yyyy');
+
+  return `${formattedStart} - ${formattedEnd}`;
 };
 
 export const formatTime = (time: string | Date): string => {
