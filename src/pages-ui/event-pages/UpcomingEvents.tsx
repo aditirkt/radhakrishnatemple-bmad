@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { usePathname } from 'next/navigation'; // Import to get current path
+import { formatEventDate, isEventUpcoming, sortEventsByDate } from '@/utils/date-utils';
 
 // Register ScrollTrigger plugin
 if (typeof window !== 'undefined') {
@@ -237,29 +238,6 @@ export const UpcomingEvents = () => {
   }, [events]);
 
   // Helper functions
-  const formatDate = (startTime: string, endTime: string | null | undefined) => {
-    const start = new Date(startTime);
-    const formattedStart = start.toLocaleDateString('en-US', {
-      month: 'long',
-      day: 'numeric',
-      year: 'numeric',
-    });
-
-    if (!endTime) {
-      return formattedStart;
-    }
-
-    const end = new Date(endTime);
-    const formattedEnd = end.toLocaleDateString('en-US', {
-      month: 'long',
-      day: 'numeric',
-      year: 'numeric',
-    });
-
-    return `${formattedStart} - ${formattedEnd}`;
-  };
-
-  // Function to truncate text
   const truncateText = (text: string, maxLength: number): string => {
     if (text.length <= maxLength) return text;
     return text.substring(0, maxLength) + '...';
@@ -327,7 +305,7 @@ export const UpcomingEvents = () => {
                       />
                     </svg>
                     <span className="text-sm text-[#c99b24]">
-                      {formatDate(event.attributes.StartTime, event.attributes.EndTime)}
+                      {formatEventDate(event.attributes.StartTime, event.attributes.EndTime)}
                     </span>
                   </div>
 

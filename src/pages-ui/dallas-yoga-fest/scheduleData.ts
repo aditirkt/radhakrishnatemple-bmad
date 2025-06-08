@@ -79,7 +79,7 @@ export const useScheduleData = () => {
           {
             time: '08:00 AM',
             title: 'Meditation Session',
-            location: 'CICE 2nd Floor Practice Hall',
+            location: 'CICE 1st Floor Lecture Hall',
             isOnline: false,
             description:
               'A meditation session designed to quiet the mind and center the soul. This guided practice will help participants connect with their breath, release stress, and cultivate inner peace. Suitable for all levels.',
@@ -87,15 +87,15 @@ export const useScheduleData = () => {
           {
             time: '08:30 AM',
             title: 'Rise & Flow Yoga with Jay',
-            location: 'CICE 2nd Floor Practice Hall',
+            location: 'CICE 1st Floor Lecture Hall',
             isOnline: false,
             description:
               'Sync your breath with ease pose to find balance between effort and ease in yogasanas. Suitable for yogis of all levels.',
           },
           {
-            time: '09:00 AM - 12:00 PM',
+            time: '08:30 AM - 12:00 PM',
             title: 'Health Fair: Blood Drive, CPR, Free Screening & Consultation',
-            location: 'CICE 1st Floor',
+            location: 'Prem Yoga wellness Center',
             isOnline: false,
             description:
               'Participate in our Health Fair including Blood Drive, CPR, and free health screening and consultation.',
@@ -103,7 +103,7 @@ export const useScheduleData = () => {
           {
             time: '09:15 AM',
             title: 'Breath Work with Oksana',
-            location: 'CICE 2nd Floor Practice Hall',
+            location: 'CICE 1st Floor Lecture Hall',
             isOnline: false,
             speaker: {
               name: 'Oksana',
@@ -115,14 +115,14 @@ export const useScheduleData = () => {
           {
             time: '09:30 AM',
             title: 'Open Question and Answer by Physicians',
-            location: 'CICE 2nd Floor Room',
+            location: 'Wellness Center',
             isOnline: false,
             description: 'Open Q&A session with physicians for health-related inquiries.',
           },
           {
             time: '10:00 AM',
             title: 'Strength & Stretch with Shreyansh',
-            location: 'CICE 2nd Floor Practice Hall',
+            location: 'CICE 1st Floor Lecture Hall',
             isOnline: false,
             speaker: {
               name: 'Shreyansh',
@@ -134,7 +134,7 @@ export const useScheduleData = () => {
           {
             time: '10:45 AM',
             title: 'Breathe and Be: Pranayam with Erin',
-            location: 'CICE 2nd Floor Practice Hall',
+            location: 'CICE 1st Floor Lecture Hall',
             isOnline: false,
             speaker: {
               name: 'Erin',
@@ -146,14 +146,14 @@ export const useScheduleData = () => {
           {
             time: '11:00 AM',
             title: 'Health Care Career Exploration Workshop',
-            location: 'Lecture Hall/CICE 1st Floor',
+            location: 'Prem Yoga wellness Center',
             isOnline: false,
             description: 'Workshop exploring various healthcare career opportunities.',
           },
           {
             time: '11:30 AM',
             title: 'Ashtanga Basics: Breathe & Move with Dean',
-            location: 'CICE 2nd Floor Practice Hall',
+            location: 'CICE 1st Floor Lecture Hall',
             isOnline: false,
             speaker: {
               name: 'Dean',
@@ -165,7 +165,7 @@ export const useScheduleData = () => {
           {
             time: '12:00 PM',
             title: 'Panel Discussion Q&A',
-            location: 'Lecture Hall/CICE 1st Floor',
+            location: 'Prem Yoga Wellness Center',
             isOnline: false,
             description: 'Panel Discussion Q&A session.',
           },
@@ -181,9 +181,17 @@ export const useScheduleData = () => {
             description:
               'Vinyasa yoga class, designed to ignite your energy and elevate your practice, regardless of your experience level!',
           },
+          {
+            time: '12:15 PM',
+            title: 'Animal Adventures Kids & Family Fun Yoga with Kerry',
+            location: 'Lecture Hall/CICE 1st Floor',
+            isOnline: false,
+            description:
+              'Get ready to roar, hop, and stretch! This playful yoga session takes kids and families on a wild journey through the animal kingdom.',
+          },
           // Keynote Session
           {
-            time: '01:00 PM',
+            time: '01:15 PM',
             title:
               'Enlightening Keynote & Book Launch by Swami Mukundananda - Yoga for Harmonizing Your Body, Mind and Soul with the Universe',
             location: 'CICE 1st Hall',
@@ -220,14 +228,7 @@ export const useScheduleData = () => {
             description:
               'Face Yoga mindfully exercises the various muscles and acupressure points on our face to improve appearance and reverse the effects of aging.',
           },
-          {
-            time: '03:00 PM',
-            title: 'Animal Adventures Kids & Family Fun Yoga with Kerry',
-            location: 'Lecture Hall/CICE 1st Floor',
-            isOnline: false,
-            description:
-              'Get ready to roar, hop, and stretch! This playful yoga session takes kids and families on a wild journey through the animal kingdom.',
-          },
+
           {
             time: '03:30 PM',
             title: "Babaji's Kriya Yoga with Sreedhar ji",
@@ -237,7 +238,7 @@ export const useScheduleData = () => {
               "Learn the first 18 of the 144 kriyas in Babaji's Kriya Yoga. Fundamental elements promote health and lead to stress-free life.",
           },
           {
-            time: '03:45 PM',
+            time: '03:30 PM',
             title: 'Devotional Beats: Bhakti Flow through Sacred Dance',
             location: 'Lecture Hall/CICE 1st Floor',
             isOnline: false,

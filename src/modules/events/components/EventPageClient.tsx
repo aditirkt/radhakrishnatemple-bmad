@@ -77,7 +77,19 @@ export default function EventPageClient({ eventSlug, eventData: initialData }: E
           eventSlug={eventSlug}
         />
         <Sponsorship eventSlug={eventSlug} />
-        {initialData.IsRegistration && <RegistrationForm uuid={initialData.uuid} />}
+        {initialData.IsRegistration && (
+          <RegistrationForm
+            uuid={initialData.uuid}
+            schedule={
+              initialData.liveStreamSchedule?.map((item) => ({
+                Date: item.Date,
+                StartTime: item.StartTime,
+                EndTime: item.EndTIme || item.StartTime,
+                Title: item.Details ? item.Details.replace(/<[^>]*>/g, '').trim() : 'Event',
+              })) || []
+            }
+          />
+        )}
         <GalleryComponent eventSlug={eventSlug} eventData={initialData} />
         <UpcomingEvents />
         <FAQSection eventData={initialData} />

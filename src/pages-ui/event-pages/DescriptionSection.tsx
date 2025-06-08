@@ -4,6 +4,8 @@ import { useMediaQuery } from 'react-responsive';
 
 import { motion, useTransform, useScroll } from 'framer-motion';
 
+import { formatEventDate, formatTime, isSameDay } from '@/utils/date-utils';
+
 //import { format, isSameDay } from 'date-fns';
 
 // Import as GsapAnimation to fix import/no-named-as-default warning

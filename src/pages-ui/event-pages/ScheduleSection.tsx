@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 
 import qs from 'qs';
 
@@ -13,8 +13,8 @@ import { EventData, LiveStreamScheduleItem } from '@/types/event';
 
 // Enhanced EventData interface that includes Details property
 interface EnhancedEventData extends EventData {
-  Details?: string; // Adding the Details property as optional
-  Description?: string; // Also adding Description as optional
+  Details?: string;
+  recurringEvents?: RecurringEvent[];
 }
 
 // Interface for LiveStream API response data
@@ -23,13 +23,34 @@ interface LiveStreamData {
   Description?: string;
 }
 
-export default function ScheduleSection({ eventData }: { eventData: EnhancedEventData }) {
+interface RecurringEvent {
+  Date: string;
+  StartTime: string;
+  EndTime: string;
+  Title: string;
+}
+
+interface ScheduleSectionProps {
+  eventData: EnhancedEventData;
+  uuid: string;
+}
+
+const ScheduleSection: React.FC<ScheduleSectionProps> = ({ eventData, uuid }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [liveStreamSchedule, setLiveStreamSchedule] = useState<LiveStreamScheduleItem[] | null>(
     eventData.liveStreamSchedule || null,
   );
   const [isLoading, setIsLoading] = useState(!eventData.liveStreamSchedule);
   const [eventDescription, setEventDescription] = useState<string | undefined>(eventData.Details);
+
+  const handleRegisterClick = (date: string) => {
+    const selectElement = document.getElementById('selectedDate') as HTMLSelectElement;
+    const registrationSection = document.getElementById('register');
+    if (selectElement && date) {
+      selectElement.value = date;
+      registrationSection?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   // Fetch livestream schedule data only if not already provided
   useEffect(() => {
@@ -452,7 +473,7 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
             </div>
           </div>
 
-          {/* Right column - Clean schedule design */}
+          {/* Recurring events : Right column - Clean schedule design */}
           <div className="w-full lg:w-7/12">
             <div className="space-y-4">
               {timeSlots.map((slot, index) => (
@@ -545,6 +566,12 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
                                 </p>
                               )}
                             </div>
+                            <button
+                              onClick={() => handleRegisterClick(slot.date)}
+                              className="mt-4 text-blue-600 hover:text-blue-800 hover:underline"
+                            >
+                              Click to Register
+                            </button>
                           </div>
                         </div>
                       </motion.div>
@@ -566,4 +593,6 @@ export default function ScheduleSection({ eventData }: { eventData: EnhancedEven
       </div>
     </section>
   );
-}
+};
+
+export default ScheduleSection;

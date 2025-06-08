@@ -1,12 +1,20 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
+import { format } from 'date-fns';
 
-// Add a prop for the UUID
+interface ScheduleItem {
+  Date: string;
+  StartTime: string;
+  EndTime: string;
+  Title: string;
+}
+
 interface RegistrationFormProps {
   uuid: string;
+  schedule?: ScheduleItem[];
 }
 
 // Define an error response type
@@ -15,7 +23,7 @@ interface ErrorResponse {
   [key: string]: unknown;
 }
 
-const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid }) => {
+const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid, schedule = [] }) => {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -24,11 +32,65 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid }) => {
     city: '',
     countryCode: '+1',
     joinWhatsApp: true,
+    selectedDate: '',
   });
   const [feedback, setFeedback] = useState('');
   const [showWhatsAppLink, setShowWhatsAppLink] = useState(false);
-  // Remove unused formHeight state variable
   const formRef = useRef<HTMLFormElement>(null);
+
+  // Transform schedule data for dropdown
+  const dropdownOptions = useMemo(() => {
+    console.log('Creating dropdown options from schedule:', schedule);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0); // Reset time to start of day
+
+    const options = schedule
+      .map((item) => {
+        try {
+          // Parse the date from the schedule
+          const dateObj = new Date(item.Date);
+          // Adjust for timezone offset
+          const localDate = new Date(dateObj.getTime() + dateObj.getTimezoneOffset() * 60000);
+          localDate.setHours(0, 0, 0, 0);
+
+          // Only include future dates
+          if (localDate >= today) {
+            const formattedDate = format(localDate, 'MMMM d, yyyy');
+            const weekday = format(localDate, 'EEEE');
+            console.log('Formatted dropdown option:', {
+              original: item.Date,
+              localDate: localDate.toISOString(),
+              formatted: formattedDate,
+              weekday,
+            });
+            return {
+              value: formattedDate,
+              display: `${weekday}, ${formattedDate}`,
+            };
+          }
+          return null;
+        } catch (error) {
+          console.error('Error formatting date:', error, 'Date value:', item.Date);
+          return null;
+        }
+      })
+      .filter((item): item is { value: string; display: string } => item !== null)
+      .sort((a, b) => {
+        // Sort dates chronologically
+        const dateA = new Date(a.value);
+        const dateB = new Date(b.value);
+        return dateA.getTime() - dateB.getTime();
+      });
+
+    console.log('Final dropdown options:', options);
+    return options;
+  }, [schedule]);
+
+  console.log('Current form state:', {
+    dropdownOptions,
+    selectedDate: formData.selectedDate,
+    schedule,
+  });
 
   const countryCodes = [
     { code: '+1', label: 'United States' },
@@ -38,16 +100,10 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid }) => {
     { code: '+81', label: 'Japan' },
   ];
 
-  useEffect(() => {
-    // Remove the unused height calculation since formHeight is not used
-    // Just keep the ref for potential future use
-  }, []);
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value, type } = e.target;
-    const finalValue = type === 'checkbox' ? (e.target as HTMLInputElement).checked : value;
-
-    setFormData({ ...formData, [name]: finalValue });
+    const { name, value } = e.target;
+    console.log('Form field changed:', name, value);
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -62,7 +118,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid }) => {
     const formattedPhone = `${formData.countryCode}${formData.phone}`;
 
     const payload = {
-      // Use the passed UUID instead of the hardcoded one
       eventUuid: uuid,
       contactInformation: {
         firstName: formData.firstName,
@@ -70,6 +125,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid }) => {
         email: formData.email,
         phoneNumber: formattedPhone,
         city: formData.city,
+        comment: formData.selectedDate,
       },
     };
 
@@ -91,10 +147,10 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid }) => {
           city: '',
           countryCode: '+1',
           joinWhatsApp: true,
+          selectedDate: '',
         });
       } else {
         const errorData = (await response.json()) as ErrorResponse;
-        // Fixed the unsafe type cast by using proper type checking
         const errorMessage =
           typeof errorData.message === 'string' ? errorData.message : 'Registration failed. Please try again.';
         setFeedback(errorMessage);
@@ -180,6 +236,30 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid }) => {
                 />
               </div>
 
+              {/* Date Selection */}
+              {schedule && schedule.length > 0 && (
+                <div className="flex flex-col space-y-2">
+                  <label htmlFor="selectedDate" className="font-semibold text-white">
+                    Select Date
+                  </label>
+                  <select
+                    id="selectedDate"
+                    name="selectedDate"
+                    value={formData.selectedDate}
+                    onChange={handleChange}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-black"
+                    required
+                  >
+                    <option value="">Select a date</option>
+                    {dropdownOptions.map((option, index) => (
+                      <option key={index} value={option.value} className="text-black">
+                        {option.display}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
               {/* Country Code & Phone */}
               <div className="flex flex-col space-y-2">
                 <div className="flex justify-between">
@@ -209,13 +289,11 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid }) => {
                     id="phone"
                     name="phone"
                     type="tel"
-                    pattern="[0-9]{10}"
                     value={formData.phone}
                     onChange={handleChange}
                     className="w-3/5 rounded-lg border bg-white px-4 py-3 text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
                     placeholder="Enter Phone Number"
                     required
-                    title="Enter a valid 10-digit phone number"
                   />
                 </div>
               </div>

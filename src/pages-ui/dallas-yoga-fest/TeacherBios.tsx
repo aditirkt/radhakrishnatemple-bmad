@@ -135,7 +135,7 @@ const teacherData: Teacher[] = [
     sessions: [
       {
         topic: 'Devotional beats: Bhakti Flow through Sacred Dance',
-        time: 'June 21, 3:45 PM',
+        time: 'June 21, 3:30 PM',
         description:
           'Experience the perfect fusion of fitness and spirituality with our exclusive Dance Fitness Class featuring BollyX instructors Monika and Vivek. Get ready to groove to the beats of devotional songs as you burn calories, tone your body, and uplift your soul. Join us for an energetic and soulful workout session like never before!',
       },
@@ -150,7 +150,7 @@ const teacherData: Teacher[] = [
     sessions: [
       {
         topic: 'Devotional Dance',
-        time: 'June 21, 3:45 PM',
+        time: 'June 21, 3:30 PM',
         description:
           'Join Vivek for an energetic and soulful workout session combining devotional music with dynamic movement.',
       },
@@ -261,7 +261,7 @@ const teacherData: Teacher[] = [
       },
       {
         topic: 'Animal Adventure: Kids and Family Yoga',
-        time: 'June 21, 3:00 PM',
+        time: 'June 21, 12:15 PM',
         description:
           "Get ready to roar, hop, and stretch! This playful yoga session takes kids and families on a wild journey through the animal kingdom. With imaginative poses, storytelling, and plenty of giggles, it's the perfect way to move, bond, and spark creativity — no yoga experience needed, just bring your inner animal spirit!",
       },
@@ -291,7 +291,7 @@ const teacherData: Teacher[] = [
     sessions: [
       {
         topic: 'Protect your health through Ayurveda, Panchakarma & Yoga',
-        time: 'June 21, 2:00 PM',
+        time: 'June 21, 2:15 PM',
         description:
           'Global Lifestyle disorders like Diabetes, Blood pressure, heart ailments, thyroid, hormonal, and other issues, & how to protect your health through Ayurveda, Panchakarma, and Yoga.',
       },
@@ -336,7 +336,7 @@ const teacherData: Teacher[] = [
     sessions: [
       {
         topic: 'The Role of Yoga in Managing Diabetes and Improving Heart Health',
-        time: 'June 22, 10:00 AM',
+        time: 'June 22, 01:45 PM',
         description:
           'Yoga is known to support diabetes management by improving insulin sensitivity and reducing stress. It also benefits heart health by promoting circulation and relaxation. This workshop includes a simple, easy-to-follow talk and a gentle yoga practice suitable for all levels. Learn evidence-informed science and practical techniques you can use daily to support your health and well-being.',
       },
@@ -351,7 +351,7 @@ const teacherData: Teacher[] = [
     sessions: [
       {
         topic: 'The Role of Yoga in Managing Diabetes and Improving Heart Health',
-        time: 'June 22, 10:00 AM',
+        time: 'June 22, 01:45 pM',
         description:
           'Yoga is known to support diabetes management by improving insulin sensitivity and reducing stress. It also benefits heart health by promoting circulation and relaxation. This workshop includes a simple, easy-to-follow talk and a gentle yoga practice suitable for all levels. Learn evidence-informed science and practical techniques you can use daily to support your health and well-being.',
       },
