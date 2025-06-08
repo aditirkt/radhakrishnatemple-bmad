@@ -32,10 +32,9 @@ interface RecurringEvent {
 
 interface ScheduleSectionProps {
   eventData: EnhancedEventData;
-  uuid: string;
 }
 
-const ScheduleSection: React.FC<ScheduleSectionProps> = ({ eventData, uuid }) => {
+const ScheduleSection: React.FC<ScheduleSectionProps> = ({ eventData }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [liveStreamSchedule, setLiveStreamSchedule] = useState<LiveStreamScheduleItem[] | null>(
     eventData.liveStreamSchedule || null,
@@ -70,7 +69,7 @@ const ScheduleSection: React.FC<ScheduleSectionProps> = ({ eventData, uuid }) =>
               $eq: eventData.EventURLSlug || '',
             },
           },
-          fields: ['uuid', 'LiveStreams'],
+          fields: ['LiveStreams'],
           populate: {
             LiveStreams: {
               populate: {
