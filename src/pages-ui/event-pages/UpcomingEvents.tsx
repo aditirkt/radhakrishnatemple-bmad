@@ -3,13 +3,17 @@
 import { useEffect, useState, useRef } from 'react';
 
 import Link from 'next/link';
-import Image from 'next/image';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
-import { usePathname } from 'next/navigation'; // Import to get current path
-import { formatEventDate, isEventUpcoming, sortEventsByDate } from '@/utils/date-utils';
 
-// Register ScrollTrigger plugin
+import Image from 'next/image';
+
+import { gsap } from 'gsap';
+
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+
+import { usePathname } from 'next/navigation'; // Import to get current path
+
+import { formatEventDate } from '@/utils/date-utils';
+
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }

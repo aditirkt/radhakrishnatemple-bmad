@@ -1,15 +1,15 @@
-import { ReactNode, useEffect, useRef } from 'react';
+'use client';
+
+import React, { ReactNode, useEffect, useRef } from 'react';
 
 import { useMediaQuery } from 'react-responsive';
 
 import { motion, useTransform, useScroll } from 'framer-motion';
 
-import { formatEventDate, formatTime, isSameDay } from '@/utils/date-utils';
-
 //import { format, isSameDay } from 'date-fns';
 
 // Import as GsapAnimation to fix import/no-named-as-default warning
-import GsapAnimation from 'gsap';
+import gsap from 'gsap';
 
 {
   /*const formatDate = (dateString: string) => {
@@ -78,7 +78,7 @@ const DescriptionSection: React.FC<DescriptionProps> = ({ eventData }) => {
 
   useEffect(() => {
     if (textRef.current) {
-      GsapAnimation.fromTo(
+      gsap.fromTo(
         textRef.current,
         { opacity: 0, y: 50 },
         {

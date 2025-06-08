@@ -1,49 +1,26 @@
-export const formatEventDate = (startTime: string, endTime?: string | null) => {
-  const start = new Date(startTime);
-  const formattedStart = start.toLocaleDateString('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  });
+import { format, parseISO, isAfter, isBefore, isSameDay } from 'date-fns';
+import { EventData } from '@/types/event';
 
-  if (!endTime) {
-    return formattedStart;
-  }
-
-  const end = new Date(endTime);
-  const formattedEnd = end.toLocaleDateString('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  });
-
-  return `${formattedStart} - ${formattedEnd}`;
+export const formatEventDate = (date: string | Date): string => {
+  const parsedDate = typeof date === 'string' ? parseISO(date) : date;
+  return format(parsedDate, 'MMMM d, yyyy');
 };
 
-export const formatTime = (time: string) => {
-  return new Date(time).toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  });
+export const formatTime = (time: string | Date): string => {
+  const parsedTime = typeof time === 'string' ? parseISO(time) : time;
+  return format(parsedTime, 'h:mm a');
 };
 
-export const isSameDay = (date1: Date, date2: Date) => {
-  return (
-    date1.getFullYear() === date2.getFullYear() &&
-    date1.getMonth() === date2.getMonth() &&
-    date1.getDate() === date2.getDate()
-  );
-};
-
-export const isEventUpcoming = (startTime: string) => {
+export const isEventUpcoming = (event: EventData): boolean => {
   const now = new Date();
-  const eventDate = new Date(startTime);
-  return eventDate >= now;
+  const eventDate = parseISO(event.StartTime);
+  return isAfter(eventDate, now) || isSameDay(eventDate, now);
 };
 
-export const sortEventsByDate = (events: any[]) => {
-  return [...events].sort(
-    (a, b) => new Date(a.attributes.StartTime).getTime() - new Date(b.attributes.StartTime).getTime(),
-  );
+export const sortEventsByDate = (events: EventData[]): EventData[] => {
+  return [...events].sort((a, b) => {
+    const dateA = parseISO(a.StartTime);
+    const dateB = parseISO(b.StartTime);
+    return isBefore(dateA, dateB) ? -1 : isAfter(dateA, dateB) ? 1 : 0;
+  });
 };
