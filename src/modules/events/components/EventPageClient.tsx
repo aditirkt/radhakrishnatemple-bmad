@@ -63,7 +63,7 @@ export default function EventPageClient({ eventSlug, eventData: initialData }: E
           }}
         />
 
-        <ScheduleSection eventData={initialData} uuid={initialData.uuid} />
+        <ScheduleSection eventData={initialData} />
 
         <HighlightsSection
           eventData={{
