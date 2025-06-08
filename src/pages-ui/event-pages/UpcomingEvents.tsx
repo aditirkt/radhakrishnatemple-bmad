@@ -11,6 +11,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 
 import { usePathname } from 'next/navigation'; // Import to get current path
+
 import { formatEventDate } from '@/utils/date-utils';
 
 if (typeof window !== 'undefined') {
