@@ -19,6 +19,7 @@ import UpcomingEvents from '@/pages-ui/event-pages/UpcomingEvents'; // Or use { 
 import { EventData } from '@/types/event';
 
 import { EventDataProvider } from '@/modules/events/context/EventContext';
+import Image from 'next/image';
 
 // Define a type for the AOS library
 interface AosType {
@@ -62,7 +63,20 @@ export default function EventPageClient({ eventSlug, eventData: initialData }: E
             Venue: initialData.Venue,
           }}
         />
-        <ScheduleSection eventData={initialData} />
+
+        <ScheduleSection eventData={initialData} uuid={initialData.uuid} />
+        <RegistrationForm
+          uuid={initialData.uuid}
+          schedule={
+            initialData.liveStreamSchedule?.map((item) => ({
+              Date: item.Date,
+              StartTime: item.StartTime,
+              EndTime: item.EndTIme || item.StartTime,
+              Title: item.Details ? item.Details.replace(/<[^>]*>/g, '').trim() : 'Event',
+            })) || []
+          }
+        />
+
         <HighlightsSection
           eventData={{
             ...initialData,
@@ -77,19 +91,6 @@ export default function EventPageClient({ eventSlug, eventData: initialData }: E
           eventSlug={eventSlug}
         />
         <Sponsorship eventSlug={eventSlug} />
-        {initialData.IsRegistration && (
-          <RegistrationForm
-            uuid={initialData.uuid}
-            schedule={
-              initialData.liveStreamSchedule?.map((item) => ({
-                Date: item.Date,
-                StartTime: item.StartTime,
-                EndTime: item.EndTIme || item.StartTime,
-                Title: item.Details ? item.Details.replace(/<[^>]*>/g, '').trim() : 'Event',
-              })) || []
-            }
-          />
-        )}
         <GalleryComponent eventSlug={eventSlug} eventData={initialData} />
         <UpcomingEvents />
         <FAQSection eventData={initialData} />

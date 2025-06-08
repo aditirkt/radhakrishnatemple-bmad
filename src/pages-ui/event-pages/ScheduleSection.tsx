@@ -568,7 +568,7 @@ const ScheduleSection: React.FC<ScheduleSectionProps> = ({ eventData, uuid }) =>
                             </div>
                             <button
                               onClick={() => handleRegisterClick(slot.date)}
-                              className="mt-4 text-blue-600 hover:text-blue-800 hover:underline"
+                              className="mt-4 text-primary underline hover:text-blue-800 hover:underline"
                             >
                               Click to Register
                             </button>
