@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Script from 'next/script';
 
 export const metadata: Metadata = {
-  title: 'Bal Mukund Classes 2024-25 | Character Building Program | Radha Krishna Temple Dallas',
+  title: 'Bal Mukund Classes 2025-2026 | Character Building Program | Radha Krishna Temple Dallas',
   description:
     'Enroll your child in Bal Mukund character-building program at Radha Krishna Temple, Allen TX. Vedic wisdom classes for ages 5-15. Every Sunday 9 AM & 11 AM. Register now for $375 early bird!',
   keywords: [
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     'kids spiritual education',
   ],
   openGraph: {
-    title: 'Bal Mukund Classes 2024-25 | Character Building Program | Radha Krishna Temple',
+    title: 'Bal Mukund Classes 2025-2026 | Character Building Program | Radha Krishna Temple',
     description:
       'Holistic character-building program for children ages 5-15. Learn Vedic wisdom, yoga, meditation, and Indian culture. Classes every Sunday at Radha Krishna Temple, Allen TX.',
     url: 'https://www.radhakrishnatemple.net/balmukund',
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@RKTTemple',
     creator: '@RKTTemple',
-    title: 'Bal Mukund Classes 2024-25 | Character Building Program',
+    title: 'Bal Mukund Classes 2025-2026 | Character Building Program',
     description:
       'Holistic character-building program for children ages 5-15. Learn Vedic wisdom, yoga, meditation at Radha Krishna Temple, Allen TX. Register now!',
     images: 'https://www.radhakrishnatemple.net/balmukund/bal-mukund-hero.webp',
@@ -122,15 +122,7 @@ const balMukundSchema = {
     'Public speaking',
   ],
   duration: 'P2Y', // 2 year program
-  offers: {
-    '@type': 'Offer',
-    price: '375',
-    priceCurrency: 'USD',
-    description: 'Early bird registration fee (until June 20th, 2024)',
-    validThrough: '2024-06-20',
-    availability: 'https://schema.org/InStock',
-    category: 'Early Bird Special',
-  },
+
   schedule: {
     '@type': 'Schedule',
     dayOfWeek: 'Sunday',

@@ -7,6 +7,19 @@ export default function FAQSection() {
 
   const faqs = [
     {
+      question: 'What is the age requirement for Bal Mukund classes?',
+      answer: 'The program is designed for children between the ages of 5-15 years.',
+    },
+    {
+      question: 'What is included in the registration fee?',
+      answer: 'The registration fee includes Balmukund bag, t-shirt, folder, pencil pouch, printed material etc.',
+    },
+    {
+      question: 'What are the class timings?',
+      answer:
+        'Classes are held every Saturday from 10:00 AM - 12:00 PM and Sunday with two sessions: Session 1 from 9:00 AM to 10:45 AM and Session 2 from 11:00 AM to 1:00 PM. You can choose your preferred session during registration.',
+    },
+    {
       question: 'Can I transfer to a different batch?',
       answer:
         'Yes, you can change during re-enrollment (May to July). There are 3 batches open for registration during that time and you may choose any class that better suits your schedule. All three classes are aligned to the BalMukund vision and have the same objectives. Each batch is ~ 2 hours long on:\n• Saturday 10:00 AM - 12:00 PM\n• Sunday 9:00 - 10:45 AM\n• Sunday 11:00-1:00 PM\n\nOnce the student joins a batch, we do not encourage a change to avoid disruption for the program and to ensure continuity for the student.',
