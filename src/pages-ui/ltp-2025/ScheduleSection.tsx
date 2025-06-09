@@ -1,7 +1,6 @@
 // components/ProgramSchedule.jsx
 import React from 'react';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import AOS from 'aos';
@@ -67,13 +66,10 @@ export default function ProgramSchedule() {
 
           <div className="md:w-1/2 mt-6 md:mt-0 overflow-hidden rounded-lg group">
             <div className="relative w-full h-[300px] transform transition-transform duration-700 ease-out group-hover:scale-105 rounded-lg overflow-hidden bg-gray-100">
-              <Image
+              <img
                 src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Schedule-3.JPG`}
                 alt="Meet & Greet with Swamiji"
-                layout="fill"
-                objectFit="cover"
-                className="object-cover rounded-lg"
-                priority
+                className="object-cover h-[300px] w-full rounded-lg"
               />
             </div>
           </div>
@@ -111,12 +107,10 @@ export default function ProgramSchedule() {
 
           <div className="md:w-1/2 mt-6 md:mt-0 overflow-hidden rounded-lg group">
             <div className="relative w-full h-[300px] transform transition-transform duration-700 ease-out group-hover:scale-105 rounded-lg overflow-hidden bg-gray-100">
-              <Image
+              <img
                 src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Schedule-2.webp`}
                 alt="Yoga"
-                layout="fill"
-                objectFit="cover"
-                className="object-cover object-bottom rounded-lg"
+                className="object-cover h-[300px] w-full object-bottom rounded-lg"
               />
             </div>
           </div>
@@ -150,12 +144,10 @@ export default function ProgramSchedule() {
 
           <div className="md:w-1/2 mt-6 md:mt-0 overflow-hidden rounded-lg group">
             <div className="relative w-full h-[300px] transform transition-transform duration-700 ease-out group-hover:scale-105 rounded-lg overflow-hidden bg-gray-100">
-              <Image
+              <img
                 src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Schedule-1.jpg`}
                 alt="Morning Walk with Swamiji"
-                layout="fill"
-                objectFit="cover"
-                className="object-cover object-bottom rounded-lg"
+                className="object-cover h-[300px] w-full object-bottom rounded-lg"
               />
             </div>
           </div>

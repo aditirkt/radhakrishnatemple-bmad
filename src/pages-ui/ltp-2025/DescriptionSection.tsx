@@ -5,7 +5,6 @@ import React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Image from 'next/image';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -90,7 +89,7 @@ const DescriptionSection = () => {
               className={`relative w-1/3 max-w-sm transition-transform duration-300 ease-in-out 
           ${isInView ? '' : 'translate-x-5 translate-y-10 rotate-[-10deg]'}`}
             >
-              <Image
+              <img
                 src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Yoga.JPG`}
                 alt="Yoga Practice"
                 width={400}
@@ -104,7 +103,7 @@ const DescriptionSection = () => {
               className={`relative z-10 w-1/3 max-w-sm transition-transform duration-300 ease-in-out
           ${isInView ? '' : 'scale-110'}`}
             >
-              <Image
+              <img
                 src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Swamiji.JPG`}
                 alt="Swamiji"
                 width={400}
@@ -118,7 +117,7 @@ const DescriptionSection = () => {
               className={`relative w-1/3 max-w-sm transition-transform duration-300 ease-in-out
           ${isInView ? '' : '-translate-x-5 translate-y-10 rotate-[10deg]'}`}
             >
-              <Image
+              <img
                 src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Audience.JPG`}
                 alt="Audience"
                 width={400}
@@ -133,7 +132,7 @@ const DescriptionSection = () => {
         <div className="mx-auto mt-20 block max-w-6xl sm:hidden">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <div className="group overflow-hidden rounded-2xl shadow-lg">
-              <Image
+              <img
                 src="/images/Yoga.JPG"
                 alt="Women singing kirtan with orange scarves"
                 width={500}
@@ -142,7 +141,7 @@ const DescriptionSection = () => {
               />
             </div>
             <div className="group overflow-hidden rounded-2xl shadow-lg">
-              <Image
+              <img
                 src="/images/Swamiji.JPG"
                 alt="Swami Mukundananda leading kirtan"
                 width={500}
@@ -151,7 +150,7 @@ const DescriptionSection = () => {
               />
             </div>
             <div className="group overflow-hidden rounded-2xl shadow-lg">
-              <Image
+              <img
                 src="/images/Audience.JPG"
                 alt="Musicians performing kirtan"
                 width={500}

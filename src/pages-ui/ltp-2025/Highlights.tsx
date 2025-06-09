@@ -2,8 +2,6 @@
 // ProgramHighlights.tsx
 import React, { useEffect, useRef } from 'react';
 
-import Image from 'next/image';
-
 type HighlightItem = {
   id: number;
   image: string;
@@ -142,7 +140,7 @@ export default function ProgramHighlights() {
               ref={(el) => setCardRef(el, index)}
             >
               <div className="relative h-64 w-full md:h-full">
-                <Image src={highlight.image} alt={highlight.title} fill className="rounded-lg object-cover" />
+                <img src={highlight.image} alt={highlight.title} className="w-full h-full object-cover rounded-lg" />
               </div>
               <div className="flex flex-col items-start rounded-lg bg-white p-5 text-left">
                 <h4 className="mt-5 text-xl font-semibold font-marcellus text-primary">{highlight.title}</h4>

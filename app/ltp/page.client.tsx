@@ -13,7 +13,7 @@ import ProgramHighlights from '@/pages-ui/ltp-2025/Highlights';
 import Navbar from '@/pages-ui/ltp-2025/Navbar';
 import RegistrationForm from '@/pages-ui/ltp-2025/Registration';
 import ScheduleSection from '@/pages-ui/ltp-2025/ScheduleSection';
-import SponsorsSection from '@/pages-ui/ltp-2025/Sponsors';
+import SponsorsSection from '@/pages-ui/layout/Sponsors';
 import Volunteer from '@/pages-ui/ltp-2025/Volunteer';
 import 'aos/dist/aos.css';
 import Sponsorship from '@/pages-ui/ltp-2025/sponsorship';
