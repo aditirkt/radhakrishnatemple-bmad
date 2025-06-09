@@ -55,13 +55,14 @@ const RegistrationForm = () => {
   }
 
   // Group sessions by category
-  const sessionsByCategory: Record<string, { label: string; value: string }[]> = {};
+  const sessionsByCategory: Record<string, { label: string; value: string; id: string }[]> = {};
   categories.forEach((cat) => {
     sessionsByCategory[cat] = allSessions
       .filter((s) => categorizeSession(s.title) === cat)
       .map((s) => ({
         label: `${s.title} (${s.day}, ${s.time})`,
         value: `${s.title} (${s.day}, ${s.time})`,
+        id: s.id,
       }));
   });
 
@@ -215,6 +216,25 @@ const RegistrationForm = () => {
     }
   };
 
+  const handleKeynoteRegistration = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    // Scroll to registration section
+    const registerSection = document.getElementById('register');
+    if (registerSection) {
+      registerSection.scrollIntoView({ behavior: 'smooth' });
+
+      // Wait for scroll to complete before selecting the session
+      setTimeout(() => {
+        const keynoteSession = document.querySelector('input[id="swamiji-keynote"]');
+        if (keynoteSession instanceof HTMLInputElement) {
+          keynoteSession.click();
+        }
+      }, 1000);
+    }
+  };
+
   // Multi-select dropdown component (simplified)
   const SessionsMultiSelect = () => {
     // Count selected sessions
@@ -305,18 +325,15 @@ const RegistrationForm = () => {
                     <h3 className="mb-2 font-semibold text-gray-800">{cat}</h3>
                     <div className="ml-2 space-y-2">
                       {sessionsByCategory[cat].map((option) => (
-                        <div key={option.value} className="flex items-center">
+                        <div key={option.id} className="flex items-center">
                           <input
                             type="checkbox"
-                            id={option.value}
+                            id={option.id}
                             checked={selectedSessions.includes(option.value)}
                             onChange={(e) => handleSessionChange(option.value, e.target.checked)}
                             className="h-5 w-5 cursor-pointer rounded border-gray-300 text-primaryDark"
                           />
-                          <label
-                            htmlFor={option.value}
-                            className="ml-2 cursor-pointer select-none text-sm text-gray-700"
-                          >
+                          <label htmlFor={option.id} className="ml-2 cursor-pointer select-none text-sm text-gray-700">
                             {option.label}
                           </label>
                         </div>

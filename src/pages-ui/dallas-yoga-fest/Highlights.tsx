@@ -28,6 +28,20 @@ type HighlightItem = {
 const ProgramModal = ({ isOpen, onClose, item }: { isOpen: boolean; onClose: () => void; item: HighlightItem }) => {
   if (!isOpen) return null;
 
+  const handleKeynoteRegistration = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    // Close the modal first
+    onClose();
+
+    // Scroll to registration section
+    const registerSection = document.getElementById('register');
+    if (registerSection) {
+      registerSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <AnimatePresence>
       <motion.div
@@ -111,7 +125,17 @@ const ProgramModal = ({ isOpen, onClose, item }: { isOpen: boolean; onClose: () 
               <p className="text-gray-600 mb-6">{item.detailedDescription || item.description}</p>
             </div>
 
-            {item.signupLink && (
+            {item.id === 'swamiji-keynote' ? (
+              <div className="mt-8">
+                <button
+                  onClick={handleKeynoteRegistration}
+                  className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
+                >
+                  Register Now
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </button>
+              </div>
+            ) : item.signupLink ? (
               <div className="mt-8">
                 <a
                   href={item.signupLink}
@@ -123,7 +147,7 @@ const ProgramModal = ({ isOpen, onClose, item }: { isOpen: boolean; onClose: () 
                   <ChevronRight className="w-4 h-4 ml-2" />
                 </a>
               </div>
-            )}
+            ) : null}
           </div>
         </motion.div>
       </motion.div>
@@ -149,6 +173,7 @@ export default function ProgramHighlights() {
       location: 'Main Hall',
       duration: '1.5 hours',
       instructor: 'Swami Mukundananda',
+      signupLink: '#register',
     },
     {
       id: 'ayurveda-workshop',
