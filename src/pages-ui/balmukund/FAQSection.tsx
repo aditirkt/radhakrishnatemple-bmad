@@ -19,6 +19,7 @@ export default function FAQSection() {
       answer:
         'Classes are held every Saturday from 10:00 AM - 12:00 PM and Sunday with two sessions: Session 1 from 9:00 AM to 10:45 AM and Session 2 from 11:00 AM to 1:00 PM. You can choose your preferred session during registration.',
     },
+
     {
       question: 'Can I transfer to a different batch?',
       answer:
@@ -36,8 +37,22 @@ export default function FAQSection() {
     },
     {
       question: 'Is there any discount if a child enrolls in multiple paid classes in the temple?',
-      answer:
-        'If the student is enrolled in any other RKT Youth class, a discount code of $50 can be applied for Hindi Class during registration. Submit request here (Hyper link: https://www.radhakrishnatemple.net/balmukund-questions)',
+      answer: (
+        <div>
+          <p>
+            If the student is enrolled in any other RKT Youth class, a discount code of $50 can be applied for Hindi
+            Class during registration. Submit your questions here:
+          </p>
+          <a
+            href="https://www.radhakrishnatemple.net/balmukund-questions"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:text-primary/80 transition-colors"
+          >
+            Balmukund Questions Form
+          </a>
+        </div>
+      ),
     },
   ];
 
