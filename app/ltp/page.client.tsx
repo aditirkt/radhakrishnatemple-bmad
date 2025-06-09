@@ -10,7 +10,7 @@ import Footer from '@/pages-ui/ltp-2025/Footer';
 import Gallery from '@/pages-ui/ltp-2025/Gallery';
 import HeroSection from '@/pages-ui/ltp-2025/HeroSection';
 import ProgramHighlights from '@/pages-ui/ltp-2025/Highlights';
-import Navbar from '@/pages-ui/ltp-2025/Navbar';
+import Navbar from '@/pages-ui/layout/Navbar';
 import RegistrationForm from '@/pages-ui/ltp-2025/Registration';
 import ScheduleSection from '@/pages-ui/ltp-2025/ScheduleSection';
 import SponsorsSection from '@/pages-ui/layout/Sponsors';
