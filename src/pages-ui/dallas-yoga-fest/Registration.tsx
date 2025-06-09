@@ -220,25 +220,6 @@ const RegistrationForm = () => {
     }
   };
 
-  const handleKeynoteRegistration = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    // Scroll to registration section
-    const registerSection = document.getElementById('register');
-    if (registerSection) {
-      registerSection.scrollIntoView({ behavior: 'smooth' });
-
-      // Wait for scroll to complete before selecting the session
-      setTimeout(() => {
-        const keynoteSession = document.querySelector('input[id="swamiji-keynote"]');
-        if (keynoteSession instanceof HTMLInputElement) {
-          keynoteSession.click();
-        }
-      }, 1000);
-    }
-  };
-
   // Multi-select dropdown component (simplified)
   const SessionsMultiSelect = () => {
     // Count selected sessions
