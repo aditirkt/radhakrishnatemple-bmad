@@ -188,7 +188,7 @@ const RegistrationForm = () => {
     };
 
     console.log('Payload:', payload);
-    debugger; // Debug point to inspect selectedSessions and comment formation
+
     try {
       const response = await fetch('https://api.jkyog.org/api/event-registration/create-event-registration', {
         method: 'POST',
