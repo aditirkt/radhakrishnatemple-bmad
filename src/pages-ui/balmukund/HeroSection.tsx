@@ -54,7 +54,7 @@ export default function HeroSection() {
       <img
         src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/balmukund.jpeg`}
         alt="Bal Mukund Program"
-        className="object-cover"
+        className="absolute inset-0 w-full h-full object-cover"
       />
       <div className="relative z-20 container mx-auto px-4 h-full flex flex-col justify-center items-center text-center">
         <motion.div

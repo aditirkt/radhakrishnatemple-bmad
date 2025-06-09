@@ -101,20 +101,21 @@ export default function RegistrationSection() {
             </motion.div>
 
             {/* Right Image */}
-            <motion.div
-              className="w-full lg:w-1/3 relative h-[400px] lg:h-[600px] rounded-[50px] overflow-hidden"
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <img
-                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/registration.jpeg`}
-                alt="Bal Mukund Registration"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-            </motion.div>
+            <div className="w-full lg:w-1/3">
+              <motion.div
+                className="relative h-[400px] rounded-[50px] overflow-hidden"
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                <img
+                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/registration.jpeg`}
+                  alt="Bal Mukund Registration"
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
+            </div>
           </div>
         </div>
       </div>

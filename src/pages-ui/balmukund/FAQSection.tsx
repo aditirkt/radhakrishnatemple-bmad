@@ -73,7 +73,7 @@ export default function FAQSection() {
               <img
                 src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/FAQ.jpeg`}
                 alt="Bal Mukund Students"
-                className="object-cover"
+                className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
             </motion.div>
