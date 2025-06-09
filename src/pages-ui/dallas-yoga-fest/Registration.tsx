@@ -8,6 +8,7 @@ import useScheduleData from './scheduleData';
 // Helper to categorize sessions (kept the same)
 const categorizeSession = (title: string): string => {
   const t = title.toLowerCase();
+  if (t.includes('keynote') && t.includes('swami mukundananda')) return "Swamiji's Keynote";
   if (t.includes('yoga')) return 'Yoga';
   if (t.includes('meditation') || t.includes('pranayam') || t.includes('breath')) return 'Meditation & Pranayama';
   if (
@@ -26,7 +27,6 @@ const categorizeSession = (title: string): string => {
     t.includes('dance') ||
     t.includes('contest') ||
     t.includes('ayurveda') ||
-    t.includes('keynote') ||
     t.includes('satsang') ||
     t.includes('opening')
   )
@@ -46,8 +46,13 @@ const RegistrationForm = () => {
     })),
   );
 
-  // Get unique categories
+  // Get unique categories and ensure Swamiji's Keynote is first
   const categories = Array.from(new Set(allSessions.map((s) => categorizeSession(s.title))));
+  const keynoteIndex = categories.indexOf("Swamiji's Keynote");
+  if (keynoteIndex > -1) {
+    categories.splice(keynoteIndex, 1);
+    categories.unshift("Swamiji's Keynote");
+  }
 
   // Group sessions by category
   const sessionsByCategory: Record<string, { label: string; value: string }[]> = {};
