@@ -1,6 +1,5 @@
 import { ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Image from 'next/image';
 import { useState } from 'react';
 
 export default function FAQSection() {
@@ -71,10 +70,9 @@ export default function FAQSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <Image
+              <img
                 src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/FAQ.jpeg`}
                 alt="Bal Mukund Students"
-                fill
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />

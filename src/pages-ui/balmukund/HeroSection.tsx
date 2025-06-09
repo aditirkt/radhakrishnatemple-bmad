@@ -1,5 +1,4 @@
 import { Sparkles, Users, Calendar } from 'lucide-react';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 // Hero Section Component
@@ -52,10 +51,9 @@ export default function HeroSection() {
           }}
         />
       </motion.div>
-      <Image
+      <img
         src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/balmukund.jpeg`}
         alt="Bal Mukund Program"
-        fill
         className="object-cover"
       />
       <div className="relative z-20 container mx-auto px-4 h-full flex flex-col justify-center items-center text-center">

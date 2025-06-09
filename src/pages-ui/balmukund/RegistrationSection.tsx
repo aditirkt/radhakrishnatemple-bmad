@@ -1,6 +1,5 @@
 import { Gift, Calendar, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
-import Image from 'next/image';
 
 export default function RegistrationSection() {
   return (
@@ -109,10 +108,9 @@ export default function RegistrationSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <Image
+              <img
                 src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/registration.jpeg`}
                 alt="Bal Mukund Registration"
-                fill
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
