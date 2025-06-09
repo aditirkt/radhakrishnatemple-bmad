@@ -181,10 +181,14 @@ const RegistrationForm = () => {
         email: formData.email,
         phoneNumber: formattedPhone,
         city: formData.city,
-        comment: selectedSessions.length ? `Selected sessions: ${selectedSessions.join('; ')}` : '',
+        comment: selectedSessions.length
+          ? `Selected sessions: ${selectedSessions.map((s) => s.replace(/["']/g, '')).join('; ')}`
+          : '',
       },
     };
 
+    console.log('Payload:', payload);
+    debugger; // Debug point to inspect selectedSessions and comment formation
     try {
       const response = await fetch('https://api.jkyog.org/api/event-registration/create-event-registration', {
         method: 'POST',
