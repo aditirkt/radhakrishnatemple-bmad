@@ -1,6 +1,5 @@
 import { Sparkles, Users, Calendar } from 'lucide-react';
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 
 // Hero Section Component
 export default function HeroSection() {
