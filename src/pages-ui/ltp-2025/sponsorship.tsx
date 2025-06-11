@@ -83,7 +83,7 @@ export default function Sponsorship() {
 
   useEffect(() => {
     if (!sevasData) {
-      void fetchEvent('dallas-ltp-2025');
+      void fetchEvent('dallas-ltp-with-swami-mukundananda');
     }
   }, [sevasData, fetchEvent]);
 
@@ -97,7 +97,7 @@ export default function Sponsorship() {
       </p>
       {sevasData ? (
         <SevaOpportunities
-          slug="dallas-ltp-2025"
+          slug="dallas-ltp-with-swami-mukundananda"
           eventSevas={sevasData.sevas}
           sevaOpportunitiesPaymentHistory={paymentHistory}
         />
