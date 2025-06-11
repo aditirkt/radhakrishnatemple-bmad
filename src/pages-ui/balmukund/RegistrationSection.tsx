@@ -1,6 +1,5 @@
 import { Gift, Calendar, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 
 export default function RegistrationSection() {
   return (
@@ -39,40 +38,67 @@ export default function RegistrationSection() {
                     </p>
                   </div>
 
-                  {/* Registration Button */}
-                  <div className="text-center">
-                    <Link href="/balmukund/registration">
-                      <motion.button
-                        className="group inline-flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-full font-satoshi-medium hover:bg-primary/90 transition-all duration-300 shadow-lg"
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
+                  {/* Session Registration Links */}
+                  <div className="space-y-6">
+                    <div className="text-center space-y-2">
+                      <h3 className="text-xl font-marcellus text-heading">Choose Your Session</h3>
+                      <p className="text-primary-text font-satoshi-regular text-lg">
+                        Click on your preferred session time below to register
+                      </p>
+                    </div>
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      <motion.a
+                        href="https://www.tickettailor.com/events/balmukund/1693655"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative flex flex-col items-center justify-center gap-3 bg-primary text-white p-6 rounded-[30px] hover:bg-primary/90 transition-all duration-300 transform hover:scale-[1.02] shadow-md border-2 border-transparent hover:border-white"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
                       >
-                        <Calendar className="w-6 h-6" />
-                        <span className="text-lg">Register Now</span>
-                        <ArrowRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                      </motion.button>
-                    </Link>
+                        <Calendar className="w-8 h-8" />
+                        <div className="text-center">
+                          <span className="block font-satoshi-bold text-lg mb-1">Saturday Session</span>
+                          <span className="text-sm text-white/90">10 AM - 12 Noon</span>
+                        </div>
+                        <ArrowRight className="w-5 h-5 absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      </motion.a>
+
+                      <motion.a
+                        href="http://tickettailor.com/events/balmukund/1661553"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative flex flex-col items-center justify-center gap-3 bg-primary text-white p-6 rounded-[30px] hover:bg-primary/90 transition-all duration-300 transform hover:scale-[1.02] shadow-md border-2 border-transparent hover:border-white"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        <Calendar className="w-8 h-8" />
+                        <div className="text-center">
+                          <span className="block font-satoshi-bold text-lg mb-1">Sunday Session 1</span>
+                          <span className="text-sm text-white/90">9 AM - 10:45 AM</span>
+                        </div>
+                        <ArrowRight className="w-5 h-5 absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      </motion.a>
+
+                      <motion.a
+                        href="https://app.tickettailor.com/events/balmukund/1661549"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative flex flex-col items-center justify-center gap-3 bg-primary text-white p-6 rounded-[30px] hover:bg-primary/90 transition-all duration-300 transform hover:scale-[1.02] shadow-md border-2 border-transparent hover:border-white sm:col-span-2 lg:col-span-1"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        <Calendar className="w-8 h-8" />
+                        <div className="text-center">
+                          <span className="block font-satoshi-bold text-lg mb-1">Sunday Session 2</span>
+                          <span className="text-sm text-white/90">11 AM - 1 PM</span>
+                        </div>
+                        <ArrowRight className="w-5 h-5 absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      </motion.a>
+                    </div>
                   </div>
                 </div>
               </div>
             </motion.div>
-
-            {/* Right Image */}
-            <div className="w-full lg:w-1/3">
-              <motion.div
-                className="relative h-[400px] rounded-[50px] overflow-hidden"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
-                <img
-                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/balmukund/registration.jpeg`}
-                  alt="Bal Mukund Registration"
-                  className="w-full h-full object-cover"
-                />
-              </motion.div>
-            </div>
           </div>
         </div>
       </div>
