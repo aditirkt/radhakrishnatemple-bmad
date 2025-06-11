@@ -47,6 +47,9 @@ const ScheduleSection: React.FC<ScheduleSectionProps> = ({ eventData }) => {
     const registrationSection = document.getElementById('register');
     if (selectElement && date) {
       selectElement.value = date;
+      // Create and dispatch a change event
+      const event = new Event('change', { bubbles: true });
+      selectElement.dispatchEvent(event);
       registrationSection?.scrollIntoView({ behavior: 'smooth' });
     }
   };

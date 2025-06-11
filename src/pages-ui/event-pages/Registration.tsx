@@ -101,9 +101,9 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid, schedule = []
   ];
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    console.log('Form field changed:', name, value);
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type } = e.target;
+    const finalValue = type === 'checkbox' ? (e.target as HTMLInputElement).checked : value;
+    setFormData({ ...formData, [name]: finalValue });
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -129,6 +129,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid, schedule = []
         city: formData.city,
         comment: formData.selectedDate,
       },
+      comment: formData.selectedDate,
     };
 
     try {
@@ -308,9 +309,9 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid, schedule = []
                   name="joinWhatsApp"
                   checked={formData.joinWhatsApp}
                   onChange={handleChange}
-                  className="mr-2"
+                  className="mr-2 h-5 w-5 cursor-pointer"
                 />
-                <label htmlFor="joinWhatsApp" className="text-sm text-white">
+                <label htmlFor="joinWhatsApp" className="text-sm text-white cursor-pointer">
                   <strong>Join RKT WhatsApp Inspirations</strong>
                 </label>
               </div>
