@@ -124,6 +124,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid, schedule = []
         lastName: formData.lastName,
         email: formData.email,
         phoneNumber: formattedPhone,
+      },
+      personalInformation: {
         city: formData.city,
         comment: formData.selectedDate,
       },

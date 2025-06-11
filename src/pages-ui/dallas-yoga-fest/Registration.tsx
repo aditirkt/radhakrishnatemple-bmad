@@ -68,7 +68,6 @@ const RegistrationForm = () => {
 
   // State for selected sessions and form data
   const [selectedSessions, setSelectedSessions] = useState<string[]>([]);
-  const [selectAll, setSelectAll] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [showWhatsAppLink, setShowWhatsAppLink] = useState(false);
@@ -82,6 +81,7 @@ const RegistrationForm = () => {
     city: accountDetails?.city || '',
     countryCode: '+1',
     joinWhatsApp: true,
+    referralCode: '',
   });
 
   // References
@@ -109,6 +109,7 @@ const RegistrationForm = () => {
         city: accountDetails.city || '',
         countryCode: '+1',
         joinWhatsApp: true,
+        referralCode: '',
       });
     }
   }, [accountDetails]);
@@ -144,14 +145,24 @@ const RegistrationForm = () => {
   }, [isDropdownOpen]);
 
   // Handle session selection
-  const handleSessionChange = (value: string, checked: boolean) => {
-    setSelectedSessions((prev) => (checked ? [...prev, value] : prev.filter((v) => v !== value)));
-  };
+  const handleSessionChange = (
+    value: string,
+    checked: boolean,
+    e?: React.MouseEvent | React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    // Prevent default behavior to stop scrolling
+    if (e) {
+      e.preventDefault();
+    }
 
-  // Handle select all toggle
-  const handleSelectAll = (checked: boolean) => {
-    setSelectAll(checked);
-    setSelectedSessions(checked ? allSessions.map((s) => `${s.title} (${s.day}, ${s.time})`) : []);
+    if (value === 'all') {
+      setSelectedSessions(checked ? ['all'] : []);
+    } else {
+      setSelectedSessions((prev) => {
+        const filtered = prev.filter((v) => v !== 'all');
+        return checked ? [...filtered, value] : filtered.filter((v) => v !== value);
+      });
+    }
   };
 
   // Form field handler
@@ -173,6 +184,16 @@ const RegistrationForm = () => {
 
     const formattedPhone = `${formData.countryCode}${formData.phone}`;
 
+    // Create comment object
+    const commentObject = {
+      selectedSessions: selectedSessions.includes('all')
+        ? 'all'
+        : selectedSessions.length > 0
+          ? selectedSessions.map((s) => s.replace(/["']/g, '')).join('; ')
+          : '',
+      referralCode: formData.referralCode || '',
+    };
+
     const payload = {
       eventUuid: '6e0fbea1-c151-44d5-b527-63b697bedecf',
       contactInformation: {
@@ -180,11 +201,12 @@ const RegistrationForm = () => {
         lastName: formData.lastName,
         email: formData.email,
         phoneNumber: formattedPhone,
-        city: formData.city,
-        comment: selectedSessions.length
-          ? `Selected sessions: ${selectedSessions.map((s) => s.replace(/["']/g, '')).join('; ')}`
-          : '',
       },
+      personalInformation: {
+        city: formData.city,
+        comment: JSON.stringify(commentObject),
+      },
+      comment: JSON.stringify(commentObject),
     };
 
     console.log('Payload:', payload);
@@ -207,9 +229,13 @@ const RegistrationForm = () => {
           city: '',
           countryCode: '+1',
           joinWhatsApp: true,
+          referralCode: '',
         });
         setSelectedSessions([]);
-        setSelectAll(false);
+        // Hide form after successful submission
+        if (formRef.current) {
+          formRef.current.style.display = 'none';
+        }
       } else {
         const error = await response.json();
         const errorMessage: string = error.message || 'Registration failed. Please try again.';
@@ -239,7 +265,9 @@ const RegistrationForm = () => {
           >
             <span className="truncate">
               {selectedCount > 0
-                ? `${selectedCount} Session${selectedCount !== 1 ? 's' : ''} Selected`
+                ? selectedSessions.includes('all')
+                  ? 'All Sessions Selected'
+                  : `${selectedCount} Session${selectedCount !== 1 ? 's' : ''} Selected`
                 : 'Select sessions to attend'}
             </span>
             <svg
@@ -255,25 +283,41 @@ const RegistrationForm = () => {
           {/* Selected Pills (show below dropdown when closed) */}
           {!isDropdownOpen && selectedCount > 0 && (
             <div className="mt-2 flex flex-wrap gap-2">
-              {selectedSessions.slice(0, 3).map((session) => (
-                <div
-                  key={session}
-                  className="flex items-center rounded-full bg-white bg-opacity-20 px-3 py-1 text-sm text-white"
-                >
-                  <span className="mr-1 max-w-xs truncate">{session.split('(')[0]}</span>
+              {selectedSessions.includes('all') ? (
+                <div className="flex items-center rounded-full bg-white bg-opacity-20 px-3 py-1 text-sm text-white">
+                  <span className="mr-1">All Sessions</span>
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                      handleSessionChange(session, false);
+                      handleSessionChange('all', false, e);
                     }}
                     className="text-white hover:text-gray-200"
                   >
                     ×
                   </button>
                 </div>
-              ))}
-              {selectedCount > 3 && (
+              ) : (
+                selectedSessions.slice(0, 3).map((session) => (
+                  <div
+                    key={session}
+                    className="flex items-center rounded-full bg-white bg-opacity-20 px-3 py-1 text-sm text-white"
+                  >
+                    <span className="mr-1 max-w-xs truncate">{session.split('(')[0]}</span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleSessionChange(session, false, e);
+                      }}
+                      className="text-white hover:text-gray-200"
+                    >
+                      ×
+                    </button>
+                  </div>
+                ))
+              )}
+              {!selectedSessions.includes('all') && selectedCount > 3 && (
                 <div className="rounded-full bg-white bg-opacity-20 px-3 py-1 text-sm text-white">
                   +{selectedCount - 3} more
                 </div>
@@ -290,8 +334,8 @@ const RegistrationForm = () => {
                   <input
                     type="checkbox"
                     id="selectAllSessions"
-                    checked={selectAll}
-                    onChange={(e) => handleSelectAll(e.target.checked)}
+                    checked={selectedSessions.includes('all')}
+                    onChange={(e) => handleSessionChange('all', e.target.checked, e)}
                     className="h-5 w-5 cursor-pointer rounded border-gray-300 text-primaryDark"
                   />
                   <label
@@ -315,7 +359,7 @@ const RegistrationForm = () => {
                             type="checkbox"
                             id={option.id}
                             checked={selectedSessions.includes(option.value)}
-                            onChange={(e) => handleSessionChange(option.value, e.target.checked)}
+                            onChange={(e) => handleSessionChange(option.value, e.target.checked, e)}
                             className="h-5 w-5 cursor-pointer rounded border-gray-300 text-primaryDark"
                           />
                           <label htmlFor={option.id} className="ml-2 cursor-pointer select-none text-sm text-gray-700">
@@ -347,12 +391,12 @@ const RegistrationForm = () => {
 
   return (
     <section className="rounded-b-3xl bg-primary py-12 shadow-xl" id="register">
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center font-marcellus justify-center px-6 py-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center min-h-[80vh] px-6 py-8">
         <h1 className="mb-10 text-center text-5xl font-marcellus font-bold text-white md:text-6xl">Register Now</h1>
 
-        <div className="flex w-full flex-col gap-20 md:flex-row">
+        <div className="flex w-full flex-col gap-20 md:flex-row items-center">
           <div className="w-full md:w-1/2">
-            <form className="space-y-6" onSubmit={handleSubmit} ref={formRef}>
+            <form className="space-y-6" id="registration-form" onSubmit={handleSubmit} ref={formRef}>
               {/* First Name */}
               <div className="flex flex-col space-y-2">
                 <label htmlFor="firstName" className="font-semibold text-white">
@@ -460,7 +504,20 @@ const RegistrationForm = () => {
                   />
                 </div>
               </div>
-
+              {/* Referral Code */}
+              <div className="flex flex-col space-y-2">
+                <label htmlFor="referralCode" className="font-semibold text-white">
+                  Referral Code (Optional)
+                </label>
+                <input
+                  id="referralCode"
+                  name="referralCode"
+                  value={formData.referralCode}
+                  onChange={handleChange}
+                  className="w-full rounded-lg border bg-white px-4 py-3 text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="Enter Referral Code"
+                />
+              </div>
               {/* Join WhatsApp */}
               <div className="mt-4 flex items-center">
                 <input
@@ -475,6 +532,7 @@ const RegistrationForm = () => {
                   <strong>Join RKT WhatsApp Inspirations</strong>
                 </label>
               </div>
+
               <div className="text-md mb-4 text-white">
                 <p>Please uncheck if you are already a part of RKT Inspiration WhatsApp</p>
                 <p className="mt-2">
@@ -510,7 +568,7 @@ const RegistrationForm = () => {
                   href="https://chat.whatsapp.com/IpDx6sGG9im5vhFbrdrRIY"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-green-100 hover:underline"
+                  className="text-green-100 underline"
                 >
                   Stay Connected – Join the WhatsApp Group for Yoga Sessions & Updates
                 </a>
