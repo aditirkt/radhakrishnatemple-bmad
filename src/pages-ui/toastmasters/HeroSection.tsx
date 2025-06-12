@@ -1,0 +1,55 @@
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
+
+export default function HeroSection() {
+  const [bgImage, setBgImage] = useState('/images/toastmasters/hero.webp');
+
+  useEffect(() => {
+    const handleResize = () => {
+      setBgImage(`${process.env.NEXT_PUBLIC_IMAGE_URL}/toastmasters/toastmasters-hero.jpg`);
+    };
+    // Set initial background based on screen size
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  return (
+    <section
+      className="relative min-h-screen flex flex-col justify-center bg-cover bg-top rounded-b-[50px] px-4 sm:px-12"
+      style={{
+        backgroundImage: `url(${bgImage})`,
+      }}
+    >
+      {/* Overlay Filter */}
+      <div className="absolute inset-0 bg-black bg-opacity-50 rounded-b-[50px]"></div>
+
+      {/* Content Container */}
+      <div className="relative text-white max-w-4xl mx-auto px-6 sm:px-12 pb-20 sm:pb-24 lg:pb-0 text-center">
+        <div className="inline-block bg-white/40 backdrop-blur-sm border border-primary/30 rounded-full px-6 py-2 mb-8">
+          <span className="text-primaryLight font-satoshi-medium">For Grades 6 to 12</span>
+        </div>
+        <h1 className="text-3xl sm:text-5xl font-bold mb-4 leading-tight"> Toastmasters Junior Gavel Club</h1>
+        <p className="text-lg sm:text-xl mb-6">Empowering young minds with the art of public speaking and leadership</p>
+
+        {/* Buttons */}
+        <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-4 sm:space-y-0 items-center justify-center">
+          <Link
+            href="#register"
+            className="border border-white bg-gray-100 text-primary text-center uppercase tracking-wider rounded-md px-8 sm:px-12 py-3 font-marcellus text-base sm:text-lg transition duration-300 hover:bg-primary hover:text-white w-full sm:w-auto"
+          >
+            Register Now
+          </Link>
+          <Link
+            href="#schedule"
+            className="border border-primary rounded-md text-primary text-center uppercase tracking-wider bg-transparent px-8 sm:px-12 py-3 font-marcellus text-base sm:text-lg transition duration-300 hover:bg-primary hover:text-white w-full sm:w-auto"
+          >
+            View Schedule
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
