@@ -39,7 +39,7 @@ const registrationLinks = [
 
 export default function RegistrationSection() {
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
+    <section className="py-24 bg-white relative overflow-hidden" id="register">
       <div className="container mx-auto px-4 max-w-5xl">
         <motion.div
           className="text-center mb-12"
