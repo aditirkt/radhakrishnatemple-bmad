@@ -48,7 +48,7 @@ export default function DescriptionSection() {
             </div>
             <div className="p-8 pt-6 flex flex-col flex-1">
               <p className="text-primary-text font-satoshi-regular mb-4">
-                Public speaking is more than just talking in front of an audience—it's the ability to express ideas
+                Public speaking is more than just talking in front of an audience—it&apos;s the ability to express ideas
                 clearly, confidently, and with impact. Whether your child is giving a class presentation, leading a
                 group project, or speaking in an interview, effective communication sets them apart.
               </p>
