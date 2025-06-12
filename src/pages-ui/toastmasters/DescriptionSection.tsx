@@ -135,6 +135,17 @@ export default function DescriptionSection() {
             </div>
           </motion.div>
         </div>
+
+        <p className="text-lg text-primaryLight font-satoshi-regular mb-8">
+          Our program is designed to help students develop essential communication and leadership skills in a supportive
+          environment. Through structured activities and peer feedback, students learn to express themselves confidently
+          and effectively.
+        </p>
+        <p className="text-lg text-primaryLight font-satoshi-regular">
+          The RKT Toastmasters Junior Gavel Club is a safe space where students can practice public speaking, learn to
+          think on their feet, and develop the confidence to share their ideas with others. It&apos;s not just about
+          speaking – it&apos;s about becoming a better communicator and leader.
+        </p>
       </div>
     </section>
   );

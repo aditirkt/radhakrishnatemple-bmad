@@ -39,11 +39,11 @@ export default function PageClient() {
             {
               "@context": "https://schema.org",
               "@type": "Event",
-              "name": "Dallas Yoga Fest 2025",
-              "description": "Join Dallas Yoga Fest 2025 for 3 days of free yoga, wellness talks, sound healing, health fair, and 108 Surya Namaskar at Radha Krishna Temple, Allen, TX.",
-              "image": "https://www.radhakrishnatemple.net/dallas-yoga-fest/sketch-yoga.webp",
-              "startDate": "2025-06-20",
-              "endDate": "2025-06-23",
+              "name": "RKT Toastmasters Junior Gavel Club",
+              "description": "A structured program for Grades 6-12 students to develop public speaking and leadership skills in a supportive environment.",
+              "image": "https://www.radhakrishnatemple.net/images/toastmasters/hero.webp",
+              "startDate": "2024-09-01",
+              "endDate": "2025-06-30",
               "eventStatus": "https://schema.org/EventScheduled",
               "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
               "location": {
@@ -51,10 +51,10 @@ export default function PageClient() {
                 "name": "Radha Krishna Temple",
                 "address": {
                   "@type": "PostalAddress",
-                  "streetAddress": "",
-                  "addressLocality": "Allen",
-                  "addressRegion": "TX",
-                  "postalCode": "",
+                  "streetAddress": "1450 S. Main Street",
+                  "addressLocality": "Milpitas",
+                  "addressRegion": "CA",
+                  "postalCode": "95035",
                   "addressCountry": "US"
                 }
               }
@@ -86,9 +86,9 @@ export default function PageClient() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'Event',
-            name: 'Bal Mukund Program',
+            name: 'RKT Toastmasters Junior Gavel Club',
             description:
-              'A spiritual program for children that includes meditation, yoga, festival celebrations, inspiring stories, and more.',
+              'A structured program for Grades 6-12 students to develop public speaking and leadership skills in a supportive environment.',
             startDate: '2024-09-01',
             endDate: '2025-06-30',
             location: {

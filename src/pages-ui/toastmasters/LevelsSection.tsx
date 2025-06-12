@@ -163,8 +163,8 @@ export default function LevelsSection() {
             transition={{ duration: 0.6 }}
           >
             <p className="text-primary-text font-satoshi-regular text-lg">
-              By the end of the program, your child won't just be a better speaker, but a stronger thinker, listener,
-              and leader.
+              By the end of the program, your child won&apos;t just be a better speaker, but a stronger thinker,
+              listener, and leader.
             </p>
           </motion.div>
         </div>
