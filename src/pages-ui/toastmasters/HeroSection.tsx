@@ -1,7 +1,5 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { motion } from 'framer-motion';
 
 export default function HeroSection() {
   const [bgImage, setBgImage] = useState('/images/toastmasters/hero.webp');

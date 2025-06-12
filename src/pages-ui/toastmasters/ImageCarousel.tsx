@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 const images = Array.from({ length: 15 }, (_, i) => ({
   src: `${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/toastmasters/Gallery-${i + 1}.webp`,
   alt: `Toastmasters Gallery Image ${i + 1}`,

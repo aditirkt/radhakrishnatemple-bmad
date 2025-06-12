@@ -1,6 +1,5 @@
 import { Sparkles, Lightbulb, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
-import Image from 'next/image';
 
 export default function DescriptionSection() {
   return (
@@ -34,12 +33,10 @@ export default function DescriptionSection() {
             transition={{ duration: 0.6 }}
           >
             <div className="relative w-full h-[340px] rounded-t-[50px] overflow-hidden">
-              <Image
+              <img
                 src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/toastmasters/confidence.webp`}
                 alt="Students building confidence"
-                fill
-                className="object-cover object-center"
-                priority
+                className="object-cover object-center w-full h-full"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
               <div className="absolute bottom-0 left-0 w-full px-6 pb-4 flex items-center gap-3 z-10">
@@ -91,12 +88,10 @@ export default function DescriptionSection() {
             transition={{ duration: 0.6 }}
           >
             <div className="relative w-full h-[340px] rounded-t-[50px] overflow-hidden">
-              <Image
+              <img
                 src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/toastmasters/skills.webp`}
                 alt="Students learning communication skills"
-                fill
-                className="object-cover object-center"
-                priority
+                className="object-cover object-center w-full h-full"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
               <div className="absolute bottom-0 left-0 w-full px-6 pb-4 flex items-center gap-3 z-10">

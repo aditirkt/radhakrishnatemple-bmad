@@ -1,6 +1,5 @@
 import { Mail, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
-import Image from 'next/image';
 
 export default function ContactSection() {
   return (
@@ -20,12 +19,10 @@ export default function ContactSection() {
         </motion.div>
         <div className="bg-primaryLight rounded-3xl p-0 shadow-xl flex flex-col md:flex-row gap-0 md:gap-8 overflow-hidden">
           <div className="relative w-full md:w-1/2 h-56 md:h-auto">
-            <Image
+            <img
               src={`${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/toastmasters/contact.webp`}
               alt="Radha Krishna Temple Wellness Center"
-              fill
-              className="object-cover object-center"
-              priority
+              className="object-cover object-center w-full h-full"
             />
           </div>
           <div className="flex-1 p-8 flex flex-col gap-8 justify-center">

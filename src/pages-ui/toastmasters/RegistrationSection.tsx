@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import Image from 'next/image';
+
 import { Users, Star, Mic } from 'lucide-react';
 
 const registrationLinks = [
@@ -88,12 +88,10 @@ export default function RegistrationSection() {
           </div>
           {/* Image on Right (desktop), above on mobile */}
           <div className="relative w-full md:w-1/3 h-56 md:h-auto min-h-[260px] flex-shrink-0 rounded-3xl overflow-hidden">
-            <Image
+            <img
               src={`${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/toastmasters/registration.webp`}
               alt="RKT Toastmasters Registration"
-              fill
-              className="object-cover object-center"
-              priority
+              className="object-cover object-center w-full h-full"
             />
           </div>
         </div>
