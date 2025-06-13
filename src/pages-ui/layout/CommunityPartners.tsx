@@ -7,7 +7,7 @@ const CommunityPartnersSection: React.FC = () => {
   const partnerOrganizations = [
     {
       itemId: 1,
-      title: 'AKM Logo',
+      title: 'AKM',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/AKM Logo2.png`,
     },
     {
@@ -34,7 +34,7 @@ const CommunityPartnersSection: React.FC = () => {
     { itemId: 7, title: 'IANT', imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/IANT.png` },
     {
       itemId: 8,
-      title: 'IMG',
+      title: 'VT Seva',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/IMG-20231018-WA0006.jpg`,
     },
     { itemId: 9, title: 'JET USA', imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/JET USA.jpg` },
@@ -60,7 +60,7 @@ const CommunityPartnersSection: React.FC = () => {
     },
     {
       itemId: 14,
-      title: 'SanskritaBharati',
+      title: 'Sanskrita Bharati',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/SanskritaBharati - Logo.jpg`,
     },
     {
@@ -75,7 +75,7 @@ const CommunityPartnersSection: React.FC = () => {
     },
     {
       itemId: 17,
-      title: 'Tapas logo',
+      title: 'Tapas',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/Tapas logo.jpg`,
     },
     {
@@ -85,14 +85,19 @@ const CommunityPartnersSection: React.FC = () => {
     },
     {
       itemId: 19,
-      title: 'VSNA logo',
+      title: 'VSNA',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/VSNA logo.png`,
+    },
+    {
+      itemId: 20,
+      title: 'Ministry of Ayush',
+      imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/ministry of ayush.png`,
     },
   ];
 
   // Calculate dimensions for responsive layout
-  const itemWidth = 180; // Increased from 120
-  const itemGap = 32; // Increased from 24
+  const itemWidth = 220; // Increased from 180
+  const itemGap = 32;
   const singleSetWidth = partnerOrganizations.length * (itemWidth + itemGap);
 
   const sliderRef = useRef<HTMLDivElement | null>(null);
@@ -109,14 +114,20 @@ const CommunityPartnersSection: React.FC = () => {
     if (isHovered) return;
 
     let frameId: number;
-    const scrollSpeed = 2; // Increased from 0.5 for faster scrolling
+    const scrollSpeed = 1.5;
+    let lastTimestamp: number;
 
-    const updateAnimation = () => {
+    const updateAnimation = (timestamp: number) => {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const elapsed = timestamp - lastTimestamp;
+      lastTimestamp = timestamp;
+
       setOffsetX((prevOffset) => {
-        if (prevOffset >= 0) {
+        const newOffset = prevOffset + scrollSpeed * (elapsed / 16); // Normalize to 60fps
+        if (newOffset >= 0) {
           return -singleSetWidth;
         }
-        return prevOffset + scrollSpeed;
+        return newOffset;
       });
 
       frameId = requestAnimationFrame(updateAnimation);
@@ -131,8 +142,8 @@ const CommunityPartnersSection: React.FC = () => {
 
   return (
     <section className="bg-primary py-16 w-full overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-4xl md:text-5xl font-marcellus font-bold text-center mb-12 tracking-tight text-primaryDark">
+      <div className="max-w-8xl mx-auto px-4">
+        <h2 className="text-4xl md:text-5xl font-marcellus font-bold text-center mb-4 tracking-tight text-primaryDark">
           Community Partners
         </h2>
 
@@ -141,8 +152,8 @@ const CommunityPartnersSection: React.FC = () => {
           ref={sliderRef}
           className="relative w-full overflow-hidden"
           style={{
-            maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
-            WebkitMaskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+            maskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
           }}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
@@ -152,23 +163,23 @@ const CommunityPartnersSection: React.FC = () => {
             style={{
               transform: `translateX(${offsetX}px)`,
               width: `${singleSetWidth * 2}px`,
-              transition: 'transform 0.1s linear',
+              willChange: 'transform',
             }}
           >
             {/* First set of partner organizations */}
             {partnerOrganizations.map((org) => (
               <div
                 key={org.itemId}
-                className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 bg-white rounded-lg p-4 shadow-sm hover:shadow-md"
-                style={{ width: `${itemWidth}px`, height: '100px' }}
+                className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 rounded-lg p-4"
+                style={{ width: `${itemWidth}px`, height: '120px' }}
               >
                 <div className="relative w-full h-full flex items-center justify-center">
                   <img
                     src={org.imagePath}
                     alt={`${org.title} logo`}
-                    width={160}
-                    height={80}
-                    className="object-contain max-h-full max-w-full"
+                    width={200}
+                    height={100}
+                    className="object-contain max-h-[100px] max-w-full"
                   />
                 </div>
               </div>
@@ -178,16 +189,16 @@ const CommunityPartnersSection: React.FC = () => {
             {partnerOrganizations.map((org) => (
               <div
                 key={`duplicate-${org.itemId}`}
-                className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 bg-white rounded-lg p-4 shadow-sm hover:shadow-md"
-                style={{ width: `${itemWidth}px`, height: '100px' }}
+                className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 rounded-lg p-4"
+                style={{ width: `${itemWidth}px`, height: '120px' }}
               >
                 <div className="relative w-full h-full flex items-center justify-center">
                   <img
                     src={org.imagePath}
                     alt={`${org.title} logo`}
-                    width={160}
-                    height={80}
-                    className="object-contain max-h-full max-w-full"
+                    width={200}
+                    height={100}
+                    className="object-contain max-h-[100px] max-w-full"
                   />
                 </div>
               </div>
