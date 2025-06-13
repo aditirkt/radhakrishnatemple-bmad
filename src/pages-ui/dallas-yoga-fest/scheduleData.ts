@@ -14,6 +14,7 @@ export interface YogaSession {
   isOnline: boolean;
   speaker?: Speaker;
   description?: string;
+  isSpecial?: boolean;
 }
 
 export interface DaySchedule {
@@ -212,6 +213,7 @@ export const useScheduleData = () => {
               'Enlightening Keynote & Book Launch by Swami Mukundananda - Yoga for Harmonizing Your Body, Mind and Soul with the Universe',
             location: 'CICE 1st Hall',
             isOnline: false,
+            isSpecial: true,
             speaker: {
               name: 'Swami Mukundananda',
               title: 'Global Spiritual Leader and JKYog Founder',

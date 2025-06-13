@@ -243,7 +243,6 @@ const DaySchedule = () => {
           const isActive = activeSessionIndex === index;
 
           // Only show highlighted current time sessions for days other than Day 1
-          // Completely disable the highlighting for Day 1
           const isCurrentTimeSession = activeTab !== 'day1' && isCurrentSession(session.time);
 
           return (
@@ -255,19 +254,38 @@ const DaySchedule = () => {
               animate="visible"
               id={`session-${index}`}
               onClick={() => handleSessionClick(index)}
-              className={`p-2 md:p-3 border-b border-b-primary border-dashed transition-colors duration-200 cursor-pointer hover:bg-primary/5 ${
+              className={`relative p-2 md:p-3 border-b border-b-primary border-dashed transition-colors duration-200 cursor-pointer hover:bg-primary/5 ${
                 isCurrentTimeSession ? 'bg-gold/10' : ''
-              } ${isActive && activeTab !== 'day1' ? 'bg-primary/10' : ''}`}
+              } ${isActive && activeTab !== 'day1' ? 'bg-primary/10' : ''} ${
+                session.isSpecial ? 'border-l-4 border-l-gold bg-gold/5' : ''
+              }`}
             >
+              {session.isSpecial && (
+                <div className="absolute -top-2 -left-2 bg-gold text-white text-xs px-3 py-1 rounded-full shadow-md font-medium">
+                  Featured Event
+                </div>
+              )}
               <div className="flex flex-col justify-between font-marcellus">
                 <div className="mb-1 text-left">
                   <div className="flex justify-between items-center">
-                    <p className="text-primary font-bold text-base md:text-lg">{session.time}</p>
-                    <div className="text-xs px-2 py-0.5 rounded bg-primary/10 text-primary">
+                    <p className={`font-bold text-base md:text-lg ${session.isSpecial ? 'text-gold' : 'text-primary'}`}>
+                      {session.time}
+                    </p>
+                    <div
+                      className={`text-xs px-2 py-0.5 rounded ${
+                        session.isSpecial ? 'bg-gold/20 text-gold' : 'bg-primary/10 text-primary'
+                      }`}
+                    >
                       {session.location.startsWith('http') ? 'Online' : session.location}
                     </div>
                   </div>
-                  <h4 className="text-primaryDark text-sm md:text-base font-bold mt-1">{session.title}</h4>
+                  <h4
+                    className={`text-sm md:text-base font-bold mt-1 ${
+                      session.isSpecial ? 'text-gold' : 'text-primaryDark'
+                    }`}
+                  >
+                    {session.title}
+                  </h4>
 
                   {isActive && (
                     <motion.div
@@ -278,7 +296,11 @@ const DaySchedule = () => {
                       className="mt-2"
                     >
                       {session.description && (
-                        <p className="text-gray-700 text-xs md:text-sm mt-1">{session.description}</p>
+                        <p
+                          className={`text-xs md:text-sm mt-1 ${session.isSpecial ? 'text-gold/90' : 'text-gray-700'}`}
+                        >
+                          {session.description}
+                        </p>
                       )}
 
                       {session.location.startsWith('http') && (
@@ -286,7 +308,9 @@ const DaySchedule = () => {
                           href={session.location}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-block mt-2 text-xs md:text-sm underline hover:text-primary transition-colors"
+                          className={`inline-block mt-2 text-xs md:text-sm underline transition-colors ${
+                            session.isSpecial ? 'text-gold hover:text-gold/80' : 'text-primary hover:text-primary/80'
+                          }`}
                           onClick={(e) => e.stopPropagation()}
                         >
                           Join Online Session
@@ -295,7 +319,9 @@ const DaySchedule = () => {
 
                       {session.speaker && (
                         <div className="mt-2 text-xs md:text-sm text-gray-600">
-                          <span className="font-medium text-primary italic">{session.speaker.name}</span>
+                          <span className={`font-medium italic ${session.isSpecial ? 'text-gold' : 'text-primary'}`}>
+                            {session.speaker.name}
+                          </span>
                           {session.speaker.title && <span> - {session.speaker.title}</span>}
                         </div>
                       )}

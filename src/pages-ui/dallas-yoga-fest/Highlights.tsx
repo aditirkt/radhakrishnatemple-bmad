@@ -126,14 +126,25 @@ const ProgramModal = ({ isOpen, onClose, item }: { isOpen: boolean; onClose: () 
             </div>
 
             {item.id === 'swamiji-keynote' ? (
-              <div className="mt-8">
-                <button
-                  onClick={handleKeynoteRegistration}
+              <div className="mt-8 space-y-4">
+                <a
+                  href="https://www.jkyog.org/ishavasya-upanishad-by-swami-mukundananda"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
                 >
-                  Register Now
+                  Learn More About the Book
                   <ChevronRight className="w-4 h-4 ml-2" />
-                </button>
+                </a>
+                <div>
+                  <button
+                    onClick={handleKeynoteRegistration}
+                    className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
+                  >
+                    Register Now
+                    <ChevronRight className="w-4 h-4 ml-2" />
+                  </button>
+                </div>
               </div>
             ) : item.signupLink ? (
               <div className="mt-8">
@@ -161,20 +172,6 @@ export default function ProgramHighlights() {
   const [selectedProgram, setSelectedProgram] = useState<HighlightItem | null>(null);
 
   const programItems: HighlightItem[] = [
-    {
-      id: 'swamiji-keynote',
-      title: "Swamiji's Enlightening Keynote & Book Launch",
-      description: 'Join Swami Mukundananda for an inspiring keynote address and special book launch event.',
-      detailedDescription:
-        'Experience an enlightening keynote address by Swami Mukundananda on harmonizing body, mind, and soul with the universe, followed by the special launch of his latest spiritual literature. The event will include a book reading, Q&A session, and book signing opportunity.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/book-launch.webp`,
-      date: 'June 21st',
-      timeSlot: '1:00 PM',
-      location: 'Main Hall',
-      duration: '1.5 hours',
-      instructor: 'Swami Mukundananda',
-      signupLink: '#register',
-    },
     {
       id: 'ayurveda-workshop',
       title: 'Protect Your Health through Ayurveda',
@@ -281,6 +278,24 @@ export default function ProgramHighlights() {
 
   const specialEvents = [
     {
+      id: 'swamiji-keynote',
+      title: "Swamiji's Enlightening Keynote & Book Launch",
+      description: 'Join Swami Mukundananda for an inspiring keynote address and special book launch event.',
+      detailedDescription:
+        'Experience an enlightening keynote address by Swami Mukundananda on harmonizing body, mind, and soul with the universe, followed by the special launch of his latest spiritual literature "Ishavasya Upanishad". The event will include a book reading, Q&A session, and book signing opportunity.',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/book-launch.webp`,
+      timeSlot: 'Fri, Jun 21 • 1:00 PM',
+      location: 'Main Hall',
+      duration: '1.5 hours',
+      instructor: 'Swami Mukundananda',
+      signupLink: '#register',
+      showModal: true,
+      carousel: [
+        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/book-launch.webp`,
+        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/swamiji-keynote.webp`,
+      ],
+    },
+    {
       id: 'health-fair',
       title: 'Health Fair & Blood Drive',
       description: 'Connect with healthcare professionals for holistic wellness.',
@@ -356,8 +371,8 @@ export default function ProgramHighlights() {
 
   // Handle program item click
   const handleProgramItemClick = (item: HighlightItem) => {
-    if (item.showModal) {
-      setIsMenuModalOpen(true);
+    if (item.showModal || item.id === 'swamiji-keynote') {
+      setSelectedProgram(item);
     } else {
       setSelectedProgram(item);
     }
@@ -520,37 +535,14 @@ export default function ProgramHighlights() {
             </div>
 
             <div className="space-y-8 md:space-y-12 max-w-6xl mx-auto px-4">
-              {/* Health Fair - Content left, carousel right */}
+              {/* Swamiji's Keynote - First item */}
               <div
                 data-aos="fade-up"
                 data-aos-duration="800"
                 className="flex flex-col md:flex-row rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300"
               >
-                {/* Event Details - Left */}
-                <div className="p-6 md:p-8 flex flex-col justify-center md:w-1/2">
-                  <div className="mb-3 flex items-center">
-                    <div className="mr-2 h-5 w-1 rounded bg-primary/50"></div>
-                    <span className="text-xs font-medium uppercase tracking-wider text-primary/80">
-                      Community Service
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl md:text-2xl font-bold text-primary mb-3 md:mb-4">{specialEvents[0].title}</h3>
-                  <p className="text-gray-600 mb-4 md:mb-6">{specialEvents[0].description}</p>
-
-                  <div className="mb-4 inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm">
-                    {specialEvents[0].timeSlot}
-                  </div>
-                  <Link
-                    href="/dallas-yoga-fest/health-fair"
-                    className="inline-flex items-center px-5 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md group w-fit text-sm md:text-base"
-                  >
-                    Learn More
-                  </Link>
-                </div>
-
-                {/* Event Carousel - Right */}
-                <div className="md:w-1/2 h-60 md:h-80 rounded-[50px] overflow-hidden">
+                {/* Event Carousel - Left */}
+                <div className="md:w-1/2 h-60 md:h-80 order-2 md:order-1 rounded-[50px] overflow-hidden">
                   <div className="relative h-full w-full">
                     <div className="relative h-full overflow-hidden">
                       {specialEvents[0].carousel?.map((image, imgIndex) => (
@@ -567,72 +559,64 @@ export default function ProgramHighlights() {
                           />
                         </div>
                       ))}
-
-                      {/* Carousel controls */}
-                      <div className="absolute inset-0 flex items-center justify-between p-2 z-20">
-                        <button
-                          onClick={(e) => prevSlide(specialEvents[0].id, specialEvents[0].carousel?.length || 1, e)}
-                          className="rounded-full bg-black/30 p-1 text-white hover:bg-black/50 transition-colors shadow-sm"
-                          aria-label="Previous slide"
-                        >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="h-4 w-4"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                          </svg>
-                        </button>
-                        <button
-                          onClick={(e) => nextSlide(specialEvents[0].id, specialEvents[0].carousel?.length || 1, e)}
-                          className="rounded-full bg-black/30 p-1 text-white hover:bg-black/50 transition-colors shadow-sm"
-                          aria-label="Next slide"
-                        >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="h-4 w-4"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                          </svg>
-                        </button>
-                      </div>
-
-                      {/* Dots indicator */}
-                      <div className="absolute bottom-2 left-0 right-0 flex justify-center space-x-1 z-20">
-                        {specialEvents[0].carousel?.map((_, dotIndex) => (
-                          <button
-                            key={dotIndex}
-                            className={`h-1.5 rounded-full transition-all shadow-sm ${
-                              activeSlide[specialEvents[0].id] === dotIndex ? 'bg-white w-3' : 'bg-white/60 w-1.5'
-                            }`}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              setActiveSlide((prev) => ({ ...prev, [specialEvents[0].id]: dotIndex }));
-                            }}
-                            aria-label={`Go to slide ${dotIndex + 1}`}
-                          />
-                        ))}
-                      </div>
                     </div>
                   </div>
                 </div>
+
+                {/* Event Details - Right */}
+                <div className="p-6 md:p-8 flex flex-col justify-center md:w-1/2 order-1 md:order-2">
+                  <div className="mb-3 flex items-center">
+                    <div className="mr-2 h-5 w-1 rounded bg-primary/50"></div>
+                    <span className="text-xs font-medium uppercase tracking-wider text-primary/80">Special Event</span>
+                  </div>
+
+                  <h3 className="text-xl md:text-2xl font-bold text-primary mb-3 md:mb-4">{specialEvents[0].title}</h3>
+                  <p className="text-gray-600 mb-4 md:mb-6">{specialEvents[0].description}</p>
+
+                  <div className="mb-4 inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm">
+                    {specialEvents[0].timeSlot}
+                  </div>
+                  <button
+                    onClick={() => setSelectedProgram(specialEvents[0])}
+                    className="inline-flex items-center px-5 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md group w-fit text-sm md:text-base"
+                  >
+                    <span className="mr-2">Learn More</span>
+                    <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </button>
+                </div>
               </div>
 
-              {/* Cooking Contest - Content right, carousel left */}
+              {/* Health Fair - Content left, carousel right */}
               <div
                 data-aos="fade-up"
                 data-aos-duration="800"
-                data-aos-delay="100"
-                className="flex flex-col md:flex-row rounded-[50px] overflow-hidden hover:shadow-xl transition-all duration-300"
+                className="flex flex-col md:flex-row rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300"
               >
-                {/* Event Carousel - Left on desktop, first on mobile */}
-                <div className="md:w-1/2 h-60 md:h-80 order-2 md:order-1 rounded-[50px] overflow-hidden">
+                {/* Event Details - Left */}
+                <div className="p-6 md:p-8 flex flex-col justify-center md:w-1/2">
+                  <div className="mb-3 flex items-center">
+                    <div className="mr-2 h-5 w-1 rounded bg-primary/50"></div>
+                    <span className="text-xs font-medium uppercase tracking-wider text-primary/80">
+                      Community Service
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl md:text-2xl font-bold text-primary mb-3 md:mb-4">{specialEvents[1].title}</h3>
+                  <p className="text-gray-600 mb-4 md:mb-6">{specialEvents[1].description}</p>
+
+                  <div className="mb-4 inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm">
+                    {specialEvents[1].timeSlot}
+                  </div>
+                  <Link
+                    href="/dallas-yoga-fest/health-fair"
+                    className="inline-flex items-center px-5 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md group w-fit text-sm md:text-base"
+                  >
+                    Learn More
+                  </Link>
+                </div>
+
+                {/* Event Carousel - Right */}
+                <div className="md:w-1/2 h-60 md:h-80 rounded-[50px] overflow-hidden">
                   <div className="relative h-full w-full">
                     <div className="relative h-full overflow-hidden">
                       {specialEvents[1].carousel?.map((image, imgIndex) => (
@@ -704,6 +688,36 @@ export default function ProgramHighlights() {
                     </div>
                   </div>
                 </div>
+              </div>
+
+              {/* Cooking Contest - Content right, carousel left */}
+              <div
+                data-aos="fade-up"
+                data-aos-duration="800"
+                data-aos-delay="100"
+                className="flex flex-col md:flex-row rounded-[50px] overflow-hidden hover:shadow-xl transition-all duration-300"
+              >
+                {/* Event Carousel - Left on desktop, first on mobile */}
+                <div className="md:w-1/2 h-60 md:h-80 order-2 md:order-1 rounded-[50px] overflow-hidden">
+                  <div className="relative h-full w-full">
+                    <div className="relative h-full overflow-hidden">
+                      {specialEvents[2].carousel?.map((image, imgIndex) => (
+                        <div
+                          key={imgIndex}
+                          className={`absolute h-full w-full transition-opacity duration-500 ease-in-out ${
+                            activeSlide[specialEvents[2].id] === imgIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                          }`}
+                        >
+                          <img
+                            src={image}
+                            alt={`${specialEvents[2].title} - image ${imgIndex + 1}`}
+                            className="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-105"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
 
                 {/* Event Details - Right on desktop, first on mobile */}
                 <div className="p-6 md:p-8 flex flex-col justify-center md:w-1/2 order-1 md:order-2">
@@ -714,35 +728,22 @@ export default function ProgramHighlights() {
                     </span>
                   </div>
 
-                  <h3 className="text-xl md:text-2xl font-bold text-primary mb-3 md:mb-4">{specialEvents[1].title}</h3>
-                  <p className="text-gray-600 mb-4 md:mb-6">{specialEvents[1].description}</p>
+                  <h3 className="text-xl md:text-2xl font-bold text-primary mb-3 md:mb-4">{specialEvents[2].title}</h3>
+                  <p className="text-gray-600 mb-4 md:mb-6">{specialEvents[2].description}</p>
 
                   <div className="mb-4 inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm">
-                    {specialEvents[1].timeSlot}
+                    {specialEvents[2].timeSlot}
                   </div>
 
-                  {specialEvents[1].signupLink && (
+                  {specialEvents[2].signupLink && (
                     <a
-                      href={specialEvents[1].signupLink}
+                      href={specialEvents[2].signupLink}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center px-5 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md group w-fit text-sm md:text-base"
                     >
                       <span className="mr-2">Sign Up Now</span>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M13 7l5 5m0 0l-5 5m5-5H6"
-                        />
-                      </svg>
+                      <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </a>
                   )}
                 </div>
