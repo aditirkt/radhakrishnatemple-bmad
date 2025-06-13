@@ -371,7 +371,9 @@ export default function ProgramHighlights() {
 
   // Handle program item click
   const handleProgramItemClick = (item: HighlightItem) => {
-    if (item.showModal || item.id === 'swamiji-keynote') {
+    if (item.id === 'special-menu') {
+      setIsMenuModalOpen(true);
+    } else if (item.showModal || item.id === 'swamiji-keynote') {
       setSelectedProgram(item);
     } else {
       setSelectedProgram(item);

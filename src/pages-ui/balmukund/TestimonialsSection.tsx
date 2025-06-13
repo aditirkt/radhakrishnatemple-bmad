@@ -86,31 +86,33 @@ export default function TestimonialsSection() {
         <AnimatePresence>
           {selected !== null && (
             <motion.div
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelected(null)}
             >
               <motion.div
-                className="bg-white rounded-[50px] max-w-lg w-full p-8 relative shadow-2xl"
+                className="bg-white rounded-[50px] max-w-lg w-full p-6 md:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto"
                 initial={{ scale: 0.95, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.95, opacity: 0 }}
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
-                  className="absolute top-4 right-4 p-2 rounded-full bg-primary/10 hover:bg-primary/20"
+                  className="absolute top-4 right-4 p-2 rounded-full bg-primary/10 hover:bg-primary/20 z-10"
                   onClick={() => setSelected(null)}
                   aria-label="Close"
                 >
                   <X className="w-5 h-5 text-primary" />
                 </button>
-                <p className="text-primary-text font-satoshi-regular text-lg mb-6">
+                <p className="text-primary-text font-satoshi-regular text-base md:text-lg mb-6 pr-8">
                   &quot;{testimonials[selected].quote}&quot;
                 </p>
                 <div className="text-right">
-                  <span className="font-satoshi-medium text-primary text-base">{testimonials[selected].name}</span>
+                  <span className="font-satoshi-medium text-primary text-sm md:text-base">
+                    {testimonials[selected].name}
+                  </span>
                 </div>
               </motion.div>
             </motion.div>
