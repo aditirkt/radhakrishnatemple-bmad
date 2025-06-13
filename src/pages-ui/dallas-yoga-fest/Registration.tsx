@@ -184,18 +184,9 @@ const RegistrationForm = () => {
 
     const formattedPhone = `${formData.countryCode}${formData.phone}`;
 
-    // Create comment object
-    const commentObject = {
-      selectedSessions: selectedSessions.includes('all')
-        ? 'all'
-        : selectedSessions.length > 0
-          ? selectedSessions.map((s) => s.replace(/["']/g, '')).join('; ')
-          : '',
-      referralCode: formData.referralCode || '',
-    };
-
     const payload = {
       eventUuid: '6e0fbea1-c151-44d5-b527-63b697bedecf',
+      promocode: formData.referralCode,
       contactInformation: {
         firstName: formData.firstName,
         lastName: formData.lastName,
@@ -204,12 +195,18 @@ const RegistrationForm = () => {
       },
       personalInformation: {
         city: formData.city,
-        comment: JSON.stringify(commentObject),
+        comment: selectedSessions.includes('all')
+          ? 'All DYF Sessions'
+          : selectedSessions.length > 0
+            ? selectedSessions.map((s) => s.replace(/["']/g, '')).join('; ')
+            : '',
       },
-      comment: JSON.stringify(commentObject),
+      comment: selectedSessions.includes('all')
+        ? 'All DYF Sessions'
+        : selectedSessions.length > 0
+          ? selectedSessions.map((s) => s.replace(/["']/g, '')).join('; ')
+          : '',
     };
-
-    console.log('Payload:', payload);
 
     try {
       const response = await fetch('https://api.jkyog.org/api/event-registration/create-event-registration', {
