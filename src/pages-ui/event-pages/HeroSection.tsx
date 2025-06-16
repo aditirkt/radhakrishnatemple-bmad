@@ -206,7 +206,6 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
         } else {
           // Handle time directly (it's already in the correct format)
           // Parse the date from the event data
-          const timezone = eventData.TimeZone || 'CST';
           const currentDate = new Date(); // Use current date if not provided
 
           nextDate = currentDate;
@@ -219,9 +218,9 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
 
           if (eventData.EndTime) {
             const formattedEndTime = formatTimeString(eventData.EndTime);
-            timeDisplay = `${formattedStartTime} - ${formattedEndTime} ${timezone}`;
+            timeDisplay = `${formattedStartTime} - ${formattedEndTime} ${eventData.TimeZone || 'CST'}`;
           } else {
-            timeDisplay = `${formattedStartTime} ${timezone}`;
+            timeDisplay = `${formattedStartTime} ${eventData.TimeZone || 'CST'}`;
           }
 
           setFormattedTime(timeDisplay);
@@ -281,7 +280,7 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
 
   return (
     <section
-      className="relative h-screen flex items-center justify-center rounded-b-[50px] px-4 sm:px-12"
+      className="relative flex h-[500px] w-full items-center justify-center overflow-hidden bg-black md:h-[600px]"
       style={{
         backgroundImage: `url('${bgImage}')`,
         backgroundPosition: bgPosition,
