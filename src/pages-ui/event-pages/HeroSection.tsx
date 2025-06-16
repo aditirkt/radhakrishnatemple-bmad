@@ -88,7 +88,6 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
   // Manual time conversion - only use for ISO format strings
   const convertUTCToLocalTime = (
     isoString: string,
-    timezone: string = 'UTC',
   ): {
     date: Date;
     formattedTime: string;
@@ -184,7 +183,6 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
           // Convert the StartTime ISO string to local time
           const { date: startTimeLocal, formattedTime: startTimeFormatted } = convertUTCToLocalTime(
             eventData.StartTime,
-            eventData.TimeZone,
           );
 
           nextDate = startTimeLocal;
@@ -196,7 +194,7 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
           let timeDisplay = startTimeFormatted;
 
           if (eventData.EndTime) {
-            const { formattedTime: endTimeFormatted } = convertUTCToLocalTime(eventData.EndTime, eventData.TimeZone);
+            const { formattedTime: endTimeFormatted } = convertUTCToLocalTime(eventData.EndTime);
             timeDisplay = `${startTimeFormatted} - ${endTimeFormatted} ${eventData.TimeZone || 'UTC'}`;
           } else {
             timeDisplay = `${startTimeFormatted} ${eventData.TimeZone || 'UTC'}`;

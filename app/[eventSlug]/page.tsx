@@ -58,8 +58,8 @@ async function fetchEventMeta(slug: string) {
     const event = json?.data?.[0]?.attributes as EventDataType;
 
     return {
-      title: event?.SeoContent?.PageTitle || 'Event',
-      description: event?.SeoContent?.MetaDescription || 'Event at Radhakrishna Temple',
+      title: event?.SeoContent?.PageTitle || event?.EventTitle || 'Event',
+      description: event?.SeoContent?.MetaDescription || event?.EventDescription || 'Event at Radhakrishna Temple',
       image: event?.BannerURL || event?.HomepageImage || 'https://radhakrishnatemple.net/images/default-meta.jpg',
       event: event, // Return the entire event object for schema
     };
