@@ -154,24 +154,27 @@ const ScheduleSection: React.FC<ScheduleSectionProps> = ({ eventData }) => {
     if (eventData?.StartTime) {
       try {
         const startDate = parseISO(eventData.StartTime);
-        formattedDate = format(startDate, 'MMMM d, yyyy');
+        // Check if the date is in the future
+        if (startDate > new Date()) {
+          formattedDate = format(startDate, 'MMMM d, yyyy');
 
-        if (eventData.EndTime) {
-          const startTime = format(startDate, 'h:mm a');
-          const endDate = parseISO(eventData.EndTime);
-          const endTime = format(endDate, 'h:mm a');
-          formattedTime = `${startTime} - ${endTime} ${timezone}`;
-        } else {
-          formattedTime = `${format(startDate, 'h:mm a')} ${timezone}`;
+          if (eventData.EndTime) {
+            const startTime = format(startDate, 'h:mm a');
+            const endDate = parseISO(eventData.EndTime);
+            const endTime = format(endDate, 'h:mm a');
+            formattedTime = `${startTime} - ${endTime} ${timezone}`;
+          } else {
+            formattedTime = `${format(startDate, 'h:mm a')} ${timezone}`;
+          }
+
+          // Create a single time slot with the event title and details
+          timeSlots.push({
+            time: formattedTime,
+            events: [eventData.EventTitle || 'Event'], // Add default value
+            date: formattedDate,
+            details: eventDescription, // Add event description
+          });
         }
-
-        // Create a single time slot with the event title and details
-        timeSlots.push({
-          time: formattedTime,
-          events: [eventData.EventTitle || 'Event'], // Add default value
-          date: formattedDate,
-          details: eventDescription, // Add event description
-        });
       } catch (error) {
         console.error('Error formatting date/time:', error);
       }
@@ -199,39 +202,42 @@ const ScheduleSection: React.FC<ScheduleSectionProps> = ({ eventData }) => {
             try {
               // Format date
               const date = parseISO(slot.Date);
-              slotDateString = format(date, 'MMMM d, yyyy');
+              // Check if the date is in the future
+              if (date > new Date()) {
+                slotDateString = format(date, 'MMMM d, yyyy');
 
-              // For StartTime in format HH:MM:SS, we need to combine with the date
-              const fullStartTime = `${slot.Date}T${slot.StartTime}`;
-              const startTime = parseISO(fullStartTime);
-              const formattedStartTime = format(startTime, 'h:mm a');
+                // For StartTime in format HH:MM:SS, we need to combine with the date
+                const fullStartTime = `${slot.Date}T${slot.StartTime}`;
+                const startTime = parseISO(fullStartTime);
+                const formattedStartTime = format(startTime, 'h:mm a');
 
-              if (slot.EndTIme) {
-                // Note: the field is "EndTIme" not "EndTime" in the API
-                const fullEndTime = `${slot.Date}T${slot.EndTIme}`;
-                const endTime = parseISO(fullEndTime);
-                const formattedEndTime = format(endTime, 'h:mm a');
-                timeString = `${formattedStartTime} - ${formattedEndTime} ${slot.TimeZone || 'CST'}`;
-              } else {
-                timeString = `${formattedStartTime} ${slot.TimeZone || 'CST'}`;
+                if (slot.EndTIme) {
+                  // Note: the field is "EndTIme" not "EndTime" in the API
+                  const fullEndTime = `${slot.Date}T${slot.EndTIme}`;
+                  const endTime = parseISO(fullEndTime);
+                  const formattedEndTime = format(endTime, 'h:mm a');
+                  timeString = `${formattedStartTime} - ${formattedEndTime} ${slot.TimeZone || 'CST'}`;
+                } else {
+                  timeString = `${formattedStartTime} ${slot.TimeZone || 'CST'}`;
+                }
+
+                // Add to time slots with event details from the Details field
+                let eventTitle = '';
+                if (slot.Details) {
+                  // Try to extract just the first item from the HTML list if possible
+                  const match = slot.Details.match(/<li>(.*?)<\/li>/);
+                  eventTitle = match ? match[1] : 'Event';
+                } else {
+                  eventTitle = 'Event Details';
+                }
+
+                timeSlots.push({
+                  time: timeString,
+                  events: [eventTitle],
+                  date: slotDateString,
+                  details: slot.Details || (index === 0 ? eventDescription : undefined), // Use slot.Details or fallback to event description for the first slot
+                });
               }
-
-              // Add to time slots with event details from the Details field
-              let eventTitle = '';
-              if (slot.Details) {
-                // Try to extract just the first item from the HTML list if possible
-                const match = slot.Details.match(/<li>(.*?)<\/li>/);
-                eventTitle = match ? match[1] : 'Event';
-              } else {
-                eventTitle = 'Event Details';
-              }
-
-              timeSlots.push({
-                time: timeString,
-                events: [eventTitle],
-                date: slotDateString,
-                details: slot.Details || (index === 0 ? eventDescription : undefined), // Use slot.Details or fallback to event description for the first slot
-              });
             } catch (error) {
               console.error('Error formatting time:', error);
             }

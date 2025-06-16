@@ -86,60 +86,33 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
   };
 
   // Manual time conversion - only use for ISO format strings
-  const convertUTCToCentralTime = (
+  const convertUTCToLocalTime = (
     isoString: string,
+    timezone: string = 'UTC',
   ): {
     date: Date;
     formattedTime: string;
-    timezoneSuffix: string;
   } => {
     try {
       // Parse UTC ISO string
       const date = parseISO(isoString);
 
-      // Get UTC hours and minutes
-      const utcHours = date.getUTCHours();
-      const minutes = date.getUTCMinutes();
-
-      // Determine if within DST (rough approximation)
-      const month = date.getUTCMonth();
-      const isDST = month > 2 && month < 11;
-
-      // Convert hours to Central Time (UTC-6 for CST, UTC-5 for CDT)
-      const offset = isDST ? 5 : 6;
-      let centralHours = utcHours - offset;
-
-      // Adjust for day change if needed
-      const dayDiff = centralHours < 0 ? -1 : 0;
-      if (centralHours < 0) centralHours += 24;
-
-      // Create a display date
-      const displayDate = new Date(date);
-      if (dayDiff !== 0) {
-        displayDate.setUTCDate(displayDate.getUTCDate() + dayDiff);
-      }
-
-      // Determine am/pm - after correcting the hours
-      const period = centralHours >= 12 ? 'PM' : 'AM';
-
-      // Convert to 12-hour format correctly
-      const hours12 = centralHours % 12;
-      // Handle noon and midnight correctly
-      const displayHours = hours12 === 0 ? 12 : hours12;
-      // Create formatted time string with proper padding
-      const formattedTime = `${displayHours}:${minutes.toString().padStart(2, '0')} ${period}`;
+      // Format time in 12-hour format
+      const hours = date.getHours();
+      const minutes = date.getMinutes();
+      const period = hours >= 12 ? 'PM' : 'AM';
+      const hours12 = hours % 12 || 12;
+      const formattedTime = `${hours12}:${minutes.toString().padStart(2, '0')} ${period}`;
 
       return {
-        date: displayDate,
+        date,
         formattedTime,
-        timezoneSuffix: isDST ? 'CDT' : 'CST',
       };
     } catch (error) {
-      console.error('Error converting UTC to Central Time:', error);
+      console.error('Error converting time:', error);
       return {
         date: new Date(),
         formattedTime: '',
-        timezoneSuffix: 'CST',
       };
     }
   };
@@ -208,26 +181,25 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
       try {
         // Check if it's an ISO date (contains 'T' or 'Z')
         if (eventData.StartTime.includes('T') || eventData.StartTime.includes('Z')) {
-          // Convert the StartTime ISO string to Central Time
-          const {
-            date: startTimeCentral,
-            formattedTime: startTimeFormatted,
-            timezoneSuffix,
-          } = convertUTCToCentralTime(eventData.StartTime);
+          // Convert the StartTime ISO string to local time
+          const { date: startTimeLocal, formattedTime: startTimeFormatted } = convertUTCToLocalTime(
+            eventData.StartTime,
+            eventData.TimeZone,
+          );
 
-          nextDate = startTimeCentral;
+          nextDate = startTimeLocal;
 
           // Format date
-          setFormattedDate(format(startTimeCentral, 'EEEE, MMMM d, yyyy'));
+          setFormattedDate(format(startTimeLocal, 'EEEE, MMMM d, yyyy'));
 
           // Format time
           let timeDisplay = startTimeFormatted;
 
           if (eventData.EndTime) {
-            const { formattedTime: endTimeFormatted } = convertUTCToCentralTime(eventData.EndTime);
-            timeDisplay = `${startTimeFormatted} - ${endTimeFormatted} ${timezoneSuffix}`;
+            const { formattedTime: endTimeFormatted } = convertUTCToLocalTime(eventData.EndTime, eventData.TimeZone);
+            timeDisplay = `${startTimeFormatted} - ${endTimeFormatted} ${eventData.TimeZone || 'UTC'}`;
           } else {
-            timeDisplay = `${startTimeFormatted} ${timezoneSuffix}`;
+            timeDisplay = `${startTimeFormatted} ${eventData.TimeZone || 'UTC'}`;
           }
 
           setFormattedTime(timeDisplay);
