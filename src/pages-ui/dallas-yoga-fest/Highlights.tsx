@@ -32,14 +32,12 @@ const Carousel = React.memo(
     onPrev,
     onNext,
     onDotClick,
-    id,
   }: {
     images: string[];
     activeIndex: number;
     onPrev: (e: React.MouseEvent) => void;
     onNext: (e: React.MouseEvent) => void;
     onDotClick: (index: number) => void;
-    id: string;
   }) => (
     <div className="relative h-full w-full">
       <div className="relative h-full overflow-hidden">
@@ -305,179 +303,186 @@ export default function ProgramHighlights() {
   const [isMenuModalOpen, setIsMenuModalOpen] = useState(false);
   const [selectedProgram, setSelectedProgram] = useState<HighlightItem | null>(null);
 
-  const programItems: HighlightItem[] = [
-    {
-      id: 'ayurveda-workshop',
-      title: 'Protect Your Health through Ayurveda',
-      description: 'Learn Ayurveda, Panchakarma & Yoga with HoD Dr. Harsha Panchakarma.',
-      detailedDescription:
-        'Discover the ancient wisdom of Ayurveda and its practical applications in modern life. Learn how to protect your health from lifestyle disorders through the combined practices of Ayurveda, Panchakarma, and Yoga.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/ayurveda.webp`,
-      date: 'June 21st',
-      timeSlot: '2:15 PM',
-      location: 'Wellness Center',
-      duration: '1.5 hours',
-      instructor: 'Dr. Harsha Panchakarma',
-    },
-    {
-      id: 'surya-namaskar',
-      title: '108 Surya Namaskar & various yoga',
-      description: 'Sunrise session for spiritual transformation and vitality.',
-      detailedDescription:
-        'Join us for this transformative sunrise session featuring 108 Sun Salutations. This powerful practice combines physical exercise with spiritual elements for complete transformation.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/108-surya-namaskar.webp`,
-      date: 'June 22nd',
-      timeSlot: '7:00 AM',
-      location: 'Outdoor Temple Grandstair',
-      duration: '2 hours',
-      instructor: 'Devi',
-    },
-    {
-      id: 'special-menu',
-      title: 'Special Healthy Menu',
-      description: 'Enjoy nutritious and delicious meals at the Yugal Kunj Canteen throughout the event.',
-      detailedDescription:
-        'Experience a specially curated menu of nutritious and delicious meals at the Yugal Kunj Canteen. Our menu is designed to complement your yoga practice and promote overall wellness.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/healthy-menu.jpg`,
-      date: 'June 22nd',
-      timeSlot: '9:00 AM',
-      location: 'Yugal Kunj Canteen',
-      showModal: true,
-    },
+  // Memoize program items and special events to prevent unnecessary re-renders
+  const programItems = useMemo(
+    () => [
+      {
+        id: 'ayurveda-workshop',
+        title: 'Protect Your Health through Ayurveda',
+        description: 'Learn Ayurveda, Panchakarma & Yoga with HoD Dr. Harsha Panchakarma.',
+        detailedDescription:
+          'Discover the ancient wisdom of Ayurveda and its practical applications in modern life. Learn how to protect your health from lifestyle disorders through the combined practices of Ayurveda, Panchakarma, and Yoga.',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/ayurveda.webp`,
+        date: 'June 21st',
+        timeSlot: '2:15 PM',
+        location: 'Wellness Center',
+        duration: '1.5 hours',
+        instructor: 'Dr. Harsha Panchakarma',
+      },
+      {
+        id: 'surya-namaskar',
+        title: '108 Surya Namaskar & various yoga',
+        description: 'Sunrise session for spiritual transformation and vitality.',
+        detailedDescription:
+          'Join us for this transformative sunrise session featuring 108 Sun Salutations. This powerful practice combines physical exercise with spiritual elements for complete transformation.',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/108-surya-namaskar.webp`,
+        date: 'June 22nd',
+        timeSlot: '7:00 AM',
+        location: 'Outdoor Temple Grandstair',
+        duration: '2 hours',
+        instructor: 'Devi',
+      },
+      {
+        id: 'special-menu',
+        title: 'Special Healthy Menu',
+        description: 'Enjoy nutritious and delicious meals at the Yugal Kunj Canteen throughout the event.',
+        detailedDescription:
+          'Experience a specially curated menu of nutritious and delicious meals at the Yugal Kunj Canteen. Our menu is designed to complement your yoga practice and promote overall wellness.',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/healthy-menu.jpg`,
+        date: 'June 22nd',
+        timeSlot: '9:00 AM',
+        location: 'Yugal Kunj Canteen',
+        showModal: true,
+      },
 
-    {
-      id: 'yoga-svyasa',
-      title: 'The Role of Yoga Managing Diabetes & improving Heart Health by SVYASA',
-      description: 'Join our workshop to learn simple yoga for better heart and diabetes health.',
-      detailedDescription:
-        'Yoga is known to support diabetes managment by improving insulin sensitivity and reducing stress. It also benefits heart health by promoting circulation and relaxation. This workhsop includes a simple, easy-to-follow talk and gentle yoga practice suitable for all levels. Learn evidence-informed science and practical techniques you can use daily to support your health and well-being. ',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/diabetes-workshop-svyasa.webp`,
-      date: 'June 22nd',
-      timeSlot: '1:45 PM',
-      location: 'Lecture Hall/CICE 1st Floor',
-      duration: '2 hours',
-      instructor: 'Smitha Mallaiah and Vishwarup N.',
-    },
+      {
+        id: 'yoga-svyasa',
+        title: 'The Role of Yoga Managing Diabetes & improving Heart Health by SVYASA',
+        description: 'Join our workshop to learn simple yoga for better heart and diabetes health.',
+        detailedDescription:
+          'Yoga is known to support diabetes managment by improving insulin sensitivity and reducing stress. It also benefits heart health by promoting circulation and relaxation. This workhsop includes a simple, easy-to-follow talk and gentle yoga practice suitable for all levels. Learn evidence-informed science and practical techniques you can use daily to support your health and well-being. ',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/diabetes-workshop-svyasa.webp`,
+        date: 'June 22nd',
+        timeSlot: '1:45 PM',
+        location: 'Lecture Hall/CICE 1st Floor',
+        duration: '2 hours',
+        instructor: 'Smitha Mallaiah and Vishwarup N.',
+      },
 
-    {
-      id: 'sound-healing',
-      title: 'Sound Healing Concert',
-      description: 'Experience healing Himalayan Singing Bowls for deep relaxation.',
-      detailedDescription:
-        'Immerse yourself in the healing vibrations of Himalayan Singing Bowls. This transformative sound healing session creates a sacred space for deep rest and energetic alignment.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/sound-healing.webp`,
-      date: 'June 21st',
-      timeSlot: '5:30 PM',
-      location: 'Main Hall',
-      duration: '1.5 hours',
-      instructor: 'Etani',
-    },
-    {
-      id: 'devotional-dance',
-      title: 'Devotional Beats: Bhakti Flow through Sacred Dance',
-      description: 'Experience the perfect fusion of fitness and spirituality with Vivek and Monika.',
-      detailedDescription:
-        'Experience the perfect fusion of fitness and spirituality in this unique dance class. Led by BollyX instructors Monika and Vivek, this session combines traditional devotional movements with modern fitness elements.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/dance-yoga.webp`,
-      date: 'June 21st',
-      timeSlot: '3:30 PM',
-      location: 'Lecture Hall/CICE 1st Floor',
-      duration: '1 hour',
-      instructor: 'Monika and Vivek',
-    },
+      {
+        id: 'sound-healing',
+        title: 'Sound Healing Concert',
+        description: 'Experience healing Himalayan Singing Bowls for deep relaxation.',
+        detailedDescription:
+          'Immerse yourself in the healing vibrations of Himalayan Singing Bowls. This transformative sound healing session creates a sacred space for deep rest and energetic alignment.',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/sound-healing.webp`,
+        date: 'June 21st',
+        timeSlot: '5:30 PM',
+        location: 'Main Hall',
+        duration: '1.5 hours',
+        instructor: 'Etani',
+      },
+      {
+        id: 'devotional-dance',
+        title: 'Devotional Beats: Bhakti Flow through Sacred Dance',
+        description: 'Experience the perfect fusion of fitness and spirituality with Vivek and Monika.',
+        detailedDescription:
+          'Experience the perfect fusion of fitness and spirituality in this unique dance class. Led by BollyX instructors Monika and Vivek, this session combines traditional devotional movements with modern fitness elements.',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/dance-yoga.webp`,
+        date: 'June 21st',
+        timeSlot: '3:30 PM',
+        location: 'Lecture Hall/CICE 1st Floor',
+        duration: '1 hour',
+        instructor: 'Monika and Vivek',
+      },
 
-    {
-      id: 'meditation-pranayam',
-      title: 'Yoga, Meditation, Breath Work & More',
-      description:
-        'Experience a variety of yoga exercises, meditation sessions, breath work, and more throughout the event.',
-      detailedDescription:
-        'Experience a variety of yoga exercises, meditation sessions, breath work, and more throughout the event. Yoga sessions are provided by Kerry, Lhakpa, Erin, Con, Oksana, Jason Levitt, Dean, Jay, and others. Check the schedule and teacher bios for more details on each instructor and their unique offerings.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/breath-work-workshop.webp`,
-      date: 'June 21st',
-      timeSlot: '8:00 AM',
-      location: 'Meditation Hall',
-    },
-    {
-      id: 'mantra-chanting',
-      title: 'Hare Nam Maha Mantra Chanting',
-      description: 'Join us for a powerful session of Hare Krishna Maha Mantra chanting.',
-      detailedDescription:
-        'Experience the transformative power of the Hare Krishna Maha Mantra in this special chanting session. Join the community in creating divine vibrations that uplift the soul.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/mahamantra-chanting.webp`,
-      date: 'June 21st',
-      timeSlot: '7:00 PM',
-      location: 'Main Hall',
-      duration: '1 hour',
-    },
-  ];
+      {
+        id: 'meditation-pranayam',
+        title: 'Yoga, Meditation, Breath Work & More',
+        description:
+          'Experience a variety of yoga exercises, meditation sessions, breath work, and more throughout the event.',
+        detailedDescription:
+          'Experience a variety of yoga exercises, meditation sessions, breath work, and more throughout the event. Yoga sessions are provided by Kerry, Lhakpa, Erin, Con, Oksana, Jason Levitt, Dean, Jay, and others. Check the schedule and teacher bios for more details on each instructor and their unique offerings.',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/breath-work-workshop.webp`,
+        date: 'June 21st',
+        timeSlot: '8:00 AM',
+        location: 'Meditation Hall',
+      },
+      {
+        id: 'mantra-chanting',
+        title: 'Hare Nam Maha Mantra Chanting',
+        description: 'Join us for a powerful session of Hare Krishna Maha Mantra chanting.',
+        detailedDescription:
+          'Experience the transformative power of the Hare Krishna Maha Mantra in this special chanting session. Join the community in creating divine vibrations that uplift the soul.',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/mahamantra-chanting.webp`,
+        date: 'June 21st',
+        timeSlot: '7:00 PM',
+        location: 'Main Hall',
+        duration: '1 hour',
+      },
+    ],
+    [],
+  );
 
-  const specialEvents = [
-    {
-      id: 'swamiji-keynote',
-      title: "Swamiji's Enlightening Keynote & Book Launch",
-      description: 'Join Swami Mukundananda for an inspiring keynote address and special book launch event.',
-      detailedDescription:
-        'Experience an enlightening keynote address by Swami Mukundananda on harmonizing body, mind, and soul with the universe, followed by the special launch of his latest spiritual literature "Ishavasya Upanishad". The event will include a book reading, Q&A session, and book signing opportunity.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/book-launch.webp`,
-      timeSlot: 'Fri, Jun 21 • 1:00 PM',
-      location: 'Main Hall',
-      duration: '1.5 hours',
-      instructor: 'Swami Mukundananda',
-      signupLink: '#register',
-      showModal: true,
-      carousel: [
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/book-launch.webp`,
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/swamiji-keynote.webp`,
-      ],
-    },
-    {
-      id: 'surya-namaskar-special',
-      title: '108 Surya Namaskar Challenge',
-      description: 'Join us for a transformative sunrise session featuring 108 Sun Salutations.',
-      detailedDescription:
-        'Experience the power of 108 Sun Salutations in this special sunrise session. This ancient practice combines physical exercise with spiritual elements for complete transformation. Perfect for all levels, this session will energize your body, calm your mind, and uplift your spirit.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/108-surya-namaskar.webp`,
-      timeSlot: 'Sat, Jun 22 • 7:00 AM',
-      location: 'Outdoor Temple Grandstair',
-      duration: '2 hours',
-      instructor: 'Devi',
-      showModal: true,
-      carousel: [
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/surya-namaskar-1.webp`,
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/surya-namaskar-2.webp`,
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/surya-namaskar-3.webp`,
-      ],
-    },
-    {
-      id: 'health-fair',
-      title: 'Health Fair & Blood Drive',
-      description: 'Connect with healthcare professionals for holistic wellness.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-1.webp`,
-      timeSlot: 'Sat, Jun 21 • 9 AM - 12 PM',
-      carousel: [
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-2.webp`,
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-3.webp`,
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-4.webp`,
-      ],
-    },
-    {
-      id: 'cooking-contest',
-      title: 'Healthy Cooking Contest',
-      description: 'Showcase culinary skills with pure, wholesome ingredients.',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-1.webp`,
-      timeSlot: 'Sun, Jun 22 • 9 AM',
-      signupLink: 'https://rktdallas.live/cooking-contest',
-      carousel: [
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-1.webp`,
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-2.webp`,
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-3.webp`,
-        `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-4.webp`,
-      ],
-    },
-  ];
+  const specialEvents = useMemo(
+    () => [
+      {
+        id: 'swamiji-keynote',
+        title: "Swamiji's Enlightening Keynote & Book Launch",
+        description: 'Join Swami Mukundananda for an inspiring keynote address and special book launch event.',
+        detailedDescription:
+          'Experience an enlightening keynote address by Swami Mukundananda on harmonizing body, mind, and soul with the universe, followed by the special launch of his latest spiritual literature "Ishavasya Upanishad". The event will include a book reading, Q&A session, and book signing opportunity.',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/book-launch.webp`,
+        timeSlot: 'Fri, Jun 21 • 1:00 PM',
+        location: 'Main Hall',
+        duration: '1.5 hours',
+        instructor: 'Swami Mukundananda',
+        signupLink: '#register',
+        showModal: true,
+        carousel: [
+          `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/book-launch.webp`,
+          `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/swamiji-keynote.webp`,
+        ],
+      },
+      {
+        id: 'surya-namaskar-special',
+        title: '108 Surya Namaskar Challenge',
+        description: 'Join us for a transformative sunrise session featuring 108 Sun Salutations.',
+        detailedDescription:
+          'Experience the power of 108 Sun Salutations in this special sunrise session. This ancient practice combines physical exercise with spiritual elements for complete transformation. Perfect for all levels, this session will energize your body, calm your mind, and uplift your spirit.',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/108-surya-namaskar.webp`,
+        timeSlot: 'Sat, Jun 22 • 7:00 AM',
+        location: 'Outdoor Temple Grandstair',
+        duration: '2 hours',
+        instructor: 'Devi',
+        showModal: true,
+        carousel: [
+          `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/surya-namaskar-1.webp`,
+          `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/surya-namaskar-2.webp`,
+          `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/surya-namaskar-3.webp`,
+        ],
+      },
+      {
+        id: 'health-fair',
+        title: 'Health Fair & Blood Drive',
+        description: 'Connect with healthcare professionals for holistic wellness.',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-1.webp`,
+        timeSlot: 'Sat, Jun 21 • 9 AM - 12 PM',
+        carousel: [
+          `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-2.webp`,
+          `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-3.webp`,
+          `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/health-fair-4.webp`,
+        ],
+      },
+      {
+        id: 'cooking-contest',
+        title: 'Healthy Cooking Contest',
+        description: 'Showcase culinary skills with pure, wholesome ingredients.',
+        image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-1.webp`,
+        timeSlot: 'Sun, Jun 22 • 9 AM',
+        signupLink: 'https://rktdallas.live/cooking-contest',
+        carousel: [
+          `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-1.webp`,
+          `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-2.webp`,
+          `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-3.webp`,
+          `${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/cooking-contest-4.webp`,
+        ],
+      },
+    ],
+    [],
+  );
 
-  // Initialize active slides
+  // Initialize active slides only once on mount
   useEffect(() => {
     const initialSlides: Record<string, number> = {};
     [...programItems, ...specialEvents].forEach((item: HighlightItem) => {
@@ -486,45 +491,50 @@ export default function ProgramHighlights() {
       }
     });
     setActiveSlide(initialSlides);
-  }, []);
+  }, []); // Empty dependency array since we only want this to run once
 
   // Carousel autoplay functionality
   useEffect(() => {
     const autoplayInterval = setInterval(() => {
-      [...programItems, ...specialEvents].forEach((item: HighlightItem) => {
-        if (item.carousel && item.carousel.length > 0) {
-          setActiveSlide((prev) => ({
-            ...prev,
-            [item.id]: (prev[item.id] + 1) % item.carousel!.length,
-          }));
-        }
+      setActiveSlide((prev) => {
+        const newSlides = { ...prev };
+        [...programItems, ...specialEvents].forEach((item: HighlightItem) => {
+          if (item.carousel && item.carousel.length > 0) {
+            newSlides[item.id] = (prev[item.id] + 1) % item.carousel.length;
+          }
+        });
+        return newSlides;
       });
-    }, 5000); // Change slide every 5 seconds
+    }, 5000);
 
     return () => clearInterval(autoplayInterval);
-  }, []);
+  }, [programItems, specialEvents]);
 
-  // Carousel controls
-  const nextSlide = (id: string, maxSlides: number, e: React.MouseEvent) => {
+  // Memoized carousel controls
+  const nextSlide = useCallback((id: string, maxSlides: number, e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     setActiveSlide((prev) => ({
       ...prev,
       [id]: (prev[id] + 1) % maxSlides,
     }));
-  };
+  }, []);
 
-  const prevSlide = (id: string, maxSlides: number, e: React.MouseEvent) => {
+  const prevSlide = useCallback((id: string, maxSlides: number, e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     setActiveSlide((prev) => ({
       ...prev,
       [id]: (prev[id] - 1 + maxSlides) % maxSlides,
     }));
-  };
+  }, []);
+
+  const handleDotClick = useCallback((id: string, index: number) => {
+    setActiveSlide((prev) => ({ ...prev, [id]: index }));
+  }, []);
 
   // Handle program item click
-  const handleProgramItemClick = (item: HighlightItem) => {
+  const handleProgramItemClick = useCallback((item: HighlightItem) => {
     if (item.id === 'special-menu') {
       setIsMenuModalOpen(true);
     } else if (item.showModal || item.id === 'swamiji-keynote') {
@@ -532,7 +542,7 @@ export default function ProgramHighlights() {
     } else {
       setSelectedProgram(item);
     }
-  };
+  }, []);
 
   const baseURL = process.env.NEXT_PUBLIC_IMAGE_URL;
 
@@ -726,7 +736,7 @@ export default function ProgramHighlights() {
                             onClick={(e) => {
                               e.preventDefault();
                               e.stopPropagation();
-                              setActiveSlide((prev) => ({ ...prev, [specialEvents[1].id]: dotIndex }));
+                              handleDotClick(specialEvents[1].id, dotIndex);
                             }}
                             aria-label={`Go to slide ${dotIndex + 1}`}
                           />
@@ -880,7 +890,7 @@ export default function ProgramHighlights() {
                             onClick={(e) => {
                               e.preventDefault();
                               e.stopPropagation();
-                              setActiveSlide((prev) => ({ ...prev, [specialEvents[2].id]: dotIndex }));
+                              handleDotClick(specialEvents[2].id, dotIndex);
                             }}
                             aria-label={`Go to slide ${dotIndex + 1}`}
                           />
