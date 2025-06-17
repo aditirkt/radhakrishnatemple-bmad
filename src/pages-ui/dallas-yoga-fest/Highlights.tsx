@@ -156,8 +156,6 @@ EventCard.displayName = 'EventCard';
 // Modal component for program highlights
 const ProgramModal = React.memo(
   ({ isOpen, onClose, item }: { isOpen: boolean; onClose: () => void; item: HighlightItem }) => {
-    if (!isOpen) return null;
-
     const handleKeynoteRegistration = useCallback(
       (e: React.MouseEvent) => {
         e.preventDefault();
@@ -170,6 +168,8 @@ const ProgramModal = React.memo(
       },
       [onClose],
     );
+
+    if (!isOpen) return null;
 
     return (
       <AnimatePresence>
