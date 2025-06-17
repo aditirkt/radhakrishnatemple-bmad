@@ -299,11 +299,12 @@ const ProgramModal = React.memo(
 ProgramModal.displayName = 'ProgramModal';
 
 export default function ProgramHighlights() {
+  // State hooks
   const [activeSlide, setActiveSlide] = useState<Record<string, number>>({});
   const [isMenuModalOpen, setIsMenuModalOpen] = useState(false);
   const [selectedProgram, setSelectedProgram] = useState<HighlightItem | null>(null);
 
-  // Memoize program items and special events to prevent unnecessary re-renders
+  // Memoized data
   const programItems = useMemo(
     () => [
       {
@@ -482,35 +483,17 @@ export default function ProgramHighlights() {
     [],
   );
 
-  // Initialize active slides only once on mount
-  useEffect(() => {
-    const initialSlides: Record<string, number> = {};
-    [...programItems, ...specialEvents].forEach((item: HighlightItem) => {
-      if (item.carousel) {
-        initialSlides[item.id] = 0;
-      }
-    });
-    setActiveSlide(initialSlides);
-  }, []); // Empty dependency array since we only want this to run once
+  // Memoized event handlers
+  const handleKeynoteRegistration = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setSelectedProgram(null);
+    const registerSection = document.getElementById('register');
+    if (registerSection) {
+      registerSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
 
-  // Carousel autoplay functionality
-  useEffect(() => {
-    const autoplayInterval = setInterval(() => {
-      setActiveSlide((prev) => {
-        const newSlides = { ...prev };
-        [...programItems, ...specialEvents].forEach((item: HighlightItem) => {
-          if (item.carousel && item.carousel.length > 0) {
-            newSlides[item.id] = (prev[item.id] + 1) % item.carousel.length;
-          }
-        });
-        return newSlides;
-      });
-    }, 5000);
-
-    return () => clearInterval(autoplayInterval);
-  }, [programItems, specialEvents]);
-
-  // Memoized carousel controls
   const nextSlide = useCallback((id: string, maxSlides: number, e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -533,7 +516,6 @@ export default function ProgramHighlights() {
     setActiveSlide((prev) => ({ ...prev, [id]: index }));
   }, []);
 
-  // Handle program item click
   const handleProgramItemClick = useCallback((item: HighlightItem) => {
     if (item.id === 'special-menu') {
       setIsMenuModalOpen(true);
@@ -543,6 +525,33 @@ export default function ProgramHighlights() {
       setSelectedProgram(item);
     }
   }, []);
+
+  // Effects
+  useEffect(() => {
+    const initialSlides: Record<string, number> = {};
+    [...programItems, ...specialEvents].forEach((item: HighlightItem) => {
+      if (item.carousel) {
+        initialSlides[item.id] = 0;
+      }
+    });
+    setActiveSlide(initialSlides);
+  }, []); // Empty dependency array since we only want this to run once
+
+  useEffect(() => {
+    const autoplayInterval = setInterval(() => {
+      setActiveSlide((prev) => {
+        const newSlides = { ...prev };
+        [...programItems, ...specialEvents].forEach((item: HighlightItem) => {
+          if (item.carousel && item.carousel.length > 0) {
+            newSlides[item.id] = (prev[item.id] + 1) % item.carousel.length;
+          }
+        });
+        return newSlides;
+      });
+    }, 5000);
+
+    return () => clearInterval(autoplayInterval);
+  }, [programItems, specialEvents]);
 
   const baseURL = process.env.NEXT_PUBLIC_IMAGE_URL;
 
@@ -664,7 +673,7 @@ export default function ProgramHighlights() {
                     {specialEvents[1].timeSlot}
                   </div>
                   <button
-                    onClick={() => setSelectedProgram(specialEvents[1])}
+                    onClick={() => handleProgramItemClick(specialEvents[1])}
                     className="inline-flex items-center px-5 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md group w-fit text-sm md:text-base"
                   >
                     <span className="mr-2">Learn More</span>
@@ -788,7 +797,7 @@ export default function ProgramHighlights() {
                     {specialEvents[0].timeSlot}
                   </div>
                   <button
-                    onClick={() => setSelectedProgram(specialEvents[0])}
+                    onClick={() => handleProgramItemClick(specialEvents[0])}
                     className="inline-flex items-center px-5 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-md group w-fit text-sm md:text-base"
                   >
                     <span className="mr-2">Learn More</span>
