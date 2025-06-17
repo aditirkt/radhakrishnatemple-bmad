@@ -15,9 +15,16 @@ interface SevaTableProps extends Pick<SevaOpportunitiesProps, 'eventSevas'> {
   selectedItems: Set<number>;
   setSelectedItems: (items: Set<number>) => void;
   amount: number;
+  isDataLoaded?: boolean;
 }
 
-export const SevaTable = ({ eventSevas, selectedItems, setSelectedItems, amount }: SevaTableProps) => {
+export const SevaTable = ({
+  eventSevas,
+  selectedItems,
+  setSelectedItems,
+  amount,
+  isDataLoaded = false,
+}: SevaTableProps) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
   const cardsRef = useRef<HTMLDivElement>(null);
@@ -83,6 +90,21 @@ export const SevaTable = ({ eventSevas, selectedItems, setSelectedItems, amount 
       );
     }
   }, [selectedItems, isMobile, isInitialLoad]);
+
+  // Add effect to automatically select free events after data is loaded
+  useEffect(() => {
+    if (isDataLoaded && eventSevas.length > 0) {
+      const freeEvents = eventSevas.filter((seva) => seva.Title.toLowerCase().includes('event is completely free'));
+
+      if (freeEvents.length > 0) {
+        const updatedItems = new Set(selectedItems);
+        freeEvents.forEach((event) => {
+          updatedItems.add(event.id);
+        });
+        setSelectedItems(updatedItems);
+      }
+    }
+  }, [isDataLoaded, eventSevas]); // Run when data is loaded or eventSevas changes
 
   const addItem = (id: number) => {
     const updatedItems = new Set(selectedItems);

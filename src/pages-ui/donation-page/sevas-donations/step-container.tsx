@@ -36,6 +36,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
   const [contactDetailsErrors, setContactDetailsErrors] = useState<SevaOpportunitiesValidationErrors>(initialErrors);
   const [formValues, setFormValues] = useState<SevaOpportunitiesFormValues>(initialValuesSevas);
   const [paypalAmount] = useState(0);
+  const [isDataLoaded, setIsDataLoaded] = useState(false);
 
   const amount = useMemo(() => {
     return eventSevas.reduce((amount, eventSeva) => {
@@ -120,6 +121,9 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
     setSelectedItems(new Set());
     setUserChoiseItems(new Set());
     setPaymentService(PaymentService.STRIPE);
+    if (eventSevas && eventSevas.length > 0) {
+      setIsDataLoaded(true);
+    }
   }, [eventSevas]);
 
   return (
@@ -140,6 +144,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
               selectedItems={selectedItems}
               setSelectedItems={setSelectedItems}
               amount={amount}
+              isDataLoaded={isDataLoaded}
             />
           )}
           {activeStep === 2 && (
@@ -178,6 +183,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
                   selectedItems={selectedItems}
                   setSelectedItems={setSelectedItems}
                   amount={amount}
+                  isDataLoaded={isDataLoaded}
                 />
               </div>
             </>
