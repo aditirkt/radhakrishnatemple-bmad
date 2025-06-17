@@ -483,17 +483,6 @@ export default function ProgramHighlights() {
     [],
   );
 
-  // Memoized event handlers
-  const handleKeynoteRegistration = useCallback((e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setSelectedProgram(null);
-    const registerSection = document.getElementById('register');
-    if (registerSection) {
-      registerSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, []);
-
   const nextSlide = useCallback((id: string, maxSlides: number, e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
