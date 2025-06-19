@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 
 import { useUserStore } from './../../zustand/user-store';
 import useScheduleData from './scheduleData';
+import { termsAndConditions } from './terms-and-conditions';
 
 // Helper to categorize sessions (kept the same)
 const categorizeSession = (title: string): string => {
@@ -71,6 +72,7 @@ const RegistrationForm = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [showWhatsAppLink, setShowWhatsAppLink] = useState(false);
+  const [showTermsModal, setShowTermsModal] = useState(false);
 
   // Form state initialized with user data when available
   const [formData, setFormData] = useState({
@@ -386,6 +388,46 @@ const RegistrationForm = () => {
     );
   };
 
+  // Modal component for Terms and Conditions
+  const TermsModal = () => {
+    if (!showTermsModal) return null;
+
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
+        <div className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-lg bg-white p-6 shadow-xl">
+          {/* Header */}
+          <div className="mb-4 flex items-center justify-between border-b border-gray-200 pb-4">
+            <h2 className="text-2xl font-bold text-gray-800">{termsAndConditions.title}</h2>
+            <button
+              onClick={() => setShowTermsModal(false)}
+              className="rounded-full p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+            >
+              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Content */}
+          <div
+            className="text-gray-800 leading-relaxed"
+            dangerouslySetInnerHTML={{ __html: termsAndConditions.content }}
+          />
+
+          {/* Footer */}
+          <div className="mt-6 flex justify-end border-t border-gray-200 pt-4">
+            <button
+              onClick={() => setShowTermsModal(false)}
+              className="rounded-lg bg-primaryDark px-6 py-2 text-white hover:bg-opacity-90"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <section className="rounded-b-3xl bg-primary py-12 shadow-xl" id="register">
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center min-h-[80vh] px-6 py-8">
@@ -534,15 +576,13 @@ const RegistrationForm = () => {
                 <p>Please uncheck if you are already a part of RKT Inspiration WhatsApp</p>
                 <p className="mt-2">
                   I acknowledge the
-                  <a
-                    href="https://www.radhakrishnatemple.net/terms-and-conditions"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primaryDark hover:underline"
+                  <button
+                    type="button"
+                    onClick={() => setShowTermsModal(true)}
+                    className="text-primaryDark hover:underline ml-1"
                   >
-                    {' '}
                     Terms & Conditions
-                  </a>
+                  </button>
                 </p>
               </div>
 
@@ -590,6 +630,9 @@ const RegistrationForm = () => {
             </div>
           </div>
         </div>
+
+        {/* Terms and Conditions Modal */}
+        <TermsModal />
       </div>
     </section>
   );
