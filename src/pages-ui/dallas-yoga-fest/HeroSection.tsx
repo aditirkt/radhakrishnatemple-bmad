@@ -49,7 +49,7 @@ const HeroSection = () => {
           <div className="flex justify-center items-center ">
             <h2 className="text-xl font-marcellus font-bold text-white text-center">
               {' '}
-              Celebrating International Day of Yoga • June 21, 2025
+              Celebrating International Day of Yoga • June 20 - June 22, 2025
             </h2>
           </div>
         </div>
