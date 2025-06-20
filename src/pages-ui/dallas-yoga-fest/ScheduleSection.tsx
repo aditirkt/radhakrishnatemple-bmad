@@ -5,6 +5,7 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import useScheduleData from './scheduleData';
+import ImageModal from '@/components/modal/ImageModal';
 
 // Animation variants - memoized to prevent recreation
 const animations = {
@@ -58,6 +59,7 @@ const DaySchedule = () => {
   const [activeTab, setActiveTab] = useState('');
   const [isLoaded, setIsLoaded] = useState(false);
   const [activeSessionIndex, setActiveSessionIndex] = useState(-1);
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
   // Get schedule data from the custom hook - this should be memoized in the hook
   const schedule = useScheduleData();
@@ -361,6 +363,31 @@ const DaySchedule = () => {
           Join us for transformative experiences designed to nourish your body, mind, and spirit.
         </motion.p>
 
+        {/* Schedule Image Button */}
+        <motion.div className="flex justify-center mb-4" variants={animations.itemVariants}>
+          <button
+            onClick={() => setIsImageModalOpen(true)}
+            className="inline-flex items-center space-x-2 px-4 py-2 bg-gold text-white rounded-lg hover:bg-gold/90 transition-colors font-medium shadow-md hover:shadow-lg"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+              />
+            </svg>
+            <span>Download Schedule</span>
+          </button>
+        </motion.div>
+
         {/* Tabs Navigation - Memoized */}
         <motion.div
           className="flex border-b border-gold mb-4 justify-center overflow-x-auto pb-1 whitespace-nowrap hide-scrollbar snap-x"
@@ -642,6 +669,15 @@ const DaySchedule = () => {
           transform: scale(1.1);
         }
       `}</style>
+
+      {/* Schedule Image Modal */}
+      <ImageModal
+        isOpen={isImageModalOpen}
+        onClose={() => setIsImageModalOpen(false)}
+        imageSrc={`${process.env.NEXT_PUBLIC_IMAGE_URL}/dallas-yoga-fest/dyf-schedule.jpeg`}
+        imageAlt="Dallas Yoga Fest 2025 Full Schedule"
+        title="Dallas Yoga Fest 2025 - Complete Schedule"
+      />
     </motion.section>
   );
 };
