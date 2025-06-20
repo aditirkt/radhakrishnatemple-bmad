@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     images: 'https://www.radhakrishnatemple.net/dallas-yoga-fest/sketch-yoga.webp',
   },
   alternates: {
-    canonical: `https://radhakrishnatemple.net/dallas-yoga-fest`,
+    canonical: `https://www.radhakrishnatemple.net/dallas-yoga-fest`,
   },
 };
 
