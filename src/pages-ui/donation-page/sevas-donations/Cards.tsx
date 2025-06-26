@@ -2,8 +2,6 @@ import { useEffect, useState, useRef, useMemo } from 'react';
 
 import gsap from 'gsap';
 
-import { Switch } from '@/components/switch';
-
 import { SevaOpportunitiesProps } from './seva-opportunities';
 import { CurrencyCode } from './step-container';
 
