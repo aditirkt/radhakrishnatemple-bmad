@@ -25,6 +25,11 @@ interface StepContainerProps extends Pick<SevaOpportunitiesProps, 'eventSevas' |
   id: string;
 }
 
+export enum CurrencyCode {
+  USD = 'usd',
+  INR = 'inr',
+}
+
 export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
   const successRef = useRef<null | HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(1);
@@ -37,6 +42,26 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
   const [formValues, setFormValues] = useState<SevaOpportunitiesFormValues>(initialValuesSevas);
   const [paypalAmount] = useState(0);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
+  const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>(CurrencyCode.USD);
+
+  // Check if INR is available
+  const isInrAvailable = useMemo(() => {
+    return eventSevas.some((eventSeva) => eventSeva.InrPrice > 0);
+  }, [eventSevas]);
+
+  // Auto-set payment type to Stripe when INR is selected
+  useEffect(() => {
+    if (selectedCurrency === CurrencyCode.INR) {
+      setPaymentService(PaymentService.STRIPE);
+    }
+  }, [selectedCurrency]);
+
+  // Set currency to USD if INR is not available
+  useEffect(() => {
+    if (!isInrAvailable && selectedCurrency === CurrencyCode.INR) {
+      setSelectedCurrency(CurrencyCode.USD);
+    }
+  }, [isInrAvailable, selectedCurrency]);
 
   const amount = useMemo(() => {
     return eventSevas.reduce((amount, eventSeva) => {
@@ -48,8 +73,36 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
     }, 0);
   }, [selectedItems]);
 
+  const inrAmount = useMemo(() => {
+    return eventSevas.reduce((amount, eventSeva) => {
+      if (selectedItems.has(eventSeva.id)) {
+        return amount + eventSeva.InrPrice;
+      }
+
+      return amount;
+    }, 0);
+  }, [selectedItems, eventSevas]);
+
+  const amounts = useMemo(
+    () => ({
+      usd: amount,
+      inr: inrAmount,
+    }),
+    [amount, inrAmount],
+  );
+
+  const selectedAmount = selectedCurrency === CurrencyCode.USD ? amounts.usd : amounts.inr;
+
   const handleFormValues: HandleFormValues = (field, value) => {
     setFormValues({ ...formValues, [field]: value });
+  };
+
+  const handleCurrencyChange = (currency: CurrencyCode) => {
+    setSelectedCurrency(currency);
+    // Auto-set payment type to Stripe when INR is selected
+    if (currency === CurrencyCode.INR) {
+      setPaymentService(PaymentService.STRIPE);
+    }
   };
 
   const nextStep = async () => {
@@ -60,7 +113,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
     if (activeStep >= 2) {
       const { passed, errors } = validatePersonalInformation({
         ...formValues,
-        amount: amount.toString(),
+        amount: selectedAmount.toString(),
       });
 
       if (!passed) {
@@ -86,7 +139,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
             quantity: 1,
           };
         }),
-        currency: 'usd', // Add currency parameter here
+        currency: selectedCurrency,
       };
 
       try {
@@ -143,7 +196,9 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
               eventSevas={eventSevas}
               selectedItems={selectedItems}
               setSelectedItems={setSelectedItems}
-              amount={amount}
+              amounts={amounts}
+              selectedCurrency={selectedCurrency}
+              onCurrencyChange={handleCurrencyChange}
               isDataLoaded={isDataLoaded}
             />
           )}
@@ -156,7 +211,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
                   handleFormValues={handleFormValues}
                   errors={{
                     ...contactDetailsErrors,
-                    amount: amount.toString(),
+                    amount: selectedAmount.toString(),
                   }}
                 />
               </div>
@@ -172,7 +227,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
                   handleFormValues={handleFormValues}
                   errors={{
                     ...contactDetailsErrors,
-                    amount: amount.toString(),
+                    amount: selectedAmount.toString(),
                   }}
                 />
               </div>
@@ -182,7 +237,9 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
                   eventSevas={eventSevas.filter((eventSeva) => userChoiseItems.has(eventSeva.id))}
                   selectedItems={selectedItems}
                   setSelectedItems={setSelectedItems}
-                  amount={amount}
+                  amounts={amounts}
+                  selectedCurrency={selectedCurrency}
+                  onCurrencyChange={handleCurrencyChange}
                   isDataLoaded={isDataLoaded}
                 />
               </div>
@@ -194,7 +251,8 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
               <Payment
                 {...formValues}
                 clientSecret={clientSecret}
-                amount={amount.toString()}
+                amount={selectedAmount.toString()}
+                currency={selectedCurrency}
                 stepForward={() => {
                   setActiveStep(activeStep + 1);
                   if (successRef && successRef.current) {
@@ -210,7 +268,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
           {activeStep === 5 && (
             <SuccessDonation
               email={formValues.email}
-              amount={amount ? amount.toString() : paypalAmount.toString()}
+              amount={selectedAmount ? selectedAmount.toString() : paypalAmount.toString()}
               description=""
               toFormStep={() => {
                 setActiveStep(1);

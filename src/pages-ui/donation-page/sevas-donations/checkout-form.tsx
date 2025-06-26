@@ -9,9 +9,12 @@ import { type PaymentIntent } from '@stripe/stripe-js';
 import { DonationFormValues } from './types';
 import { PaymentProps } from './payment';
 import { Button } from './ui/button/button';
+import { CurrencyCode } from './step-container';
 
 type CheckoutFormProps = Omit<DonationFormValues, 'consentToContact' | 'comment' | 'coverFees' | 'contact'> &
-  Pick<PaymentProps, 'stepForward'>;
+  Pick<PaymentProps, 'stepForward'> & {
+    currency?: CurrencyCode;
+  };
 
 export const CheckoutForm: FC<CheckoutFormProps> = ({
   firstName,
@@ -20,6 +23,7 @@ export const CheckoutForm: FC<CheckoutFormProps> = ({
   phoneNumber,
   amount,
   stepForward,
+  currency = CurrencyCode.USD,
 }) => {
   const stripe = useStripe();
   const elements = useElements();
@@ -90,6 +94,15 @@ export const CheckoutForm: FC<CheckoutFormProps> = ({
     }
   };
 
+  const getCurrencySymbol = () => {
+    return currency === CurrencyCode.INR ? '₹' : '$';
+  };
+
+  const getButtonText = () => {
+    const symbol = getCurrencySymbol();
+    return isLoading ? 'Processing...' : `Pay ${symbol}${amount}`;
+  };
+
   return (
     <div className="flex flex-col gap-8" id="payment">
       <PaymentElement options={{ layout: 'accordion' }} />
@@ -98,7 +111,7 @@ export const CheckoutForm: FC<CheckoutFormProps> = ({
         onClick={confirmPayment}
         variant="contained"
         color="primary"
-        text={isLoading ? 'Processing...' : `Pay ${amount}$`}
+        text={getButtonText()}
         disabled={isLoading || !stripe || !elements}
       />
     </div>

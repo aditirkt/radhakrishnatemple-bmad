@@ -15,6 +15,7 @@ export type Seva = {
   Description: string;
   SponsorsList: string | null;
   Price: number;
+  InrPrice: number;
   Title: string;
 };
 

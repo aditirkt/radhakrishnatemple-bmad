@@ -1,8 +1,11 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useMemo } from 'react';
 
 import gsap from 'gsap';
 
+import { Switch } from '@/components/switch';
+
 import { SevaOpportunitiesProps } from './seva-opportunities';
+import { CurrencyCode } from './step-container';
 
 import { Radio } from './ui/radio-group/radio';
 import { Table } from './ui/table/table';
@@ -14,7 +17,12 @@ import { TableRow } from './ui/table/table-row';
 interface SevaTableProps extends Pick<SevaOpportunitiesProps, 'eventSevas'> {
   selectedItems: Set<number>;
   setSelectedItems: (items: Set<number>) => void;
-  amount: number;
+  amounts: {
+    usd: number;
+    inr: number;
+  };
+  selectedCurrency: CurrencyCode;
+  onCurrencyChange: (currency: CurrencyCode) => void;
   isDataLoaded?: boolean;
 }
 
@@ -22,89 +30,72 @@ export const SevaTable = ({
   eventSevas,
   selectedItems,
   setSelectedItems,
-  amount,
+  amounts,
+  selectedCurrency,
+  onCurrencyChange,
   isDataLoaded = false,
 }: SevaTableProps) => {
+  const cardsRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
-  const cardsRef = useRef<HTMLDivElement>(null);
-  const [isInitialLoad, setIsInitialLoad] = useState(true);
+
+  // Check if INR is available (at least one eventSeva has InrPrice > 0)
+  const isInrAvailable = useMemo(() => {
+    return eventSevas.some((eventSeva) => eventSeva.InrPrice > 0);
+  }, [eventSevas]);
+
+  // Get available currencies
+  const availableCurrencies = useMemo(() => {
+    const currencies = [CurrencyCode.USD];
+    if (isInrAvailable) {
+      currencies.push(CurrencyCode.INR);
+    }
+    return currencies;
+  }, [isInrAvailable]);
 
   useEffect(() => {
     const checkDeviceType = () => {
       const width = window.innerWidth;
-      setIsMobile(width <= 768);
-      setIsTablet(width > 768 && width <= 1024);
+      setIsMobile(width < 768);
+      setIsTablet(width >= 768 && width < 1024);
     };
 
-    // Set initial value
     checkDeviceType();
-
-    // Add event listener
     window.addEventListener('resize', checkDeviceType);
 
-    // Clean up
     return () => window.removeEventListener('resize', checkDeviceType);
   }, []);
 
-  // Initialize GSAP animations on load
   useEffect(() => {
-    if (cardsRef.current && !isMobile && isInitialLoad) {
-      const cards = cardsRef.current.querySelectorAll('.seva-card');
+    if (!isDataLoaded || !cardsRef.current) return;
 
-      gsap.fromTo(
-        cards,
+    const cards = cardsRef.current.querySelectorAll('.seva-card');
+    const tl = gsap.timeline();
+
+    cards.forEach((card, index) => {
+      tl.fromTo(
+        card,
         {
           opacity: 0,
-          y: 30,
+          y: 50,
           scale: 0.9,
         },
         {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: 'back.out(1.2)',
-          onComplete: () => setIsInitialLoad(false),
+          duration: 0.6,
+          ease: 'back.out(1.7)',
+          delay: index * 0.1,
         },
+        index * 0.1,
       );
-    }
-  }, [isMobile, isInitialLoad]);
+    });
 
-  // Animate new selections
-  useEffect(() => {
-    if (cardsRef.current && !isMobile && !isInitialLoad) {
-      const selectedCards = cardsRef.current.querySelectorAll('.seva-card.selected');
-
-      gsap.fromTo(
-        selectedCards,
-        {
-          scale: 1,
-        },
-        {
-          scale: 1.05,
-          duration: 0.3,
-          ease: 'power2.out',
-        },
-      );
-    }
-  }, [selectedItems, isMobile, isInitialLoad]);
-
-  // Add effect to automatically select free events after data is loaded
-  useEffect(() => {
-    if (isDataLoaded && eventSevas.length > 0) {
-      const freeEvents = eventSevas.filter((seva) => seva.Title.toLowerCase().includes('event is completely free'));
-
-      if (freeEvents.length > 0) {
-        const updatedItems = new Set(selectedItems);
-        freeEvents.forEach((event) => {
-          updatedItems.add(event.id);
-        });
-        setSelectedItems(updatedItems);
-      }
-    }
-  }, [isDataLoaded, eventSevas]); // Run when data is loaded or eventSevas changes
+    return () => {
+      tl.kill();
+    };
+  }, [isDataLoaded, eventSevas]);
 
   const addItem = (id: number) => {
     const updatedItems = new Set(selectedItems);
@@ -154,7 +145,12 @@ export const SevaTable = ({
                   />
                 </TableCell>
                 <TableCell component="td" className="border-0" align="end">
-                  <span className="font-cinzel text-lg text-primaryDark">${eventSeva.Price}</span>
+                  {selectedCurrency === CurrencyCode.USD && (
+                    <span className="font-cinzel text-lg text-primaryDark">${eventSeva.Price}</span>
+                  )}
+                  {selectedCurrency === CurrencyCode.INR && (
+                    <span className="font-cinzel text-sm text-gray-600">₹{eventSeva.InrPrice}</span>
+                  )}
                 </TableCell>
               </TableRow>
             );
@@ -195,6 +191,35 @@ export const SevaTable = ({
   // Desktop/Tablet View - Card-based Layout
   return (
     <div className="p-6 rounded-lg">
+      {/* Currency Selector - Only show if multiple currencies are available */}
+      {availableCurrencies.length > 1 && (
+        <div className="mb-6 flex flex-col items-center">
+          <div className="flex items-center gap-4">
+            <span className="font-cinzel text-lg text-primaryDark">Payment Currency:</span>
+            <div className="flex bg-[#f5f5f5] rounded-full p-1 shadow-inner border border-gold">
+              {availableCurrencies.map((currency) => (
+                <button
+                  key={currency}
+                  type="button"
+                  onClick={() => onCurrencyChange(currency)}
+                  className={
+                    `px-6 py-2 rounded-full transition-all duration-200 font-semibold outline-none ` +
+                    (selectedCurrency === currency
+                      ? 'bg-primary text-white shadow'
+                      : 'bg-transparent text-primaryDark hover:bg-primary/10')
+                  }
+                  style={{ minWidth: 64 }}
+                  aria-pressed={selectedCurrency === currency}
+                >
+                  {currency.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          </div>
+          <span className="text-xs text-gray-500 mt-2">Select your preferred payment currency</span>
+        </div>
+      )}
+
       {/* Card Selection Grid/Flex */}
       <div ref={cardsRef} className={createCardLayout()}>
         {eventSevas.map((eventSeva) => {
@@ -244,7 +269,12 @@ export const SevaTable = ({
                   onClick={handleSelectItem}
                 >
                   <div className="w-1/2 h-[5px] bg-gray-200 mb-3"></div>
-                  <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">${eventSeva.Price}</p>
+                  {selectedCurrency === CurrencyCode.USD && (
+                    <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">${eventSeva.Price}</p>
+                  )}
+                  {selectedCurrency === CurrencyCode.INR && (
+                    <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">₹{eventSeva.InrPrice}</p>
+                  )}
                 </div>
                 {isSelected && (
                   <div className="mt-auto">
@@ -266,7 +296,10 @@ export const SevaTable = ({
               <div className="w-12 h-12 border-2 border-gold rounded-full flex items-center justify-center">
                 <span className="font-cinzel text-sm text-primaryDark font-bold">{selectedItems.size}</span>
               </div>
-              :<span className="font-bold text-gold">${amount}</span>
+              :
+              <span className="font-bold text-gold">
+                {selectedCurrency === CurrencyCode.USD ? `$${amounts.usd}` : `₹${amounts.inr}`}
+              </span>
             </div>
           )}
         </div>

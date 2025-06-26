@@ -102,8 +102,14 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
 
       const { data } = (await response.json()) as { data: EventData[] };
 
-      const uuid = data[0]?.attributes.uuid;
-      const fetchedEventSlug = data[0]?.attributes.EventURLSlug;
+      // Check if data array is empty or if first element doesn't exist
+      if (!data || data.length === 0 || !data[0]) {
+        console.warn('No event data found for slug:', slug);
+        return;
+      }
+
+      const uuid = data[0]?.attributes?.uuid;
+      const fetchedEventSlug = data[0]?.attributes?.EventURLSlug;
       const liveStream = data[0]?.attributes?.LiveStreams?.data?.attributes;
       const sevas = liveStream?.EventSevas ?? [];
       // Fix the TypeScript errors by ensuring these are strings
@@ -116,7 +122,7 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
       setTitle(fetchedTitle);
       setDesc(fetchedDesc);
     } catch (error) {
-      console.error(error);
+      console.warn('Error fetching event data:', error);
     }
   };
 

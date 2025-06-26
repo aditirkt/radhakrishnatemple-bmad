@@ -5,14 +5,16 @@ import { type StripeElementsOptions, loadStripe } from '@stripe/stripe-js';
 
 import { DonationFormValues } from './types';
 import { CheckoutForm } from './checkout-form';
+import { CurrencyCode } from './step-container';
 
 export type PaymentProps = {
   clientSecret: string | null;
   stepForward: () => void;
   className?: string;
+  currency?: CurrencyCode;
 } & Omit<DonationFormValues, 'PAN' | 'consentToContact' | 'comment' | 'coverFees' | 'contact'>;
 
-export const Payment: FC<PaymentProps> = ({ clientSecret, className, ...rest }) => {
+export const Payment: FC<PaymentProps> = ({ clientSecret, className, currency = CurrencyCode.USD, ...rest }) => {
   if (!clientSecret) {
     return <></>;
   }
@@ -31,7 +33,7 @@ export const Payment: FC<PaymentProps> = ({ clientSecret, className, ...rest }) 
     <div className={`mx-auto flex justify-center px-4 py-14 sm:max-w-[470px] ${className}`}>
       {clientSecret && (
         <Elements options={options} stripe={loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISH_KEY!)}>
-          <CheckoutForm {...rest} />
+          <CheckoutForm {...rest} currency={currency} />
         </Elements>
       )}
     </div>

@@ -89,7 +89,7 @@ export const EventDataProvider = ({
 
         // Make the API request
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/appevents?${qs.stringify(query, { encodeValuesOnly: true })}`,
+          `${process.env.NEXT_PUBLIC_STRAPI_URL}/appevents?${qs.stringify(query, { encodeValuesOnly: true })}`,
         );
 
         if (!response.ok) {
