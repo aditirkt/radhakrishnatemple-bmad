@@ -6,15 +6,14 @@ import Link from 'next/link';
 
 export default function HeroSection() {
   const [bgVideo, setBgVideo] = useState(
-    `${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/LTP_Intro_Website2-1-transcode.mp4`,
+    `${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/optimized/LTP_Intro_Website2-1-mobile.mp4`,
   );
 
   useEffect(() => {
     const handleResize = () => {
-      // Currently the same video is set for both mobile and desktop
-      // I'm keeping the logic in case you want different videos later
+      // Use optimized video for mobile, original for desktop
       if (window.innerWidth <= 768) {
-        setBgVideo(`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/LTP_Intro_Website2-1-transcode.mp4`);
+        setBgVideo(`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/optimized/LTP_Intro_Website2-1-mobile.mp4`);
       } else {
         setBgVideo(`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/LTP_Intro_Website2-1-transcode.mp4`);
       }
@@ -40,7 +39,7 @@ export default function HeroSection() {
       >
         <source src={bgVideo} type="video/mp4" />
         <source
-          src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/LTP_Intro_Website2-1-transcode.webm`}
+          src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/optimized/LTP_Intro_Website2-1-mobile-compressed.webm`}
           type="video/webm"
         />
         Your browser does not support the video tag.
@@ -63,7 +62,7 @@ export default function HeroSection() {
             Register Now
           </Link>
           <Link
-            href="#schedule"
+            href="#LTP_Schedule"
             className="border border-white rounded-md text-white uppercase tracking-wider px-8 sm:px-12 py-3 font-marcellus text-lg transition duration-300 hover:bg-white hover:text-primary"
           >
             Schedule

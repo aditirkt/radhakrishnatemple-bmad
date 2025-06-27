@@ -76,7 +76,7 @@ const DescriptionSection = () => {
               <h3 className="text-2xl font-semibold text-primary">
                 Enlightening Discourses on 7 Divine Laws to Awaken Your Bestself
               </h3>
-              <p className="text-xl text-gray-600 mt-2">Aug 2nd - Aug 8th • 7:15 PM - 9:00 PM</p>
+              <p className="text-xl text-gray-600 mt-2">Aug 2nd - Aug 8th • 6 PM - 9 PM</p>
             </div>
           </div>
         </div>

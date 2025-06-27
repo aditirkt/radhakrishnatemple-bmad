@@ -39,21 +39,22 @@ export default function ProgramSchedule() {
         >
           <div className="md:w-1/2 pr-8">
             <h3 className="text-3xl font-medium text-primaryDark mb-5">
-              Discourse on <br />7 Divine Laws to Awaken your Bestself
+              Lecture Series on <br />7 Divine Laws to Awaken your Bestself
             </h3>
 
-            <p className="text-xl text-primary font-medium mb-4">Aug 2nd - Aug 8th (Saturday - Friday)</p>
+            <p className="text-xl text-primary font-medium mb-4">Sat Aug 2nd - Fri Aug 8th</p>
 
-            <div className="mb-6">
-              <p className="mb-3 flex items-center">
-                <span className="font-semibold text-lg font-sans">Meet & Greet with Swamiji:</span>
-                <span className="ml-2 text-gray-600 font-bold font-sans">6:45 PM - 7:15 PM</span>
-                <span className="text-gray-500 ml-2 text-sm font-sans">(Aug 2nd - Aug 6th)</span>
-              </p>
-              <p className="mb-3 flex items-center">
-                <span className="font-semibold text-lg">Lecture Series on 7 Divine Laws:</span>
-                <span className="ml-2 text-gray-600 font-bold font-sans">7:15 PM - 9:00 PM</span>
-              </p>
+            <div className="mb-6 space-y-3">
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <p className="font-semibold text-lg text-primaryDark mb-1">Meet & Greet with Swamiji</p>
+                <p className="text-gray-600 font-medium">6:45 PM - 7:15 PM</p>
+                <p className="text-sm text-gray-500 mt-1">(Sat Aug 2nd - Wed Aug 6th only)</p>
+              </div>
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <p className="font-semibold text-lg text-primaryDark mb-1">Lecture Series</p>
+                <p className="text-gray-600 font-medium">7:15 PM - 9:00 PM</p>
+                <p className="text-sm text-gray-500 mt-1">(Daily throughout the week)</p>
+              </div>
             </div>
 
             <Link
@@ -84,17 +85,17 @@ export default function ProgramSchedule() {
           <div className="md:w-1/2 pr-8">
             <h3 className="text-3xl font-medium text-primaryDark mb-5">Yoga and Pranayam</h3>
 
-            <p className="text-xl text-primary font-medium mb-4">Aug 7th - Aug 8th (Thursday - Friday)</p>
+            <p className="text-xl text-primary font-medium mb-4">Thu Aug 7th - Fri Aug 8th</p>
 
-            <div className="mb-6">
-              <p className="mb-3 flex items-center">
-                <span className="font-semibold text-lg">Yoga Session:</span>
-                <span className="ml-2 text-gray-600 font-bold font-sans">6:00 PM - 7:00 PM</span>
-              </p>
-              <p className="mb-3 flex items-center">
-                <span className="font-semibold text-lg">Lecture Series on 7 Divine Laws:</span>
-                <span className="ml-2 text-gray-600 font-bold font-sans">7:15 PM - 9:00 PM</span>
-              </p>
+            <div className="mb-6 space-y-3">
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <p className="font-semibold text-lg text-primaryDark mb-1">Yoga Session</p>
+                <p className="text-gray-600 font-medium">6:00 PM - 7:00 PM</p>
+              </div>
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <p className="font-semibold text-lg text-primaryDark mb-1">Lecture Series</p>
+                <p className="text-gray-600 font-medium">7:15 PM - 9:00 PM</p>
+              </div>
             </div>
 
             <Link
@@ -125,13 +126,13 @@ export default function ProgramSchedule() {
           <div className="md:w-1/2 pr-8">
             <h3 className="text-3xl font-medium text-primaryDark mb-5">Morning Walk with Swamiji</h3>
 
-            <p className="text-xl text-primary font-medium mb-4">Aug 3rd - Aug 8th (Sunday - Friday)</p>
+            <p className="text-xl text-primary font-medium mb-4">Sun Aug 3rd - Fri Aug 8th</p>
 
             <div className="mb-6">
-              <p className="mb-3 flex items-center">
-                <span className="font-semibold text-lg">Morning Walk & Breakfast:</span>
-                <span className="ml-2 text-gray-600 font-bold">6:30 AM - 8:00 AM</span>
-              </p>
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <p className="font-semibold text-lg text-primaryDark mb-1">Morning Walk & Breakfast</p>
+                <p className="text-gray-600 font-medium">6:30 AM - 8:00 AM</p>
+              </div>
             </div>
 
             <Link

@@ -50,7 +50,7 @@ export default function ProgramHighlights() {
   const highlights: HighlightItem[] = [
     {
       id: 1,
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-1.JPG`,
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-1.webp`,
       title: 'Morning Walk & Q&A with Swamiji',
       content: [
         '🌿 Walk & Talk: one-on-one interaction with Swamiji in a serene outdoor setting',
@@ -71,7 +71,7 @@ export default function ProgramHighlights() {
     },
     {
       id: 3,
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-3.jpg`,
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-3.webp`,
       title: 'Meet & Greet with Swamiji',
       content: [
         "📖 Book Signing: Get your copy of Swamiji's bestselling books signed",
@@ -81,7 +81,7 @@ export default function ProgramHighlights() {
     },
     {
       id: 4,
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-4.webp`,
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/swamiji-kirtan.jpg`,
       title: 'Soul Stirring Kirtans',
       content: [
         'Heartfelt Devotion: Immerse yourself in melodious kirtans that uplift the soul and deepen your connection with the Divine.',
@@ -90,8 +90,8 @@ export default function ProgramHighlights() {
     },
     {
       id: 5,
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-5.JPG`,
-      title: 'Life Changing Discourses on Power of Thoughts',
+      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-5.webp`,
+      title: 'Life Changing Discourses on 7 Divine Laws to Awaken your Bestself',
       content: [
         '🧠 Harness the Power of Positive Thinking',
         '✨ Overcome Negativity & Self-Doubt',
@@ -133,18 +133,22 @@ export default function ProgramHighlights() {
           {highlights.map((highlight, index) => (
             <div
               key={highlight.id}
-              className="grid grid-cols-1 overflow-hidden rounded-lg shadow-md transition-all duration-300 hover:shadow-xl md:grid-cols-2"
+              className="grid grid-cols-1 overflow-hidden rounded-lg shadow-md transition-all duration-300 hover:shadow-xl md:grid-cols-2 md:h-80"
               data-aos="fade-up"
               data-aos-delay={getAnimationDelay(index)}
               data-aos-duration="800"
               ref={(el) => setCardRef(el, index)}
             >
               <div className="relative h-64 w-full md:h-full">
-                <img src={highlight.image} alt={highlight.title} className="w-full h-full object-cover rounded-lg" />
+                <img
+                  src={highlight.image}
+                  alt={highlight.title}
+                  className={`w-full h-full object-cover rounded-lg ${highlight.id === 4 ? 'object-top' : 'object-center'}`}
+                />
               </div>
-              <div className="flex flex-col items-start rounded-lg bg-white p-5 text-left">
-                <h4 className="mt-5 text-xl font-semibold font-marcellus text-primary">{highlight.title}</h4>
-                <div className="mb-5 mt-0 text-sm text-gray-600">
+              <div className="flex flex-col items-start rounded-lg bg-white p-5 text-left md:h-full md:justify-start">
+                <h4 className="mt-5 text-xl font-semibold font-marcellus text-primary md:mt-0">{highlight.title}</h4>
+                <div className="mb-5 mt-0 text-sm text-gray-600 md:mb-0 md:flex-1">
                   {highlight.content.map((item, itemIndex) => (
                     <p key={itemIndex} className="mb-2">
                       {item}

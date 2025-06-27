@@ -6,15 +6,15 @@ import Autoplay from 'embla-carousel-autoplay';
 export function Gallery() {
   // Predefined list of known image filenames
   const galleryImages = [
-    'Gallery-1.JPG',
-    'Gallery-2.JPG',
-    'Gallery-3.JPG',
-    'Gallery-4.JPG',
-    'Gallery-5.JPG',
-    'Gallery-6.JPG',
-    'Gallery-7.JPG',
-    'Gallery-8.JPG',
-    'Gallery-9.JPG',
+    'Gallery-1.webp',
+    'Gallery-2.webp',
+    'Gallery-3.webp',
+    'Gallery-4.webp',
+    'Gallery-5.webp',
+    'Gallery-6.webp',
+    'Gallery-7.webp',
+    'Gallery-8.webp',
+    'Gallery-9.webp',
     'Gallery-10.webp',
   ];
 
@@ -65,6 +65,8 @@ export function Gallery() {
   // Function to generate image source
   const getImageSrc = (imageName: string) => {
     const baseUrl = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+    // Remove client-side detection to prevent hydration mismatch
+    // Use original images for now
     return `${baseUrl}/images/${imageName}`;
   };
 
