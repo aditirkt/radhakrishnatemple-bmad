@@ -163,7 +163,7 @@ export default function HindiClassSection() {
           transition={{ duration: 0.6 }}
         >
           <Link
-            href="https://www.radhakrishnatemple.net/balmukund#Hindi"
+            href="https://zfrmz.com/HpyaXMrpZRHAMTYVhLZw"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-[50px] hover:bg-primary/90 transition-colors text-lg font-satoshi-medium"
