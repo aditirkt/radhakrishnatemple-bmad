@@ -30,6 +30,7 @@ interface EventAttributes {
   EventPlatform: string[];
   PricingType: string;
   IsRegistration: boolean;
+  IsEvent: boolean;
   EventURLSlug: string | null;
   Venue: EventVenue;
 }
@@ -328,9 +329,9 @@ export const UpcomingEvents = () => {
                 </div>
 
                 {/* Registration Button */}
-                {event.attributes.IsRegistration && (
-                  <div className="mt-4">
-                    {event.attributes.EventURLSlug ? (
+                <div className="mt-4">
+                  {event.attributes.IsEvent && event.attributes.IsRegistration ? (
+                    event.attributes.EventURLSlug ? (
                       <Link
                         href={`/${event.attributes.EventURLSlug || event.id}`}
                         target="_blank"
@@ -343,9 +344,13 @@ export const UpcomingEvents = () => {
                       <span className="inline-block bg-gray-200 text-gray-700 py-2 px-6 rounded-md font-medium cursor-default">
                         Registration Opens Soon
                       </span>
-                    )}
-                  </div>
-                )}
+                    )
+                  ) : (
+                    <span className="inline-block bg-gray-200 text-gray-700 py-2 px-6 rounded-md font-medium cursor-default">
+                      Registration Opens Soon
+                    </span>
+                  )}
+                </div>
               </div>
 
               {/* Image Section */}
