@@ -282,7 +282,7 @@ const ScheduleSection: React.FC<ScheduleSectionProps> = ({ eventData }) => {
 
   // Check if we should use the simplified design (2 or fewer time slots)
   // Use simplified design if we have livestream with fewer than 3 slots or using eventData directly
-  const useSimplifiedDesign = timeSlots.length <= 2;
+  const useSimplifiedDesign = timeSlots.length <= 1;
 
   // Render the alternative design for 2 or fewer time slots
   if (useSimplifiedDesign) {
