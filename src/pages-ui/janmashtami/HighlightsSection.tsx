@@ -199,7 +199,7 @@ const HighlightsSection = () => {
                 <img
                   src={item.image}
                   alt={item.title}
-                  className={`object-cover w-full h-full transition-all duration-500 group-hover:scale-105 ${
+                  className={`object-cover object-top w-full h-full transition-all duration-500 group-hover:scale-105 ${
                     imageLoading[item.id] === false ? 'opacity-100' : 'opacity-0'
                   }`}
                   onLoad={() => handleImageLoad(item.id)}

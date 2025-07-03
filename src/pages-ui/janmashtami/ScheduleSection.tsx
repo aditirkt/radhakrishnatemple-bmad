@@ -179,7 +179,7 @@ const ScheduleSection = () => (
           <img
             src={scheduleImage}
             alt="Janmashtami Schedule"
-            className="rounded-2xl object-cover w-full max-w-sm h-64 md:h-80 lg:h-[600px] m-4 lg:m-6 shadow-lg"
+            className="rounded-2xl object-cover object-top w-full max-w-sm h-64 md:h-80 lg:h-[600px] m-4 lg:m-6 shadow-lg"
           />
         </div>
       </div>

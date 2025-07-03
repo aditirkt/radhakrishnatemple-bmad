@@ -1,9 +1,12 @@
 'use client';
 
 import { Suspense } from 'react';
+
 import dynamic from 'next/dynamic';
+
 import Navbar from '@/pages-ui/layout/Navbar';
 import Footer from '@/pages-ui/layout/Footer';
+
 import { useGsapAnimation } from '@/hooks/use-gsap-animation';
 
 // Dynamic imports for better performance

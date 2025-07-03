@@ -15,7 +15,6 @@ const DescriptionSection = () => {
   const subtitleRef = useRef<HTMLHeadingElement>(null);
   const descriptionRef = useRef<HTMLParagraphElement>(null);
   const backgroundRef = useRef<HTMLDivElement>(null);
-  const floatingElementsRef = useRef<HTMLDivElement>(null);
   const parallaxLayer1Ref = useRef<HTMLDivElement>(null);
   const parallaxLayer2Ref = useRef<HTMLDivElement>(null);
   const parallaxLayer3Ref = useRef<HTMLDivElement>(null);

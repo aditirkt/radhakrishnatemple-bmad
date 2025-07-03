@@ -1,6 +1,6 @@
 'use client';
 import React, { useState, useCallback, useEffect } from 'react';
-import useEmblaCarousel from 'embla-carousel-react';
+import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 
 const galleryImages = [
@@ -40,8 +40,10 @@ const GallerySection = () => {
     ],
   );
 
-  const onSelect = useCallback((emblaApi: any) => {
-    setCurrentSlide(emblaApi.selectedScrollSnap());
+  const onSelect = useCallback((emblaApi: UseEmblaCarouselType[1]) => {
+    if (emblaApi) {
+      setCurrentSlide(emblaApi.selectedScrollSnap());
+    }
   }, []);
 
   useEffect(() => {
