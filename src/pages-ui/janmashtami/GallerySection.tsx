@@ -40,10 +40,8 @@ const GallerySection = () => {
     ],
   );
 
-  const onSelect = useCallback((emblaApi: UseEmblaCarouselType[1]) => {
-    if (emblaApi) {
-      setCurrentSlide(emblaApi.selectedScrollSnap());
-    }
+  const onSelect = useCallback((emblaApi: NonNullable<UseEmblaCarouselType[1]>) => {
+    setCurrentSlide(emblaApi.selectedScrollSnap());
   }, []);
 
   useEffect(() => {
