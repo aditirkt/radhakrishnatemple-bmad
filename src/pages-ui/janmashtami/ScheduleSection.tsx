@@ -104,7 +104,7 @@ const ScheduleSection = () => (
               data-animate="fadeInLeft"
               data-delay={`${0.6 + dayIdx * 0.2}`}
               data-duration="0.8"
-              className="bg-white rounded-lg shadow-md p-3 lg:p-4 border border-gold/20 hover:shadow-lg transition-shadow duration-300"
+              className="bg-white rounded-[30px] shadow-md p-3 lg:p-4 border border-gold/20 hover:shadow-lg transition-shadow duration-300"
             >
               <div className="mb-1.5">
                 <span className="block text-base md:text-lg lg:text-xl font-marcellus text-primaryDark mb-0.5">
@@ -198,7 +198,7 @@ const ScheduleSection = () => (
           <img
             src={scheduleImage}
             alt="Janmashtami Schedule"
-            className="rounded-2xl object-cover object-top w-full max-w-sm h-64 md:h-80 lg:h-[600px] m-4 lg:m-6 shadow-lg"
+            className="rounded-[30px] object-cover object-top w-full max-w-sm h-64 md:h-80 lg:h-[600px] m-4 lg:m-6 shadow-lg"
           />
         </div>
       </div>

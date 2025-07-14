@@ -48,8 +48,7 @@ const highlights: HighlightItem[] = [
         />
       </svg>
     ),
-    signupLink:
-      'https://docs.google.com/forms/d/e/1FAIpQLScu0xQcYwDu8EzwRDOXDxbp-n9H9X-A6L-N09h84eECj9OX_A/viewform?usp=dialog',
+    signupLink: 'https://rktdallas.live/fancy-dress',
   },
   {
     id: 'kids-activities',
@@ -68,7 +67,7 @@ const highlights: HighlightItem[] = [
         />
       </svg>
     ),
-    signupLink: 'https://docs.google.com/forms/d/e/1FAIpQLSeHabpejURobDe-Va-CbC-KLjvwPxO0_urqg89v8ACo6GntIw/viewform',
+    signupLink: 'https://rktdallas.live/kids-activities',
   },
   {
     id: 'open-stage',
@@ -87,16 +86,15 @@ const highlights: HighlightItem[] = [
         />
       </svg>
     ),
-    signupLink:
-      'https://forms.zohopublic.com/RKT_JKYog/form/RamNavamiOpenStage2025/formperma/6cJzGQYnVY-RZThx2F9PxhmbaGpp5Ld-OrAV1UD8gvo',
+    signupLink: 'https://rktdallas.live/open-stage',
   },
   {
     id: 'games-flashmobs',
-    title: 'Jhankis, Games, & Flash Mobs',
-    description: 'Interactive games, beautiful jhankis, and exciting flash mobs.',
+    title: 'Jhankis, Games, & Bhakti Beats',
+    description: 'Interactive games, beautiful jhankis, and Bhakti Beats.',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/games-flashmobs.jpg`,
     details:
-      'Enjoy interactive games, beautiful jhankis (tableaus), and exciting flash mobs throughout the event. Participate in various activities that make the celebration more engaging and fun for everyone.',
+      'Enjoy interactive games, beautiful jhankis, and Bhakti Beats throughout the event. Participate in various activities that make the celebration more engaging and fun for everyone.',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -150,7 +148,13 @@ const HighlightsSection = () => {
   const [selected, setSelected] = useState<HighlightItem | null>(null);
   const [imageLoading, setImageLoading] = useState<{ [key: string]: boolean }>({});
 
-  const openModal = (item: HighlightItem) => setSelected(item);
+  const openModal = (item: HighlightItem) => {
+    if (item.signupLink && (item.id === 'fancy-dress' || item.id === 'kids-activities' || item.id === 'open-stage')) {
+      window.open(item.signupLink, '_blank');
+    } else {
+      setSelected(item);
+    }
+  };
   const closeModal = () => setSelected(null);
 
   const handleImageLoad = (id: string) => {
@@ -267,22 +271,22 @@ const HighlightsSection = () => {
         {/* Modern Modal */}
         {selected && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300"
+            className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300"
             onClick={closeModal}
           >
             <div
-              className="relative bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300"
+              className="relative bg-white rounded-2xl md:rounded-3xl max-w-4xl w-full max-h-[95vh] md:max-h-[90vh] overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300"
               onClick={(e: React.MouseEvent) => e.stopPropagation()}
             >
               {/* Close Button */}
               <button
                 onClick={closeModal}
-                className="absolute top-6 right-6 z-10 p-3 rounded-full bg-white/90 hover:bg-white shadow-lg transition-all duration-200 hover:scale-110"
+                className="absolute top-2 right-2 md:top-6 md:right-6 z-10 p-2 md:p-3 rounded-full bg-white/90 hover:bg-white shadow-lg transition-all duration-200 hover:scale-110"
                 aria-label="Close modal"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="w-6 h-6 text-gray-600"
+                  className="w-5 h-5 md:w-6 md:h-6 text-gray-600"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -292,37 +296,39 @@ const HighlightsSection = () => {
               </button>
 
               {/* Image */}
-              <div className="relative w-full h-80 overflow-hidden">
+              <div className="relative w-full h-48 sm:h-64 md:h-80 overflow-hidden">
                 <img src={selected.image} alt={selected.title} className="object-cover w-full h-full" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
               </div>
 
               {/* Content */}
-              <div className="p-10">
-                <div className="flex items-center mb-6">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mr-6">
-                    <div className="text-primary text-2xl">{selected.icon}</div>
+              <div className="p-4 sm:p-6 md:p-10">
+                <div className="flex flex-col sm:flex-row sm:items-center mb-4 sm:mb-6">
+                  <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-primary/10 rounded-xl sm:rounded-2xl mb-3 sm:mb-0 sm:mr-4 md:mr-6">
+                    <div className="text-primary text-lg sm:text-xl md:text-2xl">{selected.icon}</div>
                   </div>
-                  <h2 className="text-4xl font-marcellus text-gray-900">{selected.title}</h2>
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-marcellus text-gray-900">{selected.title}</h2>
                 </div>
 
-                <p className="text-gray-700 leading-relaxed text-lg font-satoshi-regular mb-8">{selected.details}</p>
+                <p className="text-gray-700 leading-relaxed text-base sm:text-lg font-satoshi-regular mb-6 sm:mb-8">
+                  {selected.details}
+                </p>
 
                 {/* Action Buttons */}
-                <div className="flex gap-4">
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                   {selected.signupLink && (
                     <a
                       href={selected.signupLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-8 py-4 bg-primary text-white rounded-xl font-medium hover:bg-primaryDark transition-colors duration-200 shadow-lg hover:shadow-xl"
+                      className="px-6 sm:px-8 py-3 sm:py-4 bg-primary text-white rounded-xl font-medium hover:bg-primaryDark transition-colors duration-200 shadow-lg hover:shadow-xl text-center"
                     >
                       Sign Up Now
                     </a>
                   )}
                   <button
                     onClick={closeModal}
-                    className={`px-8 py-4 rounded-xl font-medium transition-all duration-200 ${
+                    className={`px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-medium transition-all duration-200 text-center ${
                       selected.signupLink
                         ? 'border-2 border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-gray-300'
                         : 'bg-primary text-white hover:bg-primaryDark shadow-lg hover:shadow-xl'
