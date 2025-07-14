@@ -22,7 +22,10 @@ interface ErrorResponse {
   [key: string]: unknown;
 }
 
-const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'JANMASHTAMI_EVENT_UUID', schedule = [] }) => {
+const RegistrationForm: React.FC<RegistrationFormProps> = ({
+  uuid = 'e26b8a1e-1cf5-4694-b0d1-409b45ced656',
+  schedule = [],
+}) => {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',

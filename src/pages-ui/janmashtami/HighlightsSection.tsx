@@ -8,70 +8,17 @@ type HighlightItem = {
   image: string;
   details: string;
   icon: React.ReactNode;
+  signupLink?: string;
 };
 
 const highlights: HighlightItem[] = [
   {
-    id: 'cultural',
-    title: 'Cultural Programs',
-    description: 'Enjoy vibrant performances and traditional dances.',
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/cultural-program.jpg`,
+    id: 'dahi-handi',
+    title: 'Dahi Handi Celebration',
+    description: 'Traditional Dahi Handi breaking ceremony and festivities.',
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/dahi-handi.jpg`,
     details:
-      'Experience a variety of cultural performances including classical dances, drama, and music that celebrate the spirit of Janmashtami. Immerse yourself in the rich cultural heritage through mesmerizing performances.',
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={1.5}
-          d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
-        />
-      </svg>
-    ),
-  },
-  {
-    id: 'kids',
-    title: 'Kids Activities',
-    description: 'Fun workshops, games, and competitions for children.',
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/kids-activity.jpg`,
-    details:
-      "Special activities and competitions designed for children to learn and have fun during the festival. From creative workshops to exciting games, there's something for every child.",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={1.5}
-          d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-        />
-      </svg>
-    ),
-  },
-  {
-    id: 'bhajans',
-    title: 'Bhajans & Kirtans',
-    description: 'Soulful devotional music and group singing.',
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/bhajan.jpg`,
-    details:
-      'Join in the collective singing of devotional songs and kirtans, creating a spiritual and uplifting atmosphere. Experience the divine connection through melodious bhajans.',
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={1.5}
-          d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
-        />
-      </svg>
-    ),
-  },
-  {
-    id: 'food',
-    title: 'Delicious Food',
-    description: 'Savor a variety of festive and traditional dishes.',
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/delicious-food.jpg`,
-    details:
-      'Enjoy a wide range of delicious vegetarian food and festive treats available throughout the event. Taste the authentic flavors of traditional Janmashtami cuisine.',
+      "Experience the traditional Dahi Handi celebration where participants form human pyramids to break the pot of curd, symbolizing Lord Krishna's childhood pastime. Join in this exciting and traditional celebration.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -83,13 +30,14 @@ const highlights: HighlightItem[] = [
       </svg>
     ),
   },
+
   {
     id: 'fancy-dress',
-    title: 'Fancy Dress Competition',
+    title: 'Fancy Dress Competition ✨',
     description: 'Dress up as Krishna, Radha, or other characters and win prizes!',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/fancy-dress.jpg`,
     details:
-      'Participate in the popular fancy dress competition and showcase your creativity as Krishna, Radha, or other characters. Win exciting prizes and create unforgettable memories.',
+      'Participate in the popular fancy dress competition and showcase your creativity as Krishna, Radha, or other divine characters. Win exciting prizes and create unforgettable memories. Open for all age groups.',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -100,14 +48,35 @@ const highlights: HighlightItem[] = [
         />
       </svg>
     ),
+    signupLink:
+      'https://docs.google.com/forms/d/e/1FAIpQLScu0xQcYwDu8EzwRDOXDxbp-n9H9X-A6L-N09h84eECj9OX_A/viewform?usp=dialog',
   },
   {
-    id: 'broadcast',
-    title: 'Live Broadcast',
-    description: 'Join the celebrations online from anywhere in the world.',
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/live-broadcast.jpg`,
+    id: 'kids-activities',
+    title: 'Kids Activities & Workshops 🎨',
+    description: 'Fun workshops, games, and creative activities for children.',
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/kids-activity.jpg`,
     details:
-      "Can't attend in person? Watch the event live online and be part of the festivities from anywhere. Connect with the community virtually and experience the joy of Janmashtami.",
+      "Special activities and workshops designed for children to learn and have fun during the festival. From creative art workshops to exciting games, there's something for every child to enjoy and learn.",
+    icon: (
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+          d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+        />
+      </svg>
+    ),
+    signupLink: 'https://docs.google.com/forms/d/e/1FAIpQLSeHabpejURobDe-Va-CbC-KLjvwPxO0_urqg89v8ACo6GntIw/viewform',
+  },
+  {
+    id: 'open-stage',
+    title: 'Open Stage Performances 🎶',
+    description: 'Showcase your talent in singing, dancing, and cultural performances.',
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/cultural-program.jpg`,
+    details:
+      'Take the stage and showcase your talents in singing, dancing, or cultural performances. Open stage for all age groups with exciting prizes. Join us in celebrating the spirit of Janmashtami through your artistic expressions.',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -115,6 +84,62 @@ const highlights: HighlightItem[] = [
           strokeLinejoin="round"
           strokeWidth={1.5}
           d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+        />
+      </svg>
+    ),
+    signupLink:
+      'https://forms.zohopublic.com/RKT_JKYog/form/RamNavamiOpenStage2025/formperma/6cJzGQYnVY-RZThx2F9PxhmbaGpp5Ld-OrAV1UD8gvo',
+  },
+  {
+    id: 'games-flashmobs',
+    title: 'Jhankis, Games, & Flash Mobs',
+    description: 'Interactive games, beautiful jhankis, and exciting flash mobs.',
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/games-flashmobs.jpg`,
+    details:
+      'Enjoy interactive games, beautiful jhankis (tableaus), and exciting flash mobs throughout the event. Participate in various activities that make the celebration more engaging and fun for everyone.',
+    icon: (
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+          d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+        />
+      </svg>
+    ),
+  },
+  {
+    id: 'midnight-celebration',
+    title: 'Grand Krishna Janmotsav at Midnight',
+    description: 'Celebrate the divine birth of Lord Krishna at midnight.',
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/midnight-celebration.jpg`,
+    details:
+      "Join us for the grand celebration of Lord Krishna's birth at midnight. Experience the divine atmosphere with special prayers, bhajans, and celebrations marking the auspicious moment of Krishna's birth.",
+    icon: (
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+        />
+      </svg>
+    ),
+  },
+  {
+    id: 'live-events',
+    title: 'Live Events & Kirtans with Swamiji',
+    description: 'Experience divine kirtans and spiritual discourses with Swamiji.',
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/bhajan.jpg`,
+    details:
+      'Join us for soul-stirring kirtans and spiritual discourses led by Swamiji. Experience the divine connection through devotional music and spiritual teachings that will uplift your soul and create a sacred atmosphere.',
+    icon: (
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+          d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
         />
       </svg>
     ),
@@ -177,7 +202,7 @@ const HighlightsSection = () => {
               data-animate="fadeInUp"
               data-delay={`${0.2 + index * 0.1}`}
               data-duration="0.8"
-              className="group relative bg-white rounded-2xl border border-gray-100 hover:border-gray-200 transition-all duration-300 cursor-pointer overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-2"
+              className={`group relative ${index % 2 === 0 ? 'bg-primaryLight' : 'bg-white'} rounded-2xl border border-gray-100 hover:border-gray-200 transition-all duration-300 cursor-pointer overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-2`}
               onClick={() => openModal(item)}
               role="button"
               tabIndex={0}
@@ -223,7 +248,7 @@ const HighlightsSection = () => {
 
                 {/* Modern CTA */}
                 <div className="flex items-center text-primary font-medium group-hover:text-primaryDark transition-colors">
-                  <span className="mr-3">Learn More</span>
+                  <span className="mr-3">{item.signupLink ? 'Sign Up' : 'Learn More'}</span>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200"
@@ -285,17 +310,25 @@ const HighlightsSection = () => {
 
                 {/* Action Buttons */}
                 <div className="flex gap-4">
+                  {selected.signupLink && (
+                    <a
+                      href={selected.signupLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-8 py-4 bg-primary text-white rounded-xl font-medium hover:bg-primaryDark transition-colors duration-200 shadow-lg hover:shadow-xl"
+                    >
+                      Sign Up Now
+                    </a>
+                  )}
                   <button
                     onClick={closeModal}
-                    className="px-8 py-4 bg-primary text-white rounded-xl font-medium hover:bg-primaryDark transition-colors duration-200 shadow-lg hover:shadow-xl"
+                    className={`px-8 py-4 rounded-xl font-medium transition-all duration-200 ${
+                      selected.signupLink
+                        ? 'border-2 border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-gray-300'
+                        : 'bg-primary text-white hover:bg-primaryDark shadow-lg hover:shadow-xl'
+                    }`}
                   >
-                    Got it
-                  </button>
-                  <button
-                    onClick={closeModal}
-                    className="px-8 py-4 border-2 border-gray-200 text-gray-700 rounded-xl font-medium hover:bg-gray-50 hover:border-gray-300 transition-all duration-200"
-                  >
-                    Close
+                    {selected.signupLink ? 'Close' : 'Got it'}
                   </button>
                 </div>
               </div>

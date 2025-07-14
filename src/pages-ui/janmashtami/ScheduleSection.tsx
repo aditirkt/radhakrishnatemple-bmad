@@ -9,7 +9,7 @@ const scheduleData = [
     sessions: [
       {
         time: '5:30 PM - 8:00 PM',
-        title: 'Fancy Dress, Kids Kirtans, Jhanki & Games',
+        title: 'Fancy Dress Competition — Signup, Kids Kirtans, Jhankis & Games',
         location: 'Main Hall',
         type: 'In Person',
       },
@@ -21,7 +21,7 @@ const scheduleData = [
     sessions: [
       {
         time: '6:00 PM - 8:00 PM',
-        title: 'Children Workshop, Krishna Leela, Bhajan Sandhya, Jhanki & Games',
+        title: 'Kids Workshop — Signup, Krishna Leela Cultural Program, Bhajan Sandhya, Jhankis & Games, Food for Sale',
         location: 'Main Hall',
         type: 'In Person',
       },
@@ -32,8 +32,21 @@ const scheduleData = [
     date: 'Aug 16',
     sessions: [
       {
+        time: '10:00 AM - 11:00 AM',
+        title: 'Krishna Abhishek',
+        location: 'Main Hall',
+        type: 'In Person',
+      },
+      {
+        time: '2:00 PM - 5:00 PM',
+        title: 'Open Stage — Signup',
+        location: 'Main Hall',
+        type: 'In Person',
+      },
+      {
         time: '7:00 PM - midnight',
-        title: 'Kirtans, Abhishek, Jhoolan, Cake Cutting, Cultural Program, Live Broadcast',
+        title:
+          'Kirtans & Bhakti Beats, Aarti & Jhoolan, Midnight Celebration with Cake Cutting, Abhishek, Archana, Cultural Programs & Leelas (Live from 10 PM)',
         location: 'Main Hall',
         type: 'In Person',
       },
@@ -44,8 +57,14 @@ const scheduleData = [
     date: 'Aug 17',
     sessions: [
       {
+        time: '10:30 AM - 12:30 PM',
+        title: 'Satsang with Swamiji',
+        location: 'Main Hall',
+        type: 'In Person',
+      },
+      {
         time: '10:30 AM - 8:10 PM',
-        title: 'Satsang, Dahi Handi, Flash Mob, Winner Announcements',
+        title: 'Cultural Program, Flash Mob, Bhakti Beats, Dahi Handi & Winner Announcements',
         location: 'Main Hall',
         type: 'In Person',
       },
@@ -66,8 +85,8 @@ const ScheduleSection = () => (
       <h2
         data-animate="fadeInUp"
         data-delay="0.2"
-        data-duration="0.8"
-        className="text-2xl md:text-3xl font-marcellus text-primary text-center mb-8"
+        data-duration="1.0"
+        className="mb-12 text-center text-3xl font-bold text-primary md:text-6xl text-marcellus"
       >
         Event Schedule
       </h2>
@@ -75,23 +94,23 @@ const ScheduleSection = () => (
         data-animate="fadeInUp"
         data-delay="0.4"
         data-duration="1.0"
-        className="bg-white flex flex-col lg:flex-row items-stretch overflow-hidden"
+        className="flex flex-col lg:flex-row items-stretch overflow-hidden"
       >
         {/* Left: All days and sessions */}
-        <div className="flex-1 p-4 lg:p-6 flex flex-col justify-center">
+        <div className="flex-1 p-3 lg:p-4 flex flex-col justify-center space-y-4">
           {scheduleData.map((day, dayIdx) => (
             <div
               key={day.day}
               data-animate="fadeInLeft"
               data-delay={`${0.6 + dayIdx * 0.2}`}
               data-duration="0.8"
-              className={dayIdx !== 0 ? 'pt-6 border-t border-dashed border-gold/60' : ''}
+              className="bg-white rounded-lg shadow-md p-3 lg:p-4 border border-gold/20 hover:shadow-lg transition-shadow duration-300"
             >
-              <div className="mb-2">
-                <span className="block text-lg md:text-xl lg:text-2xl font-marcellus text-primaryDark mb-0.5">
+              <div className="mb-1.5">
+                <span className="block text-base md:text-lg lg:text-xl font-marcellus text-primaryDark mb-0.5">
                   {day.day}
                 </span>
-                <span className="block text-sm text-primary font-satoshi-regular">{day.date}</span>
+                <span className="block text-xs text-primary font-satoshi-regular">{day.date}</span>
               </div>
               <div className="divide-y divide-dashed divide-gold/60">
                 {day.sessions.map((session, idx) => (
@@ -100,11 +119,11 @@ const ScheduleSection = () => (
                     data-animate="fadeInUp"
                     data-delay={`${0.8 + dayIdx * 0.2 + idx * 0.1}`}
                     data-duration="0.6"
-                    className="py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2"
+                    className="py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1.5"
                   >
                     <div>
-                      <div className="text-primary font-satoshi-regular text-sm mb-0.5">{session.time}</div>
-                      <div className="font-marcellus text-sm md:text-base text-gray-800 mb-0.5">{session.title}</div>
+                      <div className="text-primary font-satoshi-regular text-xs mb-0.5">{session.time}</div>
+                      <div className="font-marcellus text-xs md:text-sm text-gray-800 mb-0.5">{session.title}</div>
                       <div className="text-xs text-gray-500">
                         {session.location.startsWith('http') ? (
                           <a

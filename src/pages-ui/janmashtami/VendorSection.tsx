@@ -9,7 +9,9 @@ const VendorSection = () => (
             community.
           </p>
           <a
-            href="#"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSf0GL3zMA9mPHm31ydReDD-EfLh3M2SjLAnemJCPuCYabTf-w/viewform"
+            target="_blank"
+            rel="noopener noreferrer"
             className="bg-gold text-white font-marcellus px-8 py-4 rounded-md text-lg shadow-lg transition hover:bg-gold/80"
           >
             Vendor Application

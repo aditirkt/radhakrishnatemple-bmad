@@ -78,7 +78,7 @@ const VendorSection = dynamic(() => import('@/pages-ui/janmashtami/VendorSection
   ),
 });
 
-const Sponsorship = dynamic(() => import('@/pages-ui/event-pages/sponsorship'), {
+const Sponsorship = dynamic(() => import('@/pages-ui/janmashtami/sponsorship'), {
   loading: () => (
     <div className="py-24 bg-white">
       <div className="container mx-auto px-6">
@@ -202,6 +202,21 @@ export default function JanmashtamiPage() {
         </Suspense>
       </section>
 
+      {/* Sponsorship Section - Primary background */}
+      <section ref={sponsorshipRef} className="bg-white">
+        <Suspense
+          fallback={
+            <div className="py-24 bg-primary">
+              <div className="container mx-auto px-6">
+                <div className="h-96 bg-white/20 animate-pulse rounded-lg" />
+              </div>
+            </div>
+          }
+        >
+          <Sponsorship />
+        </Suspense>
+      </section>
+
       {/* Registration Section - Primary background */}
       <section ref={registrationRef} className="bg-primary">
         <Suspense
@@ -244,21 +259,6 @@ export default function JanmashtamiPage() {
           }
         >
           <VendorSection />
-        </Suspense>
-      </section>
-
-      {/* Sponsorship Section - White background */}
-      <section ref={sponsorshipRef} className="bg-white">
-        <Suspense
-          fallback={
-            <div className="py-24 bg-white">
-              <div className="container mx-auto px-6">
-                <div className="h-64 bg-gray-100 animate-pulse rounded-lg" />
-              </div>
-            </div>
-          }
-        >
-          <Sponsorship eventSlug="janmashtami" />
         </Suspense>
       </section>
 

@@ -1,23 +1,28 @@
 'use client';
 
-import Image from 'next/image';
-
 const HeroSection = () => {
-  const bannerImage = `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/banner.jpeg`;
+  const videoUrl = `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/janmashtami.mp4`;
 
   return (
     <section className="relative min-h-[100vh] flex flex-col justify-center items-center bg-white50 rounded-b-[50px] px-4 sm:px-12 text-center overflow-hidden">
-      {/* Optimized background image */}
+      {/* Video background */}
       <div className="absolute inset-0 z-0 rounded-b-[50px] overflow-hidden">
-        <Image
-          src={bannerImage}
-          alt="Janmashtami 2025 Celebration"
-          fill
-          priority
-          className="object-cover"
-          sizes="100vw"
-          quality={85}
-        />
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover"
+          poster={`${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/banner.jpeg`}
+        >
+          <source src={videoUrl} type="video/mp4" />
+          {/* Fallback to banner image if video fails to load */}
+          <img
+            src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/banner.jpeg`}
+            alt="Janmashtami 2025 Celebration"
+            className="w-full h-full object-cover"
+          />
+        </video>
       </div>
 
       {/* Overlay for better text readability */}
