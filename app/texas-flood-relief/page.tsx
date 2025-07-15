@@ -59,11 +59,11 @@ export default function TexasFloodReliefPage() {
         </div>
 
         {/* Right/Sidebar Column */}
-{/*         <div className="w-full md:w-[400px] flex-shrink-0">
+        <div className="w-full md:w-[400px] flex-shrink-0">
           <div className="sticky top-24">
             <DonationForm />
           </div>
-        </div> */}
+        </div>
       </div>
 
       {/* Volunteer Section */}
