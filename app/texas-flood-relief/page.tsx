@@ -90,10 +90,10 @@ export default function TexasFloodReliefPage() {
           {/* Left Images */}
           <div className="hidden md:flex flex-col gap-4 flex-1 max-w-xs">
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src="/images/fundraier-Volunteer-1.jpg" alt="Volunteers serving food" className="object-cover w-full h-36 md:h-40" />
+              <img src="${process.env.NEXT_PUBLIC_IMAGE_URL}/images/fundraier-Volunteer-1.jpg" alt="Volunteers serving food" className="object-cover w-full h-36 md:h-40" />
             </div>
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src="/images/fundraier-Volunteer-2.jpg" alt="Volunteers group" className="object-cover w-full h-36 md:h-40" />
+              <img src="${process.env.NEXT_PUBLIC_IMAGE_URL}/images/fundraier-Volunteer-2.jpg" alt="Volunteers group" className="object-cover w-full h-36 md:h-40" />
             </div>
           </div>
           {/* Center Content */}
@@ -115,18 +115,18 @@ export default function TexasFloodReliefPage() {
           {/* Right Images */}
           <div className="hidden md:flex flex-col gap-4 flex-1 max-w-xs">
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src="/images/fundraier-Volunteer-3.jpg" alt="Earth is sacred" className="object-cover w-full h-36 md:h-40" />
+              <img src="${process.env.NEXT_PUBLIC_IMAGE_URL}/images/fundraier-Volunteer-3.jpg" alt="Earth is sacred" className="object-cover w-full h-36 md:h-40" />
             </div>
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src="/images/fundraier-Volunteer-4.jpg" alt="Volunteer Now" className="object-cover w-full h-36 md:h-40" />
+              <img src="${process.env.NEXT_PUBLIC_IMAGE_URL}/images/fundraier-Volunteer-4.jpg" alt="Volunteer Now" className="object-cover w-full h-36 md:h-40" />
             </div>
           </div>
           {/* Mobile Images */}
           <div className="flex md:hidden flex-row flex-wrap justify-center gap-4 mb-8 order-1">
-            <img src="/images/fundraier-Volunteer-1.jpg" alt="Volunteers serving food" className="rounded-2xl shadow-md object-cover w-36 h-24" />
-            <img src="/images/fundraier-Volunteer-2.jpg" alt="Volunteers group" className="rounded-2xl shadow-md object-cover w-36 h-24" />
-            <img src="/images/fundraier-Volunteer-3.jpg" alt="Earth is sacred" className="rounded-2xl shadow-md object-cover w-36 h-24" />
-            <img src="/images/fundraier-Volunteer-4.jpg" alt="Volunteer Now" className="rounded-2xl shadow-md object-cover w-36 h-24" />
+            <img src="${process.env.NEXT_PUBLIC_IMAGE_URL}/images/fundraier-Volunteer-1.jpg" alt="Volunteers serving food" className="rounded-2xl shadow-md object-cover w-36 h-24" />
+            <img src="${process.env.NEXT_PUBLIC_IMAGE_URL}/images/fundraier-Volunteer-2.jpg" alt="Volunteers group" className="rounded-2xl shadow-md object-cover w-36 h-24" />
+            <img src="${process.env.NEXT_PUBLIC_IMAGE_URL}/images/fundraier-Volunteer-3.jpg" alt="Earth is sacred" className="rounded-2xl shadow-md object-cover w-36 h-24" />
+            <img src="${process.env.NEXT_PUBLIC_IMAGE_URL}/images/fundraier-Volunteer-4.jpg" alt="Volunteer Now" className="rounded-2xl shadow-md object-cover w-36 h-24" />
           </div>
         </div>
       </section>
