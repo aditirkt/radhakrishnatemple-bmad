@@ -69,14 +69,17 @@ export default function TexasFloodReliefPage() {
       {/* Volunteer Section */}
       <section className="bg-[#faf9f6] py-16 flex justify-center">
         <div className="max-w-6xl w-full flex flex-col md:flex-row items-center justify-center gap-8 px-4">
-          {/* Left Image */}
-          <div className="hidden md:block flex-1 max-w-xs">
+          {/* Left Images */}
+          <div className="hidden md:flex flex-col gap-4 flex-1 max-w-xs">
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src="/images/Volunteer-1.jpg" alt="Volunteers serving food" className="object-cover w-full h-80" />
+              <img src="/images/Volunteer-1.jpg" alt="Volunteers serving food" className="object-cover w-full h-36 md:h-40" />
+            </div>
+            <div className="rounded-2xl overflow-hidden shadow-md">
+              <img src="/images/Volunteer-2.jpg" alt="Volunteers group" className="object-cover w-full h-36 md:h-40" />
             </div>
           </div>
           {/* Center Content */}
-          <div className="flex-1 text-center md:px-8">
+          <div className="flex-1 text-center md:px-8 order-2 md:order-none">
             <div className="text-lg text-[#bfa14a] font-semibold mb-2">SERVE, GROW, INSPIRE!</div>
             <h2 className="text-3xl md:text-5xl font-bold text-[#2d2d5a] mb-4">Volunteer For<br />Life Transformation</h2>
             <p className="text-gray-700 mb-6 max-w-xl mx-auto">
@@ -84,11 +87,21 @@ export default function TexasFloodReliefPage() {
             </p>
             <button className="bg-[#bfa14a] hover:bg-[#a88d36] text-white font-semibold px-8 py-3 rounded-md text-lg transition-colors">Learn More</button>
           </div>
-          {/* Right Image */}
-          <div className="hidden md:block flex-1 max-w-xs">
+          {/* Right Images */}
+          <div className="hidden md:flex flex-col gap-4 flex-1 max-w-xs">
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src="/images/Volunteer-2.jpg" alt="Volunteers serving food" className="object-cover w-full h-80" />
+              <img src="/images/Volunteer-3.jpg" alt="Earth is sacred" className="object-cover w-full h-36 md:h-40" />
             </div>
+            <div className="rounded-2xl overflow-hidden shadow-md">
+              <img src="/images/Volunteer-4.jpg" alt="Volunteer Now" className="object-cover w-full h-36 md:h-40" />
+            </div>
+          </div>
+          {/* Mobile Images */}
+          <div className="flex md:hidden flex-row flex-wrap justify-center gap-4 mb-8 order-1">
+            <img src="/images/Volunteer-1.jpg" alt="Volunteers serving food" className="rounded-2xl shadow-md object-cover w-36 h-24" />
+            <img src="/images/Volunteer-2.jpg" alt="Volunteers group" className="rounded-2xl shadow-md object-cover w-36 h-24" />
+            <img src="/images/Volunteer-3.jpg" alt="Earth is sacred" className="rounded-2xl shadow-md object-cover w-36 h-24" />
+            <img src="/images/Volunteer-4.jpg" alt="Volunteer Now" className="rounded-2xl shadow-md object-cover w-36 h-24" />
           </div>
         </div>
       </section>
