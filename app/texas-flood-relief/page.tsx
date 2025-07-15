@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-import { DonationForm } from "@/pages-ui/make-donation/donation-form";
+// import { DonationForm } from "@/pages-ui/make-donation/donation-form";
 
 export default function TexasFloodReliefPage() {
   return (
@@ -59,11 +59,11 @@ export default function TexasFloodReliefPage() {
         </div>
 
         {/* Right/Sidebar Column */}
-        <div className="w-full md:w-[400px] flex-shrink-0">
+        {/* <div className="w-full md:w-[400px] flex-shrink-0">
           <div className="sticky top-24">
             <DonationForm />
           </div>
-        </div>
+        </div> */}
       </div>
 
       {/* Volunteer Section */}
