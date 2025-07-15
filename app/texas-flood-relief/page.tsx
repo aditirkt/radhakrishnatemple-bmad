@@ -22,12 +22,12 @@ export default function TexasFloodReliefPage() {
         <div className="flex-1 bg-white rounded-2xl shadow-md p-6 md:p-10">
           {/* Event Image Placeholder */}
           <div className="w-full h-56 md:h-72 relative rounded-xl overflow-hidden mb-6">
-            <Image
+            <img
               src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Texas_floods_30885be770.png`}
               alt="Flood Relief Hero"
-              fill
+              
               className="object-cover"
-              priority
+              
             />
           </div>
           {/* Event Description */}
@@ -121,7 +121,6 @@ export default function TexasFloodReliefPage() {
               <img src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/fundraier-Volunteer-4.jpg`} alt="Volunteer Now" className="object-cover w-full h-36 md:h-40" />
             </div>
           </div>
-          src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/fancy-dress.jpg`}
 
           {/* Mobile Images */}
           <div className="flex md:hidden flex-row flex-wrap justify-center gap-4 mb-8 order-1">
