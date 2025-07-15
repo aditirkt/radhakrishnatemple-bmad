@@ -31,7 +31,7 @@ export default function TexasFloodReliefPage() {
           <h2 className="text-2xl md:text-3xl font-bold text-[#2d2d5a] mb-2">Waves of Hope: Texas Flood Aid</h2>
           <p className="text-gray-700 mb-4">
             In the wake of the devastating flash flooding that has struck the Texas Hill Country on July 4, 2025,
-            causing immense loss with over 50 precious lives lost and many others, including children, still unaccounted
+            causing immense loss with over 130 precious lives lost and many others, including children, still unaccounted
             for. The floods, which occurred on July 4th, caused the Guadalupe River to rise dramatically, leading to
             extensive damage to homes and vital infrastructure. The magnitude of destruction is overwhelming, as rescue
             teams work tirelessly day and night.
