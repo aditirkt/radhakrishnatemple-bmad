@@ -22,12 +22,12 @@ export default function TexasFloodReliefPage() {
         <div className="flex-1 bg-white rounded-2xl shadow-md p-6 md:p-10">
           {/* Event Image Placeholder */}
           <div className="w-full h-56 md:h-72 relative rounded-xl overflow-hidden mb-6">
-            <img
+            <Image
               src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Texas_floods_30885be770.png`}
               alt="Flood Relief Hero"
-              
+              fill
               className="object-cover"
-              
+              priority
             />
           </div>
           {/* Event Description */}
