@@ -1,10 +1,7 @@
-"use client";
-
-import Image from "next/image";
+'use client';
 
 // import { DonationForm } from "@/pages-ui/make-donation/donation-form";
 //import { DonationForm } from '@/pages-ui/make-donation/donation-form';
-
 
 export default function TexasFloodReliefPage() {
   return (
@@ -22,21 +19,25 @@ export default function TexasFloodReliefPage() {
         <div className="flex-1 bg-white rounded-2xl shadow-md p-6 md:p-10">
           {/* Event Image Placeholder */}
           <div className="w-full h-56 md:h-72 relative rounded-xl overflow-hidden mb-6">
-            <Image
+            <img
               src="https://d11n2py6p6cfxh.cloudfront.net/Texas_floods_30885be770.png"
               alt="Flood Relief Hero"
-              fill
-              className="object-cover"
-              priority
+              className="object-cover w-full h-full"
             />
           </div>
           {/* Event Description */}
           <h2 className="text-2xl md:text-3xl font-bold text-[#2d2d5a] mb-2">Waves of Hope: Texas Flood Aid</h2>
           <p className="text-gray-700 mb-4">
-            In the wake of the devastating flash flooding that has struck the Texas Hill Country on July 4, 2025, causing immense loss with over 50 precious lives lost and many others, including children, still unaccounted for. The floods, which occurred on July 4th, caused the Guadalupe River to rise dramatically, leading to extensive damage to homes and vital infrastructure. The magnitude of destruction is overwhelming, as rescue teams work tirelessly day and night.
+            In the wake of the devastating flash flooding that has struck the Texas Hill Country on July 4, 2025,
+            causing immense loss with over 50 precious lives lost and many others, including children, still unaccounted
+            for. The floods, which occurred on July 4th, caused the Guadalupe River to rise dramatically, leading to
+            extensive damage to homes and vital infrastructure. The magnitude of destruction is overwhelming, as rescue
+            teams work tirelessly day and night.
           </p>
           <p className="text-gray-700 mb-4">
-            To complement the ongoing relief efforts, Radha Krishna Temple of Dallas has initiated an urgent fundraising drive to provide immediate financial assistance to affected families during this challenging period. Your donations will directly support <span className="font-semibold">Emergency Supplies</span> including:
+            To complement the ongoing relief efforts, Radha Krishna Temple of Dallas has initiated an urgent fundraising
+            drive to provide immediate financial assistance to affected families during this challenging period. Your
+            donations will directly support <span className="font-semibold">Emergency Supplies</span> including:
           </p>
           <ul className="list-disc list-inside text-gray-700 mb-4 pl-4">
             <li>Pure drinking water & water purification systems</li>
@@ -50,7 +51,9 @@ export default function TexasFloodReliefPage() {
             <li>Counseling support for trauma healing</li>
           </ul>
           <p className="text-gray-700 mb-4">
-            The journey to rebuild will take time, and these families need ongoing support. Every donation, regardless of size, creates impact. Let&apos;s unite in service to help those affected and demonstrate our community&apos;s compassion.
+            The journey to rebuild will take time, and these families need ongoing support. Every donation, regardless
+            of size, creates impact. Let&apos;s unite in service to help those affected and demonstrate our
+            community&apos;s compassion.
           </p>
           <h3 className="text-xl font-bold text-[#2d2d5a] mb-2 text-center">How You Can Help:</h3>
           <ul className="list-disc list-inside text-gray-700 mb-4 pl-4">
@@ -71,7 +74,7 @@ export default function TexasFloodReliefPage() {
         </div>
 
         {/* Right/Sidebar Column */}
-{/*         <div className="w-full md:w-[400px] flex-shrink-0 hidden md:block">
+        {/*         <div className="w-full md:w-[400px] flex-shrink-0 hidden md:block">
           <div className="sticky top-24">
             <iframe
               src="https://www.radhakrishnatemple.net/donation"
@@ -90,18 +93,31 @@ export default function TexasFloodReliefPage() {
           {/* Left Images */}
           <div className="hidden md:flex flex-col gap-4 flex-1 max-w-xs">
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src="/images/fundraier-Volunteer-1.jpg" alt="Volunteers serving food" className="object-cover w-full h-36 md:h-40" />
+              <img
+                src="/images/fundraier-Volunteer-1.jpg"
+                alt="Volunteers serving food"
+                className="object-cover w-full h-36 md:h-40"
+              />
             </div>
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src="/images/fundraier-Volunteer-2.jpg" alt="Volunteers group" className="object-cover w-full h-36 md:h-40" />
+              <img
+                src="/images/fundraier-Volunteer-2.jpg"
+                alt="Volunteers group"
+                className="object-cover w-full h-36 md:h-40"
+              />
             </div>
           </div>
           {/* Center Content */}
           <div className="flex-1 text-center md:px-8 order-2 md:order-none">
             <div className="text-lg text-[#bfa14a] font-semibold mb-2">SERVE, GROW, INSPIRE!</div>
-            <h2 className="text-3xl md:text-5xl font-bold text-[#2d2d5a] mb-4">Volunteer For<br />Texas Hill Country Flood Relief 2025</h2>
+            <h2 className="text-3xl md:text-5xl font-bold text-[#2d2d5a] mb-4">
+              Volunteer For
+              <br />
+              Texas Hill Country Flood Relief 2025
+            </h2>
             <p className="text-gray-700 mb-6 max-w-xl mx-auto">
-              Join us as a volunteer! Serve selflessly, grow spiritually, and help create a life-changing experience for yourself and others. 
+              Join us as a volunteer! Serve selflessly, grow spiritually, and help create a life-changing experience for
+              yourself and others.
             </p>
             <a
               href="https://jkyog.volunteerlocal.com/volunteer/?id=102289"
@@ -115,21 +131,45 @@ export default function TexasFloodReliefPage() {
           {/* Right Images */}
           <div className="hidden md:flex flex-col gap-4 flex-1 max-w-xs">
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src="/images/fundraier-Volunteer-3.jpg" alt="Earth is sacred" className="object-cover w-full h-36 md:h-40" />
+              <img
+                src="/images/fundraier-Volunteer-3.jpg"
+                alt="Earth is sacred"
+                className="object-cover w-full h-36 md:h-40"
+              />
             </div>
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src="/images/fundraier-Volunteer-4.jpg" alt="Volunteer Now" className="object-cover w-full h-36 md:h-40" />
+              <img
+                src="/images/fundraier-Volunteer-4.jpg"
+                alt="Volunteer Now"
+                className="object-cover w-full h-36 md:h-40"
+              />
             </div>
           </div>
           {/* Mobile Images */}
           <div className="flex md:hidden flex-row flex-wrap justify-center gap-4 mb-8 order-1">
-            <img src="/images/fundraier-Volunteer-1.jpg" alt="Volunteers serving food" className="rounded-2xl shadow-md object-cover w-36 h-24" />
-            <img src="/images/fundraier-Volunteer-2.jpg" alt="Volunteers group" className="rounded-2xl shadow-md object-cover w-36 h-24" />
-            <img src="/images/fundraier-Volunteer-3.jpg" alt="Earth is sacred" className="rounded-2xl shadow-md object-cover w-36 h-24" />
-            <img src="/images/fundraier-Volunteer-4.jpg" alt="Volunteer Now" className="rounded-2xl shadow-md object-cover w-36 h-24" />
+            <img
+              src="/images/fundraier-Volunteer-1.jpg"
+              alt="Volunteers serving food"
+              className="rounded-2xl shadow-md object-cover w-36 h-24"
+            />
+            <img
+              src="/images/fundraier-Volunteer-2.jpg"
+              alt="Volunteers group"
+              className="rounded-2xl shadow-md object-cover w-36 h-24"
+            />
+            <img
+              src="/images/fundraier-Volunteer-3.jpg"
+              alt="Earth is sacred"
+              className="rounded-2xl shadow-md object-cover w-36 h-24"
+            />
+            <img
+              src="/images/fundraier-Volunteer-4.jpg"
+              alt="Volunteer Now"
+              className="rounded-2xl shadow-md object-cover w-36 h-24"
+            />
           </div>
         </div>
       </section>
     </div>
   );
-} 
+}
