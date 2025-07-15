@@ -121,7 +121,6 @@ export default function TexasFloodReliefPage() {
               <img src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/fundraier-Volunteer-4.jpg`} alt="Volunteer Now" className="object-cover w-full h-36 md:h-40" />
             </div>
           </div>
-          src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/fancy-dress.jpg`}
 
           {/* Mobile Images */}
           <div className="flex md:hidden flex-row flex-wrap justify-center gap-4 mb-8 order-1">
