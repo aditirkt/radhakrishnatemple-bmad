@@ -48,7 +48,7 @@ export default function TexasFloodReliefPage() {
             <li>Counseling support for trauma healing</li>
           </ul>
           <p className="text-gray-700 mb-4">
-            The journey to rebuild will take time, and these families need ongoing support. Every donation, regardless of size, creates impact. Let's unite in service to help those affected and demonstrate our community's compassion.
+            The journey to rebuild will take time, and these families need ongoing support. Every donation, regardless of size, creates impact. Let&apos;s unite in service to help those affected and demonstrate our community&apos;s compassion.
           </p>
           <h3 className="text-xl font-bold text-[#2d2d5a] mb-2">How You Can Help:</h3>
           <ul className="list-disc list-inside text-gray-700 mb-4 pl-4">
