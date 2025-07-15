@@ -23,12 +23,12 @@ export default function TexasFloodReliefPage() {
           {/* Event Image Placeholder */}
           <div className="w-full h-56 md:h-72 relative rounded-xl overflow-hidden mb-6">
             <Image
-              src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Texas_floods_30885be770.png`}
+              src='https://d11n2py6p6cfxh.cloudfront.net/Texas_floods_30885be770.png'
               alt="Flood Relief Hero"
               fill
               className="object-cover"
               priority
-            />
+            />               
           </div>
           {/* Event Description */}
           <h2 className="text-2xl md:text-3xl font-bold text-[#2d2d5a] mb-2">Waves of Hope: Texas Flood Aid</h2>
