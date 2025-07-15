@@ -21,7 +21,7 @@ export default function TexasFloodReliefPage() {
           {/* Event Image Placeholder */}
           <div className="w-full h-56 md:h-72 relative rounded-xl overflow-hidden mb-6">
             <Image
-              src="/images/flood-placeholder.jpg" // Replace with actual image if available
+              src="https://d11n2py6p6cfxh.cloudfront.net/Texas_floods_30885be770.png"
               alt="Flood Relief Hero"
               fill
               className="object-cover"
