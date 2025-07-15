@@ -52,20 +52,36 @@ export default function TexasFloodReliefPage() {
           <p className="text-gray-700 mb-4">
             The journey to rebuild will take time, and these families need ongoing support. Every donation, regardless of size, creates impact. Let&apos;s unite in service to help those affected and demonstrate our community&apos;s compassion.
           </p>
-          <h3 className="text-xl font-bold text-[#2d2d5a] mb-2">How You Can Help:</h3>
+          <h3 className="text-xl font-bold text-[#2d2d5a] mb-2 text-center">How You Can Help:</h3>
           <ul className="list-disc list-inside text-gray-700 mb-4 pl-4">
             <li>Make a donation of any amount</li>
             <li>Spread awareness about this campaign</li>
             <li>Create local fundraising initiatives</li>
           </ul>
+          <div className="flex justify-center">
+            <a
+              href="https://www.radhakrishnatemple.net/donation"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-[#bfa14a] hover:bg-[#a88d36] text-white font-semibold px-8 py-3 rounded-md text-lg transition-colors mt-2"
+            >
+              Donate Now
+            </a>
+          </div>
         </div>
 
         {/* Right/Sidebar Column */}
-       {/*  {<div className="w-full md:w-[400px] flex-shrink-0">
+        <div className="w-full md:w-[400px] flex-shrink-0 hidden md:block">
           <div className="sticky top-24">
-            <DonationForm />
+            <iframe
+              src="https://www.radhakrishnatemple.net/donation"
+              title="Donate to Radha Krishna Temple"
+              className="w-full h-[700px] rounded-2xl border border-gray-200 shadow-md"
+              frameBorder="0"
+              scrolling="yes"
+            ></iframe>
           </div>
-        </div> } */}
+        </div>
       </div>
 
       {/* Volunteer Section */}
@@ -107,10 +123,10 @@ export default function TexasFloodReliefPage() {
           </div>
           {/* Mobile Images */}
           <div className="flex md:hidden flex-row flex-wrap justify-center gap-4 mb-8 order-1">
-            <img src="/images/Volunteer-1.jpg" alt="Volunteers serving food" className="rounded-2xl shadow-md object-cover w-36 h-24" />
-            <img src="/images/Volunteer-2.jpg" alt="Volunteers group" className="rounded-2xl shadow-md object-cover w-36 h-24" />
-            <img src="/images/Volunteer-3.jpg" alt="Earth is sacred" className="rounded-2xl shadow-md object-cover w-36 h-24" />
-            <img src="/images/Volunteer-4.jpg" alt="Volunteer Now" className="rounded-2xl shadow-md object-cover w-36 h-24" />
+            <img src="/images/fundraier-Volunteer-1.jpg" alt="Volunteers serving food" className="rounded-2xl shadow-md object-cover w-36 h-24" />
+            <img src="/images/fundraier-Volunteer-2.jpg" alt="Volunteers group" className="rounded-2xl shadow-md object-cover w-36 h-24" />
+            <img src="/images/fundraier-Volunteer-3.jpg" alt="Earth is sacred" className="rounded-2xl shadow-md object-cover w-36 h-24" />
+            <img src="/images/fundraier-Volunteer-4.jpg" alt="Volunteer Now" className="rounded-2xl shadow-md object-cover w-36 h-24" />
           </div>
         </div>
       </section>

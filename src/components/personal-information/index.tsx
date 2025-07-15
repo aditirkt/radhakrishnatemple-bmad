@@ -135,7 +135,7 @@ export const PersonalInformation: FC<PersonalInformationProps> = ({
           <label className="flex h-40 justify-between rounded-2xl border border-dark-beige py-4 pl-5 pr-2">
             <textarea
               maxLength={240}
-              placeholder="Type text"
+              placeholder="Texas Hill Country Flood Relief 2025"
               className="w-full resize-none font-satoshi-regular text-heading outline-none placeholder:text-primary-light"
               value={formValues.comment}
               onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => handleFormValues('comment', e.target.value)}
