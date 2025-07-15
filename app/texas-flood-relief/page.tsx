@@ -3,7 +3,7 @@
 import Image from "next/image";
 
 // import { DonationForm } from "@/pages-ui/make-donation/donation-form";
-import { DonationForm } from '@/pages-ui/make-donation/donation-form';
+// import { DonationForm } from '@/pages-ui/make-donation/donation-form';
 
 
 export default function TexasFloodReliefPage() {
@@ -61,11 +61,11 @@ export default function TexasFloodReliefPage() {
         </div>
 
         {/* Right/Sidebar Column */}
-        {<div className="w-full md:w-[400px] flex-shrink-0">
+       {/*  {<div className="w-full md:w-[400px] flex-shrink-0">
           <div className="sticky top-24">
             <DonationForm />
           </div>
-        </div> }
+        </div> } */}
       </div>
 
       {/* Volunteer Section */}
@@ -83,11 +83,18 @@ export default function TexasFloodReliefPage() {
           {/* Center Content */}
           <div className="flex-1 text-center md:px-8 order-2 md:order-none">
             <div className="text-lg text-[#bfa14a] font-semibold mb-2">SERVE, GROW, INSPIRE!</div>
-            <h2 className="text-3xl md:text-5xl font-bold text-[#2d2d5a] mb-4">Volunteer For<br />Life Transformation</h2>
+            <h2 className="text-3xl md:text-5xl font-bold text-[#2d2d5a] mb-4">Volunteer For<br />Texas Hill Country Flood Relief 2025</h2>
             <p className="text-gray-700 mb-6 max-w-xl mx-auto">
-              Join us as a volunteer for the Life Transformation Program and be a part of a divine mission! Serve selflessly, grow spiritually, and help create a life-changing experience for others. Sign up today!
+              Join us as a volunteer! Serve selflessly, grow spiritually, and help create a life-changing experience for yourself and others. 
             </p>
-            <button className="bg-[#bfa14a] hover:bg-[#a88d36] text-white font-semibold px-8 py-3 rounded-md text-lg transition-colors">Learn More</button>
+            <a
+              href="https://jkyog.volunteerlocal.com/volunteer/?id=102289"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-[#bfa14a] hover:bg-[#a88d36] text-white font-semibold px-8 py-3 rounded-md text-lg transition-colors"
+            >
+              Sign up today!
+            </a>
           </div>
           {/* Right Images */}
           <div className="hidden md:flex flex-col gap-4 flex-1 max-w-xs">
