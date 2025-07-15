@@ -71,7 +71,7 @@ export default function TexasFloodReliefPage() {
         </div>
 
         {/* Right/Sidebar Column */}
-        <div className="w-full md:w-[400px] flex-shrink-0 hidden md:block">
+        {/* <div className="w-full md:w-[400px] flex-shrink-0 hidden md:block">
           <div className="sticky top-24">
             <iframe
               src="https://www.radhakrishnatemple.net/donation"
@@ -81,7 +81,7 @@ export default function TexasFloodReliefPage() {
               scrolling="yes"
             ></iframe>
           </div>
-        </div>
+        </div> */}
       </div>
 
       {/* Volunteer Section */}
@@ -90,10 +90,10 @@ export default function TexasFloodReliefPage() {
           {/* Left Images */}
           <div className="hidden md:flex flex-col gap-4 flex-1 max-w-xs">
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src="/images/Volunteer-1.jpg" alt="Volunteers serving food" className="object-cover w-full h-36 md:h-40" />
+              <img src="/images/fundraier-Volunteer-1.jpg" alt="Volunteers serving food" className="object-cover w-full h-36 md:h-40" />
             </div>
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src="/images/Volunteer-2.jpg" alt="Volunteers group" className="object-cover w-full h-36 md:h-40" />
+              <img src="/images/fundraier-Volunteer-2.jpg" alt="Volunteers group" className="object-cover w-full h-36 md:h-40" />
             </div>
           </div>
           {/* Center Content */}
@@ -115,10 +115,10 @@ export default function TexasFloodReliefPage() {
           {/* Right Images */}
           <div className="hidden md:flex flex-col gap-4 flex-1 max-w-xs">
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src="/images/Volunteer-3.jpg" alt="Earth is sacred" className="object-cover w-full h-36 md:h-40" />
+              <img src="/images/fundraier-Volunteer-3.jpg" alt="Earth is sacred" className="object-cover w-full h-36 md:h-40" />
             </div>
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src="/images/Volunteer-4.jpg" alt="Volunteer Now" className="object-cover w-full h-36 md:h-40" />
+              <img src="/images/fundraier-Volunteer-4.jpg" alt="Volunteer Now" className="object-cover w-full h-36 md:h-40" />
             </div>
           </div>
           {/* Mobile Images */}
