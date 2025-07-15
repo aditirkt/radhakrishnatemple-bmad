@@ -74,11 +74,10 @@ export const SevaPicker: FC<Pick<AmountProps, 'amount' | 'handleFormValues' | 'c
   }
 
   return (
-    <section className="mx-auto mt-64 flex max-w-[770px] flex-col gap-3 border border-gray-300 bg-white px-4 py-10 md:rounded-[40px] md:px-8">
+    <section id="donationtext" className="mx-auto mt-64 flex max-w-[770px] flex-col gap-3 border border-gray-300 bg-white px-4 py-10 md:rounded-[40px] md:px-8">
       <Heading variant="h3" title="Thank you for your generosity" classes="!text-left" />
       <p className="mb-5 font-satoshi-medium text-base text-heading">
-        Your contribution will make a significant impact. <br /> Please choose a suggested donation or enter your
-        amount. :
+        Your contribution will make a significant impact. <br /> 
       </p>
       <div className="flex flex-wrap gap-4">
         {sevas?.map(({ id, attributes }) => {
