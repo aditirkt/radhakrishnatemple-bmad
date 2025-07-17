@@ -6,9 +6,11 @@ import dynamic from 'next/dynamic';
 
 import Navbar from '@/pages-ui/layout/Navbar';
 import Footer from '@/pages-ui/layout/Footer';
+
 import JanmashtamiSchema from '@/pages-ui/janmashtami/JanmashtamiSchema';
 
 import { useGsapAnimation } from '@/hooks/use-gsap-animation';
+
 import PageServer from './page.server';
 
 // Dynamic imports for better performance
