@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic';
 
 import Navbar from '@/pages-ui/layout/Navbar';
 import Footer from '@/pages-ui/layout/Footer';
+import JanmashtamiSchema from '@/pages-ui/janmashtami/JanmashtamiSchema';
 
 import { useGsapAnimation } from '@/hooks/use-gsap-animation';
 
@@ -108,16 +109,6 @@ const BroadcastSection = dynamic(() => import('@/pages-ui/janmashtami/BroadcastS
   ),
 });
 
-const BlogSection = dynamic(() => import('@/pages-ui/janmashtami/BlogSection'), {
-  loading: () => (
-    <div className="py-24 bg-gray-50">
-      <div className="container mx-auto px-6">
-        <div className="h-64 bg-gray-100 animate-pulse rounded-lg" />
-      </div>
-    </div>
-  ),
-});
-
 const FaqSection = dynamic(() => import('@/pages-ui/janmashtami/FaqSection'), {
   loading: () => (
     <div className="py-24 bg-white">
@@ -139,11 +130,12 @@ export default function JanmashtamiPage() {
   const sponsorshipRef = useGsapAnimation();
   const galleryRef = useGsapAnimation();
   const broadcastRef = useGsapAnimation();
-  const blogRef = useGsapAnimation();
+
   const faqRef = useGsapAnimation();
 
   return (
     <main className="min-h-screen">
+      <JanmashtamiSchema />
       <Navbar />
 
       {/* Hero Section - White background */}
@@ -289,21 +281,6 @@ export default function JanmashtamiPage() {
           }
         >
           <BroadcastSection />
-        </Suspense>
-      </section>
-
-      {/* Blog Section - PrimaryLight background */}
-      <section ref={blogRef} className="bg-primaryLight">
-        <Suspense
-          fallback={
-            <div className="py-24 bg-primaryLight">
-              <div className="container mx-auto px-6">
-                <div className="h-64 bg-gray-100 animate-pulse rounded-lg" />
-              </div>
-            </div>
-          }
-        >
-          <BlogSection />
         </Suspense>
       </section>
 

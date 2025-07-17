@@ -17,8 +17,6 @@ const galleryImages = [
   `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/Gallery-11.jpg`,
   `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/Gallery-12.jpg`,
   `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/Gallery-13.jpg`,
-  `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/Gallery-14.jpg`,
-  `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/Gallery-15.jpg`,
 ];
 
 const GallerySection = () => {
