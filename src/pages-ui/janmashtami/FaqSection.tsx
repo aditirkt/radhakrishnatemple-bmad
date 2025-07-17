@@ -23,31 +23,56 @@ const faqs = [
 ];
 
 const FaqSection = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
-  const toggle = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
+  const toggleAccordion = (index: number) => {
+    setActiveIndex(activeIndex === index ? null : index);
   };
 
   return (
-    <section className="py-16 bg-white50">
-      <div className="container mx-auto px-4 max-w-3xl">
-        <h2 className="text-3xl md:text-4xl font-marcellus text-primary text-center mb-10">FAQs</h2>
-        <div className="space-y-4">
-          {faqs.map((faq, idx) => (
-            <div key={idx} className="border border-primary/10 rounded-2xl bg-white shadow">
-              <button
-                className="w-full px-6 py-4 text-left flex items-center justify-between font-marcellus text-lg text-primary focus:outline-none"
-                onClick={() => toggle(idx)}
-              >
-                {faq.question}
-                <span className="ml-4 text-primary">{openIndex === idx ? '-' : '+'}</span>
-              </button>
-              {openIndex === idx && (
-                <div className="px-6 pb-4 text-primary font-satoshi-regular animate-fade-in">{faq.answer}</div>
-              )}
-            </div>
-          ))}
+    <section className="bg-whiteBeige p-8">
+      <div className="container mx-auto">
+        <div className="flex flex-col md:flex-row">
+          {/* Left side - FAQs heading */}
+          <div className="w-full md:w-1/3 mb-8 md:mb-0">
+            <h2 className="text-5xl md:text-6xl font-bold font-marcellus text-brightGold">FAQs</h2>
+            <p className="text-xl md:text-2xl text-gray-600 mt-2">Janmashtami Celebration</p>
+          </div>
+
+          {/* Right side - Accordion */}
+          <div className="w-full md:w-2/3">
+            {faqs.map((faq, index) => (
+              <div key={index} className="mb-6">
+                <div className="bg-white rounded-3xl shadow-md p-8">
+                  <button onClick={() => toggleAccordion(index)} className="flex items-start w-full text-left">
+                    <div className="mr-4 mt-1 bg-whiteBeige rounded-full p-1">
+                      <svg
+                        className="w-6 h-6 text-brightGold"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d={activeIndex === index ? 'M20 12H4' : 'M12 4v16m8-8H4'}
+                        />
+                      </svg>
+                    </div>
+                    <h3 className="text-xl md:text-3xl font-bold font-marcellus text-primary">{faq.question}</h3>
+                  </button>
+
+                  {activeIndex === index && (
+                    <div className="mt-4 pl-10">
+                      <p className="text-gray-700">{faq.answer}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

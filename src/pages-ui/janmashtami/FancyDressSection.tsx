@@ -9,7 +9,7 @@ const FancyDressSection = () => (
             costume ideas.
           </p>
           <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSf0GL3zMA9mPHm31ydReDD-EfLh3M2SjLAnemJCPuCYabTf-w/viewform"
+            href="https://rktdallas.live/fancy-dress"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-gold text-white font-marcellus px-8 py-4 rounded-md text-lg shadow-lg transition hover:bg-gold/80"

@@ -7,21 +7,8 @@ const HeroSection = () => {
     <section className="relative min-h-[100vh] flex flex-col justify-center items-center bg-white50 rounded-b-[50px] px-4 sm:px-12 text-center overflow-hidden">
       {/* Video background */}
       <div className="absolute inset-0 z-0 rounded-b-[50px] overflow-hidden">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="w-full h-full object-cover"
-          poster={`${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/banner.jpeg`}
-        >
+        <video autoPlay muted loop playsInline className="w-full h-full object-cover">
           <source src={videoUrl} type="video/mp4" />
-          {/* Fallback to banner image if video fails to load */}
-          <img
-            src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/banner.jpeg`}
-            alt="Janmashtami 2025 Celebration"
-            className="w-full h-full object-cover"
-          />
         </video>
       </div>
 
@@ -35,7 +22,9 @@ const HeroSection = () => {
           data-duration="1.2"
           className="text-4xl md:text-6xl font-marcellus text-white mb-4 drop-shadow-lg"
         >
-          Janmashtami 2025
+          Janmasthami Mahotsav 2025
+          <br />
+          <span className="text-2xl md:text-4xl">Aug 14-17</span>
         </h1>
         <p
           data-animate="fadeInUp"
