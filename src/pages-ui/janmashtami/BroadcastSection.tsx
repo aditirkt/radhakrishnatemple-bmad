@@ -37,7 +37,7 @@ const BroadcastSection = () => (
               <iframe
                 width="560"
                 height="315"
-                src="https://www.youtube.com/embed/7cjKnvPkbtE?si=jQ1KVA3VxGOjWTTY&autoplay=1"
+                src="https://www.youtube.com/embed/7cjKnvPkbtE?si=jQ1KVA3VxGOjWTTY&autoplay=1&mute=1"
                 title="Janmashtami 2025 Live Broadcast"
                 className="w-full h-full rounded-t-3xl"
                 frameBorder="0"
