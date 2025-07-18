@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const CommunityPartnersSection: React.FC = () => {
-  // Example organization logos
+  // Community partners including DFWMM for Janmashtami page
   const partnerOrganizations = [
     {
       itemId: 1,
@@ -22,74 +22,91 @@ const CommunityPartnersSection: React.FC = () => {
     },
     {
       itemId: 4,
+      title: 'DFWMM',
+      imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/DFWMM.png`,
+    },
+    {
+      itemId: 5,
       title: 'Gujarati Samaj',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/Gujarati Samaj.png`,
     },
     {
-      itemId: 5,
+      itemId: 6,
       title: 'Heartfulness',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/Heartfulness.jpg`,
     },
-    { itemId: 6, title: 'HSS Logo', imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/HSS Logo.jpg` },
-    { itemId: 7, title: 'IANT', imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/IANT.png` },
+    {
+      itemId: 7,
+      title: 'HSS Logo',
+      imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/HSS Logo.jpg`,
+    },
     {
       itemId: 8,
+      title: 'IANT',
+      imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/IANT.png`,
+    },
+    {
+      itemId: 9,
       title: 'VT Seva',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/IMG-20231018-WA0006.jpg`,
     },
-    { itemId: 9, title: 'JET USA', imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/JET USA.jpg` },
     {
       itemId: 10,
+      title: 'JET USA',
+      imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/JET USA.jpg`,
+    },
+    {
+      itemId: 11,
       title: 'Lions Club',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/Lions Club.jpg`,
     },
     {
-      itemId: 11,
+      itemId: 12,
       title: 'Mallige Kannada',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/Mallige Kannada.jpeg`,
     },
     {
-      itemId: 12,
+      itemId: 13,
       title: 'RCAS',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/RCAS_Simple_Above & Below (2).png`,
     },
     {
-      itemId: 13,
+      itemId: 14,
       title: 'Sangeeta Bharati',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/Sangeeta Bharati.png`,
     },
     {
-      itemId: 14,
+      itemId: 15,
       title: 'Sanskrita Bharati',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/SanskritaBharati - Logo.jpg`,
     },
     {
-      itemId: 15,
+      itemId: 16,
       title: 'Sewa USA',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/Sewa USA.jpg`,
     },
     {
-      itemId: 16,
+      itemId: 17,
       title: 'Shubham Foundation',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/Shubham Foundation.png`,
     },
     {
-      itemId: 17,
+      itemId: 18,
       title: 'Tapas',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/Tapas logo.jpg`,
     },
     {
-      itemId: 18,
+      itemId: 19,
       title: 'USICOC',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/USICOC-Logo-PNG.png`,
     },
     {
-      itemId: 19,
+      itemId: 20,
       title: 'VSNA',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/VSNA logo.png`,
     },
     {
-      itemId: 20,
+      itemId: 21,
       title: 'Ministry of Ayush',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/ministry of ayush.png`,
     },

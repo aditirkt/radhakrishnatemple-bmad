@@ -122,7 +122,7 @@ const FaqSection = dynamic(() => import('@/pages-ui/janmashtami/FaqSection'), {
   ),
 });
 
-const CommunityPartnersSection = dynamic(() => import('@/pages-ui/janmashtami/CommunityPartnersSection'), {
+const CommunityPartnersSection = dynamic(() => import('@/pages-ui/layout/CommunityPartners'), {
   loading: () => (
     <div className="py-16 bg-primary">
       <div className="container mx-auto px-6">
