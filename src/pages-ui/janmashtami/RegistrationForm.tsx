@@ -180,8 +180,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
             Register Now
           </h2>
           <p className="text-gray-200 max-w-2xl mx-auto text-sm md:text-base">
-            Join us for the most divine celebration of Lord Krishna's birth. Experience the magic of Janmashtami with
-            our community.
+            Join us for the most divine celebration of Lord Krishna&apos;s birth. Experience the magic of Janmashtami
+            with our community.
           </p>
         </div>
 
