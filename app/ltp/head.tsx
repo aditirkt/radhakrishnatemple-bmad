@@ -2,12 +2,12 @@ export default function Head() {
   const eventSchema = {
     '@context': 'https://schema.org',
     '@type': 'Event',
-    name: 'Join the Life Transformation Program with Swami Mukundananda – Discover Inner Bliss at Radha Krishna Temple in Dallas.',
+    name: 'Life transformation with Swami Mukundananda',
     description:
-      'Embark on a journey of self-discovery with Swami Mukundananda’s Life Transformation Program. Experience Yoga & Pranayam, devotional Kirtans, and unlock divine bliss within you.',
-    image: 'https://www.radhakrishnatemple.net/ltp/ltp-banner.webp',
-    startDate: '2025-07-12',
-    endDate: '2025-07-13',
+      'Are you seeking peace, purpose, and divine bliss in life? Have you longed for clarity, inner strength, and a deep connection with God? Now is your chance!✨ Join the Life Transformation Program with Swami Mukundananda, a soul-stirring journey of self-discovery and divine awakening. Over seven extraordinary days, experience life-altering wisdom, devotional bliss, and practical techniques to overcome obstacles and unlock your full potential.',
+    image: 'https://www.radhakrishnatemple.net/dallas-ltp-with-swami-mukundananda/images/Swamiji.JPG',
+    startDate: '2025-08-02',
+    endDate: '2025-08-08',
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {
@@ -49,7 +49,7 @@ export default function Head() {
         name: 'Do I need to pay any fee to attend Life Transformation Program?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'No. LTP programs are completely free for everyone and hence there is no fee involved. Donations are welcome and can be paid online or by cash/Check (addressed to JKYog or credit card at the venue).',
+          text: 'No. LTP programs are completely free for everyone and hence there is no fee involved. Donations are welcome and can be paid online or by cash/Check (addressed to JKYog or credit card at the venue)',
         },
       },
       {
