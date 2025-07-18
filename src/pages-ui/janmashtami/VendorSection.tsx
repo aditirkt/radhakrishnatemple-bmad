@@ -19,9 +19,9 @@ const VendorSection = () => (
         </div>
         <div className="lg:w-1/2">
           <img
-            src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/registeration.jpg`}
+            src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/vendor-application.jpg`}
             alt="Event Registration"
-            className="rounded-2xl shadow-lg w-full h-80 object-cover"
+            className="rounded-2xl shadow-lg w-full h-80 object-cover object-top"
           />
         </div>
       </div>

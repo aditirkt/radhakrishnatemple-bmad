@@ -122,6 +122,26 @@ const FaqSection = dynamic(() => import('@/pages-ui/janmashtami/FaqSection'), {
   ),
 });
 
+const CommunityPartnersSection = dynamic(() => import('@/pages-ui/janmashtami/CommunityPartnersSection'), {
+  loading: () => (
+    <div className="py-16 bg-primary">
+      <div className="container mx-auto px-6">
+        <div className="h-64 bg-white/20 animate-pulse rounded-lg" />
+      </div>
+    </div>
+  ),
+});
+
+const SponsorsSection = dynamic(() => import('@/pages-ui/layout/Sponsors'), {
+  loading: () => (
+    <div className="py-16 bg-white50">
+      <div className="container mx-auto px-6">
+        <div className="h-64 bg-gray-100 animate-pulse rounded-lg" />
+      </div>
+    </div>
+  ),
+});
+
 export default function JanmashtamiPageClient() {
   const heroRef = useGsapAnimation();
   const descriptionRef = useGsapAnimation();
@@ -133,7 +153,8 @@ export default function JanmashtamiPageClient() {
   const sponsorshipRef = useGsapAnimation();
   const galleryRef = useGsapAnimation();
   const broadcastRef = useGsapAnimation();
-
+  const communityPartnersRef = useGsapAnimation();
+  const sponsorsRef = useGsapAnimation();
   const faqRef = useGsapAnimation();
 
   return (
@@ -288,6 +309,35 @@ export default function JanmashtamiPageClient() {
         </Suspense>
       </section>
 
+      {/* Community Partners Section - Primary background */}
+      <section ref={communityPartnersRef}>
+        <Suspense
+          fallback={
+            <div className="py-16 bg-primary">
+              <div className="container mx-auto px-6">
+                <div className="h-64 bg-white/20 animate-pulse rounded-lg" />
+              </div>
+            </div>
+          }
+        >
+          <CommunityPartnersSection />
+        </Suspense>
+      </section>
+
+      {/* Sponsors Section - White50 background */}
+      <section ref={sponsorsRef}>
+        <Suspense
+          fallback={
+            <div className="py-16 bg-white50">
+              <div className="container mx-auto px-6">
+                <div className="h-64 bg-gray-100 animate-pulse rounded-lg" />
+              </div>
+            </div>
+          }
+        >
+          <SponsorsSection />
+        </Suspense>
+      </section>
       {/* FAQ Section - White background */}
       <section ref={faqRef} className="bg-white">
         <Suspense
@@ -302,7 +352,6 @@ export default function JanmashtamiPageClient() {
           <FaqSection />
         </Suspense>
       </section>
-
       <Footer />
     </main>
   );
