@@ -1,13 +1,19 @@
 'use client';
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 
+interface Sponsor {
+  id: number;
+  name: string;
+  src: string;
+}
+
 const SponsorsSection: React.FC = () => {
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const [position, setPosition] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   // Example sponsor logos
-  const sponsors = [
+  const sponsors: Sponsor[] = [
     /*{
       id: 1,
       name: 'Patel Brothers',
@@ -64,7 +70,7 @@ const SponsorsSection: React.FC = () => {
     };
   }, [isPaused, totalWidth, shouldShowCarousel]);
 
-  const SponsorCard: React.FC<{ sponsor: any; key?: string | number }> = ({ sponsor, key }) => (
+  const SponsorCard: React.FC<{ sponsor: Sponsor; key?: string | number }> = ({ sponsor, key }) => (
     <div
       key={key}
       className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 bg-white rounded-lg p-4 shadow-sm hover:shadow-md"
