@@ -22,9 +22,7 @@ const HeroSection = () => {
           data-duration="1.2"
           className="text-4xl md:text-6xl font-marcellus text-white mb-4 drop-shadow-lg"
         >
-          Janmasthami Mahotsav 2025
-          <br />
-          <span className="text-2xl md:text-4xl">Aug 14-17</span>
+          Janmashtami Mahotsav 2025
         </h1>
         <p
           data-animate="fadeInUp"
