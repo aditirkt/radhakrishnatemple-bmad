@@ -2,9 +2,13 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 
-const CommunityPartnersSection: React.FC = () => {
+interface CommunityPartnersSectionProps {
+  partnerIds?: number[]; // Array of partner IDs to show, if empty shows all
+}
+
+const CommunityPartnersSection: React.FC<CommunityPartnersSectionProps> = ({ partnerIds = [] }) => {
   // Community partners including DFWMM for Janmashtami page
-  const partnerOrganizations = [
+  const allPartnerOrganizations = [
     {
       itemId: 1,
       title: 'AKM',
@@ -22,7 +26,7 @@ const CommunityPartnersSection: React.FC = () => {
     },
     {
       itemId: 4,
-      title: 'DFWMM',
+      title: 'Dallas Fort Worth Maharashtra Mandal',
       imagePath: `${process.env.NEXT_PUBLIC_IMAGE_URL}/community-partners/DFWMM.png`,
     },
     {
@@ -112,10 +116,18 @@ const CommunityPartnersSection: React.FC = () => {
     },
   ];
 
+  // Filter partners based on partnerIds prop
+  const partnerOrganizations =
+    partnerIds.length > 0
+      ? allPartnerOrganizations.filter((org) => partnerIds.includes(org.itemId))
+      : allPartnerOrganizations;
+
   // Calculate dimensions for responsive layout
   const itemWidth = 220; // Increased from 180
   const itemGap = 32;
   const singleSetWidth = partnerOrganizations.length * (itemWidth + itemGap);
+  const shouldUseCarousel = partnerOrganizations.length > 4;
+  const isSinglePartner = partnerOrganizations.length === 1;
 
   const sliderRef = useRef<HTMLDivElement | null>(null);
   const isFirstRenderRef = useRef(true);
@@ -123,6 +135,9 @@ const CommunityPartnersSection: React.FC = () => {
   const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
+    // Don't run carousel animation if there's only one logo or if we shouldn't use carousel
+    if (isSinglePartner || !shouldUseCarousel) return;
+
     if (isFirstRenderRef.current) {
       setOffsetX(-singleSetWidth);
       isFirstRenderRef.current = false;
@@ -155,73 +170,129 @@ const CommunityPartnersSection: React.FC = () => {
     return () => {
       cancelAnimationFrame(frameId);
     };
-  }, [isHovered, singleSetWidth]);
+  }, [isHovered, singleSetWidth, isSinglePartner, shouldUseCarousel]);
 
   return (
     <section className="bg-primary py-16 w-full overflow-hidden">
       <div className="max-w-8xl mx-auto px-4">
-        <h2 className="text-4xl md:text-5xl font-marcellus font-bold text-center mb-4 tracking-tight text-primaryDark">
+        <h2 className="text-4xl font-marcellus font-bold text-center mb-2 tracking-tight text-primaryDark">
           Community Partners
         </h2>
 
-        {/* Slider container with improved masking */}
-        <div
-          ref={sliderRef}
-          className="relative w-full overflow-hidden"
-          style={{
-            maskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
-            WebkitMaskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
-          }}
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
-          <div
-            className="flex items-center space-x-8 py-6"
-            style={{
-              transform: `translateX(${offsetX}px)`,
-              width: `${singleSetWidth * 2}px`,
-              willChange: 'transform',
-            }}
-          >
-            {/* First set of partner organizations */}
+        {/* Single partner centered layout */}
+        {isSinglePartner ? (
+          <div className="flex justify-center items-center">
             {partnerOrganizations.map((org) => (
-              <div
-                key={org.itemId}
-                className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 rounded-lg p-4"
-                style={{ width: `${itemWidth}px`, height: '120px' }}
-              >
-                <div className="relative w-full h-full flex items-center justify-center">
-                  <img
-                    src={org.imagePath}
-                    alt={`${org.title} logo`}
-                    width={200}
-                    height={100}
-                    className="object-contain max-h-[100px] max-w-full"
-                  />
+              <div key={org.itemId} className="flex flex-col items-center space-y-2">
+                <div
+                  className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 rounded-lg p-4"
+                  style={{ width: '400px', height: '200px' }}
+                >
+                  <div className="relative w-full h-full flex items-center justify-center">
+                    <img
+                      src={org.imagePath}
+                      alt={`${org.title} logo`}
+                      width={350}
+                      height={150}
+                      className="object-contain max-h-[150px] max-w-full"
+                    />
+                  </div>
                 </div>
-              </div>
-            ))}
-
-            {/* Second set of partner organizations for continuous effect */}
-            {partnerOrganizations.map((org) => (
-              <div
-                key={`duplicate-${org.itemId}`}
-                className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 rounded-lg p-4"
-                style={{ width: `${itemWidth}px`, height: '120px' }}
-              >
-                <div className="relative w-full h-full flex items-center justify-center">
-                  <img
-                    src={org.imagePath}
-                    alt={`${org.title} logo`}
-                    width={200}
-                    height={100}
-                    className="object-contain max-h-[100px] max-w-full"
-                  />
-                </div>
+                <h3 className="text-md font-marcellus font-semibold text-primaryDark text-center">{org.title}</h3>
               </div>
             ))}
           </div>
-        </div>
+        ) : shouldUseCarousel ? (
+          /* Slider container with improved masking for multiple logos */
+          <div
+            ref={sliderRef}
+            className="relative w-full overflow-hidden"
+            style={{
+              maskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
+              WebkitMaskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
+            }}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+          >
+            <div
+              className="flex items-center space-x-8 py-6"
+              style={{
+                transform: `translateX(${offsetX}px)`,
+                width: `${singleSetWidth * 2}px`,
+                willChange: 'transform',
+              }}
+            >
+              {/* First set of partner organizations */}
+              {partnerOrganizations.map((org) => (
+                <div
+                  key={org.itemId}
+                  className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 rounded-lg p-4"
+                  style={{ width: `${itemWidth}px`, height: '120px' }}
+                >
+                  <div className="relative w-full h-full flex items-center justify-center">
+                    <img
+                      src={org.imagePath}
+                      alt={`${org.title} logo`}
+                      width={200}
+                      height={100}
+                      className="object-contain max-h-[100px] max-w-full"
+                    />
+                  </div>
+                </div>
+              ))}
+
+              {/* Second set of partner organizations for continuous effect */}
+              {partnerOrganizations.map((org) => (
+                <div
+                  key={`duplicate-${org.itemId}`}
+                  className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 rounded-lg p-4"
+                  style={{ width: `${itemWidth}px`, height: '120px' }}
+                >
+                  <div className="relative w-full h-full flex items-center justify-center">
+                    <img
+                      src={org.imagePath}
+                      alt={`${org.title} logo`}
+                      width={200}
+                      height={100}
+                      className="object-contain max-h-[100px] max-w-full"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          /* Static grid layout for 2-4 logos */
+          <div className="flex justify-center items-center py-6">
+            <div
+              className={`grid gap-8 max-w-4xl ${
+                partnerOrganizations.length === 2
+                  ? 'grid-cols-2'
+                  : partnerOrganizations.length === 3
+                    ? 'grid-cols-3'
+                    : 'grid-cols-2 md:grid-cols-4'
+              }`}
+            >
+              {partnerOrganizations.map((org) => (
+                <div
+                  key={org.itemId}
+                  className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 rounded-lg p-4"
+                  style={{ width: `${itemWidth}px`, height: '120px' }}
+                >
+                  <div className="relative w-full h-full flex items-center justify-center">
+                    <img
+                      src={org.imagePath}
+                      alt={`${org.title} logo`}
+                      width={200}
+                      height={100}
+                      className="object-contain max-h-[100px] max-w-full"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -308,22 +308,6 @@ export default function JanmashtamiPageClient() {
           <BroadcastSection />
         </Suspense>
       </section>
-
-      {/* Community Partners Section - Primary background */}
-      <section ref={communityPartnersRef}>
-        <Suspense
-          fallback={
-            <div className="py-16 bg-primary">
-              <div className="container mx-auto px-6">
-                <div className="h-64 bg-white/20 animate-pulse rounded-lg" />
-              </div>
-            </div>
-          }
-        >
-          <CommunityPartnersSection />
-        </Suspense>
-      </section>
-
       {/* Sponsors Section - White50 background */}
       <section ref={sponsorsRef}>
         <Suspense
@@ -338,6 +322,21 @@ export default function JanmashtamiPageClient() {
           <SponsorsSection />
         </Suspense>
       </section>
+      {/* Community Partners Section - Primary background */}
+      <section ref={communityPartnersRef}>
+        <Suspense
+          fallback={
+            <div className="py-16 bg-primary">
+              <div className="container mx-auto px-6">
+                <div className="h-64 bg-white/20 animate-pulse rounded-lg" />
+              </div>
+            </div>
+          }
+        >
+          <CommunityPartnersSection partnerIds={[4]} />
+        </Suspense>
+      </section>
+
       {/* FAQ Section - White background */}
       <section ref={faqRef} className="bg-white">
         <Suspense
