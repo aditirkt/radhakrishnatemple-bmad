@@ -127,7 +127,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid, schedule = []
       },
       personalInformation: {
         city: formData.city,
-        comment: formData.selectedDate,
       },
       comment: formData.selectedDate,
     };
