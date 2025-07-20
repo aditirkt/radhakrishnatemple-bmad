@@ -70,9 +70,8 @@ const SponsorsSection: React.FC = () => {
     };
   }, [isPaused, totalWidth, shouldShowCarousel]);
 
-  const SponsorCard: React.FC<{ sponsor: Sponsor; key?: string | number }> = ({ sponsor, key }) => (
+  const SponsorCard: React.FC<{ sponsor: Sponsor }> = ({ sponsor }) => (
     <div
-      key={key}
       className="flex-shrink-0 relative transition-transform hover:scale-105 duration-300 bg-white rounded-lg p-4 shadow-sm hover:shadow-md"
       style={{ width: '180px', height: '100px' }}
     >

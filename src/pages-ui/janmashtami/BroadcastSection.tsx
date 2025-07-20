@@ -41,7 +41,7 @@ const BroadcastSection = () => (
                 title="Janmashtami 2025 Live Broadcast"
                 className="w-full h-full rounded-t-3xl"
                 frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
               ></iframe>
