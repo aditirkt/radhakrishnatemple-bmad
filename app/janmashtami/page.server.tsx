@@ -63,7 +63,7 @@ const janmashtamiSchema = {
     logo: 'https://www.radhakrishnatemple.net/logo.webp',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '1292, Bossy Boots Dr',
+      streetAddress: '1450 North Watters Road',
       addressLocality: 'Allen',
       addressRegion: 'TX',
       postalCode: '75013',
@@ -81,7 +81,7 @@ const janmashtamiSchema = {
     name: 'Radha Krishna Temple Dallas',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '1292, Bossy Boots Dr',
+      streetAddress: '1450 North Watters Road',
       addressLocality: 'Allen',
       addressRegion: 'TX',
       postalCode: '75013',
@@ -140,7 +140,7 @@ const janmashtamiSchema = {
         logo: 'https://www.radhakrishnatemple.net/logo.webp',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: '1292, Bossy Boots Dr',
+          streetAddress: '1450 North Watters Road',
           addressLocality: 'Allen',
           addressRegion: 'TX',
           postalCode: '75013',
@@ -158,7 +158,7 @@ const janmashtamiSchema = {
         name: 'Radha Krishna Temple Dallas',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: '1292, Bossy Boots Dr',
+          streetAddress: '1450 North Watters Road',
           addressLocality: 'Allen',
           addressRegion: 'TX',
           postalCode: '75013',
@@ -190,7 +190,7 @@ const janmashtamiSchema = {
         logo: 'https://www.radhakrishnatemple.net/logo.webp',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: '1292, Bossy Boots Dr',
+          streetAddress: '1450 North Watters Road',
           addressLocality: 'Allen',
           addressRegion: 'TX',
           postalCode: '75013',
@@ -208,7 +208,7 @@ const janmashtamiSchema = {
         name: 'Radha Krishna Temple Dallas',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: '1292, Bossy Boots Dr',
+          streetAddress: '1450 North Watters Road',
           addressLocality: 'Allen',
           addressRegion: 'TX',
           postalCode: '75013',
@@ -240,7 +240,7 @@ const janmashtamiSchema = {
         logo: 'https://www.radhakrishnatemple.net/logo.webp',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: '1292, Bossy Boots Dr',
+          streetAddress: '1450 North Watters Road',
           addressLocality: 'Allen',
           addressRegion: 'TX',
           postalCode: '75013',
@@ -258,7 +258,7 @@ const janmashtamiSchema = {
         name: 'Radha Krishna Temple Dallas',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: '1292, Bossy Boots Dr',
+          streetAddress: '1450 North Watters Road',
           addressLocality: 'Allen',
           addressRegion: 'TX',
           postalCode: '75013',
@@ -290,7 +290,7 @@ const janmashtamiSchema = {
         logo: 'https://www.radhakrishnatemple.net/logo.webp',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: '1292, Bossy Boots Dr',
+          streetAddress: '1450 North Watters Road',
           addressLocality: 'Allen',
           addressRegion: 'TX',
           postalCode: '75013',
@@ -308,7 +308,7 @@ const janmashtamiSchema = {
         name: 'Radha Krishna Temple Dallas',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: '1292, Bossy Boots Dr',
+          streetAddress: '1450 North Watters Road',
           addressLocality: 'Allen',
           addressRegion: 'TX',
           postalCode: '75013',
