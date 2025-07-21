@@ -167,6 +167,34 @@ export default function Footer() {
           <p className="text-md mt-1 text-gray-600">
             © Copyright 2025 Radha Krishna Temple of Dallas - All Rights Reserved
           </p>
+          <div className="mt-2 flex flex-wrap justify-center gap-2 text-sm text-gray-500">
+            <a
+              href="https://www.radhakrishnatemple.net/terms-and-conditions"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primaryDark transition-colors"
+            >
+              Terms and Conditions
+            </a>
+            <span>|</span>
+            <a
+              href="https://www.radhakrishnatemple.net/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primaryDark transition-colors"
+            >
+              Privacy Policy
+            </a>
+            <span>|</span>
+            <a
+              href="https://www.radhakrishnatemple.net/code-of-conduct"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primaryDark transition-colors"
+            >
+              Code of Conduct
+            </a>
+          </div>
         </div>
       </div>
     </footer>
