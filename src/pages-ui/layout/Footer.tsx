@@ -176,7 +176,7 @@ export default function Footer() {
             >
               Terms and Conditions
             </a>
-            <span>|</span>
+            <span aria-hidden="true">|</span>
             <a
               href="https://www.radhakrishnatemple.net/privacy-policy"
               target="_blank"
@@ -185,7 +185,7 @@ export default function Footer() {
             >
               Privacy Policy
             </a>
-            <span>|</span>
+            <span aria-hidden="true">|</span>
             <a
               href="https://www.radhakrishnatemple.net/code-of-conduct"
               target="_blank"
