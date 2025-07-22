@@ -2,11 +2,27 @@
 
 import React, { useState, useEffect } from 'react';
 
+interface EventTicket {
+  id: number;
+  minage: number;
+  maxage: number;
+}
+
+interface FormData {
+  participantOrGroupName: string;
+  ageGroup: string;
+  totalNumberOfParticipants: string;
+}
+
+interface EventFormData extends FormData {
+  participants: Participant[];
+}
+
 interface EventFormProps {
   selectedEvents: string[];
-  onFormDataChange?: (formData: any) => void;
+  onFormDataChange?: (formData: EventFormData) => void;
   errors?: { [key: string]: string };
-  eventTickets?: any[]; // Add eventTickets prop to access event names
+  eventTickets?: EventTicket[];
 }
 
 interface Participant {
@@ -14,8 +30,13 @@ interface Participant {
   ageGroup: string;
 }
 
+interface AgeGroup {
+  value: string;
+  label: string;
+}
+
 const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange, errors = {}, eventTickets = [] }) => {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<FormData>({
     participantOrGroupName: '',
     ageGroup: '',
     totalNumberOfParticipants: '',
@@ -23,7 +44,7 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
   const [participants, setParticipants] = useState<Participant[]>([]);
 
   // Age groups for different events
-  const defaultAgeGroups = [
+  const defaultAgeGroups: AgeGroup[] = [
     { value: 'group-a', label: 'Group A - 3 and under' },
     { value: 'group-b', label: 'Group B - 4-5 years' },
     { value: 'group-c', label: 'Group C - 6-8 years' },
@@ -31,7 +52,7 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
   ];
 
   // Determine which age groups to show based on selected events
-  const getAgeGroups = () => {
+  const getAgeGroups = (): AgeGroup[] => {
     // Get the min and max age from selected events
     let minAge = 0;
     let maxAge = 100;
@@ -47,7 +68,7 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
     console.log('Age range from events:', { minAge, maxAge, selectedEvents });
 
     // Filter age groups based on min/max age from API
-    const filterAgeGroups = (ageGroups: any[]) => {
+    const filterAgeGroups = (ageGroups: AgeGroup[]): AgeGroup[] => {
       const filtered = ageGroups.filter((group) => {
         // Parse age range from group value
         if (group.value === 'adult') {
@@ -88,7 +109,7 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
   };
 
   // Check if we should show dropdown or input field based on age range
-  const shouldShowDropdown = () => {
+  const shouldShowDropdown = (): boolean => {
     if (selectedEvents.length === 0) return false;
 
     let minAge = 0;

@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
+
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
+
 import EventForm from './EventForm';
 
 interface RegistrationFormProps {
@@ -23,6 +25,17 @@ interface EventTicket {
   quantity: number;
   reservedQuantity: number;
   availableQuantity: number;
+}
+
+interface UnifiedFormData {
+  participantOrGroupName?: string;
+  totalNumberOfParticipants?: string;
+  ageGroup?: string;
+  participationType?: string;
+  participants?: Array<{
+    name: string;
+    ageGroup: string;
+  }>;
 }
 
 // Constants
@@ -68,7 +81,7 @@ const InputField = ({
       type={type}
       value={value || ''}
       onChange={onChange}
-      className={`w-full px-4 py-3.5 bg-white/10 border border-white/20 rounded-2xl focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-white/40 text-black placeholder-black/50 transition-all duration-300 text-sm font-medium ${
+      className={`w-full px-4 py-3.5 bg-white/10 border border-white/20 rounded-2xl focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-white/40 text-black placeholder:text-black/50 transition-all duration-300 text-sm font-medium ${
         error ? 'border-red-400/60 focus:ring-red-400/20' : 'border-white/20 hover:border-white/30'
       }`}
       placeholder={placeholder}
@@ -77,7 +90,7 @@ const InputField = ({
     />
     {error && (
       <p className="text-red-300 text-xs mt-2 flex items-center font-medium">
-        <svg className="w-3 h-3 mr-1.5" fill="currentColor" viewBox="0 0 20 20">
+        <svg className="size-3 mr-1.5" fill="currentColor" viewBox="0 0 20 20">
           <path
             fillRule="evenodd"
             d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
@@ -102,7 +115,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     selectedEvents: [] as string[],
   });
 
-  const [unifiedFormData, setUnifiedFormData] = useState(null as any);
+  const [unifiedFormData, setUnifiedFormData] = useState<UnifiedFormData | null>(null);
   const [eventTickets, setEventTickets] = useState<EventTicket[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -132,7 +145,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       }
     };
 
-    fetchEventTickets();
+    void fetchEventTickets();
   }, [uuid]);
 
   // Memoized computed values
@@ -252,10 +265,11 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
             // Parse the selected age group
             let selectedMinAge, selectedMaxAge;
-            if (unifiedFormData.ageGroup === 'adult') {
+            const ageGroup = unifiedFormData.ageGroup!;
+            if (ageGroup === 'adult') {
               selectedMinAge = 18;
               selectedMaxAge = 18;
-            } else if (unifiedFormData.ageGroup.includes('group-')) {
+            } else if (ageGroup.includes('group-')) {
               // Handle group-a, group-b, etc. for fancy dress
               const groupMap: { [key: string]: { min: number; max: number } } = {
                 'group-a': { min: 0, max: 3 },
@@ -263,15 +277,15 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                 'group-c': { min: 6, max: 8 },
                 'group-d': { min: 9, max: 17 },
               };
-              const group = groupMap[unifiedFormData.ageGroup];
+              const group = groupMap[ageGroup];
               if (group) {
                 selectedMinAge = group.min;
                 selectedMaxAge = group.max;
               } else {
                 return false;
               }
-            } else if (unifiedFormData.ageGroup.includes('-')) {
-              [selectedMinAge, selectedMaxAge] = unifiedFormData.ageGroup.split('-').map(Number);
+            } else if (ageGroup.includes('-')) {
+              [selectedMinAge, selectedMaxAge] = ageGroup.split('-').map(Number);
             } else {
               return false;
             }
@@ -290,7 +304,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
         // Validate individual participants if more than 1
         if (unifiedFormData.participants && parseInt(unifiedFormData.totalNumberOfParticipants) > 1) {
-          unifiedFormData.participants.forEach((participant: any, index: number) => {
+          unifiedFormData.participants.forEach((participant, index: number) => {
             if (!participant.name?.trim()) {
               newErrors[`unified_participant_${index}_name`] = `Participant ${index + 1} name is required`;
             }
@@ -304,10 +318,11 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
                 // Parse the participant's age group
                 let participantMinAge, participantMaxAge;
-                if (participant.ageGroup === 'adult') {
+                const participantAgeGroup = participant.ageGroup;
+                if (participantAgeGroup === 'adult') {
                   participantMinAge = 18;
                   participantMaxAge = 18;
-                } else if (participant.ageGroup.includes('group-')) {
+                } else if (participantAgeGroup.includes('group-')) {
                   // Handle group-a, group-b, etc. for fancy dress
                   const groupMap: { [key: string]: { min: number; max: number } } = {
                     'group-a': { min: 0, max: 3 },
@@ -315,15 +330,15 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                     'group-c': { min: 6, max: 8 },
                     'group-d': { min: 9, max: 17 },
                   };
-                  const group = groupMap[participant.ageGroup];
+                  const group = groupMap[participantAgeGroup];
                   if (group) {
                     participantMinAge = group.min;
                     participantMaxAge = group.max;
                   } else {
                     return false;
                   }
-                } else if (participant.ageGroup.includes('-')) {
-                  [participantMinAge, participantMaxAge] = participant.ageGroup.split('-').map(Number);
+                } else if (participantAgeGroup.includes('-')) {
+                  [participantMinAge, participantMaxAge] = participantAgeGroup.split('-').map(Number);
                 } else {
                   return false;
                 }
@@ -400,7 +415,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     }));
   };
 
-  const handleUnifiedFormDataChange = (data: any) => {
+  const handleUnifiedFormDataChange = (data: UnifiedFormData) => {
     setUnifiedFormData(data);
   };
 
@@ -461,14 +476,15 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
             // Participation type is now optional - only include if provided
             if (unifiedFormData.participationType) {
-              eventInfo += ` | Participation Type: ${unifiedFormData.participationType.replace('-', ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())}`;
+              const participationType = unifiedFormData.participationType;
+              eventInfo += ` | Participation Type: ${participationType.replace('-', ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())}`;
             }
 
             // Add individual participant details if more than 1 participant
             if (unifiedFormData.participants && unifiedFormData.participants.length > 0) {
               const participantDetails = unifiedFormData.participants
-                .filter((participant: any) => participant.name?.trim() && participant.ageGroup) // Only include participants with both name and age group
-                .map((participant: any, index: number) => {
+                .filter((participant) => participant.name?.trim() && participant.ageGroup) // Only include participants with both name and age group
+                .map((participant, index: number) => {
                   return `P${index + 1}: ${participant.name} (${participant.ageGroup})`;
                 })
                 .join(', ');
@@ -545,7 +561,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
   // Error message component
   const ErrorMessage = ({ error }: { error: string }) => (
     <p className="text-red-300 text-xs mt-2 flex items-center font-medium">
-      <svg className="w-3 h-3 mr-1.5" fill="currentColor" viewBox="0 0 20 20">
+      <svg className="size-3 mr-1.5" fill="currentColor" viewBox="0 0 20 20">
         <path
           fillRule="evenodd"
           d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
@@ -665,7 +681,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                           type="tel"
                           value={formData.phone || ''}
                           onChange={handleChange}
-                          className={`flex-1 px-4 py-3.5 bg-white/10 border border-white/20 rounded-2xl focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-white/40 text-black placeholder-black/50 transition-all duration-300 text-sm font-medium ${
+                          className={`flex-1 px-4 py-3.5 bg-white/10 border border-white/20 rounded-2xl focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-white/40 text-black placeholder:text-black/50 transition-all duration-300 text-sm font-medium ${
                             errors.phone
                               ? 'border-red-400/60 focus:ring-red-400/20'
                               : 'border-white/20 hover:border-white/30'
