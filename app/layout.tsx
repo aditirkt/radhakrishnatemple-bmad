@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 
-import { ToastContainer } from 'react-toastify';
-
 import { Marcellus } from 'next/font/google';
 
 import '../src/styles/globals.css';
 import { Layout } from '@/components/layout';
+import { ToastWrapper } from '@/components/ToastWrapper';
 
 const marcellus = Marcellus({
   subsets: ['latin'],
@@ -78,7 +77,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <Layout>{children}</Layout>
-        <ToastContainer />
+        <ToastWrapper />
       </body>
     </html>
   );
