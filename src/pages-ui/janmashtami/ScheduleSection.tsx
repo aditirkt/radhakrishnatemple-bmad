@@ -9,8 +9,8 @@ const scheduleData = [
     sessions: [
       {
         time: '5:30 PM - 8:00 PM',
-        title: 'Fancy Dress Competition — Signup, Kids Kirtans, Jhankis & Games',
-        location: 'Main Hall',
+        title: 'Fancy Dress Competition, Kids Kirtans, Jhankis & Games',
+        location: '',
         type: 'In Person',
       },
     ],
@@ -21,8 +21,26 @@ const scheduleData = [
     sessions: [
       {
         time: '6:00 PM - 8:00 PM',
-        title: 'Kids Workshop — Signup, Krishna Leela Cultural Program, Bhajan Sandhya, Jhankis & Games, Food for Sale',
-        location: 'Main Hall',
+        title: 'Kids Workshop',
+        location: '',
+        type: 'In Person',
+      },
+      {
+        time: '7:00 PM - 8:00 PM',
+        title: 'Krishna Leela Cultural Program',
+        location: '',
+        type: 'In Person',
+      },
+      {
+        time: '7:00 PM - 8:00 PM',
+        title: 'Bhajan Sandhya',
+        location: '',
+        type: 'In Person',
+      },
+      {
+        time: '7:00 PM - 8:00 PM',
+        title: 'Jhankis & Games',
+        location: '',
         type: 'In Person',
       },
     ],
@@ -33,21 +51,39 @@ const scheduleData = [
     sessions: [
       {
         time: '10:00 AM - 11:00 AM',
+        title: 'Online Interactive Session',
+        location: 'Zoom',
+        type: 'Online',
+      },
+      {
+        time: '10:00 AM - 11:00 AM',
         title: 'Krishna Abhishek',
-        location: 'Main Hall',
+        location: 'Prayer Hall',
         type: 'In Person',
       },
       {
         time: '2:00 PM - 5:00 PM',
-        title: 'Open Stage — Signup',
-        location: 'Main Hall',
+        title: 'Open Stage',
+        location: '',
+        type: 'In Person',
+      },
+      {
+        time: '6:00 PM - 7:00 PM',
+        title: 'Kirtans',
+        location: 'Prayer Hall',
+        type: 'In Person',
+      },
+      {
+        time: '6:00 PM - 7:00 PM',
+        title: 'Bhakti Beats',
+        location: 'CICE',
         type: 'In Person',
       },
       {
         time: '7:00 PM - midnight',
         title:
-          'Kirtans & Bhakti Beats, Aarti & Jhoolan, Midnight Celebration with Cake Cutting, Abhishek, Archana, Cultural Programs & Leelas (Live from 10 PM)',
-        location: 'Main Hall',
+          'Kirtans, Jhoolan, Midnight Celebration with Cake Cutting, Abhishek (7:30 PM), Midnight Aarti & Archana, Cultural Programs & Leelas',
+        location: 'Prayer Hall',
         type: 'In Person',
       },
     ],
@@ -59,13 +95,19 @@ const scheduleData = [
       {
         time: '10:30 AM - 12:30 PM',
         title: 'Satsang with Swamiji',
-        location: 'Main Hall',
+        location: 'Prayer Hall',
         type: 'In Person',
       },
       {
-        time: '10:30 AM - 8:10 PM',
-        title: 'Cultural Program, Flash Mob, Bhakti Beats, Dahi Handi & Winner Announcements',
-        location: 'Main Hall',
+        time: '6:30 PM - 7:15 PM',
+        title: 'Cultural Program, Flash Mob, Bhakti Beats & Winner Announcements',
+        location: '',
+        type: 'In Person',
+      },
+      {
+        time: '7:30 PM',
+        title: 'Dahi Handi',
+        location: '',
         type: 'In Person',
       },
     ],
@@ -80,13 +122,13 @@ const badgeClass = (type: string) =>
     : 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gold/20 text-gold border border-gold/40 ml-2';
 
 const ScheduleSection = () => (
-  <section className="py-10 bg-primaryLight" id="schedule">
+  <section className="py-8 bg-primaryLight" id="schedule">
     <div className="container mx-auto px-2 max-w-6xl">
       <h2
         data-animate="fadeInUp"
         data-delay="0.2"
         data-duration="1.0"
-        className="mb-12 text-center text-3xl font-bold text-primary md:text-6xl text-marcellus"
+        className="mb-8 text-center text-3xl font-bold text-primary md:text-6xl text-marcellus"
       >
         Event Schedule
       </h2>
@@ -94,19 +136,19 @@ const ScheduleSection = () => (
         data-animate="fadeInUp"
         data-delay="0.4"
         data-duration="1.0"
-        className="flex flex-col lg:flex-row items-stretch overflow-hidden"
+        className="flex flex-col lg:flex-row items-stretch overflow-hidden gap-4"
       >
         {/* Left: All days and sessions */}
-        <div className="flex-1 p-3 lg:p-4 flex flex-col justify-center space-y-4">
+        <div className="flex-1 p-2 lg:p-3 flex flex-col justify-center space-y-3">
           {scheduleData.map((day, dayIdx) => (
             <div
               key={day.day}
               data-animate="fadeInLeft"
               data-delay={`${0.6 + dayIdx * 0.2}`}
               data-duration="0.8"
-              className="bg-white rounded-[30px] shadow-md p-3 lg:p-4 border border-gold/20 hover:shadow-lg transition-shadow duration-300"
+              className="bg-white rounded-[30px] shadow-md p-2 lg:p-3 border border-gold/20 hover:shadow-lg transition-shadow duration-300"
             >
-              <div className="mb-1.5">
+              <div className="mb-1">
                 <span className="block text-base md:text-lg lg:text-xl font-marcellus text-primaryDark mb-0.5">
                   {day.day}
                 </span>
@@ -119,29 +161,33 @@ const ScheduleSection = () => (
                     data-animate="fadeInUp"
                     data-delay={`${0.8 + dayIdx * 0.2 + idx * 0.1}`}
                     data-duration="0.6"
-                    className="py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1.5"
+                    className="py-1.5 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-1"
                   >
-                    <div>
+                    <div className="flex-1">
                       <div className="text-primary font-satoshi-regular text-xs mb-0.5">{session.time}</div>
-                      <div className="font-marcellus text-xs md:text-sm text-gray-800 mb-0.5">{session.title}</div>
-                      <div className="text-xs text-gray-500">
-                        {session.location.startsWith('http') ? (
-                          <a
-                            href={session.location}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline hover:text-primary transition-colors"
-                          >
-                            View Link
-                          </a>
-                        ) : (
-                          session.location
-                        )}
+                      <div className="font-marcellus text-xs md:text-sm text-gray-800 mb-0.5 leading-tight">
+                        {session.title}
+                      </div>
+                      <div className="text-xs text-gray-500 flex items-center justify-between">
+                        <span>
+                          {session.location.startsWith('http') ? (
+                            <a
+                              href={session.location}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="underline hover:text-primary transition-colors"
+                            >
+                              View Link
+                            </a>
+                          ) : (
+                            session.location
+                          )}
+                        </span>
                         <span className={badgeClass(session.type)}>
                           {session.type === 'Online' ? (
                             <>
                               <svg
-                                className="inline w-4 h-4 mr-1"
+                                className="inline w-3 h-3 mr-1"
                                 fill="none"
                                 stroke="currentColor"
                                 strokeWidth="2"
@@ -158,7 +204,7 @@ const ScheduleSection = () => (
                           ) : (
                             <>
                               <svg
-                                className="inline w-4 h-4 mr-1"
+                                className="inline w-3 h-3 mr-1"
                                 fill="none"
                                 stroke="currentColor"
                                 strokeWidth="2"
@@ -198,7 +244,7 @@ const ScheduleSection = () => (
           <img
             src={scheduleImage}
             alt="Janmashtami Schedule"
-            className="rounded-[30px] object-cover object-top w-full max-w-sm h-64 md:h-80 lg:h-[600px] m-4 lg:m-6 shadow-lg"
+            className="rounded-[30px] object-cover object-top w-full max-w-sm h-64 md:h-80 lg:h-[600px] m-3 lg:m-4 shadow-lg"
           />
         </div>
       </div>

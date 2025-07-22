@@ -81,8 +81,8 @@ const InputField = ({
       type={type}
       value={value || ''}
       onChange={onChange}
-      className={`w-full rounded-2xl border bg-white/10 px-4 py-3.5 text-sm font-medium text-black placeholder:text-black/50 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-white/40 ${
-        error ? 'border-red-400/60 focus:ring-red-400/20' : 'border-white/20 hover:border-white/30'
+      className={`w-full rounded-2xl border bg-white/10 px-4 py-3.5 text-sm font-medium text-black placeholder:text-black/50 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-primaryDark/40 ${
+        error ? 'border-red-400/60 focus:ring-red-400/20' : 'border-primaryDark/20 hover:border-white/30'
       }`}
       placeholder={placeholder}
       required={required}
@@ -615,28 +615,27 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                   {/* Personal Information Section */}
                   <div className="space-y-4">
                     {/* Name Fields - 2 Columns */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <InputField
-                        id="firstName"
-                        name="firstName"
-                        label="First Name"
-                        placeholder="Enter your first name"
-                        tabIndex={1}
-                        value={formData.firstName || ''}
-                        onChange={handleChange}
-                        error={errors.firstName}
-                      />
-                      <InputField
-                        id="lastName"
-                        name="lastName"
-                        label="Last Name"
-                        placeholder="Enter your last name"
-                        tabIndex={2}
-                        value={formData.lastName || ''}
-                        onChange={handleChange}
-                        error={errors.lastName}
-                      />
-                    </div>
+
+                    <InputField
+                      id="firstName"
+                      name="firstName"
+                      label="First Name"
+                      placeholder="Enter your first name"
+                      tabIndex={1}
+                      value={formData.firstName || ''}
+                      onChange={handleChange}
+                      error={errors.firstName}
+                    />
+                    <InputField
+                      id="lastName"
+                      name="lastName"
+                      label="Last Name"
+                      placeholder="Enter your last name"
+                      tabIndex={2}
+                      value={formData.lastName || ''}
+                      onChange={handleChange}
+                      error={errors.lastName}
+                    />
 
                     <InputField
                       id="email"
@@ -670,7 +669,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                           name="countryCode"
                           value={formData.countryCode}
                           onChange={handleChange}
-                          className="w-24 px-3 py-3.5 bg-white/10 border border-white/20 rounded-2xl focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-white/40 text-black transition-all duration-300 text-sm font-medium"
+                          className="w-24 px-3 py-3.5 bg-white/10 border border-primaryDark/20 rounded-2xl focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-primaryDark/40 text-black transition-all duration-300 text-sm font-medium"
                           required
                           tabIndex={5}
                         >
@@ -686,10 +685,10 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                           type="tel"
                           value={formData.phone || ''}
                           onChange={handleChange}
-                          className={`flex-1 px-4 py-3.5 bg-white/10 border border-white/20 rounded-2xl focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-white/40 text-black placeholder:text-black/50 transition-all duration-300 text-sm font-medium ${
+                          className={`flex-1 px-4 py-3.5 bg-white/10 border border-primaryDark/20 rounded-2xl focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-primaryDark/40 text-black placeholder:text-black/50 transition-all duration-300 text-sm font-medium ${
                             errors.phone
                               ? 'border-red-400/60 focus:ring-red-400/20'
-                              : 'border-white/20 hover:border-white/30'
+                              : 'border-primaryDark/20 hover:border-white/30'
                           }`}
                           placeholder="Enter your phone number"
                           required
@@ -778,7 +777,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
                   {/* Total Calculation */}
                   {totalFees > 0 && (
-                    <div className="p-4 bg-white/8 rounded-2xl border border-white/20">
+                    <div className="p-4 bg-white/8 rounded-2xl border border-white/20 hidden">
                       <h4 className="text-black font-semibold mb-3 text-sm uppercase tracking-wide">Fee Breakdown</h4>
                       <div className="space-y-2">
                         {formData.selectedEvents.map((eventId) => {
@@ -873,7 +872,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                           <span>Submitting...</span>
                         </div>
                       ) : totalFees > 0 ? (
-                        `Complete Registration - $${totalFees.toFixed(2)}`
+                        `Complete Registration `
                       ) : (
                         'Complete Registration'
                       )}
@@ -987,15 +986,19 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
             {/* Unified Event Form */}
             {showUnifiedForm && (
-              <div className="bg-primaryLight backdrop-blur-sm rounded-2xl p-4 border border-white/20 shadow-xl">
-                <h3 className="text-base font-bold text-black mb-3 uppercase tracking-wide">Event Registration Form</h3>
-                <EventForm
-                  selectedEvents={formData.selectedEvents}
-                  onFormDataChange={handleUnifiedFormDataChange}
-                  errors={errors}
-                  eventTickets={eventTickets}
-                />
-              </div>
+              <>
+                <div className="bg-primaryLight backdrop-blur-sm rounded-2xl p-4 border border-white/20 shadow-xl">
+                  <h3 className="text-base font-bold text-black mb-3 uppercase tracking-wide">
+                    Event Registration Form
+                  </h3>
+                  <EventForm
+                    selectedEvents={formData.selectedEvents}
+                    onFormDataChange={handleUnifiedFormDataChange}
+                    errors={errors}
+                    eventTickets={eventTickets}
+                  />
+                </div>
+              </>
             )}
           </div>
         </div>
