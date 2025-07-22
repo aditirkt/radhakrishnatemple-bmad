@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 
-import { ToastContainer } from 'react-toastify';
-
 import { Marcellus } from 'next/font/google';
 
 import '../src/styles/globals.css';
 import { Layout } from '@/components/layout';
+import { ToastWrapper } from '@/components/ToastWrapper';
 
 const marcellus = Marcellus({
   subsets: ['latin'],
@@ -71,14 +70,14 @@ export default function RootLayout({
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
             j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-MS9DCSK');
+            })(window,document,'script','dataLayer','GTM-W9ZB7ZX');
           `,
           }}
         />
       </head>
       <body className="antialiased">
         <Layout>{children}</Layout>
-        <ToastContainer />
+        <ToastWrapper />
       </body>
     </html>
   );
