@@ -303,7 +303,11 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         // The participation type is now optional
 
         // Validate individual participants if more than 1
-        if (unifiedFormData.participants && parseInt(unifiedFormData.totalNumberOfParticipants) > 1) {
+        if (
+          unifiedFormData.participants &&
+          unifiedFormData.totalNumberOfParticipants &&
+          parseInt(unifiedFormData.totalNumberOfParticipants) > 1
+        ) {
           unifiedFormData.participants.forEach((participant, index: number) => {
             if (!participant.name?.trim()) {
               newErrors[`unified_participant_${index}_name`] = `Participant ${index + 1} name is required`;
@@ -377,10 +381,11 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
     // For open stage events, use the specific participation type price
     if (unifiedFormData?.participationType) {
+      const participationType = unifiedFormData.participationType;
       const openStageTicket = eventTickets.find(
         (ticket) =>
           ticket.name.toLowerCase().includes('open stage') &&
-          ticket.name.toLowerCase().includes(unifiedFormData.participationType.replace('-', ' ')),
+          ticket.name.toLowerCase().includes(participationType.replace('-', ' ')),
       );
       if (openStageTicket) {
         // Remove the base open stage price and add the specific participation type price
