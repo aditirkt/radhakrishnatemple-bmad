@@ -136,7 +136,17 @@ export const SevaTable = ({
                 <TableCell component="td" className="border-0">
                   <Radio
                     className="border-gold"
-                    text={<span className="font-cinzel !font-bold text-primaryDark">{eventSeva?.Title}</span>}
+                    text={
+                      <div className="flex flex-col">
+                        <span className="font-cinzel !font-bold text-primaryDark">{eventSeva?.Title}</span>
+                        {/* Show date and schedule title for daily schedule sevas */}
+                        {(eventSeva as any).date && (
+                          <span className="text-xs text-blue-600 font-semibold">
+                            {(eventSeva as any).formattedDate} - {(eventSeva as any).scheduleTitle}
+                          </span>
+                        )}
+                      </div>
+                    }
                     checked={isSelected}
                     onClick={handleSelectItem}
                     onChange={() => {}}
@@ -281,7 +291,13 @@ export const SevaTable = ({
                       <span className="text-sm lg:text-lg text-primaryDark font-bold ml-2 mr-2">
                         {eventSeva?.Title}
                       </span>
-                      <span className="text-xs text-gray-600">{eventSeva?.Description}</span>
+                      {/* Show date and schedule title for daily schedule sevas */}
+                      {(eventSeva as any).date && (
+                        <span className="text-xs text-blue-600 font-semibold ml-2 mr-2">
+                          {(eventSeva as any).formattedDate} - {(eventSeva as any).scheduleTitle}
+                        </span>
+                      )}
+                      <span className="text-xs text-gray-600 ml-2 mr-2">{eventSeva?.Description}</span>
                     </div>
                   </div>
                 </div>

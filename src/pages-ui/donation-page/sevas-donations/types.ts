@@ -39,13 +39,34 @@ export type EventData = {
   attributes: EventAttributes;
 };
 
+export type ScheduleItem = {
+  id: number;
+  Date: string;
+  StartTime: string;
+  EndTIme: string;
+  Details: string;
+  Venue: {
+    city: string;
+    address: string;
+    country: {
+      name: string;
+      shortName: string;
+    };
+    latitude: number;
+    longitude: number;
+  };
+  Stream: any;
+  Sevas: Seva[];
+};
+
 export type LiveStreamType = {
   id: number;
   attributes: {
     Title: string; // Changed from any
     Description: string; // Changed from any
     EventSevas: Seva[];
-    // SponsorsInfo: SponsorsInfo[];
+    Schedule: ScheduleItem[];
+    SponsorsInfo: any[];
     IsNeedToSignIn: boolean;
   };
 };
