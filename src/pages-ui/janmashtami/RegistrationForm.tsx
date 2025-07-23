@@ -605,9 +605,26 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           </p>
         </div>
 
-        {/* Forms Container - Side by Side Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
-          {/* Main Registration Form - Left Side */}
+        {/* Forms Container - Mobile First Layout */}
+        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-6 lg:gap-8 items-start">
+          {/* Event Registration Details - Mobile Only */}
+          <div className="lg:hidden p-4 bg-white/8 rounded-2xl border border-white/20">
+            <h4 className="text-sm font-bold text-black mb-3 uppercase tracking-wide">Event Registration Details</h4>
+            <div className="space-y-2 text-xs text-black/80">
+              <p>
+                • <strong>Fancy Dress Competition:</strong> $10 registration fee with age group categories.
+              </p>
+              <p>
+                • <strong>Kids Workshop:</strong> $10 registration fee for multiple participants.
+              </p>
+              <p>
+                • <strong>Open Stage Performance:</strong> $50-$100 registration fee based on participation type.
+              </p>
+              <p className="text-yellow-300 font-medium">Note: You can select multiple participation events.</p>
+            </div>
+          </div>
+
+          {/* Main Registration Form */}
           <div className="flex flex-col">
             {!isSubmitted && (
               <div className="bg-primaryLight backdrop-blur-xl rounded-3xl p-6 md:p-8 border border-white/20 shadow-2xl">
@@ -855,8 +872,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                     </div>
                   )}
 
-                  {/* Submit Button */}
-                  <div className="w-full">
+                  {/* Submit Button - Desktop Only */}
+                  <div className="hidden lg:block w-full">
                     <button
                       type="submit"
                       disabled={isSubmitting}
@@ -965,9 +982,54 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
             )}
           </div>
 
-          {/* Unified Event Form - Right Side */}
-          <div className="flex flex-col space-y-4">
-            {/* Unified Form Notice */}
+          {/* Event Registration Form - Mobile Only */}
+          {showUnifiedForm && (
+            <div className="lg:hidden bg-primaryLight backdrop-blur-sm rounded-2xl p-4 md:p-6 border border-white/20 shadow-xl w-full max-w-none">
+              <h3 className="text-base font-bold text-black mb-3 uppercase tracking-wide">Event Registration Form</h3>
+              <EventForm
+                selectedEvents={formData.selectedEvents}
+                onFormDataChange={handleUnifiedFormDataChange}
+                errors={errors}
+                eventTickets={eventTickets}
+              />
+            </div>
+          )}
+
+          {/* Submit Button - Mobile Only */}
+          {!isSubmitted && (
+            <div className="lg:hidden w-full">
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  const form = document.querySelector('form');
+                  if (form) {
+                    form.dispatchEvent(new Event('submit', { bubbles: true }));
+                  }
+                }}
+                disabled={isSubmitting}
+                className={`w-full font-bold py-4 px-6 rounded-2xl transition-all duration-300 text-base shadow-lg ${
+                  isSubmitting
+                    ? 'bg-gray-500 cursor-not-allowed shadow-none'
+                    : 'bg-primaryDark hover:bg-primary text-white hover:scale-[1.02] hover:shadow-xl'
+                }`}
+              >
+                {isSubmitting ? (
+                  <div className="flex items-center justify-center space-x-3">
+                    <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                    <span>Submitting...</span>
+                  </div>
+                ) : totalFees > 0 ? (
+                  `Complete Registration `
+                ) : (
+                  'Complete Registration'
+                )}
+              </button>
+            </div>
+          )}
+
+          {/* Desktop Sidebar - Event Registration Details and Form */}
+          <div className="hidden lg:flex flex-col space-y-4">
+            {/* Event Registration Details - Desktop Only */}
             <div className="p-4 bg-white/8 rounded-2xl border border-white/20">
               <h4 className="text-sm font-bold text-black mb-3 uppercase tracking-wide">Event Registration Details</h4>
               <div className="space-y-2 text-xs text-black/80">
@@ -984,21 +1046,17 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
               </div>
             </div>
 
-            {/* Unified Event Form */}
+            {/* Unified Event Form - Desktop Only */}
             {showUnifiedForm && (
-              <>
-                <div className="bg-primaryLight backdrop-blur-sm rounded-2xl p-4 border border-white/20 shadow-xl">
-                  <h3 className="text-base font-bold text-black mb-3 uppercase tracking-wide">
-                    Event Registration Form
-                  </h3>
-                  <EventForm
-                    selectedEvents={formData.selectedEvents}
-                    onFormDataChange={handleUnifiedFormDataChange}
-                    errors={errors}
-                    eventTickets={eventTickets}
-                  />
-                </div>
-              </>
+              <div className="bg-primaryLight backdrop-blur-sm rounded-2xl p-4 border border-white/20 shadow-xl">
+                <h3 className="text-base font-bold text-black mb-3 uppercase tracking-wide">Event Registration Form</h3>
+                <EventForm
+                  selectedEvents={formData.selectedEvents}
+                  onFormDataChange={handleUnifiedFormDataChange}
+                  errors={errors}
+                  eventTickets={eventTickets}
+                />
+              </div>
             )}
           </div>
         </div>
