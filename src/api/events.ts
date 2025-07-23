@@ -48,6 +48,7 @@ interface VenueData {
 }
 
 interface ApiEventItem {
+  id: number;
   attributes: EventAttributes;
 }
 
@@ -255,9 +256,12 @@ export const getEventBySlug = async (slug: string): Promise<EventData | null> =>
           : undefined;
 
       return {
-        ...eventData,
-        Venue: venueData,
-      } as EventData;
+        id: 0, // Fallback ID since we don't have the actual ID
+        attributes: {
+          ...eventData,
+          Venue: venueData,
+        },
+      } as unknown as EventData;
     } else {
       console.log(`Failed with ${endpoint.name} endpoint: ${result.error || 'No data found'}`);
     }
@@ -276,29 +280,32 @@ const getFallbackEvent = (slug: string): EventData | null => {
   // Basic fallback data for chaitra-navratri
   if (slug === 'chaitra-navratri') {
     return {
-      EventTitle: 'Chaitra Navratri',
-      EventDescription: 'Chaitra Navratri celebration event',
-      EventSubtitle: 'Celebrating the divine',
-      StartTime: '2023-04-22T10:00:00.000Z',
-      EndTime: '2023-04-30T18:00:00.000Z',
-      Venue: {
-        city: 'Delhi',
-        address: 'JKYog Center',
-        country: {
-          name: 'India',
-          shortName: 'IN',
+      id: 0,
+      attributes: {
+        EventTitle: 'Chaitra Navratri',
+        EventDescription: 'Chaitra Navratri celebration event',
+        EventSubtitle: 'Celebrating the divine',
+        StartTime: '2023-04-22T10:00:00.000Z',
+        EndTime: '2023-04-30T18:00:00.000Z',
+        Venue: {
+          city: 'Delhi',
+          address: 'JKYog Center',
+          country: {
+            name: 'India',
+            shortName: 'IN',
+          },
+          latitude: 28.6139,
+          longitude: 77.209,
         },
-        latitude: 28.6139,
-        longitude: 77.209,
+        uuid: 'fallback-chaitra-navratri',
+        IsRegistration: false,
+        BannerURL: '',
+        WhatsAppGroupUrl: null,
+        ContactEmail: 'info@jkyog.org',
+        ContactPhoneNumber: '',
+        Content: [],
       },
-      uuid: 'fallback-chaitra-navratri',
-      IsRegistration: false,
-      BannerURL: '',
-      WhatsAppGroupUrl: null,
-      ContactEmail: 'info@jkyog.org',
-      ContactPhoneNumber: '',
-      Content: [],
-    };
+    } as unknown as EventData;
   }
 
   // Add more fallback events as needed
@@ -359,20 +366,23 @@ export const getAllEvents = async (): Promise<EventData[]> => {
         const eventData = item.attributes;
 
         return {
-          ...eventData,
-          Venue: eventData.Venue
-            ? {
-                city: eventData.Venue.city || '',
-                address: eventData.Venue.address || '',
-                country: {
-                  name: eventData.Venue.country?.name || '',
-                  shortName: eventData.Venue.country?.shortName || '',
-                },
-                latitude: parseFloat(String(eventData.Venue.latitude)) || 0,
-                longitude: parseFloat(String(eventData.Venue.longitude)) || 0,
-              }
-            : undefined,
-        } as EventData;
+          id: item.id || 0,
+          attributes: {
+            ...eventData,
+            Venue: eventData.Venue
+              ? {
+                  city: eventData.Venue.city || '',
+                  address: eventData.Venue.address || '',
+                  country: {
+                    name: eventData.Venue.country?.name || '',
+                    shortName: eventData.Venue.country?.shortName || '',
+                  },
+                  latitude: parseFloat(String(eventData.Venue.latitude)) || 0,
+                  longitude: parseFloat(String(eventData.Venue.longitude)) || 0,
+                }
+              : undefined,
+          },
+        } as unknown as EventData;
       });
     }
   }
