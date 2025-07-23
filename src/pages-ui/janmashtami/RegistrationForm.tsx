@@ -14,6 +14,21 @@ interface RegistrationFormProps {
   uuid?: string;
 }
 
+// Create a singleton Stripe instance
+let stripePromise: Promise<any> | null = null;
+
+const getStripe = () => {
+  if (!stripePromise) {
+    const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISH_KEY;
+    if (!publishableKey) {
+      console.error('Stripe publishable key is missing');
+      return null;
+    }
+    stripePromise = loadStripe(publishableKey);
+  }
+  return stripePromise;
+};
+
 // API Response Types
 interface EventTicket {
   createdAt: string;
@@ -676,7 +691,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
               },
             },
           }}
-          stripe={loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISH_KEY!)}
+          stripe={getStripe()}
         >
           <CheckoutForm
             email="poojaraghunath@gmail.com"
