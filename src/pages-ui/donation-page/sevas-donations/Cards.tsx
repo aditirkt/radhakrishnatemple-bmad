@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef, useMemo } from 'react';
 
-import * as gsap from 'gsap';
+import { gsap } from 'gsap';
 
 import { SevaOpportunitiesProps } from './seva-opportunities';
 import { CurrencyCode } from './step-container';

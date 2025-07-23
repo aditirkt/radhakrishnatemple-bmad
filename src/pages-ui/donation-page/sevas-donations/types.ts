@@ -62,7 +62,12 @@ export type ScheduleItem = {
     latitude: number;
     longitude: number;
   };
-  Stream: any;
+  Stream: {
+    id: number;
+    title: string;
+    description: string;
+    url?: string;
+  } | null;
   Sevas: Seva[];
 };
 
@@ -73,7 +78,12 @@ export type LiveStreamType = {
     Description: string; // Changed from any
     EventSevas: Seva[];
     Schedule: ScheduleItem[];
-    SponsorsInfo: any[];
+    SponsorsInfo: {
+      id: number;
+      name: string;
+      logo?: string;
+      website?: string;
+    }[];
     IsNeedToSignIn: boolean;
   };
 };
