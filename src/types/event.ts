@@ -1,3 +1,5 @@
+import { ReactNode } from 'react';
+
 export type VenueType = {
   city: string;
   address: string;
@@ -213,11 +215,6 @@ export type LiveStreamScheduleItem = {
 // Import Seva from '@/pages-ui/donation-page/sevas-donations/types' instead
 
 export type EventData = {
-  id: number;
-  attributes: EventAttributes;
-};
-
-export type EventDataWithContent = {
   Content?:
     | {
         __component: string;
@@ -262,7 +259,7 @@ export type EventDataWithContent = {
   SponsorsInfo?: unknown; // Changed from any to unknown
 };
 
-export type EventState = EventDataWithContent & {
+export type EventState = EventData & {
   isLoading: boolean;
   error: string | null;
 };
@@ -272,8 +269,6 @@ export type EventContextType = {
   refreshEvent: () => Promise<void>;
   isValidEvent: boolean;
 };
-
-import { ReactNode } from 'react';
 
 export type Stat = {
   Name: string;
