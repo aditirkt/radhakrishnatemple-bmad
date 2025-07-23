@@ -1,11 +1,14 @@
 'use client';
 
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
+import { Elements } from '@stripe/react-stripe-js';
+import { loadStripe } from '@stripe/stripe-js';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 
 import EventForm from './EventForm';
+import { CheckoutForm } from '../payment-summary/checkout-form';
 
 interface RegistrationFormProps {
   uuid?: string;
@@ -124,22 +127,38 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [showPaymentSummary, setShowPaymentSummary] = useState(false);
+  const [clientSecret, setClientSecret] = useState<string | null>(null);
 
-  // Fetch event tickets from API
+  // Fetch event tickets from API - Enhanced error handling
   useEffect(() => {
     const fetchEventTickets = async () => {
       try {
+        setLoading(true);
+        setFeedback('');
+
         const response = await fetch(`https://api.jkyog.org/api/event-ticket/get-event-tickets/${uuid}?currency=usd`);
+
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
+
         const data: EventTicket[] = await response.json();
+
+        if (!Array.isArray(data)) {
+          throw new Error('Invalid data format received from server');
+        }
+
         // Sort event tickets by ID in ascending order
         const sortedData = data.sort((a, b) => a.id - b.id);
         setEventTickets(sortedData);
+
+        if (sortedData.length === 0) {
+          setFeedback('No events are currently available for registration.');
+        }
       } catch (error) {
         console.error('Error fetching event tickets:', error);
-        setFeedback('Error loading events. Please refresh the page.');
+        setFeedback('Unable to load events. Please refresh the page or try again later.');
       } finally {
         setLoading(false);
       }
@@ -172,32 +191,39 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     [eventTickets],
   );
 
-  // Validation functions
+  // Validation functions - Enhanced to match event registration system
   const validateEmail = (email: string): boolean => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   };
 
   const validatePhone = (phone: string): boolean => {
-    const phoneRegex = /^\d{10}$/;
-    return phoneRegex.test(phone);
+    // Remove all non-digit characters and check if it's 10 digits
+    const cleanPhone = phone.replace(/\D/g, '');
+    return cleanPhone.length === 10;
+  };
+
+  const validateName = (name: string): boolean => {
+    // Check if name contains only letters, spaces, and common name characters
+    const nameRegex = /^[a-zA-Z\s\-'\.]+$/;
+    return nameRegex.test(name) && name.trim().length >= 2;
   };
 
   const validateForm = (): boolean => {
     const newErrors: { [key: string]: string } = {};
     console.log('Starting form validation');
 
-    // Main form validation
+    // Main form validation - Enhanced to match event registration system
     if (!formData.firstName.trim()) {
       newErrors.firstName = 'First name is required';
-    } else if (formData.firstName.trim().length < 2) {
-      newErrors.firstName = 'First name must be at least 2 characters';
+    } else if (!validateName(formData.firstName)) {
+      newErrors.firstName = 'First name should not contain numbers or special characters';
     }
 
     if (!formData.lastName.trim()) {
       newErrors.lastName = 'Last name is required';
-    } else if (formData.lastName.trim().length < 2) {
-      newErrors.lastName = 'Last name must be at least 2 characters';
+    } else if (!validateName(formData.lastName)) {
+      newErrors.lastName = 'Last name should not contain numbers or special characters';
     }
 
     if (!formData.email.trim()) {
@@ -209,7 +235,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     if (!formData.phone.trim()) {
       newErrors.phone = 'Phone number is required';
     } else if (!validatePhone(formData.phone)) {
-      newErrors.phone = 'Please enter a valid 10-digit phone number';
+      newErrors.phone = 'Please enter a valid 10-digit phone number (digits only)';
     }
 
     if (!formData.city.trim()) {
@@ -435,6 +461,17 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     }
     console.log('Form validation passed');
 
+    // Check if total fees are >= $1, if so show payment summary
+    if (totalFees >= 1) {
+      setShowPaymentSummary(true);
+      return;
+    }
+
+    // For free registrations, proceed with direct submission
+    await submitRegistration();
+  };
+
+  const submitRegistration = async () => {
     setIsSubmitting(true);
     setFeedback('Submitting...');
     setShowWhatsAppLink(false);
@@ -521,7 +558,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           lastName: formData.lastName,
           email: formData.email,
           phoneNumber: formattedPhone,
-          consentToContact: formData.joinWhatsApp,
+          consentToContact: true,
         },
         personalInformation: {
           country: 'United States',
@@ -593,12 +630,14 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         });
         setUnifiedFormData(null);
       } else {
-        const errorData = (await response.json()) as { message?: string };
-        setFeedback(errorData.message || 'Registration failed. Please try again.');
+        const errorData = (await response.json()) as { message?: string; error?: string };
+        const errorMessage = errorData.message || errorData.error || 'Registration failed. Please try again.';
+        setFeedback(errorMessage);
+        console.error('Registration API error:', errorData);
       }
     } catch (error) {
       console.error('Registration error:', error);
-      setFeedback('An error occurred. Please try again later.');
+      setFeedback('Network error. Please check your connection and try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -617,6 +656,299 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       {error}
     </p>
   );
+
+  // Checkout Form Component
+  const CheckoutFormComponent = () => {
+    return (
+      <div className="bg-primaryLight backdrop-blur-xl rounded-3xl p-6 md:p-8 border border-white/20 shadow-2xl">
+        <div className="text-center mb-8">
+          <h3 className="text-2xl font-marcellus font-bold text-black mb-4">Complete Your Payment</h3>
+          <p className="text-black/80">Please enter your payment details to complete your registration.</p>
+        </div>
+
+        <Elements
+          options={{
+            clientSecret: clientSecret!,
+            loader: 'always',
+            appearance: {
+              variables: {
+                borderRadius: '20px',
+              },
+            },
+          }}
+          stripe={loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISH_KEY!)}
+        >
+          <CheckoutForm
+            email="poojaraghunath@gmail.com"
+            firstName="Pooja"
+            lastName="Raghunath"
+            phoneNumber="+15085966841"
+          />
+        </Elements>
+
+        {/* Back Button */}
+        <div className="mt-6">
+          <button
+            type="button"
+            onClick={() => {
+              setClientSecret(null);
+              setShowPaymentSummary(false);
+            }}
+            className="w-full bg-white/10 hover:bg-white/20 text-black font-bold py-3 px-6 rounded-2xl transition-all duration-300 border border-white/20"
+          >
+            Back to Registration
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  // Payment Summary Component
+  const PaymentSummary = () => {
+    const handleProceedToPayment = async () => {
+      setIsSubmitting(true);
+      setFeedback('Processing payment...');
+
+      const formattedPhone = `${formData.countryCode}${formData.phone}`;
+
+      // Build comment with main form data and specialized form data
+      let comment = '';
+
+      // Build detailed comment for participation events
+      const participationEventDetails = formData.selectedEvents
+        .map((eventId: string) => {
+          const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+          if (!eventTicket) return null;
+
+          let eventInfo = `Event: ${eventTicket.name}`;
+
+          // Add price information only if price is greater than 0
+          if (eventTicket.price > 0) {
+            eventInfo += ` | Price: $${eventTicket.price}`;
+          }
+
+          // Add unified form data if available
+          if (unifiedFormData) {
+            if (unifiedFormData.participantOrGroupName) {
+              eventInfo += ` | Participant/Group: ${unifiedFormData.participantOrGroupName}`;
+            }
+
+            if (unifiedFormData.totalNumberOfParticipants) {
+              eventInfo += ` | Number of Participants: ${unifiedFormData.totalNumberOfParticipants}`;
+            }
+
+            if (unifiedFormData.ageGroup) {
+              eventInfo += ` | Age Group: ${unifiedFormData.ageGroup}`;
+            }
+
+            // Participation type is now optional - only include if provided
+            if (unifiedFormData.participationType) {
+              const participationType = unifiedFormData.participationType;
+              eventInfo += ` | Participation Type: ${participationType.replace('-', ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())}`;
+            }
+
+            // Add individual participant details if more than 1 participant
+            if (unifiedFormData.participants && unifiedFormData.participants.length > 0) {
+              const participantDetails = unifiedFormData.participants
+                .filter((participant) => participant.name?.trim() && participant.ageGroup) // Only include participants with both name and age group
+                .map((participant, index: number) => {
+                  return `P${index + 1}: ${participant.name} (${participant.ageGroup})`;
+                })
+                .join(', ');
+
+              if (participantDetails) {
+                eventInfo += ` | Participants: ${participantDetails}`;
+              }
+            }
+          }
+
+          return eventInfo;
+        })
+        .filter(Boolean)
+        .join('; ');
+
+      comment = participationEventDetails;
+
+      const payload = {
+        contactInformation: {
+          firstName: 'Pooja',
+          lastName: 'Raghunath',
+          email: 'poojaraghunath@gmail.com',
+          phoneNumber: '+15085966841',
+          consentToContact: true,
+        },
+        personalInformation: {
+          country: 'United States',
+          state: 'Tx',
+          city: 'Allen-Frisco',
+          zipCode: '75013',
+          age: 40,
+          gender: 'female',
+        },
+        saveForFutureUse: true,
+        discoveryMethod: '',
+        ticketType: 'In-person',
+        familyMembers: [
+          {
+            firstName: 'Murali',
+            lastName: 'Krishna',
+            email: 'murali.krishna54@gmail.com',
+            age: 44,
+            gender: 'male',
+            ticketType: 'In-person',
+          },
+        ],
+        promocode: 'SUPERBIRD',
+        registrationFormat: 'in_person',
+        eventUuid: '502ac254-4107-4feb-90fc-f546aa0ad749',
+        currency: 'usd',
+        eventAddons: [],
+        additionalInformation: {
+          arrivalDate: '2025-07-22',
+          arrivalTime: '00:00:00',
+          departureDate: '2025-07-22',
+          departureTime: '00:00:00',
+        },
+        comment: '',
+        paymentService: 'stripe',
+      };
+
+      try {
+        console.log('Creating payment intent with payload:', payload);
+        const response = await fetch('https://api.jkyog.org/api/event-registration/create-event-registration', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+
+          // Set client secret to show checkout form inline
+          setClientSecret(data.clientSecret);
+          setIsSubmitting(false);
+        } else {
+          const errorData = (await response.json()) as { message?: string; error?: string };
+          const errorMessage = errorData.message || errorData.error || 'Payment setup failed. Please try again.';
+          setFeedback(errorMessage);
+          console.error('Payment setup API error:', errorData);
+          setIsSubmitting(false);
+        }
+      } catch (error) {
+        console.error('Payment setup error:', error);
+        setFeedback('Network error. Please check your connection and try again.');
+        setIsSubmitting(false);
+      }
+    };
+
+    return (
+      <div className="bg-primaryLight backdrop-blur-xl rounded-3xl p-6 md:p-8 border border-white/20 shadow-2xl">
+        <div className="text-center mb-8">
+          <h3 className="text-2xl font-marcellus font-bold text-black mb-4">Payment Summary</h3>
+          <p className="text-black/80">Please review your registration details before proceeding to payment.</p>
+        </div>
+
+        {/* Registration Details */}
+        <div className="space-y-6 mb-8">
+          <div className="bg-white/8 rounded-2xl p-4 border border-white/20">
+            <h4 className="text-black font-semibold mb-3 text-sm uppercase tracking-wide">Registration Details</h4>
+            <div className="space-y-2 text-sm text-black/90">
+              <div className="flex justify-between">
+                <span>Name:</span>
+                <span className="font-medium">
+                  {formData.firstName} {formData.lastName}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span>Email:</span>
+                <span className="font-medium">{formData.email}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Phone:</span>
+                <span className="font-medium">
+                  {formData.countryCode}
+                  {formData.phone}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span>City:</span>
+                <span className="font-medium">{formData.city}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Selected Events */}
+          <div className="bg-white/8 rounded-2xl p-4 border border-white/20">
+            <h4 className="text-black font-semibold mb-3 text-sm uppercase tracking-wide">Selected Events</h4>
+            <div className="space-y-3">
+              {formData.selectedEvents.map((eventId) => {
+                const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+                if (eventTicket) {
+                  return (
+                    <div key={eventId} className="flex justify-between items-center p-3 bg-white/5 rounded-xl">
+                      <div>
+                        <div className="font-medium text-black">{eventTicket.name}</div>
+                        <div className="text-xs text-black/70">
+                          Age: {eventTicket.minage}-{eventTicket.maxage}
+                        </div>
+                      </div>
+                      <div className="font-bold text-black">${eventTicket.price.toFixed(2)}</div>
+                    </div>
+                  );
+                }
+                return null;
+              })}
+            </div>
+          </div>
+
+          {/* Total */}
+          <div className="bg-white/8 rounded-2xl p-4 border border-white/20">
+            <div className="flex justify-between items-center">
+              <span className="text-lg font-bold text-black">Total Amount</span>
+              <span className="text-2xl font-bold text-black">${totalFees.toFixed(2)}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex flex-col sm:flex-row gap-4">
+          <button
+            type="button"
+            onClick={() => setShowPaymentSummary(false)}
+            className="flex-1 bg-white/10 hover:bg-white/20 text-black font-bold py-4 px-6 rounded-2xl transition-all duration-300 border border-white/20"
+          >
+            Back to Registration
+          </button>
+          <button
+            type="button"
+            onClick={handleProceedToPayment}
+            disabled={isSubmitting}
+            className={`flex-1 font-bold py-4 px-6 rounded-2xl transition-all duration-300 text-base shadow-lg ${
+              isSubmitting
+                ? 'bg-gray-500 cursor-not-allowed shadow-none'
+                : 'bg-primaryDark hover:bg-primary text-white hover:scale-[1.02] hover:shadow-xl'
+            }`}
+          >
+            {isSubmitting ? (
+              <div className="flex items-center justify-center space-x-3">
+                <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                <span>Processing...</span>
+              </div>
+            ) : (
+              `Proceed to Payment - $${totalFees.toFixed(2)}`
+            )}
+          </button>
+        </div>
+
+        {/* Error Feedback */}
+        {feedback && (
+          <div className="mt-4 p-4 bg-red-500/10 border border-red-400/30 rounded-2xl">
+            <p className="text-red-400 text-sm font-medium">{feedback}</p>
+          </div>
+        )}
+      </div>
+    );
+  };
 
   if (loading) {
     return (
@@ -667,7 +999,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
           {/* Main Registration Form */}
           <div className="flex flex-col">
-            {!isSubmitted && (
+            {!isSubmitted && !showPaymentSummary && (
               <div className="bg-primaryLight backdrop-blur-xl rounded-3xl p-6 md:p-8 border border-white/20 shadow-2xl">
                 <form onSubmit={handleSubmit} className="space-y-5">
                   {/* Personal Information Section */}
@@ -955,6 +1287,9 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
               </div>
             )}
 
+            {showPaymentSummary && !clientSecret && <PaymentSummary />}
+            {clientSecret && <CheckoutFormComponent />}
+
             {isSubmitted && (
               /* Success Message Container */
               <div className="bg-white/8 backdrop-blur-sm rounded-3xl p-10 border border-white/20 shadow-2xl">
@@ -1024,7 +1359,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           </div>
 
           {/* Event Registration Form - Mobile Only */}
-          {showUnifiedForm && (
+          {showUnifiedForm && !showPaymentSummary && !clientSecret && (
             <div className="lg:hidden bg-primaryLight backdrop-blur-sm rounded-2xl p-4 md:p-6 border border-white/20 shadow-xl w-full max-w-none">
               <h3 className="text-base font-bold text-black mb-3 uppercase tracking-wide">Event Registration Form</h3>
               <EventForm
@@ -1037,7 +1372,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           )}
 
           {/* Submit Button - Mobile Only */}
-          {!isSubmitted && (
+          {!isSubmitted && !showPaymentSummary && !clientSecret && (
             <div className="lg:hidden w-full">
               <button
                 onClick={(e) => {
@@ -1088,7 +1423,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
             </div>
 
             {/* Unified Event Form - Desktop Only */}
-            {showUnifiedForm && (
+            {showUnifiedForm && !showPaymentSummary && !clientSecret && (
               <div className="bg-primaryLight backdrop-blur-sm rounded-2xl p-4 border border-white/20 shadow-xl">
                 <h3 className="text-base font-bold text-black mb-3 uppercase tracking-wide">Event Registration Form</h3>
                 <EventForm
