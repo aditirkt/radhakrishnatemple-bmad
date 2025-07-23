@@ -19,6 +19,13 @@ export type Seva = {
   Title: string;
 };
 
+// Extended Seva type with date information for daily schedule sevas
+export type SevaWithDate = Seva & {
+  date?: string;
+  scheduleTitle?: string;
+  formattedDate?: string;
+};
+
 export enum PaymentService {
   STRIPE = 'stripe',
   PAYPAL = 'paypal',
