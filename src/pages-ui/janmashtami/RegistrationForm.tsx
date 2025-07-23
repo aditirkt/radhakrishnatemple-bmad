@@ -511,19 +511,60 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       comment = 'General registration';
     }
 
-    const payload = {
-      eventUuid: uuid,
-      contactInformation: {
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-        email: formData.email,
-        phoneNumber: formattedPhone,
-      },
-      personalInformation: {
-        city: formData.city,
-      },
-      comment: comment,
-    };
+    let payload;
+
+    if (hasParticipationEvents) {
+      // Use new payload structure for participation events
+      payload = {
+        contactInformation: {
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          email: formData.email,
+          phoneNumber: formattedPhone,
+          consentToContact: formData.joinWhatsApp,
+        },
+        personalInformation: {
+          country: 'United States',
+          state: 'Tx',
+          city: formData.city,
+          zipCode: '75013',
+          age: 40,
+          gender: 'female',
+        },
+        saveForFutureUse: true,
+        discoveryMethod: '',
+        ticketType: 'In-person',
+        familyMembers: [],
+        promocode: '',
+        registrationFormat: 'in_person',
+        eventUuid: uuid,
+        currency: 'usd',
+        eventAddons: [],
+        additionalInformation: {
+          arrivalDate: '2025-07-22',
+          arrivalTime: '00:00:00',
+          departureDate: '2025-07-22',
+          departureTime: '00:00:00',
+        },
+        comment: comment,
+        paymentService: 'stripe',
+      };
+    } else {
+      // Use original payload structure for general registration
+      payload = {
+        eventUuid: uuid,
+        contactInformation: {
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          email: formData.email,
+          phoneNumber: formattedPhone,
+        },
+        personalInformation: {
+          city: formData.city,
+        },
+        comment: comment,
+      };
+    }
 
     try {
       console.log('Sending API request with payload:', payload);
@@ -794,7 +835,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
                   {/* Total Calculation */}
                   {totalFees > 0 && (
-                    <div className="p-4 bg-white/8 rounded-2xl border border-white/20 hidden">
+                    <div className="p-4 bg-white/8 rounded-2xl border border-white/20">
                       <h4 className="text-black font-semibold mb-3 text-sm uppercase tracking-wide">Fee Breakdown</h4>
                       <div className="space-y-2">
                         {formData.selectedEvents.map((eventId) => {
