@@ -821,7 +821,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           departureDate: '2025-07-22',
           departureTime: '00:00:00',
         },
-        comment: '',
+        comment: comment,
         paymentService: 'stripe',
       };
 
@@ -837,7 +837,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           const data = await response.json();
 
           // Set client secret to show checkout form inline
-          setClientSecret(data.clientSecret);
+          setClientSecret(data.clientSecret as string);
           setIsSubmitting(false);
         } else {
           const errorData = (await response.json()) as { message?: string; error?: string };
