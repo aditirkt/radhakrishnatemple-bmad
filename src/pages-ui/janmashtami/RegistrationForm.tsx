@@ -7,15 +7,16 @@ import { loadStripe } from '@stripe/stripe-js';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 
-import EventForm from './EventForm';
 import { CheckoutForm } from '../payment-summary/checkout-form';
+
+import EventForm from './EventForm';
 
 interface RegistrationFormProps {
   uuid?: string;
 }
 
 // Create a singleton Stripe instance
-let stripePromise: Promise<any> | null = null;
+let stripePromise: Promise<import('@stripe/stripe-js').Stripe | null> | null = null;
 
 const getStripe = () => {
   if (!stripePromise) {
@@ -220,7 +221,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
   const validateName = (name: string): boolean => {
     // Check if name contains only letters, spaces, and common name characters
-    const nameRegex = /^[a-zA-Z\s\-'\.]+$/;
+    const nameRegex = /^[a-zA-Z\s\-'.]+$/;
     return nameRegex.test(name) && name.trim().length >= 2;
   };
 
@@ -495,8 +496,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       window.open('https://rktdallas.live/JoinWhatsApp/RKTInspirations', '_blank');
     }
 
-    const formattedPhone = `${formData.countryCode}${formData.phone}`;
-
     // Build comment with main form data and specialized form data
     let comment = '';
 
@@ -572,7 +571,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           firstName: formData.firstName,
           lastName: formData.lastName,
           email: formData.email,
-          phoneNumber: formattedPhone,
+          phoneNumber: `${formData.countryCode}${formData.phone}`,
           consentToContact: true,
         },
         personalInformation: {
@@ -609,7 +608,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           firstName: formData.firstName,
           lastName: formData.lastName,
           email: formData.email,
-          phoneNumber: formattedPhone,
+          phoneNumber: `${formData.countryCode}${formData.phone}`,
         },
         personalInformation: {
           city: formData.city,
@@ -675,9 +674,9 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
   // Checkout Form Component
   const CheckoutFormComponent = () => {
     return (
-      <div className="bg-primaryLight backdrop-blur-xl rounded-3xl p-6 md:p-8 border border-white/20 shadow-2xl">
-        <div className="text-center mb-8">
-          <h3 className="text-2xl font-marcellus font-bold text-black mb-4">Complete Your Payment</h3>
+      <div className="rounded-3xl border border-white/20 bg-primaryLight p-6 shadow-2xl backdrop-blur-xl md:p-8">
+        <div className="mb-8 text-center">
+          <h3 className="mb-4 text-2xl font-marcellus font-bold text-black">Complete Your Payment</h3>
           <p className="text-black/80">Please enter your payment details to complete your registration.</p>
         </div>
 
@@ -709,7 +708,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
               setClientSecret(null);
               setShowPaymentSummary(false);
             }}
-            className="w-full bg-white/10 hover:bg-white/20 text-black font-bold py-3 px-6 rounded-2xl transition-all duration-300 border border-white/20"
+            className="w-full rounded-2xl border border-white/20 bg-white/10 px-6 py-3 font-bold text-black transition-all duration-300 hover:bg-white/20"
           >
             Back to Registration
           </button>
@@ -723,8 +722,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     const handleProceedToPayment = async () => {
       setIsSubmitting(true);
       setFeedback('Processing payment...');
-
-      const formattedPhone = `${formData.countryCode}${formData.phone}`;
 
       // Build comment with main form data and specialized form data
       let comment = '';
@@ -857,16 +854,16 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     };
 
     return (
-      <div className="bg-primaryLight backdrop-blur-xl rounded-3xl p-6 md:p-8 border border-white/20 shadow-2xl">
-        <div className="text-center mb-8">
-          <h3 className="text-2xl font-marcellus font-bold text-black mb-4">Payment Summary</h3>
+      <div className="rounded-3xl border border-white/20 bg-primaryLight p-6 shadow-2xl backdrop-blur-xl md:p-8">
+        <div className="mb-8 text-center">
+          <h3 className="mb-4 text-2xl font-marcellus font-bold text-black">Payment Summary</h3>
           <p className="text-black/80">Please review your registration details before proceeding to payment.</p>
         </div>
 
         {/* Registration Details */}
-        <div className="space-y-6 mb-8">
-          <div className="bg-white/8 rounded-2xl p-4 border border-white/20">
-            <h4 className="text-black font-semibold mb-3 text-sm uppercase tracking-wide">Registration Details</h4>
+        <div className="mb-8 space-y-6">
+          <div className="rounded-2xl border border-white/20 bg-white/8 p-4">
+            <h4 className="mb-3 text-sm font-semibold uppercase tracking-wide text-black">Registration Details</h4>
             <div className="space-y-2 text-sm text-black/90">
               <div className="flex justify-between">
                 <span>Name:</span>
@@ -893,14 +890,14 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           </div>
 
           {/* Selected Events */}
-          <div className="bg-white/8 rounded-2xl p-4 border border-white/20">
-            <h4 className="text-black font-semibold mb-3 text-sm uppercase tracking-wide">Selected Events</h4>
+          <div className="rounded-2xl border border-white/20 bg-white/8 p-4">
+            <h4 className="mb-3 text-sm font-semibold uppercase tracking-wide text-black">Selected Events</h4>
             <div className="space-y-3">
               {formData.selectedEvents.map((eventId) => {
                 const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
                 if (eventTicket) {
                   return (
-                    <div key={eventId} className="flex justify-between items-center p-3 bg-white/5 rounded-xl">
+                    <div key={eventId} className="flex items-center justify-between rounded-xl bg-white/5 p-3">
                       <div>
                         <div className="font-medium text-black">{eventTicket.name}</div>
                         <div className="text-xs text-black/70">
@@ -917,8 +914,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           </div>
 
           {/* Total */}
-          <div className="bg-white/8 rounded-2xl p-4 border border-white/20">
-            <div className="flex justify-between items-center">
+          <div className="rounded-2xl border border-white/20 bg-white/8 p-4">
+            <div className="flex items-center justify-between">
               <span className="text-lg font-bold text-black">Total Amount</span>
               <span className="text-2xl font-bold text-black">${totalFees.toFixed(2)}</span>
             </div>
@@ -926,11 +923,11 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row">
           <button
             type="button"
             onClick={() => setShowPaymentSummary(false)}
-            className="flex-1 bg-white/10 hover:bg-white/20 text-black font-bold py-4 px-6 rounded-2xl transition-all duration-300 border border-white/20"
+            className="flex-1 rounded-2xl border border-white/20 bg-white/10 px-6 py-4 font-bold text-black transition-all duration-300 hover:bg-white/20"
           >
             Back to Registration
           </button>
@@ -938,15 +935,15 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
             type="button"
             onClick={handleProceedToPayment}
             disabled={isSubmitting}
-            className={`flex-1 font-bold py-4 px-6 rounded-2xl transition-all duration-300 text-base shadow-lg ${
+            className={`flex-1 rounded-2xl px-6 py-4 text-base font-bold shadow-lg transition-all duration-300 ${
               isSubmitting
-                ? 'bg-gray-500 cursor-not-allowed shadow-none'
-                : 'bg-primaryDark hover:bg-primary text-white hover:scale-[1.02] hover:shadow-xl'
+                ? 'cursor-not-allowed bg-gray-500 shadow-none'
+                : 'bg-primaryDark text-white hover:scale-[1.02] hover:bg-primary hover:shadow-xl'
             }`}
           >
             {isSubmitting ? (
               <div className="flex items-center justify-center space-x-3">
-                <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
                 <span>Processing...</span>
               </div>
             ) : (
@@ -957,8 +954,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
         {/* Error Feedback */}
         {feedback && (
-          <div className="mt-4 p-4 bg-red-500/10 border border-red-400/30 rounded-2xl">
-            <p className="text-red-400 text-sm font-medium">{feedback}</p>
+          <div className="mt-4 rounded-2xl border border-red-400/30 bg-red-500/10 p-4">
+            <p className="text-sm font-medium text-red-400">{feedback}</p>
           </div>
         )}
       </div>
@@ -1265,15 +1262,15 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className={`w-full font-bold py-4 px-6 rounded-2xl transition-all duration-300 text-base shadow-lg ${
+                      className={`w-full rounded-2xl px-6 py-4 text-base font-bold shadow-lg transition-all duration-300 ${
                         isSubmitting
-                          ? 'bg-gray-500 cursor-not-allowed shadow-none'
-                          : 'bg-primaryDark hover:bg-primary text-white hover:scale-[1.02] hover:shadow-xl'
+                          ? 'cursor-not-allowed bg-gray-500 shadow-none'
+                          : 'bg-primaryDark text-white hover:scale-[1.02] hover:bg-primary hover:shadow-xl'
                       }`}
                     >
                       {isSubmitting ? (
                         <div className="flex items-center justify-center space-x-3">
-                          <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                          <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
                           <span>Submitting...</span>
                         </div>
                       ) : totalFees > 0 ? (
@@ -1398,15 +1395,15 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                   }
                 }}
                 disabled={isSubmitting}
-                className={`w-full font-bold py-4 px-6 rounded-2xl transition-all duration-300 text-base shadow-lg ${
+                className={`w-full rounded-2xl px-6 py-4 text-base font-bold shadow-lg transition-all duration-300 ${
                   isSubmitting
-                    ? 'bg-gray-500 cursor-not-allowed shadow-none'
-                    : 'bg-primaryDark hover:bg-primary text-white hover:scale-[1.02] hover:shadow-xl'
+                    ? 'cursor-not-allowed bg-gray-500 shadow-none'
+                    : 'bg-primaryDark text-white hover:scale-[1.02] hover:bg-primary hover:shadow-xl'
                 }`}
               >
                 {isSubmitting ? (
                   <div className="flex items-center justify-center space-x-3">
-                    <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
                     <span>Submitting...</span>
                   </div>
                 ) : totalFees > 0 ? (
@@ -1433,7 +1430,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                 <p>
                   • <strong>Open Stage Performance:</strong> $50-$100 registration fee based on participation type.
                 </p>
-                <p className="text-yellow-300 font-medium">Note: You can select multiple participation events.</p>
+                <p className="font-medium text-yellow-300">Note: You can select multiple participation events.</p>
               </div>
             </div>
 
