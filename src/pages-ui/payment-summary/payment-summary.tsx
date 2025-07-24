@@ -20,6 +20,28 @@ interface FormData {
   selectedEvents: string[];
 }
 
+interface UnifiedFormData {
+  participantOrGroupName?: string;
+  totalNumberOfParticipants?: string;
+  ageGroup?: string;
+  participationType?: string;
+  soloParticipantName?: string;
+  soloParticipantAgeGroup?: string;
+  participants?: Array<{
+    name: string;
+    ageGroup: string;
+  }>;
+  eventParticipants?: {
+    [eventId: string]: {
+      totalNumberOfParticipants: string;
+      participants: Array<{
+        name: string;
+        ageGroup: string;
+      }>;
+    };
+  };
+}
+
 interface PaymentSummaryProps {
   formData: FormData;
   eventTickets: EventTicket[];
@@ -27,6 +49,7 @@ interface PaymentSummaryProps {
   isSubmitting: boolean;
   setShowPaymentSummary: (show: boolean) => void;
   handleProceedToPayment: () => void;
+  unifiedFormData?: UnifiedFormData | null;
 }
 
 const PaymentSummary: React.FC<PaymentSummaryProps> = ({
@@ -36,6 +59,7 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
   isSubmitting,
   setShowPaymentSummary,
   handleProceedToPayment,
+  unifiedFormData,
 }) => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,6 +69,53 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
   const handleBack = (e: React.MouseEvent) => {
     e.preventDefault();
     setShowPaymentSummary(false);
+  };
+
+  // Helper function to get participant count for an event
+  const getParticipantCount = (eventId: string): number => {
+    if (!unifiedFormData) return 1;
+
+    // Check if this is a solo event
+    const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+    if (eventTicket && eventTicket.name.toLowerCase().includes('solo')) {
+      return 1; // Solo events always have 1 participant
+    }
+
+    // Check if this is a group event (flat pricing)
+    if (eventTicket && eventTicket.name.toLowerCase().includes('group')) {
+      return 1; // Group events have flat pricing, so count as 1
+    }
+
+    // For normal events, get participant count from eventParticipants
+    const eventParticipantData = unifiedFormData.eventParticipants?.[eventId];
+    if (eventParticipantData?.totalNumberOfParticipants) {
+      return parseInt(eventParticipantData.totalNumberOfParticipants);
+    }
+
+    // Fallback to legacy participants array for single event
+    if (formData.selectedEvents.length === 1 && unifiedFormData.participants) {
+      return unifiedFormData.participants.length;
+    }
+
+    return 1;
+  };
+
+  // Helper function to calculate event total
+  const calculateEventTotal = (eventTicket: EventTicket, eventId: string): number => {
+    const participantCount = getParticipantCount(eventId);
+
+    // If price is $1, treat as free
+    if (eventTicket.price === 1) {
+      return 0;
+    }
+
+    // Check if this is a group event (flat pricing)
+    if (eventTicket.name.toLowerCase().includes('group')) {
+      return eventTicket.price; // Flat pricing for group events
+    }
+
+    // Participant-based pricing for normal events
+    return eventTicket.price * participantCount;
   };
 
   return (
@@ -118,15 +189,39 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
             {formData.selectedEvents.map((eventId) => {
               const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
               if (eventTicket) {
+                const participantCount = getParticipantCount(eventId);
+                const eventTotal = calculateEventTotal(eventTicket, eventId);
+                const isGroupEvent = eventTicket.name.toLowerCase().includes('group');
+                const isSoloEvent = eventTicket.name.toLowerCase().includes('solo');
+
                 return (
                   <div key={eventId} className="flex items-center justify-between p-3 bg-light-green rounded-xl">
-                    <div>
+                    <div className="flex-1">
                       <p className="font-satoshi-medium text-heading">{eventTicket.name}</p>
-                      <p className="text-xs text-primary-text">
-                        Ages {eventTicket.minage}-{eventTicket.maxage}
-                      </p>
+                      <div className="flex items-center gap-4 text-xs text-primary-text">
+                        <span>
+                          Ages {eventTicket.minage}-{eventTicket.maxage}
+                        </span>
+                        {eventTicket.price === 1 ? (
+                          <span className="text-green-600 font-medium">Free</span>
+                        ) : (
+                          <span>
+                            {isGroupEvent
+                              ? 'Group Event (Flat Rate)'
+                              : isSoloEvent
+                                ? 'Solo Performance'
+                                : `${participantCount} participant${participantCount > 1 ? 's' : ''} × $${eventTicket.price.toFixed(2)}`}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                    <span className="font-satoshi-bold text-primary">${eventTicket.price.toFixed(2)}</span>
+                    <div className="text-right">
+                      {eventTicket.price === 1 ? (
+                        <span className="font-satoshi-bold text-green-600">Free</span>
+                      ) : (
+                        <span className="font-satoshi-bold text-primary">${eventTotal.toFixed(2)}</span>
+                      )}
+                    </div>
                   </div>
                 );
               }

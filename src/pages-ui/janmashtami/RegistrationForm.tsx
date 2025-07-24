@@ -45,10 +45,21 @@ interface UnifiedFormData {
   totalNumberOfParticipants?: string;
   ageGroup?: string;
   participationType?: string;
+  soloParticipantName?: string;
+  soloParticipantAgeGroup?: string;
   participants?: Array<{
     name: string;
     ageGroup: string;
   }>;
+  eventParticipants?: {
+    [eventId: string]: {
+      totalNumberOfParticipants: string;
+      participants: Array<{
+        name: string;
+        ageGroup: string;
+      }>;
+    };
+  };
 }
 
 // Constants
@@ -219,6 +230,21 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     return nameRegex.test(name) && name.trim().length >= 2;
   };
 
+  // Event type detection
+  const getEventType = (eventName: string): 'normal' | 'group' | 'solo' => {
+    const name = eventName.toLowerCase();
+
+    if (name.includes('solo')) {
+      return 'solo';
+    }
+
+    if (name.includes('group') || name.includes('ensemble') || name.includes('team')) {
+      return 'group';
+    }
+
+    return 'normal';
+  };
+
   const validateForm = (): boolean => {
     const newErrors: { [key: string]: string } = {};
 
@@ -253,147 +279,65 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       newErrors.city = 'City must be at least 2 characters';
     }
 
-    // Events are optional - no validation needed
+    // EventForm validation - Check required fields for selected events
+    if (formData.selectedEvents.length > 0 && unifiedFormData) {
+      formData.selectedEvents.forEach((eventId) => {
+        const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+        if (!eventTicket) return;
 
-    // Unified form validation - only validate if unified form data exists and has been started
-    if (showUnifiedForm && unifiedFormData) {
-      // Only validate if the user has started filling out the unified form
-      const hasStartedUnifiedForm =
-        unifiedFormData.participantOrGroupName ||
-        unifiedFormData.totalNumberOfParticipants ||
-        unifiedFormData.ageGroup ||
-        unifiedFormData.participationType;
+        const eventType = getEventType(eventTicket.name);
+        const eventParticipantData = unifiedFormData.eventParticipants?.[eventId];
 
-      if (hasStartedUnifiedForm) {
-        if (!unifiedFormData.participantOrGroupName?.trim()) {
-          newErrors.unified_participantOrGroupName = 'Participant or group name is required';
-        }
-        if (!unifiedFormData.totalNumberOfParticipants) {
-          newErrors.unified_totalNumberOfParticipants = 'Total number of participants is required';
-        } else if (
-          parseInt(unifiedFormData.totalNumberOfParticipants) < 1 ||
-          parseInt(unifiedFormData.totalNumberOfParticipants) > 10
-        ) {
-          newErrors.unified_totalNumberOfParticipants = 'Total number of participants must be between 1 and 10';
-        }
-
-        // Validate age group for Fancy Dress and Kids Fest
-        if (
-          formData.selectedEvents.some((eventId) => {
-            const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
-            return (
-              eventTicket &&
-              (eventTicket.name.toLowerCase().includes('fancy dress') ||
-                eventTicket.name.toLowerCase().includes('kids'))
-            );
-          }) &&
-          !unifiedFormData.ageGroup
-        ) {
-          newErrors.unified_ageGroup = 'Age group is required';
-        }
-
-        // Validate that selected age group is within allowed range for all selected events
-        if (unifiedFormData.ageGroup && formData.selectedEvents.length > 0) {
-          const isValidAgeGroup = formData.selectedEvents.every((eventId) => {
-            const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
-            if (!eventTicket) return false;
-
-            // Parse the selected age group
-            let selectedMinAge, selectedMaxAge;
-            const ageGroup = unifiedFormData.ageGroup!;
-            if (ageGroup === 'adult') {
-              selectedMinAge = 18;
-              selectedMaxAge = 18;
-            } else if (ageGroup.includes('group-')) {
-              // Handle group-a, group-b, etc. for fancy dress
-              const groupMap: { [key: string]: { min: number; max: number } } = {
-                'group-a': { min: 0, max: 3 },
-                'group-b': { min: 4, max: 5 },
-                'group-c': { min: 6, max: 8 },
-                'group-d': { min: 9, max: 17 },
-              };
-              const group = groupMap[ageGroup];
-              if (group) {
-                selectedMinAge = group.min;
-                selectedMaxAge = group.max;
-              } else {
-                return false;
-              }
-            } else if (ageGroup.includes('-')) {
-              [selectedMinAge, selectedMaxAge] = ageGroup.split('-').map(Number);
-            } else {
-              return false;
-            }
-
-            // Check for overlap between age ranges instead of complete containment
-            return selectedMinAge <= eventTicket.maxage && selectedMaxAge >= eventTicket.minage;
-          });
-
-          if (!isValidAgeGroup) {
-            newErrors.unified_ageGroup = 'Selected age group is not valid for one or more selected events';
+        // Solo event validation
+        if (eventType === 'solo') {
+          if (!unifiedFormData.soloParticipantName?.trim()) {
+            newErrors.Event_soloParticipantName = 'Solo performer name is required';
+          }
+          if (!unifiedFormData.soloParticipantAgeGroup?.trim()) {
+            newErrors.Event_soloParticipantAgeGroup = 'Solo performer age group is required';
           }
         }
 
-        // Remove participation type validation as requested
-        // The participation type is now optional
-
-        // Validate individual participants if more than 1
-        if (
-          unifiedFormData.participants &&
-          unifiedFormData.totalNumberOfParticipants &&
-          parseInt(unifiedFormData.totalNumberOfParticipants) > 1
-        ) {
-          unifiedFormData.participants.forEach((participant, index: number) => {
-            if (!participant.name?.trim()) {
-              newErrors[`unified_participant_${index}_name`] = `Participant ${index + 1} name is required`;
-            }
-            if (!participant.ageGroup) {
-              newErrors[`unified_participant_${index}_ageGroup`] = `Participant ${index + 1} age group is required`;
-            } else {
-              // Validate individual participant age group
-              const isValidParticipantAgeGroup = formData.selectedEvents.every((eventId) => {
-                const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
-                if (!eventTicket) return false;
-
-                // Parse the participant's age group
-                let participantMinAge, participantMaxAge;
-                const participantAgeGroup = participant.ageGroup;
-                if (participantAgeGroup === 'adult') {
-                  participantMinAge = 18;
-                  participantMaxAge = 18;
-                } else if (participantAgeGroup.includes('group-')) {
-                  // Handle group-a, group-b, etc. for fancy dress
-                  const groupMap: { [key: string]: { min: number; max: number } } = {
-                    'group-a': { min: 0, max: 3 },
-                    'group-b': { min: 4, max: 5 },
-                    'group-c': { min: 6, max: 8 },
-                    'group-d': { min: 9, max: 17 },
-                  };
-                  const group = groupMap[participantAgeGroup];
-                  if (group) {
-                    participantMinAge = group.min;
-                    participantMaxAge = group.max;
-                  } else {
-                    return false;
-                  }
-                } else if (participantAgeGroup.includes('-')) {
-                  [participantMinAge, participantMaxAge] = participantAgeGroup.split('-').map(Number);
-                } else {
-                  return false;
+        // Group event validation
+        if (eventType === 'group') {
+          if (!eventParticipantData?.totalNumberOfParticipants) {
+            newErrors[`Event_${eventId}_totalNumberOfParticipants`] = 'Number of group members is required';
+          } else {
+            const participantCount = parseInt(eventParticipantData.totalNumberOfParticipants);
+            if (participantCount >= 2 && eventParticipantData.participants) {
+              eventParticipantData.participants.forEach((participant, index) => {
+                if (!participant.name?.trim()) {
+                  newErrors[`Event_${eventId}_participant_${index}_name`] = `Member ${index + 1} name is required`;
                 }
-
-                // Check for overlap between age ranges instead of complete containment
-                return participantMinAge <= eventTicket.maxage && participantMaxAge >= eventTicket.minage;
+                if (!participant.ageGroup?.trim()) {
+                  newErrors[`Event_${eventId}_participant_${index}_ageGroup`] =
+                    `Member ${index + 1} age group is required`;
+                }
               });
-
-              if (!isValidParticipantAgeGroup) {
-                newErrors[`unified_participant_${index}_ageGroup`] =
-                  `Participant ${index + 1} age group is not valid for one or more selected events`;
-              }
             }
-          });
+          }
         }
-      }
+
+        // Normal event validation
+        if (eventType === 'normal') {
+          if (!eventParticipantData?.totalNumberOfParticipants) {
+            newErrors[`Event_${eventId}_totalNumberOfParticipants`] = 'Number of participants is required';
+          } else {
+            const participantCount = parseInt(eventParticipantData.totalNumberOfParticipants);
+            if (participantCount >= 1 && eventParticipantData.participants) {
+              eventParticipantData.participants.forEach((participant, index) => {
+                if (!participant.name?.trim()) {
+                  newErrors[`Event_${eventId}_participant_${index}_name`] = `Participant ${index + 1} name is required`;
+                }
+                if (!participant.ageGroup?.trim()) {
+                  newErrors[`Event_${eventId}_participant_${index}_ageGroup`] =
+                    `Participant ${index + 1} age group is required`;
+                }
+              });
+            }
+          }
+        }
+      });
     }
 
     setErrors(newErrors);
@@ -406,7 +350,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     let total = 0;
 
     // Calculate fees for selected events based on API data
-    // Treat $1 tickets as free (count as $0)
     formData.selectedEvents.forEach((eventId) => {
       const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
       if (eventTicket) {
@@ -414,7 +357,23 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         if (eventTicket.price === 1) {
           total += 0;
         } else {
-          total += eventTicket.price;
+          // Check if this is a group event (flat pricing)
+          const isGroupEvent = eventTicket.name.toLowerCase().includes('group');
+
+          if (isGroupEvent) {
+            // Flat pricing for group events - charge once regardless of participants
+            total += eventTicket.price;
+          } else {
+            // Participant-based pricing for non-group events
+            // Use individual participant count for this specific event
+            const eventParticipantData = unifiedFormData?.eventParticipants?.[eventId];
+            const participantCount = eventParticipantData?.totalNumberOfParticipants
+              ? parseInt(eventParticipantData.totalNumberOfParticipants)
+              : 1;
+
+            // Charge per participant for events like Fancy Dress
+            total += eventTicket.price * participantCount;
+          }
         }
       }
     });
@@ -444,7 +403,10 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     return total;
   };
 
-  const totalFees = useMemo(() => calculateTotalFees(), [formData.selectedEvents, unifiedFormData?.participationType]);
+  const totalFees = useMemo(
+    () => calculateTotalFees(),
+    [formData.selectedEvents, unifiedFormData?.participationType, unifiedFormData?.eventParticipants],
+  );
 
   // Event handlers
   const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -483,15 +445,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     await submitRegistration();
   };
 
-  const submitRegistration = async () => {
-    setIsSubmitting(true);
-    setFeedback('Submitting...');
-    setShowWhatsAppLink(false);
-
-    if (formData.joinWhatsApp) {
-      window.open('https://rktdallas.live/JoinWhatsApp/RKTInspirations', '_blank');
-    }
-
+  // Create a unified registration function to eliminate duplication
+  const createEventRegistration = async (isForPayment: boolean = false) => {
     // Build comment with main form data and specialized form data
     let comment = '';
 
@@ -533,7 +488,12 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
             }
 
             // Add individual participant details if more than 1 participant
-            if (unifiedFormData.participants && unifiedFormData.participants.length > 0) {
+            if (
+              formData.selectedEvents.length === 1 &&
+              unifiedFormData.participants &&
+              unifiedFormData.participants.length > 0
+            ) {
+              // Single event - use legacy participants array
               const participantDetails = unifiedFormData.participants
                 .filter((participant) => participant.name?.trim() && participant.ageGroup) // Only include participants with both name and age group
                 .map((participant, index: number) => {
@@ -544,6 +504,35 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
               if (participantDetails) {
                 eventInfo += ` | Participants: ${participantDetails}`;
               }
+            } else if (formData.selectedEvents.length > 1 && unifiedFormData.eventParticipants) {
+              // Multiple events - use individual event participants
+              const eventParticipantData = unifiedFormData.eventParticipants[eventId];
+              if (
+                eventParticipantData &&
+                eventParticipantData.participants &&
+                eventParticipantData.participants.length > 0
+              ) {
+                const participantDetails = eventParticipantData.participants
+                  .filter((participant) => participant.name?.trim() && participant.ageGroup) // Only include participants with both name and age group
+                  .map((participant, index: number) => {
+                    return `P${index + 1}: ${participant.name} (${participant.ageGroup})`;
+                  })
+                  .join(', ');
+
+                if (participantDetails) {
+                  eventInfo += ` | Participants: ${participantDetails}`;
+                }
+              }
+            }
+
+            // Add solo participant information if this is a solo event
+            const isSoloEvent =
+              eventTicket &&
+              (eventTicket.name.toLowerCase().includes('solo singing') ||
+                eventTicket.name.toLowerCase().includes('solo dance'));
+
+            if (isSoloEvent && unifiedFormData.soloParticipantName && unifiedFormData.soloParticipantAgeGroup) {
+              eventInfo += ` | Solo Performer: ${unifiedFormData.soloParticipantName} (${unifiedFormData.soloParticipantAgeGroup})`;
             }
           }
 
@@ -560,8 +549,11 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
     let payload;
 
-    if (hasParticipationEvents) {
-      // Use new payload structure for participation events
+    // Check if this is a free registration (total fees <= 1)
+    const isFreeRegistration = totalFees <= 1;
+
+    if (hasParticipationEvents && !isFreeRegistration) {
+      // Use new payload structure for paid participation events
       payload = {
         contactInformation: {
           firstName: formData.firstName,
@@ -602,7 +594,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         paymentService: 'stripe',
       };
     } else {
-      // Use original payload structure for general registration
+      // Use original payload structure for free participation events and general registration
       payload = {
         eventUuid: uuid,
         contactInformation: {
@@ -618,39 +610,73 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       };
     }
 
+    const response = await fetch('https://api.jkyog.org/api/event-registration/create-event-registration', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const errorData = (await response.json()) as { message?: string; error?: string };
+      const errorMessage =
+        errorData.message ||
+        errorData.error ||
+        (isForPayment ? 'Payment setup failed. Please try again.' : 'Registration failed. Please try again.');
+      throw new Error(errorMessage);
+    }
+
+    // Check if response has content before trying to parse JSON
+    const responseText = await response.text();
+    if (responseText.trim() === '') {
+      // Empty response for free registrations - return success
+      return { success: true };
+    }
+
+    // Try to parse JSON if there's content
     try {
-      const response = await fetch('https://api.jkyog.org/api/event-registration/create-event-registration', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      if (response.ok) {
-        setFeedback('Thank you! Your registration has been received!');
-        setShowWhatsAppLink(true);
-        setIsSubmitted(true);
-
-        // Reset all form data
-        setFormData({
-          firstName: '',
-          lastName: '',
-          email: '',
-          phone: '',
-          city: '',
-          countryCode: '+1',
-          joinWhatsApp: true,
-          selectedEvents: [],
-        });
-        setUnifiedFormData(null);
-      } else {
-        const errorData = (await response.json()) as { message?: string; error?: string };
-        const errorMessage = errorData.message || errorData.error || 'Registration failed. Please try again.';
-        setFeedback(errorMessage);
-        console.error('Registration API error:', errorData);
+      return JSON.parse(responseText);
+    } catch (parseError) {
+      // If JSON parsing fails, return success for free registrations
+      if (!isForPayment) {
+        return { success: true };
       }
+      throw new Error('Invalid response format from server');
+    }
+  };
+
+  const submitRegistration = async () => {
+    setIsSubmitting(true);
+    setFeedback('Submitting...');
+    setShowWhatsAppLink(false);
+
+    if (formData.joinWhatsApp) {
+      window.open('https://rktdallas.live/JoinWhatsApp/RKTInspirations', '_blank');
+    }
+
+    try {
+      await createEventRegistration(false);
+
+      setFeedback('Thank you! Your submission has been received!');
+      setShowWhatsAppLink(true);
+      setIsSubmitted(true);
+
+      // Reset all form data
+      setFormData({
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        city: '',
+        countryCode: '+1',
+        joinWhatsApp: true,
+        selectedEvents: [],
+      });
+      setUnifiedFormData(null);
     } catch (error) {
       console.error('Registration error:', error);
-      setFeedback('Network error. Please check your connection and try again.');
+      setFeedback(
+        error instanceof Error ? error.message : 'Network error. Please check your connection and try again.',
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -735,123 +761,15 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     setIsSubmitting(true);
     setFeedback('Processing payment...');
 
-    // Build comment with main form data and specialized form data
-    let comment = '';
-
-    // Build detailed comment for participation events
-    const participationEventDetails = formData.selectedEvents
-      .map((eventId: string) => {
-        const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
-        if (!eventTicket) return null;
-
-        let eventInfo = `Event: ${eventTicket.name}`;
-
-        // Add price information only if price is greater than 1
-        if (eventTicket.price > 1) {
-          eventInfo += ` | Price: $${eventTicket.price}`;
-        }
-
-        // Add unified form data if available
-        if (unifiedFormData) {
-          if (unifiedFormData.participantOrGroupName) {
-            eventInfo += ` | Participant/Group: ${unifiedFormData.participantOrGroupName}`;
-          }
-
-          if (unifiedFormData.totalNumberOfParticipants) {
-            eventInfo += ` | Number of Participants: ${unifiedFormData.totalNumberOfParticipants}`;
-          }
-
-          if (unifiedFormData.ageGroup) {
-            eventInfo += ` | Age Group: ${unifiedFormData.ageGroup}`;
-          }
-
-          // Participation type is now optional - only include if provided
-          if (unifiedFormData.participationType) {
-            const participationType = unifiedFormData.participationType;
-            eventInfo += ` | Participation Type: ${participationType.replace('-', ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())}`;
-          }
-
-          // Add individual participant details if more than 1 participant
-          if (unifiedFormData.participants && unifiedFormData.participants.length > 0) {
-            const participantDetails = unifiedFormData.participants
-              .filter((participant) => participant.name?.trim() && participant.ageGroup) // Only include participants with both name and age group
-              .map((participant, index: number) => {
-                return `P${index + 1}: ${participant.name} (${participant.ageGroup})`;
-              })
-              .join(', ');
-
-            if (participantDetails) {
-              eventInfo += ` | Participants: ${participantDetails}`;
-            }
-          }
-        }
-
-        return eventInfo;
-      })
-      .filter(Boolean)
-      .join('; ');
-
-    comment = participationEventDetails;
-
-    const payload = {
-      contactInformation: {
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-        email: formData.email,
-        phoneNumber: `${formData.countryCode}${formData.phone}`,
-        consentToContact: true,
-      },
-      personalInformation: {
-        city: formData.city,
-        age: 40,
-      },
-      saveForFutureUse: true,
-      discoveryMethod: '',
-      ticketType:
-        formData.selectedEvents.length === 1
-          ? eventTickets.find((ticket) => formData.selectedEvents.includes(ticket.id.toString()))?.name || ''
-          : formData.selectedEvents.length > 1
-            ? 'in-person'
-            : '',
-      familyMembers: [],
-      promocode: '',
-      registrationFormat: 'in_person',
-      eventUuid: uuid,
-      currency: 'usd',
-      eventAddons: [],
-      additionalInformation: {
-        arrivalDate: new Date().toISOString().split('T')[0],
-        arrivalTime: '00:00:00',
-        departureDate: new Date().toISOString().split('T')[0],
-        departureTime: '00:00:00',
-      },
-      comment: comment,
-      paymentService: 'stripe',
-    };
-
     try {
-      const response = await fetch('https://api.jkyog.org/api/event-registration/create-event-registration', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
+      const data = await createEventRegistration(true);
 
-      if (response.ok) {
-        const data = await response.json();
-
-        // Set client secret to show checkout form inline
-        setClientSecret(data.clientSecret as string);
-        setIsSubmitting(false);
-      } else {
-        const errorData = (await response.json()) as { message?: string; error?: string };
-        const errorMessage = errorData.message || errorData.error || 'Payment setup failed. Please try again.';
-        setFeedback(errorMessage);
-        console.error('Payment setup API error:', errorData);
-        setIsSubmitting(false);
-      }
+      // Set client secret to show checkout form inline
+      setClientSecret(data.clientSecret as string);
+      setIsSubmitting(false);
     } catch (error) {
       console.error('Payment setup error:', error);
-      setFeedback('Technical error. Please try again later.');
+      setFeedback(error instanceof Error ? error.message : 'Technical error. Please try again later.');
       setIsSubmitting(false);
     }
   };
@@ -1079,14 +997,42 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                         {formData.selectedEvents.map((eventId) => {
                           const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
                           if (eventTicket) {
-                            return (
-                              <div key={eventId} className="flex justify-between text-black/90 text-sm">
-                                <span>{eventTicket.name}</span>
-                                <span className="font-semibold">
-                                  {eventTicket.price === 1 ? 'Free' : `$${eventTicket.price.toFixed(2)}`}
-                                </span>
-                              </div>
-                            );
+                            const isGroupEvent = eventTicket.name.toLowerCase().includes('group');
+                            const eventParticipantData = unifiedFormData?.eventParticipants?.[eventId];
+                            const participantCount = eventParticipantData?.totalNumberOfParticipants
+                              ? parseInt(eventParticipantData.totalNumberOfParticipants)
+                              : 1;
+
+                            if (eventTicket.price === 1) {
+                              return (
+                                <div key={eventId} className="flex justify-between text-black/90 text-sm">
+                                  <span>{eventTicket.name}</span>
+                                  <span className="font-semibold">Free</span>
+                                </div>
+                              );
+                            } else if (isGroupEvent) {
+                              return (
+                                <div key={eventId} className="flex justify-between text-black/90 text-sm">
+                                  <span>{eventTicket.name} (Group Event)</span>
+                                  <span className="font-semibold">${eventTicket.price.toFixed(2)}</span>
+                                </div>
+                              );
+                            } else {
+                              const eventTotal = eventTicket.price * participantCount;
+                              return (
+                                <div key={eventId} className="flex justify-between text-black/90 text-sm">
+                                  <div>
+                                    <span>{eventTicket.name}</span>
+                                    {participantCount > 1 && (
+                                      <span className="text-black/60 ml-1">
+                                        ({participantCount} × ${eventTicket.price.toFixed(2)})
+                                      </span>
+                                    )}
+                                  </div>
+                                  <span className="font-semibold">${eventTotal.toFixed(2)}</span>
+                                </div>
+                              );
+                            }
                           }
                           return null;
                         })}
@@ -1196,6 +1142,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                 isSubmitting={isSubmitting}
                 setShowPaymentSummary={setShowPaymentSummary}
                 handleProceedToPayment={handleProceedToPayment}
+                unifiedFormData={unifiedFormData}
               />
             )}
             {clientSecret && <CheckoutFormComponent />}

@@ -6,16 +6,34 @@ interface EventTicket {
   id: number;
   minage: number;
   maxage: number;
+  name: string;
+  price?: number;
 }
 
 interface FormData {
   participantOrGroupName: string;
-  ageGroup: string;
-  totalNumberOfParticipants: string;
+  soloParticipantName: string;
+  soloParticipantAgeGroup: string;
 }
 
 interface EventFormData extends FormData {
-  participants: Participant[];
+  totalNumberOfParticipants?: string;
+  ageGroup?: string;
+  participants?: Array<{
+    name: string;
+    ageGroup: string;
+  }>;
+  eventParticipants?: {
+    [eventId: string]: {
+      totalNumberOfParticipants: string;
+      participants: Array<{
+        name: string;
+        ageGroup: string;
+      }>;
+    };
+  };
+  eventType?: 'normal' | 'group' | 'solo';
+  totalPrice?: number;
 }
 
 interface EventFormProps {
@@ -35,13 +53,36 @@ interface AgeGroup {
   label: string;
 }
 
+// Event type detection
+const getEventType = (eventName: string): 'normal' | 'group' | 'solo' => {
+  const name = eventName.toLowerCase();
+
+  if (name.includes('solo')) {
+    return 'solo';
+  }
+
+  if (name.includes('group') || name.includes('ensemble') || name.includes('team')) {
+    return 'group';
+  }
+
+  return 'normal';
+};
+
 const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange, errors = {}, eventTickets = [] }) => {
   const [formData, setFormData] = useState<FormData>({
     participantOrGroupName: '',
-    ageGroup: '',
-    totalNumberOfParticipants: '',
+    soloParticipantName: '',
+    soloParticipantAgeGroup: '',
   });
-  const [participants, setParticipants] = useState<Participant[]>([]);
+  const [eventParticipants, setEventParticipants] = useState<{
+    [eventId: string]: {
+      totalNumberOfParticipants: string;
+      participants: Array<{
+        name: string;
+        ageGroup: string;
+      }>;
+    };
+  }>({});
 
   // Age groups for different events
   const defaultAgeGroups: AgeGroup[] = [
@@ -130,52 +171,180 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
     return shouldShow;
   };
 
+  // Calculate total price based on all selected events
+  const calculateTotalPrice = (): number => {
+    let total = 0;
+
+    selectedEvents.forEach((eventId) => {
+      const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+      if (!eventTicket || !eventTicket.price) return;
+
+      const eventType = getEventType(eventTicket.name);
+
+      switch (eventType) {
+        case 'solo':
+          // Solo events: price per entry
+          total += eventTicket.price;
+          break;
+        case 'group':
+          // Group events: flat fee regardless of participant count
+          total += eventTicket.price;
+          break;
+        case 'normal':
+        default:
+          // Normal events: price per participant
+          const participantCount = parseInt(eventParticipants[eventId]?.totalNumberOfParticipants || '1') || 1;
+          total += eventTicket.price * participantCount;
+          break;
+      }
+    });
+
+    return total;
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value, type } = e.target;
-    const finalValue = type === 'checkbox' ? (e.target as HTMLInputElement).checked : value;
-    const updatedFormData = { ...formData, [name]: finalValue };
+    const { name, value } = e.target;
+    const updatedFormData = { ...formData, [name]: value };
     setFormData(updatedFormData);
 
-    // Update participants array when total number of participants changes
-    if (name === 'totalNumberOfParticipants') {
-      const num = parseInt(value) || 0;
-      const newParticipants = Array.from({ length: num }, (_, index) => ({
-        name: participants[index]?.name || '',
-        ageGroup: participants[index]?.ageGroup || '',
-      }));
-      setParticipants(newParticipants);
+    // Notify parent component of form data changes
+    if (onFormDataChange) {
+      const totalPrice = calculateTotalPrice();
 
-      // Notify parent with updated data including participants
-      if (onFormDataChange) {
-        onFormDataChange({ ...updatedFormData, participants: newParticipants });
-      }
-    } else {
-      // Notify parent component of form data changes
-      if (onFormDataChange) {
-        onFormDataChange({ ...updatedFormData, participants });
-      }
+      // For single events, provide legacy format for backward compatibility
+      const eventData =
+        selectedEvents.length === 1
+          ? {
+              ...updatedFormData,
+              totalNumberOfParticipants: eventParticipants[selectedEvents[0]]?.totalNumberOfParticipants || '',
+              participants: eventParticipants[selectedEvents[0]]?.participants || [],
+              eventParticipants,
+              totalPrice,
+            }
+          : {
+              ...updatedFormData,
+              eventParticipants,
+              totalPrice,
+            };
+
+      onFormDataChange(eventData);
     }
   };
 
-  const handleParticipantChange = (index: number, field: keyof Participant, value: string) => {
-    const newParticipants = [...participants];
-    newParticipants[index] = { ...newParticipants[index], [field]: value };
-    setParticipants(newParticipants);
+  // Handle individual event participant changes
+  const handleEventParticipantChange = (eventId: string, totalNumberOfParticipants: string) => {
+    const num = parseInt(totalNumberOfParticipants) || 0;
+    const currentEventData = eventParticipants[eventId] || { totalNumberOfParticipants: '', participants: [] };
 
-    // Notify parent component of participant changes
+    const newParticipants = Array.from({ length: num }, (_, index) => ({
+      name: currentEventData.participants[index]?.name || '',
+      ageGroup: currentEventData.participants[index]?.ageGroup || '',
+    }));
+
+    const updatedEventParticipants = {
+      ...eventParticipants,
+      [eventId]: {
+        totalNumberOfParticipants,
+        participants: newParticipants,
+      },
+    };
+
+    setEventParticipants(updatedEventParticipants);
+
+    // Notify parent component
     if (onFormDataChange) {
-      onFormDataChange({ ...formData, participants: newParticipants });
+      const totalPrice = calculateTotalPrice();
+
+      // For single events, provide legacy format for backward compatibility
+      const eventData =
+        selectedEvents.length === 1
+          ? {
+              ...formData,
+              totalNumberOfParticipants: updatedEventParticipants[selectedEvents[0]]?.totalNumberOfParticipants || '',
+              participants: updatedEventParticipants[selectedEvents[0]]?.participants || [],
+              eventParticipants: updatedEventParticipants,
+              totalPrice,
+            }
+          : {
+              ...formData,
+              eventParticipants: updatedEventParticipants,
+              totalPrice,
+            };
+
+      onFormDataChange(eventData);
+    }
+  };
+
+  const handleEventParticipantDetailChange = (
+    eventId: string,
+    index: number,
+    field: keyof Participant,
+    value: string,
+  ) => {
+    const currentEventData = eventParticipants[eventId] || { totalNumberOfParticipants: '', participants: [] };
+    const newParticipants = [...currentEventData.participants];
+    newParticipants[index] = { ...newParticipants[index], [field]: value };
+
+    const updatedEventParticipants = {
+      ...eventParticipants,
+      [eventId]: {
+        ...currentEventData,
+        participants: newParticipants,
+      },
+    };
+
+    setEventParticipants(updatedEventParticipants);
+
+    // Notify parent component
+    if (onFormDataChange) {
+      const totalPrice = calculateTotalPrice();
+
+      // For single events, provide legacy format for backward compatibility
+      const eventData =
+        selectedEvents.length === 1
+          ? {
+              ...formData,
+              totalNumberOfParticipants: updatedEventParticipants[selectedEvents[0]]?.totalNumberOfParticipants || '',
+              participants: updatedEventParticipants[selectedEvents[0]]?.participants || [],
+              eventParticipants: updatedEventParticipants,
+              totalPrice,
+            }
+          : {
+              ...formData,
+              eventParticipants: updatedEventParticipants,
+              totalPrice,
+            };
+
+      onFormDataChange(eventData);
     }
   };
 
   // Reset form when selected events change
   useEffect(() => {
-    setFormData({
-      participantOrGroupName: '',
-      ageGroup: '',
-      totalNumberOfParticipants: '',
+    // Only reset data for events that are no longer selected
+    const currentEventIds = Object.keys(eventParticipants);
+    const newEventIds = selectedEvents;
+
+    // Remove data for events that are no longer selected
+    const updatedEventParticipants = { ...eventParticipants };
+    currentEventIds.forEach((eventId) => {
+      if (!newEventIds.includes(eventId)) {
+        delete updatedEventParticipants[eventId];
+      }
     });
-    setParticipants([]);
+
+    // Only reset form data if all events were removed
+    if (selectedEvents.length === 0) {
+      setFormData({
+        participantOrGroupName: '',
+        soloParticipantName: '',
+        soloParticipantAgeGroup: '',
+      });
+      setEventParticipants({});
+    } else {
+      // Preserve existing event data
+      setEventParticipants(updatedEventParticipants);
+    }
   }, [selectedEvents]);
 
   // Don't render if no participation events are selected
@@ -185,182 +354,392 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
 
   const availableAgeGroups = getAgeGroups();
   const showDropdown = shouldShowDropdown();
-  const showParticipantDetails = parseInt(formData.totalNumberOfParticipants) > 1;
+  const totalPrice = calculateTotalPrice();
 
   console.log('Render state:', {
     availableAgeGroups,
     showDropdown,
     selectedEvents,
     eventTickets: eventTickets.length,
+    totalPrice,
   });
 
-  return (
-    <div className="w-full">
-      <div className="space-y-6">
-        {/* Event Registration Information */}
-        <div className="space-y-4">
-          {/* Participant or Group Name */}
-          <div className="group">
-            <label htmlFor="participantOrGroupName" className="block text-sm font-semibold text-black mb-2 opacity-90">
-              Participant Name or Group Name *
-            </label>
-            <input
-              id="participantOrGroupName"
-              name="participantOrGroupName"
-              type="text"
-              value={formData.participantOrGroupName}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 bg-white/10 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primaryDark/50 focus:border-primaryDark/50 text-black placeholder-primaryDark/50 transition-all duration-300 backdrop-blur-sm ${
-                errors.Event_participantOrGroupName ? 'border-red-400' : 'border-primaryDark/20'
-              }`}
-              placeholder="Enter participant name or group name"
-              required
-            />
-            {errors.Event_participantOrGroupName && (
-              <p className="text-red-400 text-sm mt-1">{errors.Event_participantOrGroupName}</p>
-            )}
+  // Render event type indicator
+  const renderEventTypeIndicator = () => {
+    return (
+      <div className="mb-4 p-3 bg-gradient-to-r from-primary/10 to-primaryDark/10 rounded-lg border border-primary/20">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="text-base font-semibold text-primaryDark mb-0.5">Selected Events</h3>
+            <p className="text-xs text-primaryDark/70">
+              {selectedEvents.length} event{selectedEvents.length > 1 ? 's' : ''} selected
+            </p>
           </div>
-
-          {/* Age Group - Show for all participation events */}
-          <div className="group">
-            <label htmlFor="ageGroup" className="block text-sm font-semibold text-black mb-2 opacity-90">
-              Age Group Category *
-            </label>
-            {showDropdown ? (
-              <select
-                id="ageGroup"
-                name="ageGroup"
-                value={formData.ageGroup}
-                onChange={handleChange}
-                className={`w-full px-4 py-3 bg-white/10 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primaryDark/50 focus:border-primaryDark/50 text-black transition-all duration-300 backdrop-blur-sm ${
-                  errors.Event_ageGroup ? 'border-red-400' : 'border-primaryDark/20'
-                }`}
-                required
-              >
-                <option value="" className="bg-gray-800">
-                  Select age group
-                </option>
-                {availableAgeGroups.map((group) => (
-                  <option key={group.value} value={group.value} className="bg-gray-800">
-                    {group.label}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <input
-                id="ageGroup"
-                name="ageGroup"
-                type="text"
-                value={formData.ageGroup}
-                onChange={handleChange}
-                className={`w-full px-4 py-3 bg-white/10 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primaryDark/50 focus:border-primaryDark/50 text-black placeholder-primaryDark/50 transition-all duration-300 backdrop-blur-sm ${
-                  errors.Event_ageGroup ? 'border-red-400' : 'border-primaryDark/20'
-                }`}
-                placeholder="Enter age group (e.g., 3-5 years, 6-8 years)"
-                required
-              />
-            )}
-            {errors.Event_ageGroup && <p className="text-red-400 text-sm mt-1">{errors.Event_ageGroup}</p>}
-          </div>
-
-          {/* Total Number of Participants */}
-          <div className="group">
-            <label
-              htmlFor="totalNumberOfParticipants"
-              className="block text-sm font-semibold text-black mb-2 opacity-90"
-            >
-              Total Number of Participants *
-            </label>
-            <select
-              id="totalNumberOfParticipants"
-              name="totalNumberOfParticipants"
-              value={formData.totalNumberOfParticipants}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 bg-white/10 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 text-black transition-all duration-300 backdrop-blur-sm ${
-                errors.Event_totalNumberOfParticipants ? 'border-red-400' : 'border-primaryDark/20'
-              }`}
-              required
-            >
-              <option value="" className="bg-gray-800">
-                Select number of participants
-              </option>
-              {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
-                <option key={num} value={num.toString()} className="bg-gray-800">
-                  {num} {num === 1 ? 'participant' : 'participants'}
-                </option>
-              ))}
-            </select>
-            {errors.Event_totalNumberOfParticipants && (
-              <p className="text-red-400 text-sm mt-1">{errors.Event_totalNumberOfParticipants}</p>
-            )}
-          </div>
-
-          {/* Individual Participant Details - Only show when more than 1 participant */}
-          {showParticipantDetails && (
-            <div className="space-y-4">
-              <h4 className="text-base font-semibold text-black">Individual Participant Details</h4>
-              {participants.map((participant, index) => (
-                <div key={index} className="p-4 bg-primaryDark/5 rounded-xl border border-primaryDark/10">
-                  <h5 className="text-black font-semibold mb-3">Participant {index + 1}</h5>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="group">
-                      <label className="block text-sm font-semibold text-black mb-2 opacity-90">Name *</label>
-                      <input
-                        type="text"
-                        value={participant.name}
-                        onChange={(e) => handleParticipantChange(index, 'name', e.target.value)}
-                        className={`w-full px-4 py-3 bg-primaryDark/10 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primaryDark/50 focus:border-primaryDark/50 text-black placeholder-primaryDark/50 transition-all duration-300 backdrop-blur-sm ${
-                          errors[`Event_participant_${index}_name`] ? 'border-red-400' : 'border-primaryDark/20'
-                        }`}
-                        placeholder="Participant name"
-                        required
-                      />
-                      {errors[`Event_participant_${index}_name`] && (
-                        <p className="text-red-400 text-sm mt-1">{errors[`Event_participant_${index}_name`]}</p>
-                      )}
-                    </div>
-                    <div className="group">
-                      <label className="block text-sm font-semibold text-black mb-2 opacity-90">Age Group *</label>
-                      {showDropdown ? (
-                        <select
-                          value={participant.ageGroup}
-                          onChange={(e) => handleParticipantChange(index, 'ageGroup', e.target.value)}
-                          className={`w-full px-4 py-3 bg-primaryDark/10 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primaryDark/50 focus:border-primaryDark/50 text-black transition-all duration-300 backdrop-blur-sm ${
-                            errors[`Event_participant_${index}_ageGroup`] ? 'border-red-400' : 'border-primaryDark/20'
-                          }`}
-                          required
-                        >
-                          <option value="" className="bg-gray-800">
-                            Select age group
-                          </option>
-                          {availableAgeGroups.map((group) => (
-                            <option key={group.value} value={group.value} className="bg-gray-800">
-                              {group.label}
-                            </option>
-                          ))}
-                        </select>
-                      ) : (
-                        <input
-                          type="text"
-                          value={participant.ageGroup}
-                          onChange={(e) => handleParticipantChange(index, 'ageGroup', e.target.value)}
-                          className={`w-full px-4 py-3 bg-primaryDark/10 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primaryDark/50 focus:border-primaryDark/50 text-black placeholder-primaryDark/50 transition-all duration-300 backdrop-blur-sm ${
-                            errors[`Event_participant_${index}_ageGroup`] ? 'border-red-400' : 'border-primaryDark/20'
-                          }`}
-                          placeholder="Enter age group (e.g., 3-5 years, 6-8 years)"
-                          required
-                        />
-                      )}
-                      {errors[`Event_participant_${index}_ageGroup`] && (
-                        <p className="text-red-400 text-sm mt-1">{errors[`Event_participant_${index}_ageGroup`]}</p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              ))}
+          {totalPrice > 0 && (
+            <div className="text-right">
+              <p className="text-xs text-primaryDark/70">Total</p>
+              <p className="text-sm font-bold text-primaryDark">${totalPrice.toFixed(2)}</p>
             </div>
           )}
         </div>
+      </div>
+    );
+  };
+
+  // Render individual event form
+  const renderEventForm = (eventId: string) => {
+    const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+    if (!eventTicket) return null;
+
+    const eventType = getEventType(eventTicket.name);
+    const eventData = eventParticipants[eventId] || { totalNumberOfParticipants: '', participants: [] };
+    const participantCount = parseInt(eventData.totalNumberOfParticipants) || 0;
+    const showParticipantDetails = participantCount > 1;
+
+    const typeLabels = {
+      normal: 'Individual Event',
+      group: 'Group Performance',
+      solo: 'Solo Performance',
+    };
+
+    const typeColors = {
+      normal: 'from-blue-500/10 to-blue-600/10 border-blue-500/20',
+      group: 'from-green-500/10 to-green-600/10 border-green-500/20',
+      solo: 'from-purple-500/10 to-purple-600/10 border-purple-500/20',
+    };
+
+    return (
+      <div key={eventId} className={`mb-4 p-4 bg-gradient-to-r ${typeColors[eventType]} rounded-lg border`}>
+        {/* Event Header */}
+        <div className="mb-3 pb-2 border-b border-primary/10">
+          <div className="flex items-center justify-between">
+            <div className="flex-1">
+              <h3 className="text-sm font-semibold text-primaryDark mb-1">{eventTicket.name}</h3>
+              <p className="text-xs text-primaryDark/60">{typeLabels[eventType]}</p>
+            </div>
+            {eventTicket.price && (
+              <div className="text-right ml-2">
+                <p className="text-xs text-primaryDark/60">Price</p>
+                <p className="text-sm font-bold text-primaryDark">${eventTicket.price.toFixed(2)}</p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Solo Event Fields */}
+        {eventType === 'solo' && (
+          <div className="space-y-3">
+            <div>
+              <label className="block text-xs font-medium text-primaryDark mb-1">Performer Name *</label>
+              <input
+                type="text"
+                value={formData.soloParticipantName}
+                onChange={handleChange}
+                name="soloParticipantName"
+                className={`w-full px-3 py-2 bg-white/80 border rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 text-sm text-primaryDark placeholder-primaryDark/40 transition-all duration-200 ${
+                  errors.Event_soloParticipantName || (!formData.soloParticipantName.trim() && eventType === 'solo')
+                    ? 'border-red-400'
+                    : 'border-primary/30'
+                }`}
+                placeholder="Enter performer name"
+                required
+              />
+              {errors.Event_soloParticipantName && (
+                <p className="text-red-400 text-xs mt-1">{errors.Event_soloParticipantName}</p>
+              )}
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-primaryDark mb-1">Age Group *</label>
+              {showDropdown ? (
+                <select
+                  value={formData.soloParticipantAgeGroup}
+                  onChange={handleChange}
+                  name="soloParticipantAgeGroup"
+                  className={`w-full px-3 py-2 bg-white/80 border rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 text-sm text-primaryDark transition-all duration-200 ${
+                    errors.Event_soloParticipantAgeGroup || (!formData.soloParticipantAgeGroup && eventType === 'solo')
+                      ? 'border-red-400'
+                      : 'border-primary/30'
+                  }`}
+                  required
+                >
+                  <option value="">Select age group</option>
+                  {availableAgeGroups.map((group) => (
+                    <option key={group.value} value={group.value}>
+                      {group.label}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  type="text"
+                  value={formData.soloParticipantAgeGroup}
+                  onChange={handleChange}
+                  name="soloParticipantAgeGroup"
+                  className={`w-full px-3 py-2 bg-white/80 border rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 text-sm text-primaryDark placeholder-primaryDark/40 transition-all duration-200 ${
+                    errors.Event_soloParticipantAgeGroup || (!formData.soloParticipantAgeGroup && eventType === 'solo')
+                      ? 'border-red-400'
+                      : 'border-primary/30'
+                  }`}
+                  placeholder="e.g., 3-5 years"
+                  required
+                />
+              )}
+              {errors.Event_soloParticipantAgeGroup && (
+                <p className="text-red-400 text-xs mt-1">{errors.Event_soloParticipantAgeGroup}</p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Group Event Fields */}
+        {eventType === 'group' && (
+          <div className="space-y-3">
+            <div>
+              <label className="block text-xs font-medium text-primaryDark mb-1">Group Name (Optional)</label>
+              <input
+                type="text"
+                value={formData.participantOrGroupName}
+                onChange={handleChange}
+                name="participantOrGroupName"
+                className="w-full px-3 py-2 bg-white/80 border border-primary/30 rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 text-sm text-primaryDark placeholder-primaryDark/40 transition-all duration-200"
+                placeholder="Enter group name"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-primaryDark mb-1">Number of Members *</label>
+              <select
+                value={eventData.totalNumberOfParticipants}
+                onChange={(e) => handleEventParticipantChange(eventId, e.target.value)}
+                className={`w-full px-3 py-2 bg-white/80 border rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 text-sm text-primaryDark transition-all duration-200 ${
+                  errors[`Event_${eventId}_totalNumberOfParticipants`] ||
+                  (!eventData.totalNumberOfParticipants && eventType === 'group')
+                    ? 'border-red-400'
+                    : 'border-primary/30'
+                }`}
+                required
+              >
+                <option value="">Select members</option>
+                {Array.from({ length: 20 }, (_, i) => i + 2).map((num) => (
+                  <option key={num} value={num.toString()}>
+                    {num} {num === 1 ? 'member' : 'members'}
+                  </option>
+                ))}
+              </select>
+              {errors[`Event_${eventId}_totalNumberOfParticipants`] && (
+                <p className="text-red-400 text-xs mt-1">{errors[`Event_${eventId}_totalNumberOfParticipants`]}</p>
+              )}
+            </div>
+
+            {/* Group Member Details */}
+            {showParticipantDetails && (
+              <div className="space-y-3">
+                <h4 className="text-xs font-semibold text-primaryDark pt-2 border-t border-primary/10">
+                  Member Details
+                </h4>
+                {eventData.participants.map((participant, index) => (
+                  <div key={index} className="p-3 bg-white/60 rounded-md border border-primary/20">
+                    <h5 className="text-xs font-medium text-primaryDark mb-2">Member {index + 1}</h5>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div>
+                        <label className="block text-xs text-primaryDark/70 mb-1">Name *</label>
+                        <input
+                          type="text"
+                          value={participant.name}
+                          onChange={(e) => handleEventParticipantDetailChange(eventId, index, 'name', e.target.value)}
+                          className={`w-full px-2 py-1.5 bg-white/80 border rounded text-xs text-primaryDark placeholder-primaryDark/40 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200 ${
+                            errors[`Event_${eventId}_participant_${index}_name`] ||
+                            (!participant.name.trim() && parseInt(eventData.totalNumberOfParticipants) > 0)
+                              ? 'border-red-400'
+                              : 'border-primary/30'
+                          }`}
+                          placeholder="Member name"
+                          required
+                        />
+                        {errors[`Event_${eventId}_participant_${index}_name`] && (
+                          <p className="text-red-400 text-xs mt-1">
+                            {errors[`Event_${eventId}_participant_${index}_name`]}
+                          </p>
+                        )}
+                      </div>
+                      <div>
+                        <label className="block text-xs text-primaryDark/70 mb-1">Age Group *</label>
+                        {showDropdown ? (
+                          <select
+                            value={participant.ageGroup}
+                            onChange={(e) =>
+                              handleEventParticipantDetailChange(eventId, index, 'ageGroup', e.target.value)
+                            }
+                            className={`w-full px-2 py-1.5 bg-white/80 border rounded text-xs text-primaryDark focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200 ${
+                              errors[`Event_${eventId}_participant_${index}_ageGroup`] ||
+                              (!participant.ageGroup && parseInt(eventData.totalNumberOfParticipants) > 0)
+                                ? 'border-red-400'
+                                : 'border-primary/30'
+                            }`}
+                            required
+                          >
+                            <option value="">Select age</option>
+                            {availableAgeGroups.map((group) => (
+                              <option key={group.value} value={group.value}>
+                                {group.label}
+                              </option>
+                            ))}
+                          </select>
+                        ) : (
+                          <input
+                            type="text"
+                            value={participant.ageGroup}
+                            onChange={(e) =>
+                              handleEventParticipantDetailChange(eventId, index, 'ageGroup', e.target.value)
+                            }
+                            className={`w-full px-2 py-1.5 bg-white/80 border rounded text-xs text-primaryDark placeholder-primaryDark/40 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200 ${
+                              errors[`Event_${eventId}_participant_${index}_ageGroup`] ||
+                              (!participant.ageGroup && parseInt(eventData.totalNumberOfParticipants) > 0)
+                                ? 'border-red-400'
+                                : 'border-primary/30'
+                            }`}
+                            placeholder="e.g., 3-5 years"
+                            required
+                          />
+                        )}
+                        {errors[`Event_${eventId}_participant_${index}_ageGroup`] && (
+                          <p className="text-red-400 text-xs mt-1">
+                            {errors[`Event_${eventId}_participant_${index}_ageGroup`]}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Normal Event Fields */}
+        {eventType === 'normal' && (
+          <div className="space-y-3">
+            <div>
+              <label className="block text-xs font-medium text-primaryDark mb-1">Number of Participants *</label>
+              <select
+                value={eventData.totalNumberOfParticipants}
+                onChange={(e) => handleEventParticipantChange(eventId, e.target.value)}
+                className={`w-full px-3 py-2 bg-white/80 border rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 text-sm text-primaryDark transition-all duration-200 ${
+                  errors[`Event_${eventId}_totalNumberOfParticipants`] ||
+                  (!eventData.totalNumberOfParticipants && eventType === 'normal')
+                    ? 'border-red-400'
+                    : 'border-primary/30'
+                }`}
+                required
+              >
+                <option value="">Select participants</option>
+                {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
+                  <option key={num} value={num.toString()}>
+                    {num} {num === 1 ? 'participant' : 'participants'}
+                  </option>
+                ))}
+              </select>
+              {errors[`Event_${eventId}_totalNumberOfParticipants`] && (
+                <p className="text-red-400 text-xs mt-1">{errors[`Event_${eventId}_totalNumberOfParticipants`]}</p>
+              )}
+            </div>
+
+            {/* Individual Participant Details - Show for all participants */}
+            {participantCount > 0 && (
+              <div className="space-y-3">
+                <h4 className="text-xs font-semibold text-primaryDark pt-2 border-t border-primary/10">
+                  Participant Details
+                </h4>
+                {eventData.participants.map((participant, index) => (
+                  <div key={index} className="p-3 bg-white/60 rounded-md border border-primary/20">
+                    <h5 className="text-xs font-medium text-primaryDark mb-2">Participant {index + 1}</h5>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div>
+                        <label className="block text-xs text-primaryDark/70 mb-1">Name *</label>
+                        <input
+                          type="text"
+                          value={participant.name}
+                          onChange={(e) => handleEventParticipantDetailChange(eventId, index, 'name', e.target.value)}
+                          className={`w-full px-2 py-1.5 bg-white/80 border rounded text-xs text-primaryDark placeholder-primaryDark/40 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200 ${
+                            errors[`Event_${eventId}_participant_${index}_name`] ||
+                            (!participant.name.trim() && participantCount > 0)
+                              ? 'border-red-400'
+                              : 'border-primary/30'
+                          }`}
+                          placeholder="Participant name"
+                          required
+                        />
+                        {errors[`Event_${eventId}_participant_${index}_name`] && (
+                          <p className="text-red-400 text-xs mt-1">
+                            {errors[`Event_${eventId}_participant_${index}_name`]}
+                          </p>
+                        )}
+                      </div>
+                      <div>
+                        <label className="block text-xs text-primaryDark/70 mb-1">Age Group *</label>
+                        {showDropdown ? (
+                          <select
+                            value={participant.ageGroup}
+                            onChange={(e) =>
+                              handleEventParticipantDetailChange(eventId, index, 'ageGroup', e.target.value)
+                            }
+                            className={`w-full px-2 py-1.5 bg-white/80 border rounded text-xs text-primaryDark focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200 ${
+                              errors[`Event_${eventId}_participant_${index}_ageGroup`] ||
+                              (!participant.ageGroup && participantCount > 0)
+                                ? 'border-red-400'
+                                : 'border-primary/30'
+                            }`}
+                            required
+                          >
+                            <option value="">Select age</option>
+                            {availableAgeGroups.map((group) => (
+                              <option key={group.value} value={group.value}>
+                                {group.label}
+                              </option>
+                            ))}
+                          </select>
+                        ) : (
+                          <input
+                            type="text"
+                            value={participant.ageGroup}
+                            onChange={(e) =>
+                              handleEventParticipantDetailChange(eventId, index, 'ageGroup', e.target.value)
+                            }
+                            className={`w-full px-2 py-1.5 bg-white/80 border rounded text-xs text-primaryDark placeholder-primaryDark/40 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200 ${
+                              errors[`Event_${eventId}_participant_${index}_ageGroup`] ||
+                              (!participant.ageGroup && participantCount > 0)
+                                ? 'border-red-400'
+                                : 'border-primary/30'
+                            }`}
+                            placeholder="e.g., 3-5 years"
+                            required
+                          />
+                        )}
+                        {errors[`Event_${eventId}_participant_${index}_ageGroup`] && (
+                          <p className="text-red-400 text-xs mt-1">
+                            {errors[`Event_${eventId}_participant_${index}_ageGroup`]}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <div className="w-full">
+      {renderEventTypeIndicator()}
+
+      <div className="space-y-3">
+        {/* Render individual forms for each selected event */}
+        {selectedEvents.map((eventId) => renderEventForm(eventId))}
       </div>
     </div>
   );
