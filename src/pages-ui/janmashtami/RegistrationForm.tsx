@@ -873,8 +873,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         <div className="flex flex-col lg:grid lg:grid-cols-2 gap-6 lg:gap-8 items-start">
           {/* Event Registration Details - Mobile Only */}
           <div className="lg:hidden p-4 bg-white/8 rounded-2xl border border-white/20">
-            <h4 className="text-sm font-bold text-black mb-3 uppercase tracking-wide">Event Registration Details</h4>
-            <div className="space-y-2 text-xs text-black/80">
+            <h4 className="text-sm font-bold text-white mb-3 uppercase tracking-wide">Event Registration Details</h4>
+            <div className="space-y-2 text-xs text-white/80">
               <p>
                 • <strong>Fancy Dress Competition:</strong> $10 registration fee with age group categories.
               </p>
@@ -1253,7 +1253,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                 className={`w-full rounded-2xl px-6 py-4 text-base font-bold shadow-lg transition-all duration-300 ${
                   isSubmitting
                     ? 'cursor-not-allowed bg-gray-500 shadow-none'
-                    : 'bg-primaryDark text-white hover:scale-[1.02] hover:bg-primary hover:shadow-xl'
+                    : 'bg-primary text-white hover:scale-[1.02] hover:bg-primary hover:shadow-xl'
                 }`}
               >
                 {isSubmitting ? (
