@@ -19,6 +19,13 @@ export type Seva = {
   Title: string;
 };
 
+// Extended Seva type with date information for daily schedule sevas
+export type SevaWithDate = Seva & {
+  date?: string;
+  scheduleTitle?: string;
+  formattedDate?: string;
+};
+
 export enum PaymentService {
   STRIPE = 'stripe',
   PAYPAL = 'paypal',
@@ -39,13 +46,44 @@ export type EventData = {
   attributes: EventAttributes;
 };
 
+export type ScheduleItem = {
+  id: number;
+  Date: string;
+  StartTime: string;
+  EndTIme: string;
+  Details: string;
+  Venue: {
+    city: string;
+    address: string;
+    country: {
+      name: string;
+      shortName: string;
+    };
+    latitude: number;
+    longitude: number;
+  };
+  Stream: {
+    id: number;
+    title: string;
+    description: string;
+    url?: string;
+  } | null;
+  Sevas: Seva[];
+};
+
 export type LiveStreamType = {
   id: number;
   attributes: {
     Title: string; // Changed from any
     Description: string; // Changed from any
     EventSevas: Seva[];
-    // SponsorsInfo: SponsorsInfo[];
+    Schedule: ScheduleItem[];
+    SponsorsInfo: {
+      id: number;
+      name: string;
+      logo?: string;
+      website?: string;
+    }[];
     IsNeedToSignIn: boolean;
   };
 };

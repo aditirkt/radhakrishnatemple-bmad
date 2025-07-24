@@ -10,7 +10,7 @@ import { SevaOpportunitiesPaymentHistory } from './../../utils/helpers';
 
 import { SevaOpportunities } from './../donation-page/sevas-donations/seva-opportunities';
 
-import { EventData, Seva } from './../donation-page/sevas-donations/types';
+import { EventData, Seva, ScheduleItem } from './../donation-page/sevas-donations/types';
 
 import { api } from './../donation-page/sevas-donations/api/axios';
 
@@ -19,9 +19,95 @@ type SevasData = {
   sevas: Seva[];
 };
 
+// Extended Seva type with date information for daily schedule sevas
+type SevaWithDate = Seva & {
+  date?: string;
+  scheduleTitle?: string;
+  formattedDate?: string;
+};
+
 export default function Sponsorship() {
   const [sevasData, setSevasData] = useState<SevasData | null>(null);
   const [paymentHistory, setPaymentHistory] = useState<SevaOpportunitiesPaymentHistory[]>([]);
+
+  const getCurrentDateString = (): string => {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+
+  const formatDate = (dateString: string): string => {
+    // Parse the date string directly to avoid timezone issues
+    const [year, month, day] = dateString.split('-').map(Number);
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `${day} ${monthNames[month - 1]}, ${year}`;
+  };
+
+  const getRelevantScheduleSevas = (schedule: ScheduleItem[]): SevaWithDate[] => {
+    if (!schedule || schedule.length === 0) return [];
+
+    const currentDate = getCurrentDateString();
+
+    // Sort schedule by date to ensure chronological order
+    const sortedSchedule = [...schedule].sort((a, b) => new Date(a.Date).getTime() - new Date(b.Date).getTime());
+
+    // Find the first day of the event
+    const firstDay = sortedSchedule[0]?.Date;
+
+    // Check if the event is in the future (first day is after current date)
+    const isEventInFuture = firstDay && new Date(firstDay) > new Date(currentDate);
+
+    console.log('Debug - Current Date:', currentDate);
+    console.log('Debug - First Day:', firstDay);
+    console.log('Debug - Is Event In Future:', isEventInFuture);
+    console.log(
+      'Debug - All Schedule Dates:',
+      sortedSchedule.map((item) => item.Date),
+    );
+
+    let targetDate: string;
+
+    if (isEventInFuture) {
+      // If event is in future, show first day
+      targetDate = firstDay;
+      console.log('Debug - Using First Day (Future Event):', targetDate);
+    } else {
+      // If event is ongoing or past, find the most recent day that exists in schedule
+      // or the current day if it exists in schedule
+      const currentDateInSchedule = sortedSchedule.find((item) => item.Date === currentDate);
+      if (currentDateInSchedule) {
+        targetDate = currentDate;
+        console.log('Debug - Using Current Date (Found in Schedule):', targetDate);
+      } else {
+        // Find the most recent past date in the schedule
+        const pastDates = sortedSchedule.filter((item) => new Date(item.Date) <= new Date(currentDate));
+        if (pastDates.length > 0) {
+          targetDate = pastDates[pastDates.length - 1].Date;
+          console.log('Debug - Using Most Recent Past Date:', targetDate);
+        } else {
+          // If no past dates, use the first day
+          targetDate = firstDay;
+          console.log('Debug - Using First Day (No Past Dates):', targetDate);
+        }
+      }
+    }
+
+    // Find schedule items for the target date
+    const relevantScheduleItems = sortedSchedule.filter((item) => item.Date === targetDate);
+    console.log('Debug - Relevant Schedule Items for Date:', targetDate, relevantScheduleItems.length);
+
+    // Extract sevas from relevant schedule items
+    return relevantScheduleItems.flatMap((scheduleItem: ScheduleItem) => {
+      return scheduleItem.Sevas.map((seva: Seva) => ({
+        ...seva,
+        date: scheduleItem.Date,
+        scheduleTitle: scheduleItem.Details.replace(/<[^>]*>/g, '').trim(), // Remove HTML tags
+        formattedDate: formatDate(scheduleItem.Date),
+      }));
+    });
+  };
 
   const fetchEvent = async (slug: string): Promise<void> => {
     const query = {
@@ -59,11 +145,21 @@ export default function Sponsorship() {
 
       const uuid = data[0]?.attributes.uuid;
       const liveStream = data[0]?.attributes?.LiveStreams?.data?.attributes;
-      const sevas = liveStream.EventSevas;
+      const mainSevas = liveStream.EventSevas;
+      const schedule = liveStream.Schedule || [];
 
-      await fetchPaymentHistory(sevas.map(({ id }) => id));
+      // Get only relevant daily schedule sevas (current day or first day if future event)
+      const scheduleSevas = getRelevantScheduleSevas(schedule);
 
-      setSevasData({ uuid, sevas });
+      // Combine sevas with daily sevas first, then normal sevas
+      const allSevas = [...scheduleSevas, ...mainSevas];
+
+      // Get all seva IDs for payment history
+      const allSevaIds = allSevas.map(({ id }) => id);
+
+      await fetchPaymentHistory(allSevaIds);
+
+      setSevasData({ uuid, sevas: allSevas });
     } catch (error) {
       console.log(error);
     }

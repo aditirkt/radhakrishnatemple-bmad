@@ -1,9 +1,10 @@
 import { useEffect, useState, useRef, useMemo } from 'react';
 
-import gsap from 'gsap';
+import { gsap } from 'gsap';
 
 import { SevaOpportunitiesProps } from './seva-opportunities';
 import { CurrencyCode } from './step-container';
+import { SevaWithDate } from './types';
 
 import { Radio } from './ui/radio-group/radio';
 import { Table } from './ui/table/table';
@@ -136,7 +137,17 @@ export const SevaTable = ({
                 <TableCell component="td" className="border-0">
                   <Radio
                     className="border-gold"
-                    text={<span className="font-cinzel !font-bold text-primaryDark">{eventSeva?.Title}</span>}
+                    text={
+                      <div className="flex flex-col">
+                        <span className="font-cinzel !font-bold text-primaryDark">{eventSeva?.Title}</span>
+                        {/* Show date and schedule title for daily schedule sevas */}
+                        {(eventSeva as SevaWithDate).date && (
+                          <span className="text-xs text-blue-600 font-semibold">
+                            {(eventSeva as SevaWithDate).formattedDate} - {(eventSeva as SevaWithDate).scheduleTitle}
+                          </span>
+                        )}
+                      </div>
+                    }
                     checked={isSelected}
                     onClick={handleSelectItem}
                     onChange={() => {}}
@@ -281,7 +292,13 @@ export const SevaTable = ({
                       <span className="text-sm lg:text-lg text-primaryDark font-bold ml-2 mr-2">
                         {eventSeva?.Title}
                       </span>
-                      <span className="text-xs text-gray-600">{eventSeva?.Description}</span>
+                      {/* Show date and schedule title for daily schedule sevas */}
+                      {(eventSeva as SevaWithDate).date && (
+                        <span className="text-xs text-blue-600 font-semibold mx-2">
+                          {(eventSeva as SevaWithDate).formattedDate} - {(eventSeva as SevaWithDate).scheduleTitle}
+                        </span>
+                      )}
+                      <span className="text-xs text-gray-600 mx-2">{eventSeva?.Description}</span>
                     </div>
                   </div>
                 </div>
