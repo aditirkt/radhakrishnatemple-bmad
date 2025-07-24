@@ -51,8 +51,8 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
     <div className="max-w-2xl mx-auto">
       {/* Header */}
       <div className="text-center mb-8">
-        <h2 className="text-3xl font-marcellus font-bold text-heading mb-2">Payment Summary</h2>
-        <p className="text-primary-text text-sm">Review your registration details</p>
+        <h2 className="text-3xl font-marcellus font-bold text-white mb-2">Payment Summary</h2>
+        <p className="text-primary text-sm">Review your registration details</p>
       </div>
 
       {/* Main Container */}
@@ -160,7 +160,7 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
             className={`flex-1 px-6 py-3 rounded-xl font-satoshi-medium transition-all duration-300 ${
               isSubmitting
                 ? 'bg-disabled text-primary-text cursor-not-allowed'
-                : 'bg-primaryDark text-white hover:bg-primaryDark shadow-lg hover:shadow-xl'
+                : 'bg-primary text-white hover:bg-primaryDark shadow-lg hover:shadow-xl'
             }`}
           >
             {isSubmitting ? (
