@@ -24,7 +24,7 @@ const GallerySection = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [isAutoplayActive, setIsAutoplayActive] = useState(true);
-  const autoplayRef = useRef<any>(null);
+  const autoplayRef = useRef<{ stop: () => void; play: () => void } | null>(null);
 
   // Detect mobile device
   useEffect(() => {
@@ -127,12 +127,6 @@ const GallerySection = () => {
   const pauseAutoplay = useCallback(() => {
     if (autoplayRef.current) {
       autoplayRef.current.stop();
-    }
-  }, []);
-
-  const resumeAutoplay = useCallback(() => {
-    if (autoplayRef.current) {
-      autoplayRef.current.play();
     }
   }, []);
 
