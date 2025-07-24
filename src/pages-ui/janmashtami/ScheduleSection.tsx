@@ -10,7 +10,6 @@ const scheduleData = [
       {
         time: '5:30 PM - 8:00 PM',
         title: 'Fancy Dress Competition, Kids Kirtans, Jhankis & Games',
-        location: '',
         type: 'In Person',
       },
     ],
@@ -22,25 +21,21 @@ const scheduleData = [
       {
         time: '6:00 PM - 8:00 PM',
         title: 'Kids Workshop',
-        location: '',
         type: 'In Person',
       },
       {
         time: '7:00 PM - 8:00 PM',
         title: 'Krishna Leela Cultural Program',
-        location: '',
         type: 'In Person',
       },
       {
         time: '7:00 PM - 8:00 PM',
         title: 'Bhajan Sandhya',
-        location: '',
         type: 'In Person',
       },
       {
         time: '7:00 PM - 8:00 PM',
         title: 'Jhankis & Games',
-        location: '',
         type: 'In Person',
       },
     ],
@@ -52,38 +47,32 @@ const scheduleData = [
       {
         time: '10:00 AM - 11:00 AM',
         title: 'Online Interactive Session',
-        location: 'Zoom',
         type: 'Online',
       },
       {
         time: '10:00 AM - 11:00 AM',
         title: 'Krishna Abhishek',
-        location: 'Prayer Hall',
         type: 'In Person',
       },
       {
         time: '2:00 PM - 5:00 PM',
         title: 'Open Stage',
-        location: '',
         type: 'In Person',
       },
       {
         time: '6:00 PM - 7:00 PM',
         title: 'Kirtans',
-        location: 'Prayer Hall',
         type: 'In Person',
       },
       {
         time: '6:00 PM - 7:00 PM',
         title: 'Bhakti Beats',
-        location: 'CICE',
         type: 'In Person',
       },
       {
         time: '7:00 PM - midnight',
         title:
           'Kirtans, Jhoolan, Midnight Celebration with Cake Cutting, Abhishek (7:30 PM), Midnight Aarti & Archana, Cultural Programs & Leelas',
-        location: 'Prayer Hall',
         type: 'In Person',
       },
     ],
@@ -95,19 +84,16 @@ const scheduleData = [
       {
         time: '10:30 AM - 12:30 PM',
         title: 'Satsang with Swamiji',
-        location: 'Prayer Hall',
         type: 'In Person',
       },
       {
         time: '6:30 PM - 7:15 PM',
         title: 'Cultural Program, Flash Mob, Bhakti Beats & Winner Announcements',
-        location: '',
         type: 'In Person',
       },
       {
         time: '7:30 PM',
         title: 'Dahi Handi',
-        location: '',
         type: 'In Person',
       },
     ],
@@ -168,21 +154,7 @@ const ScheduleSection = () => (
                       <div className="font-marcellus text-xs md:text-sm text-gray-800 mb-0.5 leading-tight">
                         {session.title}
                       </div>
-                      <div className="text-xs text-gray-500 flex items-center justify-between">
-                        <span>
-                          {session.location.startsWith('http') ? (
-                            <a
-                              href={session.location}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="underline hover:text-primary transition-colors"
-                            >
-                              View Link
-                            </a>
-                          ) : (
-                            session.location
-                          )}
-                        </span>
+                      <div className="text-xs text-gray-500 flex items-center justify-end">
                         <span className={badgeClass(session.type)}>
                           {session.type === 'Online' ? (
                             <>

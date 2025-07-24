@@ -54,7 +54,6 @@ const highlights: HighlightItem[] = [
         />
       </svg>
     ),
-    signupLink: 'https://rktdallas.live/fancy-dress',
     day: 'Thursday',
     date: 'Aug 14',
     time: '5:30 PM - 8:00 PM',
@@ -76,7 +75,6 @@ const highlights: HighlightItem[] = [
         />
       </svg>
     ),
-    signupLink: 'https://rktdallas.live/kids-activities',
     day: 'Friday',
     date: 'Aug 15',
     time: '6:00 PM - 8:00 PM',
@@ -98,7 +96,6 @@ const highlights: HighlightItem[] = [
         />
       </svg>
     ),
-    signupLink: 'https://rktdallas.live/open-stage',
     day: 'Saturday',
     date: 'Aug 16',
     time: '2:00 PM - 5:00 PM',
@@ -173,8 +170,15 @@ const HighlightsSection = () => {
   const [imageLoading, setImageLoading] = useState<{ [key: string]: boolean }>({});
 
   const openModal = (item: HighlightItem) => {
-    if (item.signupLink && (item.id === 'fancy-dress' || item.id === 'kids-activities' || item.id === 'open-stage')) {
-      window.open(item.signupLink, '_blank');
+    if (item.id === 'fancy-dress' || item.id === 'kids-activities' || item.id === 'open-stage') {
+      // Scroll to registration section for these events
+      const registrationSection = document.getElementById('registration');
+      if (registrationSection) {
+        registrationSection.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      }
     } else {
       setSelected(item);
     }
@@ -331,7 +335,11 @@ const HighlightsSection = () => {
 
                 {/* Modern CTA */}
                 <div className="flex items-center text-primary font-medium group-hover:text-primaryDark transition-colors">
-                  <span className="mr-2 text-sm">{item.signupLink ? 'Sign Up' : 'Learn More'}</span>
+                  <span className="mr-2 text-sm">
+                    {item.id === 'fancy-dress' || item.id === 'kids-activities' || item.id === 'open-stage'
+                      ? 'Register Now'
+                      : 'Learn More'}
+                  </span>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform duration-200"
@@ -435,25 +443,36 @@ const HighlightsSection = () => {
 
                 {/* Action Buttons */}
                 <div className="flex gap-3">
-                  {selected.signupLink && (
-                    <a
-                      href={selected.signupLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                  {(selected.id === 'fancy-dress' ||
+                    selected.id === 'kids-activities' ||
+                    selected.id === 'open-stage') && (
+                    <button
+                      onClick={() => {
+                        closeModal();
+                        const registrationSection = document.getElementById('registration');
+                        if (registrationSection) {
+                          registrationSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start',
+                          });
+                        }
+                      }}
                       className="flex-1 px-6 py-3 bg-primary text-white rounded-xl font-medium hover:bg-primaryDark transition-colors duration-200 shadow-lg hover:shadow-xl text-center"
                     >
-                      Sign Up Now
-                    </a>
+                      Register Now
+                    </button>
                   )}
                   <button
                     onClick={closeModal}
                     className={`px-6 py-3 rounded-xl font-medium transition-all duration-200 text-center ${
-                      selected.signupLink
+                      selected.id === 'fancy-dress' || selected.id === 'kids-activities' || selected.id === 'open-stage'
                         ? 'border-2 border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-gray-300'
                         : 'flex-1 bg-primary text-white hover:bg-primaryDark shadow-lg hover:shadow-xl'
                     }`}
                   >
-                    {selected.signupLink ? 'Close' : 'Got it'}
+                    {selected.id === 'fancy-dress' || selected.id === 'kids-activities' || selected.id === 'open-stage'
+                      ? 'Close'
+                      : 'Got it'}
                   </button>
                 </div>
               </div>
