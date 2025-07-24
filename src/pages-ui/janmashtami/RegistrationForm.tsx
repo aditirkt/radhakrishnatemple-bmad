@@ -8,6 +8,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 
 import { CheckoutForm } from '../payment-summary/checkout-form';
+import PaymentSummary from '../payment-summary/payment-summary';
 
 import EventForm from './EventForm';
 
@@ -32,18 +33,11 @@ const getStripe = () => {
 
 // API Response Types
 interface EventTicket {
-  createdAt: string;
-  updatedAt: string;
   id: number;
-  type: string;
   name: string;
   minage: number;
   maxage: number;
   price: number;
-  currency: string;
-  quantity: number;
-  reservedQuantity: number;
-  availableQuantity: number;
 }
 
 interface UnifiedFormData {
@@ -184,28 +178,27 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
   }, [uuid]);
 
   // Memoized computed values
-  const showUnifiedForm = useMemo(
-    () =>
-      formData.selectedEvents.length > 0 &&
-      eventTickets.some(
-        (ticket) =>
-          ticket.name.toLowerCase().includes('fancy dress') ||
-          ticket.name.toLowerCase().includes('kids') ||
-          ticket.name.toLowerCase().includes('open stage'),
-      ),
-    [formData.selectedEvents, eventTickets],
-  );
+  const showUnifiedForm = useMemo(() => {
+    // Only show form if there are selected events AND at least one has price > 1
+    if (formData.selectedEvents.length === 0) return false;
 
-  const participationEvents = useMemo(
-    () =>
-      eventTickets.filter(
-        (ticket) =>
-          ticket.name.toLowerCase().includes('fancy dress') ||
-          ticket.name.toLowerCase().includes('kids') ||
-          ticket.name.toLowerCase().includes('open stage'),
-      ),
-    [eventTickets],
-  );
+    // Check if any selected event has price > 1 (paid events)
+    const hasPaidEvents = formData.selectedEvents.some((eventId) => {
+      const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+      return eventTicket && eventTicket.price > 1;
+    });
+
+    return hasPaidEvents;
+  }, [formData.selectedEvents, eventTickets]);
+
+  const participationEvents = useMemo(() => {
+    // Show all events that have a price > 0 (participation events) but exclude "in-person" tickets
+    const events = eventTickets.filter(
+      (ticket) => ticket.price > 0 && !ticket.name.toLowerCase().includes('in-person'),
+    );
+
+    return events;
+  }, [eventTickets]);
 
   // Validation functions - Enhanced to match event registration system
   const validateEmail = (email: string): boolean => {
@@ -227,7 +220,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
   const validateForm = (): boolean => {
     const newErrors: { [key: string]: string } = {};
-    console.log('Starting form validation');
 
     // Main form validation - Enhanced to match event registration system
     if (!formData.firstName.trim()) {
@@ -405,7 +397,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
     setErrors(newErrors);
     const isValid = Object.keys(newErrors).length === 0;
-    console.log('Form validation result:', isValid, 'Errors:', newErrors);
     return isValid;
   };
 
@@ -414,10 +405,16 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     let total = 0;
 
     // Calculate fees for selected events based on API data
+    // Treat $1 tickets as free (count as $0)
     formData.selectedEvents.forEach((eventId) => {
       const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
       if (eventTicket) {
-        total += eventTicket.price;
+        // If price is $1, treat as free (add $0)
+        if (eventTicket.price === 1) {
+          total += 0;
+        } else {
+          total += eventTicket.price;
+        }
       }
     });
 
@@ -468,17 +465,15 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log('Form submission started');
 
     if (!validateForm()) {
-      console.log('Form validation failed');
       setFeedback('Please fix the errors below before submitting.');
       return;
     }
-    console.log('Form validation passed');
 
-    // Check if total fees are >= $1, if so show payment summary
-    if (totalFees >= 1) {
+    // Check if total fees are > $1, if so show payment summary
+    // $1 tickets are treated as free and don't go to checkout
+    if (totalFees > 1) {
       setShowPaymentSummary(true);
       return;
     }
@@ -511,8 +506,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
           let eventInfo = `Event: ${eventTicket.name}`;
 
-          // Add price information only if price is greater than 0
-          if (eventTicket.price > 0) {
+          // Add price information only if price is greater than 1
+          if (eventTicket.price > 1) {
             eventInfo += ` | Price: $${eventTicket.price}`;
           }
 
@@ -584,7 +579,12 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         },
         saveForFutureUse: true,
         discoveryMethod: '',
-        ticketType: 'In-person',
+        ticketType:
+          formData.selectedEvents.length === 1
+            ? eventTickets.find((ticket) => formData.selectedEvents.includes(ticket.id.toString()))?.name || ''
+            : formData.selectedEvents.length > 1
+              ? 'in-person'
+              : '',
         familyMembers: [],
         promocode: '',
         registrationFormat: 'in_person',
@@ -592,9 +592,9 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         currency: 'usd',
         eventAddons: [],
         additionalInformation: {
-          arrivalDate: '2025-07-22',
+          arrivalDate: new Date().toISOString().split('T')[0],
           arrivalTime: '00:00:00',
-          departureDate: '2025-07-22',
+          departureDate: new Date().toISOString().split('T')[0],
           departureTime: '00:00:00',
         },
         comment: comment,
@@ -618,13 +618,11 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     }
 
     try {
-      console.log('Sending API request with payload:', payload);
       const response = await fetch('https://api.jkyog.org/api/event-registration/create-event-registration', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      console.log('API response status:', response.status);
 
       if (response.ok) {
         setFeedback('Thank you! Your registration has been received!');
@@ -679,7 +677,19 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           <h3 className="mb-4 text-2xl font-marcellus font-bold text-black">Complete Your Payment</h3>
           <p className="text-black/80">Please enter your payment details to complete your registration.</p>
         </div>
-
+        {/* Back Button */}
+        <div className="my-6 flex justify-start">
+          <button
+            type="button"
+            onClick={() => {
+              setClientSecret(null);
+              setShowPaymentSummary(false);
+            }}
+            className="rounded-2xl border border-white/20 bg-primaryDark px-4 py-2 text-sm font-bold text-white transition-all duration-300 hover:bg-white/20"
+          >
+            Back to Registration
+          </button>
+        </div>
         <Elements
           options={{
             clientSecret: clientSecret!,
@@ -693,273 +703,142 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           stripe={getStripe()}
         >
           <CheckoutForm
-            email="poojaraghunath@gmail.com"
-            firstName="Pooja"
-            lastName="Raghunath"
-            phoneNumber="+15085966841"
+            email={formData.email}
+            firstName={formData.firstName}
+            lastName={formData.lastName}
+            phoneNumber={`${formData.countryCode}${formData.phone}`}
+            amount={totalFees}
+            currency="USD"
           />
         </Elements>
-
-        {/* Back Button */}
-        <div className="mt-6">
-          <button
-            type="button"
-            onClick={() => {
-              setClientSecret(null);
-              setShowPaymentSummary(false);
-            }}
-            className="w-full rounded-2xl border border-white/20 bg-white/10 px-6 py-3 font-bold text-black transition-all duration-300 hover:bg-white/20"
-          >
-            Back to Registration
-          </button>
-        </div>
       </div>
     );
   };
 
   // Payment Summary Component
-  const PaymentSummary = () => {
-    const handleProceedToPayment = async () => {
-      setIsSubmitting(true);
-      setFeedback('Processing payment...');
+  const handleProceedToPayment = async () => {
+    setIsSubmitting(true);
+    setFeedback('Processing payment...');
 
-      // Build comment with main form data and specialized form data
-      let comment = '';
+    // Build comment with main form data and specialized form data
+    let comment = '';
 
-      // Build detailed comment for participation events
-      const participationEventDetails = formData.selectedEvents
-        .map((eventId: string) => {
-          const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
-          if (!eventTicket) return null;
+    // Build detailed comment for participation events
+    const participationEventDetails = formData.selectedEvents
+      .map((eventId: string) => {
+        const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+        if (!eventTicket) return null;
 
-          let eventInfo = `Event: ${eventTicket.name}`;
+        let eventInfo = `Event: ${eventTicket.name}`;
 
-          // Add price information only if price is greater than 0
-          if (eventTicket.price > 0) {
-            eventInfo += ` | Price: $${eventTicket.price}`;
-          }
-
-          // Add unified form data if available
-          if (unifiedFormData) {
-            if (unifiedFormData.participantOrGroupName) {
-              eventInfo += ` | Participant/Group: ${unifiedFormData.participantOrGroupName}`;
-            }
-
-            if (unifiedFormData.totalNumberOfParticipants) {
-              eventInfo += ` | Number of Participants: ${unifiedFormData.totalNumberOfParticipants}`;
-            }
-
-            if (unifiedFormData.ageGroup) {
-              eventInfo += ` | Age Group: ${unifiedFormData.ageGroup}`;
-            }
-
-            // Participation type is now optional - only include if provided
-            if (unifiedFormData.participationType) {
-              const participationType = unifiedFormData.participationType;
-              eventInfo += ` | Participation Type: ${participationType.replace('-', ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())}`;
-            }
-
-            // Add individual participant details if more than 1 participant
-            if (unifiedFormData.participants && unifiedFormData.participants.length > 0) {
-              const participantDetails = unifiedFormData.participants
-                .filter((participant) => participant.name?.trim() && participant.ageGroup) // Only include participants with both name and age group
-                .map((participant, index: number) => {
-                  return `P${index + 1}: ${participant.name} (${participant.ageGroup})`;
-                })
-                .join(', ');
-
-              if (participantDetails) {
-                eventInfo += ` | Participants: ${participantDetails}`;
-              }
-            }
-          }
-
-          return eventInfo;
-        })
-        .filter(Boolean)
-        .join('; ');
-
-      comment = participationEventDetails;
-
-      const payload = {
-        contactInformation: {
-          firstName: 'Pooja',
-          lastName: 'Raghunath',
-          email: 'poojaraghunath@gmail.com',
-          phoneNumber: '+15085966841',
-          consentToContact: true,
-        },
-        personalInformation: {
-          country: 'United States',
-          state: 'Tx',
-          city: 'Allen-Frisco',
-          zipCode: '75013',
-          age: 40,
-          gender: 'female',
-        },
-        saveForFutureUse: true,
-        discoveryMethod: '',
-        ticketType: 'In-person',
-        familyMembers: [
-          {
-            firstName: 'Murali',
-            lastName: 'Krishna',
-            email: 'murali.krishna54@gmail.com',
-            age: 44,
-            gender: 'male',
-            ticketType: 'In-person',
-          },
-        ],
-        promocode: 'SUPERBIRD',
-        registrationFormat: 'in_person',
-        eventUuid: '502ac254-4107-4feb-90fc-f546aa0ad749',
-        currency: 'usd',
-        eventAddons: [],
-        additionalInformation: {
-          arrivalDate: '2025-07-22',
-          arrivalTime: '00:00:00',
-          departureDate: '2025-07-22',
-          departureTime: '00:00:00',
-        },
-        comment: comment,
-        paymentService: 'stripe',
-      };
-
-      try {
-        console.log('Creating payment intent with payload:', payload);
-        const response = await fetch('https://api.jkyog.org/api/event-registration/create-event-registration', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-
-        if (response.ok) {
-          const data = await response.json();
-
-          // Set client secret to show checkout form inline
-          setClientSecret(data.clientSecret as string);
-          setIsSubmitting(false);
-        } else {
-          const errorData = (await response.json()) as { message?: string; error?: string };
-          const errorMessage = errorData.message || errorData.error || 'Payment setup failed. Please try again.';
-          setFeedback(errorMessage);
-          console.error('Payment setup API error:', errorData);
-          setIsSubmitting(false);
+        // Add price information only if price is greater than 1
+        if (eventTicket.price > 1) {
+          eventInfo += ` | Price: $${eventTicket.price}`;
         }
-      } catch (error) {
-        console.error('Payment setup error:', error);
-        setFeedback('Network error. Please check your connection and try again.');
-        setIsSubmitting(false);
-      }
+
+        // Add unified form data if available
+        if (unifiedFormData) {
+          if (unifiedFormData.participantOrGroupName) {
+            eventInfo += ` | Participant/Group: ${unifiedFormData.participantOrGroupName}`;
+          }
+
+          if (unifiedFormData.totalNumberOfParticipants) {
+            eventInfo += ` | Number of Participants: ${unifiedFormData.totalNumberOfParticipants}`;
+          }
+
+          if (unifiedFormData.ageGroup) {
+            eventInfo += ` | Age Group: ${unifiedFormData.ageGroup}`;
+          }
+
+          // Participation type is now optional - only include if provided
+          if (unifiedFormData.participationType) {
+            const participationType = unifiedFormData.participationType;
+            eventInfo += ` | Participation Type: ${participationType.replace('-', ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())}`;
+          }
+
+          // Add individual participant details if more than 1 participant
+          if (unifiedFormData.participants && unifiedFormData.participants.length > 0) {
+            const participantDetails = unifiedFormData.participants
+              .filter((participant) => participant.name?.trim() && participant.ageGroup) // Only include participants with both name and age group
+              .map((participant, index: number) => {
+                return `P${index + 1}: ${participant.name} (${participant.ageGroup})`;
+              })
+              .join(', ');
+
+            if (participantDetails) {
+              eventInfo += ` | Participants: ${participantDetails}`;
+            }
+          }
+        }
+
+        return eventInfo;
+      })
+      .filter(Boolean)
+      .join('; ');
+
+    comment = participationEventDetails;
+
+    const payload = {
+      contactInformation: {
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        email: formData.email,
+        phoneNumber: `${formData.countryCode}${formData.phone}`,
+        consentToContact: true,
+      },
+      personalInformation: {
+        city: formData.city,
+        age: 40,
+      },
+      saveForFutureUse: true,
+      discoveryMethod: '',
+      ticketType:
+        formData.selectedEvents.length === 1
+          ? eventTickets.find((ticket) => formData.selectedEvents.includes(ticket.id.toString()))?.name || ''
+          : formData.selectedEvents.length > 1
+            ? 'in-person'
+            : '',
+      familyMembers: [],
+      promocode: '',
+      registrationFormat: 'in_person',
+      eventUuid: uuid,
+      currency: 'usd',
+      eventAddons: [],
+      additionalInformation: {
+        arrivalDate: new Date().toISOString().split('T')[0],
+        arrivalTime: '00:00:00',
+        departureDate: new Date().toISOString().split('T')[0],
+        departureTime: '00:00:00',
+      },
+      comment: comment,
+      paymentService: 'stripe',
     };
 
-    return (
-      <div className="rounded-3xl border border-white/20 bg-primaryLight p-6 shadow-2xl backdrop-blur-xl md:p-8">
-        <div className="mb-8 text-center">
-          <h3 className="mb-4 text-2xl font-marcellus font-bold text-black">Payment Summary</h3>
-          <p className="text-black/80">Please review your registration details before proceeding to payment.</p>
-        </div>
+    try {
+      const response = await fetch('https://api.jkyog.org/api/event-registration/create-event-registration', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
 
-        {/* Registration Details */}
-        <div className="mb-8 space-y-6">
-          <div className="rounded-2xl border border-white/20 bg-white/8 p-4">
-            <h4 className="mb-3 text-sm font-semibold uppercase tracking-wide text-black">Registration Details</h4>
-            <div className="space-y-2 text-sm text-black/90">
-              <div className="flex justify-between">
-                <span>Name:</span>
-                <span className="font-medium">
-                  {formData.firstName} {formData.lastName}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span>Email:</span>
-                <span className="font-medium">{formData.email}</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Phone:</span>
-                <span className="font-medium">
-                  {formData.countryCode}
-                  {formData.phone}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span>City:</span>
-                <span className="font-medium">{formData.city}</span>
-              </div>
-            </div>
-          </div>
+      if (response.ok) {
+        const data = await response.json();
 
-          {/* Selected Events */}
-          <div className="rounded-2xl border border-white/20 bg-white/8 p-4">
-            <h4 className="mb-3 text-sm font-semibold uppercase tracking-wide text-black">Selected Events</h4>
-            <div className="space-y-3">
-              {formData.selectedEvents.map((eventId) => {
-                const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
-                if (eventTicket) {
-                  return (
-                    <div key={eventId} className="flex items-center justify-between rounded-xl bg-white/5 p-3">
-                      <div>
-                        <div className="font-medium text-black">{eventTicket.name}</div>
-                        <div className="text-xs text-black/70">
-                          Age: {eventTicket.minage}-{eventTicket.maxage}
-                        </div>
-                      </div>
-                      <div className="font-bold text-black">${eventTicket.price.toFixed(2)}</div>
-                    </div>
-                  );
-                }
-                return null;
-              })}
-            </div>
-          </div>
-
-          {/* Total */}
-          <div className="rounded-2xl border border-white/20 bg-white/8 p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-lg font-bold text-black">Total Amount</span>
-              <span className="text-2xl font-bold text-black">${totalFees.toFixed(2)}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex flex-col gap-4 sm:flex-row">
-          <button
-            type="button"
-            onClick={() => setShowPaymentSummary(false)}
-            className="flex-1 rounded-2xl border border-white/20 bg-white/10 px-6 py-4 font-bold text-black transition-all duration-300 hover:bg-white/20"
-          >
-            Back to Registration
-          </button>
-          <button
-            type="button"
-            onClick={handleProceedToPayment}
-            disabled={isSubmitting}
-            className={`flex-1 rounded-2xl px-6 py-4 text-base font-bold shadow-lg transition-all duration-300 ${
-              isSubmitting
-                ? 'cursor-not-allowed bg-gray-500 shadow-none'
-                : 'bg-primaryDark text-white hover:scale-[1.02] hover:bg-primary hover:shadow-xl'
-            }`}
-          >
-            {isSubmitting ? (
-              <div className="flex items-center justify-center space-x-3">
-                <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
-                <span>Processing...</span>
-              </div>
-            ) : (
-              `Proceed to Payment - $${totalFees.toFixed(2)}`
-            )}
-          </button>
-        </div>
-
-        {/* Error Feedback */}
-        {feedback && (
-          <div className="mt-4 rounded-2xl border border-red-400/30 bg-red-500/10 p-4">
-            <p className="text-sm font-medium text-red-400">{feedback}</p>
-          </div>
-        )}
-      </div>
-    );
+        // Set client secret to show checkout form inline
+        setClientSecret(data.clientSecret as string);
+        setIsSubmitting(false);
+      } else {
+        const errorData = (await response.json()) as { message?: string; error?: string };
+        const errorMessage = errorData.message || errorData.error || 'Payment setup failed. Please try again.';
+        setFeedback(errorMessage);
+        console.error('Payment setup API error:', errorData);
+        setIsSubmitting(false);
+      }
+    } catch (error) {
+      console.error('Payment setup error:', error);
+      setFeedback('Network error. Please check your connection and try again.');
+      setIsSubmitting(false);
+    }
   };
 
   if (loading) {
@@ -976,7 +855,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
   }
 
   return (
-    <section className="relative bg-primary px-6 py-16 md:px-8 md:py-24 lg:px-12" id="registration">
+    <section className="relative bg-primaryDark px-6 py-16 md:px-8 md:py-24 lg:px-12" id="registration">
       <div className="relative mx-auto max-w-7xl">
         {/* Header */}
         <div className="text-center mb-8 md:mb-12">
@@ -1167,7 +1046,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                                       d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                                     />
                                   </svg>
-                                  ${event.price} • Age: {event.minage}-{event.maxage}
+                                  {event.price === 1 ? 'Free' : `$${event.price}`} • Age: {event.minage}-{event.maxage}
                                 </div>
                               </div>
                             </div>
@@ -1178,7 +1057,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                   </div>
 
                   {/* Total Calculation */}
-                  {totalFees > 0 && (
+                  {formData.selectedEvents.length > 0 && (
                     <div className="p-4 bg-white/8 rounded-2xl border border-white/20">
                       <h4 className="text-black font-semibold mb-3 text-sm uppercase tracking-wide">Fee Breakdown</h4>
                       <div className="space-y-2">
@@ -1188,7 +1067,9 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                             return (
                               <div key={eventId} className="flex justify-between text-black/90 text-sm">
                                 <span>{eventTicket.name}</span>
-                                <span className="font-semibold">${eventTicket.price.toFixed(2)}</span>
+                                <span className="font-semibold">
+                                  {eventTicket.price === 1 ? 'Free' : `$${eventTicket.price.toFixed(2)}`}
+                                </span>
                               </div>
                             );
                           }
@@ -1197,7 +1078,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                         <div className="border-t border-white/20 pt-3 mt-3">
                           <div className="flex justify-between text-black font-bold text-lg">
                             <span>Total Amount</span>
-                            <span>${totalFees.toFixed(2)}</span>
+                            <span>{totalFees === 0 ? 'Free' : `$${totalFees.toFixed(2)}`}</span>
                           </div>
                         </div>
                       </div>
@@ -1250,13 +1131,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                     </div>
                   </div>
 
-                  {/* Error Feedback */}
-                  {feedback && !isSubmitted && (
-                    <div className="p-4 bg-red-500/10 border border-red-400/30 rounded-2xl">
-                      <p className="text-red-400 text-sm font-medium">{feedback}</p>
-                    </div>
-                  )}
-
                   {/* Submit Button - Desktop Only */}
                   <div className="hidden lg:block w-full">
                     <button
@@ -1274,9 +1148,9 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                           <span>Submitting...</span>
                         </div>
                       ) : totalFees > 0 ? (
-                        `Complete Registration `
+                        `Complete Registration - $${totalFees.toFixed(2)}`
                       ) : (
-                        'Complete Registration'
+                        'Complete Free Registration'
                       )}
                     </button>
                   </div>
@@ -1299,7 +1173,16 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
               </div>
             )}
 
-            {showPaymentSummary && !clientSecret && <PaymentSummary />}
+            {showPaymentSummary && !clientSecret && (
+              <PaymentSummary
+                formData={formData}
+                eventTickets={eventTickets}
+                totalFees={totalFees}
+                isSubmitting={isSubmitting}
+                setShowPaymentSummary={setShowPaymentSummary}
+                handleProceedToPayment={handleProceedToPayment}
+              />
+            )}
             {clientSecret && <CheckoutFormComponent />}
 
             {isSubmitted && (
@@ -1321,34 +1204,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                   <div className="text-center">
                     <h3 className="text-3xl font-marcellus font-bold text-black mb-4">Registration Successful!</h3>
                     <p className="text-black/80 text-xl mb-8 leading-relaxed">{feedback}</p>
-                  </div>
-
-                  {/* Success Links */}
-                  <div className="space-y-4 w-full max-w-md">
-                    <a
-                      href="https://rktdallas.live/open-stage"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block w-full bg-white hover:bg-gray-100 text-primary font-bold px-8 py-4 rounded-2xl transition-all duration-300 text-center hover:scale-[1.02] shadow-lg hover:shadow-xl"
-                    >
-                      Open Stage
-                    </a>
-                    <a
-                      href="https://rktdallas.live/kids-activities"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block w-full bg-white hover:bg-gray-100 text-primary font-bold px-8 py-4 rounded-2xl transition-all duration-300 text-center hover:scale-[1.02] shadow-lg hover:shadow-xl"
-                    >
-                      Kids Activities
-                    </a>
-                    <a
-                      href="https://rktdallas.live/fancy-dress"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block w-full bg-white hover:bg-gray-100 text-primary font-bold px-8 py-4 rounded-2xl transition-all duration-300 text-center hover:scale-[1.02] shadow-lg hover:shadow-xl"
-                    >
-                      Fancy Dress
-                    </a>
                   </div>
 
                   {/* WhatsApp Link */}
@@ -1407,9 +1262,9 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                     <span>Submitting...</span>
                   </div>
                 ) : totalFees > 0 ? (
-                  `Complete Registration `
+                  `Complete Registration - $${totalFees.toFixed(2)}`
                 ) : (
-                  'Complete Registration'
+                  'Complete Free Registration'
                 )}
               </button>
             </div>
@@ -1419,8 +1274,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           <div className="hidden lg:flex flex-col space-y-4">
             {/* Event Registration Details - Desktop Only */}
             <div className="p-4 bg-white/8 rounded-2xl border border-white/20">
-              <h4 className="text-sm font-bold text-black mb-3 uppercase tracking-wide">Event Registration Details</h4>
-              <div className="space-y-2 text-xs text-black/80">
+              <h4 className="text-sm font-bold text-white mb-3 uppercase tracking-wide">Event Registration Details</h4>
+              <div className="space-y-2 text-xs text-primaryLight">
                 <p>
                   • <strong>Fancy Dress Competition:</strong> $10 registration fee with age group categories.
                 </p>
