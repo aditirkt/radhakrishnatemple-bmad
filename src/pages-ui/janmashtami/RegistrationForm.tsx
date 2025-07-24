@@ -411,11 +411,11 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
       if (eventTicket) {
         // If price is $1, treat as free (add $0)
-        //if (eventTicket.price === 1) {
-        //total += 0;
-        // } else {
-        total += eventTicket.price;
-        //}
+        if (eventTicket.price === 1) {
+          total += 0;
+        } else {
+          total += eventTicket.price;
+        }
       }
     });
 
@@ -474,7 +474,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
     // Check if total fees are > $1, if so show payment summary
     // $1 tickets are treated as free and don't go to checkout
-    if (totalFees > 0) {
+    if (totalFees > 1) {
       setShowPaymentSummary(true);
       return;
     }
@@ -508,7 +508,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           let eventInfo = `Event: ${eventTicket.name}`;
 
           // Add price information only if price is greater than 1
-          if (eventTicket.price > 0) {
+          if (eventTicket.price > 1) {
             eventInfo += ` | Price: $${eventTicket.price}`;
           }
 
@@ -1162,7 +1162,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                           <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
                           <span>Submitting...</span>
                         </div>
-                      ) : totalFees > 0 ? (
+                      ) : totalFees > 1 ? (
                         `Complete Registration - $${totalFees.toFixed(2)}`
                       ) : (
                         'Complete Free Registration'
@@ -1303,7 +1303,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                     <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
                     <span>Submitting...</span>
                   </div>
-                ) : totalFees > 0 ? (
+                ) : totalFees > 1 ? (
                   `Complete Registration - $${totalFees.toFixed(2)}`
                 ) : (
                   'Complete Free Registration'
