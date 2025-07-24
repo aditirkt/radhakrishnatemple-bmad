@@ -13,7 +13,9 @@ export const CheckoutForm: FC<{
   phoneNumber: string;
   amount?: number;
   currency?: string;
-}> = ({ email, firstName, lastName, phoneNumber, amount, currency = 'USD' }) => {
+  event?: string;
+  onPaymentSuccess?: () => void;
+}> = ({ email, firstName, lastName, phoneNumber, amount, currency = 'USD', event, onPaymentSuccess }) => {
   const stripe = useStripe();
   const elements = useElements();
   const router = useRouter();
@@ -24,7 +26,9 @@ export const CheckoutForm: FC<{
 
   const searchParams = useSearchParams();
   const redirect = searchParams.get('redirect');
-  const event = searchParams.get('event');
+  const eventFromParams = searchParams.get('event');
+  // Use event prop if provided, otherwise fall back to search params
+  const eventSlug = event || eventFromParams;
 
   useEffect(() => {
     if (paymentIntent) {
@@ -32,13 +36,19 @@ export const CheckoutForm: FC<{
 
       switch (status) {
         case 'succeeded':
+          if (onPaymentSuccess) {
+            onPaymentSuccess();
+            return;
+          }
+
           if (redirect) {
             void router.push(`${redirect}`);
             return;
           }
 
-          void router.push(`/event-registration/success/${event}`);
-
+          // If no callback or redirect is provided, show a generic success message
+          setMessage('Payment successful! Your registration has been completed.');
+          setIsLoading(false);
           break;
         case 'processing':
           setMessage('Your payment is processing.');
@@ -53,7 +63,7 @@ export const CheckoutForm: FC<{
           break;
       }
     }
-  }, [paymentIntent]);
+  }, [paymentIntent, redirect, eventSlug, router]);
 
   const confirmPayment = async (): Promise<void> => {
     if (!stripe || !elements) {

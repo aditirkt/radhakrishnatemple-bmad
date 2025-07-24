@@ -139,6 +139,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [showPaymentSummary, setShowPaymentSummary] = useState(false);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
+  const [paymentSuccess, setPaymentSuccess] = useState(false);
 
   // Fetch event tickets from API - Enhanced error handling
   useEffect(() => {
@@ -410,11 +411,11 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
       if (eventTicket) {
         // If price is $1, treat as free (add $0)
-        if (eventTicket.price === 1) {
-          total += 0;
-        } else {
-          total += eventTicket.price;
-        }
+        //if (eventTicket.price === 1) {
+        //total += 0;
+        // } else {
+        total += eventTicket.price;
+        //}
       }
     });
 
@@ -473,7 +474,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
     // Check if total fees are > $1, if so show payment summary
     // $1 tickets are treated as free and don't go to checkout
-    if (totalFees > 1) {
+    if (totalFees > 0) {
       setShowPaymentSummary(true);
       return;
     }
@@ -507,7 +508,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           let eventInfo = `Event: ${eventTicket.name}`;
 
           // Add price information only if price is greater than 1
-          if (eventTicket.price > 1) {
+          if (eventTicket.price > 0) {
             eventInfo += ` | Price: $${eventTicket.price}`;
           }
 
@@ -554,7 +555,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       comment = participationEventDetails;
     } else {
       // If no participation events selected, set a default comment
-      comment = 'General registration';
+      comment = '';
     }
 
     let payload;
@@ -709,10 +710,24 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
             phoneNumber={`${formData.countryCode}${formData.phone}`}
             amount={totalFees}
             currency="USD"
+            event="janmashtami"
+            onPaymentSuccess={handlePaymentSuccess}
           />
         </Elements>
       </div>
     );
+  };
+
+  // Handle payment success
+  const handlePaymentSuccess = () => {
+    setPaymentSuccess(true);
+    setClientSecret(null);
+    setShowPaymentSummary(false);
+    setFeedback(
+      'Thank you! Your payment has been processed successfully and your registration is complete! A confirmation email has been sent to your email address.',
+    );
+    setShowWhatsAppLink(true);
+    setIsSubmitted(true);
   };
 
   // Payment Summary Component
@@ -836,7 +851,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       }
     } catch (error) {
       console.error('Payment setup error:', error);
-      setFeedback('Network error. Please check your connection and try again.');
+      setFeedback('Technical error. Please try again later.');
       setIsSubmitting(false);
     }
   };
@@ -1191,7 +1206,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                 <div className="flex flex-col items-center justify-center space-y-8">
                   {/* Success Icon */}
                   <div className="w-24 h-24 bg-white/10 rounded-full flex items-center justify-center border-2 border-white/20">
-                    <svg className="w-12 h-12 text-black" fill="currentColor" viewBox="0 0 20 20">
+                    <svg className="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 20 20">
                       <path
                         fillRule="evenodd"
                         d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -1202,13 +1217,15 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
                   {/* Success Message */}
                   <div className="text-center">
-                    <h3 className="text-3xl font-marcellus font-bold text-black mb-4">Registration Successful!</h3>
-                    <p className="text-black/80 text-xl mb-8 leading-relaxed">{feedback}</p>
+                    <h3 className="text-3xl font-marcellus font-bold text-white mb-4">
+                      {paymentSuccess ? 'Payment & Registration Successful!' : 'Registration Successful!'}
+                    </h3>
+                    <p className="text-primary text-xl mb-8 leading-relaxed">{feedback}</p>
                   </div>
 
-                  {/* WhatsApp Link */}
-                  {showWhatsAppLink && (
-                    <div className="text-center pt-4">
+                  {/* Action Buttons */}
+                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    {showWhatsAppLink && (
                       <a
                         href="https://rktdallas.live/JoinWhatsApp/RKTInspirations"
                         target="_blank"
@@ -1218,8 +1235,33 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                         <FontAwesomeIcon icon={faWhatsapp} className="text-xl" />
                         <span>Join WhatsApp Group</span>
                       </a>
-                    </div>
-                  )}
+                    )}
+
+                    {paymentSuccess && (
+                      <button
+                        onClick={() => {
+                          setPaymentSuccess(false);
+                          setIsSubmitted(false);
+                          setShowWhatsAppLink(false);
+                          setFeedback('');
+                          setFormData({
+                            firstName: '',
+                            lastName: '',
+                            email: '',
+                            phone: '',
+                            city: '',
+                            countryCode: '+1',
+                            joinWhatsApp: true,
+                            selectedEvents: [],
+                          });
+                          setUnifiedFormData(null);
+                        }}
+                        className="inline-flex items-center space-x-3 bg-primary hover:bg-primaryDark text-white font-bold px-8 py-4 rounded-2xl transition-all duration-300 hover:scale-[1.02] shadow-lg hover:shadow-xl"
+                      >
+                        <span>Register for More Events</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             )}
