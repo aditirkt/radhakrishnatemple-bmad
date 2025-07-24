@@ -105,7 +105,7 @@ const InputField = ({
       type={type}
       value={value || ''}
       onChange={onChange}
-      className={`w-full rounded-2xl border bg-white/10 px-4 py-3.5 text-sm font-medium text-black placeholder:text-black/50 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-primaryDark/40 ${
+      className={`w-full rounded-2xl border bg-white/10 px-4 py-3.5 text-sm font-medium text-black placeholder:text-black/50 transition-all duration-300 focus:border-primaryDark/40 focus:outline-none focus:ring-2 focus:ring-white/30 ${
         error ? 'border-red-400/60 focus:ring-red-400/20' : 'border-primaryDark/20 hover:border-white/30'
       }`}
       placeholder={placeholder}
@@ -634,8 +634,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
     // Try to parse JSON if there's content
     try {
-      return JSON.parse(responseText);
-    } catch (parseError) {
+      return JSON.parse(responseText) as { success: boolean; clientSecret?: string };
+    } catch {
       // If JSON parsing fails, return success for free registrations
       if (!isForPayment) {
         return { success: true };

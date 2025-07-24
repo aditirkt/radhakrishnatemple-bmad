@@ -191,11 +191,12 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
           total += eventTicket.price;
           break;
         case 'normal':
-        default:
+        default: {
           // Normal events: price per participant
           const participantCount = parseInt(eventParticipants[eventId]?.totalNumberOfParticipants || '1') || 1;
           total += eventTicket.price * participantCount;
           break;
+        }
       }
     });
 
