@@ -1,7 +1,7 @@
 'use client';
 
 const HeroSection = () => {
-  const videoUrl = `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/janmashtami.mp4`;
+  const videoUrl = 'https://d11n2py6p6cfxh.cloudfront.net/janmashtami_f5bf06962b.mp4';
 
   return (
     <section className="relative min-h-[100vh] flex flex-col justify-center items-center bg-white50 rounded-b-[50px] px-4 sm:px-12 text-center overflow-hidden">
