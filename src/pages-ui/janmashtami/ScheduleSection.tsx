@@ -19,7 +19,7 @@ const scheduleData = [
     date: 'Aug 15',
     sessions: [
       {
-        time: '6:00 PM - 8:00 PM',
+        time: '5:00 PM - 7:00 PM',
         title: 'Kids Workshop',
         type: 'In Person',
       },
@@ -50,23 +50,18 @@ const scheduleData = [
         type: 'Online',
       },
       {
-        time: '10:00 AM - 11:00 AM',
+        time: '10:30 AM onwards',
         title: 'Krishna Abhishek',
         type: 'In Person',
       },
       {
-        time: '2:00 PM - 5:00 PM',
+        time: '1:00 PM - 4:00 PM',
         title: 'Open Stage',
         type: 'In Person',
       },
       {
         time: '6:00 PM - 7:00 PM',
         title: 'Kirtans',
-        type: 'In Person',
-      },
-      {
-        time: '6:00 PM - 7:00 PM',
-        title: 'Bhakti Beats',
         type: 'In Person',
       },
       {
@@ -87,12 +82,12 @@ const scheduleData = [
         type: 'In Person',
       },
       {
-        time: '6:30 PM - 7:15 PM',
+        time: '6:00 PM - 7:15 PM',
         title: 'Cultural Program, Flash Mob, Bhakti Beats & Winner Announcements',
         type: 'In Person',
       },
       {
-        time: '7:30 PM',
+        time: '7:00 PM',
         title: 'Dahi Handi',
         type: 'In Person',
       },

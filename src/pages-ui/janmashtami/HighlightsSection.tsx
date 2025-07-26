@@ -34,7 +34,7 @@ const highlights: HighlightItem[] = [
     ),
     day: 'Sunday',
     date: 'Aug 17',
-    time: '7:30 PM',
+    time: '7:00 PM',
   },
 
   {
@@ -85,7 +85,7 @@ const highlights: HighlightItem[] = [
     description: 'Showcase your talent in singing, dancing, and cultural performances.',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/cultural-program.jpg`,
     details:
-      'Take the stage and showcase your talents in singing, dancing, or cultural performances. Open stage for all age groups with exciting prizes. Join us in celebrating the spirit of Janmashtami through your artistic expressions.',
+      'Take the stage and showcase your talents in singing, dancing, or cultural performances. Open stage for all age groups with exciting prizes. Join us in celebrating the spirit of Janmashtami through your artistic expressions. 4-minute dance performances. Individual registration: $60, Group registration: $120.',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -98,7 +98,7 @@ const highlights: HighlightItem[] = [
     ),
     day: 'Saturday',
     date: 'Aug 16',
-    time: '2:00 PM - 5:00 PM',
+    time: '1:00 PM - 4:00 PM',
   },
   {
     id: 'games-flashmobs',
@@ -170,7 +170,7 @@ const HighlightsSection = () => {
   const [imageLoading, setImageLoading] = useState<{ [key: string]: boolean }>({});
 
   const openModal = (item: HighlightItem) => {
-    if (item.id === 'fancy-dress' || item.id === 'kids-activities' || item.id === 'open-stage') {
+    if (item.id === 'fancy-dress' || item.id === 'kids-activities') {
       // Scroll to registration section for these events
       const registrationSection = document.getElementById('registration');
       if (registrationSection) {
@@ -336,9 +336,7 @@ const HighlightsSection = () => {
                 {/* Modern CTA */}
                 <div className="flex items-center text-primary font-medium group-hover:text-primaryDark transition-colors">
                   <span className="mr-2 text-sm">
-                    {item.id === 'fancy-dress' || item.id === 'kids-activities' || item.id === 'open-stage'
-                      ? 'Register Now'
-                      : 'Learn More'}
+                    {item.id === 'fancy-dress' || item.id === 'kids-activities' ? 'Register Now' : 'Learn More'}
                   </span>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"

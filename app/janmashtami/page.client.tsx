@@ -112,6 +112,16 @@ const BroadcastSection = dynamic(() => import('@/pages-ui/janmashtami/BroadcastS
   ),
 });
 
+const VolunteerSection = dynamic(() => import('@/pages-ui/janmashtami/Volunteer'), {
+  loading: () => (
+    <div className="py-24 bg-white">
+      <div className="container mx-auto px-6">
+        <div className="h-64 bg-gray-100 animate-pulse rounded-lg" />
+      </div>
+    </div>
+  ),
+});
+
 const FaqSection = dynamic(() => import('@/pages-ui/janmashtami/FaqSection'), {
   loading: () => (
     <div className="py-24 bg-white">
@@ -153,6 +163,7 @@ export default function JanmashtamiPageClient() {
   const sponsorshipRef = useGsapAnimation();
   const galleryRef = useGsapAnimation();
   const broadcastRef = useGsapAnimation();
+  const volunteerRef = useGsapAnimation();
   const communityPartnersRef = useGsapAnimation();
   const sponsorsRef = useGsapAnimation();
   const faqRef = useGsapAnimation();
@@ -306,6 +317,21 @@ export default function JanmashtamiPageClient() {
           }
         >
           <BroadcastSection />
+        </Suspense>
+      </section>
+
+      {/* Volunteer Section - White50 background */}
+      <section ref={volunteerRef} className="bg-white50">
+        <Suspense
+          fallback={
+            <div className="py-24 bg-white50">
+              <div className="container mx-auto px-6">
+                <div className="h-64 bg-gray-100 animate-pulse rounded-lg" />
+              </div>
+            </div>
+          }
+        >
+          <VolunteerSection />
         </Suspense>
       </section>
       {/* Sponsors Section - White50 background */}
