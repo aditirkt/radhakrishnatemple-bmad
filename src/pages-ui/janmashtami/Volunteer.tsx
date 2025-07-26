@@ -98,7 +98,7 @@ export default function Volunteer() {
               Celebration
             </h2>
             <p className="mb-8 text-gray-700">
-              Join our divine mission to celebrate Lord Krishna's birth! Volunteer for Janmashtami and be part of
+              Join our divine mission to celebrate Lord Krishna&apos;s birth! Volunteer for Janmashtami and be part of
               creating a magical celebration filled with devotion, culture, and community spirit. Help us make this
               Janmashtami unforgettable for everyone!
             </p>
