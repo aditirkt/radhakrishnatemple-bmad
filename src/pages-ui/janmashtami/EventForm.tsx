@@ -214,11 +214,44 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
     return !eventTicket.price || eventTicket.price <= 1;
   };
 
-  // Check if event should show form (not free OR contains workshop)
+  // Check if event should show form (only events that need participant information)
   const shouldShowEventForm = (eventTicket: EventTicket): boolean => {
-    const isFree = isEventFree(eventTicket);
-    const isWorkshop = eventTicket.name.toLowerCase().includes('workshop');
-    return !isFree || isWorkshop;
+    const eventName = eventTicket.name.toLowerCase();
+
+    // Events that need participant forms:
+    // - All paid events
+    // - Workshop events
+    // - Fancy dress competition
+    // - Open stage performances
+    // - Solo performances
+    // - Group performances
+    if (eventTicket.price && eventTicket.price > 1) return true;
+
+    if (
+      eventName.includes('workshop') ||
+      eventName.includes('fancy dress') ||
+      eventName.includes('open stage') ||
+      eventName.includes('solo') ||
+      eventName.includes('group') ||
+      eventName.includes('ensemble') ||
+      eventName.includes('team')
+    ) {
+      return true;
+    }
+
+    // Events that DON'T need forms (simple registrations):
+    // - Dahi handi
+    // - Online interaction
+    // - General attendance events
+    if (
+      eventName.includes('dahi handi') ||
+      eventName.includes('online interaction') ||
+      eventName.includes('attendance')
+    ) {
+      return false;
+    }
+
+    return false;
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {

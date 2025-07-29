@@ -194,7 +194,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     // Only show form if there are selected events AND at least one needs a form
     if (formData.selectedEvents.length === 0) return false;
 
-    // Check if any selected event needs a form (paid events OR free events with "workshop")
+    // Check if any selected event needs a form (paid events OR specific free events that need participant info)
     const hasEventsNeedingForm = formData.selectedEvents.some((eventId) => {
       const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
       if (!eventTicket) return false;
@@ -202,8 +202,40 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       // Show form for paid events (price > 1)
       if (eventTicket.price > 1) return true;
 
-      // Show form for free events that contain "workshop"
-      if (eventTicket.price <= 1 && eventTicket.name.toLowerCase().includes('workshop')) return true;
+      // Show form for specific free events that need participant information
+      if (eventTicket.price <= 1) {
+        const eventName = eventTicket.name.toLowerCase();
+
+        // Events that need participant forms:
+        // - Workshop events
+        // - Fancy dress competition
+        // - Open stage performances
+        // - Solo performances
+        // - Group performances
+        if (
+          eventName.includes('workshop') ||
+          eventName.includes('fancy dress') ||
+          eventName.includes('open stage') ||
+          eventName.includes('solo') ||
+          eventName.includes('group') ||
+          eventName.includes('ensemble') ||
+          eventName.includes('team')
+        ) {
+          return true;
+        }
+
+        // Events that DON'T need forms (simple registrations):
+        // - Dahi handi
+        // - Online interaction
+        // - General attendance events
+        if (
+          eventName.includes('dahi handi') ||
+          eventName.includes('online interaction') ||
+          eventName.includes('attendance')
+        ) {
+          return false;
+        }
+      }
 
       return false;
     });
@@ -212,13 +244,13 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
   }, [formData.selectedEvents, eventTickets]);
 
   const participationEvents = useMemo(() => {
-    // Show events that have a price > 0 OR are free events with "workshop", but exclude "in-person" tickets
+    // Show events that have a price > 0 OR are free events, but exclude "in-person" tickets
     const events = eventTickets.filter((ticket) => {
       const isInPerson = ticket.name.toLowerCase().includes('in-person');
       const isPaidEvent = ticket.price > 0;
-      const isFreeWorkshop = ticket.price <= 1 && ticket.name.toLowerCase().includes('workshop');
+      const isFreeEvent = ticket.price <= 1;
 
-      return !isInPerson && (isPaidEvent || isFreeWorkshop);
+      return !isInPerson && (isPaidEvent || isFreeEvent);
     });
 
     return events;
@@ -300,6 +332,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
         const eventType = getEventType(eventTicket.name);
         const eventParticipantData = unifiedFormData.eventParticipants?.[eventId];
+        const isWorkshopEvent = eventTicket.name.toLowerCase().includes('workshop');
 
         // Solo event validation
         if (eventType === 'solo') {
@@ -331,13 +364,73 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           }
         }
 
-        // Normal event validation
-        if (eventType === 'normal') {
-          if (!eventParticipantData?.totalNumberOfParticipants) {
-            newErrors[`Event_${eventId}_totalNumberOfParticipants`] = 'Number of participants is required';
-          } else {
+        // Normal event validation (excluding workshop events)
+        if (eventType === 'normal' && !isWorkshopEvent) {
+          // Check if this event needs participant information
+          const eventName = eventTicket.name.toLowerCase();
+          const needsParticipantInfo =
+            eventName.includes('fancy dress') ||
+            eventName.includes('open stage') ||
+            eventName.includes('solo') ||
+            eventName.includes('group') ||
+            eventName.includes('ensemble') ||
+            eventName.includes('team');
+
+          const isSimpleEvent =
+            eventName.includes('dahi handi') ||
+            eventName.includes('online interaction') ||
+            eventName.includes('attendance');
+
+          // For paid events, require participant information
+          if (eventTicket.price > 1) {
+            if (!eventParticipantData?.totalNumberOfParticipants) {
+              newErrors[`Event_${eventId}_totalNumberOfParticipants`] = 'Number of participants is required';
+            } else {
+              const participantCount = parseInt(eventParticipantData.totalNumberOfParticipants);
+              if (participantCount >= 1 && eventParticipantData.participants) {
+                eventParticipantData.participants.forEach((participant, index) => {
+                  if (!participant.name?.trim()) {
+                    newErrors[`Event_${eventId}_participant_${index}_name`] =
+                      `Participant ${index + 1} name is required`;
+                  }
+                  if (!participant.ageGroup?.trim()) {
+                    newErrors[`Event_${eventId}_participant_${index}_ageGroup`] =
+                      `Participant ${index + 1} age group is required`;
+                  }
+                });
+              }
+            }
+          }
+          // For free events that need participant information
+          else if (eventTicket.price <= 1 && needsParticipantInfo) {
+            if (eventParticipantData?.totalNumberOfParticipants && eventParticipantData.participants) {
+              const participantCount = parseInt(eventParticipantData.totalNumberOfParticipants);
+              if (participantCount >= 1) {
+                eventParticipantData.participants.forEach((participant, index) => {
+                  if (!participant.name?.trim()) {
+                    newErrors[`Event_${eventId}_participant_${index}_name`] =
+                      `Participant ${index + 1} name is required`;
+                  }
+                  if (!participant.ageGroup?.trim()) {
+                    newErrors[`Event_${eventId}_participant_${index}_ageGroup`] =
+                      `Participant ${index + 1} age group is required`;
+                  }
+                });
+              }
+            }
+          }
+          // For simple free events (like dahi handi, online interaction), no validation needed
+          else if (eventTicket.price <= 1 && isSimpleEvent) {
+            // No participant validation required for simple events
+          }
+        }
+
+        // Workshop event validation - more lenient
+        if (isWorkshopEvent) {
+          // For workshop events, only validate if participants are provided
+          if (eventParticipantData?.totalNumberOfParticipants && eventParticipantData.participants) {
             const participantCount = parseInt(eventParticipantData.totalNumberOfParticipants);
-            if (participantCount >= 1 && eventParticipantData.participants) {
+            if (participantCount >= 1) {
               eventParticipantData.participants.forEach((participant, index) => {
                 if (!participant.name?.trim()) {
                   newErrors[`Event_${eventId}_participant_${index}_name`] = `Participant ${index + 1} name is required`;
@@ -465,7 +558,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
     // Check if any participation events are selected
     const hasParticipationEvents = formData.selectedEvents.length > 0;
-
     if (hasParticipationEvents) {
       // Build detailed comment for participation events
       const participationEventDetails = formData.selectedEvents
@@ -475,21 +567,26 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
           let eventInfo = `Event: ${eventTicket.name}`;
 
-          // Add price information only if price is greater than 1
+          // Add price information
           if (eventTicket.price > 1) {
             eventInfo += ` | Price: $${eventTicket.price}`;
+          } else if (eventTicket.price === 1) {
+            eventInfo += ` | Price: Free`;
           }
 
           // Add unified form data if available
           if (unifiedFormData) {
+            // Add participant/group name if available
             if (unifiedFormData.participantOrGroupName) {
               eventInfo += ` | Participant/Group: ${unifiedFormData.participantOrGroupName}`;
             }
 
+            // Add total number of participants if available
             if (unifiedFormData.totalNumberOfParticipants) {
               eventInfo += ` | Number of Participants: ${unifiedFormData.totalNumberOfParticipants}`;
             }
 
+            // Add age group if available
             if (unifiedFormData.ageGroup) {
               eventInfo += ` | Age Group: ${unifiedFormData.ageGroup}`;
             }
@@ -500,7 +597,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
               eventInfo += ` | Participation Type: ${participationType.replace('-', ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())}`;
             }
 
-            // Add individual participant details if more than 1 participant
+            // Add individual participant details for this specific event
             if (
               formData.selectedEvents.length === 1 &&
               unifiedFormData.participants &&
@@ -509,8 +606,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
               // Single event - use legacy participants array
               const participantDetails = unifiedFormData.participants
                 .filter((participant) => participant.name?.trim() && participant.ageGroup) // Only include participants with both name and age group
-                .map((participant, index: number) => {
-                  return `P${index + 1}: ${participant.name} (${participant.ageGroup})`;
+                .map((participant) => {
+                  return `${participant.name} - Age: ${participant.ageGroup}`;
                 })
                 .join(', ');
 
@@ -527,8 +624,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
               ) {
                 const participantDetails = eventParticipantData.participants
                   .filter((participant) => participant.name?.trim() && participant.ageGroup) // Only include participants with both name and age group
-                  .map((participant, index: number) => {
-                    return `P${index + 1}: ${participant.name} (${participant.ageGroup})`;
+                  .map((participant) => {
+                    return `${participant.name} - Age: ${participant.ageGroup}`;
                   })
                   .join(', ');
 
@@ -546,6 +643,34 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
             if (isSoloEvent && unifiedFormData.soloParticipantName && unifiedFormData.soloParticipantAgeGroup) {
               eventInfo += ` | Solo Performer: ${unifiedFormData.soloParticipantName} (${unifiedFormData.soloParticipantAgeGroup})`;
+            }
+
+            // Special handling for free events that need participant information
+            const isFreeEvent = eventTicket.price <= 1;
+            const eventName = eventTicket.name.toLowerCase();
+            const needsParticipantInfo =
+              eventName.includes('workshop') ||
+              eventName.includes('fancy dress') ||
+              eventName.includes('open stage') ||
+              eventName.includes('solo') ||
+              eventName.includes('group') ||
+              eventName.includes('ensemble') ||
+              eventName.includes('team');
+
+            if (isFreeEvent && needsParticipantInfo) {
+              // For free events that need participant info, ensure we include all participant details
+              if (unifiedFormData.participants && unifiedFormData.participants.length > 0) {
+                const freeEventParticipants = unifiedFormData.participants
+                  .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                  .map((participant) => {
+                    return `${participant.name} - Age: ${participant.ageGroup}`;
+                  })
+                  .join(', ');
+
+                if (freeEventParticipants) {
+                  eventInfo += ` , Participants: ${freeEventParticipants}`;
+                }
+              }
             }
           }
 
@@ -607,18 +732,21 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         paymentService: 'stripe',
       };
     } else {
-      // Use original payload structure for free participation events and general registration
+      // Use complete payload structure for free participation events and general registration
       payload = {
-        eventUuid: uuid,
         contactInformation: {
           firstName: formData.firstName,
           lastName: formData.lastName,
           email: formData.email,
           phoneNumber: `${formData.countryCode}${formData.phone}`,
+          consentToContact: true,
         },
         personalInformation: {
           city: formData.city,
         },
+
+        eventUuid: uuid,
+
         comment: comment,
       };
     }
@@ -630,16 +758,21 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     });
 
     if (!response.ok) {
-      const errorData = (await response.json()) as { message?: string; error?: string };
-      const errorMessage =
-        errorData.message ||
-        errorData.error ||
-        (isForPayment ? 'Payment setup failed. Please try again.' : 'Registration failed. Please try again.');
+      let errorMessage = 'Registration failed. Please try again.';
+
+      try {
+        const errorData = (await response.json()) as { message?: string; error?: string };
+        errorMessage = errorData.message || errorData.error || errorMessage;
+      } catch (parseError) {
+        console.error('Failed to parse error response:', parseError);
+      }
+
       throw new Error(errorMessage);
     }
 
     // Check if response has content before trying to parse JSON
     const responseText = await response.text();
+
     if (responseText.trim() === '') {
       // Empty response for free registrations - return success
       return { success: true };
@@ -647,8 +780,10 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
     // Try to parse JSON if there's content
     try {
-      return JSON.parse(responseText) as { success: boolean; clientSecret?: string };
-    } catch {
+      const parsedResponse = JSON.parse(responseText) as { success: boolean; clientSecret?: string };
+      return parsedResponse;
+    } catch (parseError) {
+      console.error('Failed to parse JSON response:', parseError);
       // If JSON parsing fails, return success for free registrations
       if (!isForPayment) {
         return { success: true };
@@ -825,11 +960,12 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                 • <strong>Fancy Dress Competition:</strong> $10 registration fee with age group categories.
               </p>
               <p>
-                • <strong>Kids Workshop:</strong> Free registration for multiple participants.
+                • <strong>Krishna Jhoolan Making Workshop:</strong> Free Workshop.
               </p>
               <p>
                 • <strong>Open Stage Performance:</strong> $60-$120 registration fee based on participation type.
               </p>
+
               <p className="text-yellow-300 font-medium">Note: You can select multiple participation events.</p>
             </div>
           </div>
@@ -1282,11 +1418,12 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                   • <strong>Fancy Dress Competition:</strong> $10 registration fee with age group categories.
                 </p>
                 <p>
-                  • <strong>Kids Workshop:</strong> Free registration for multiple participants.
+                  • <strong>Krishna Jhoolan Making Workshop:</strong> Free Workshop.
                 </p>
                 <p>
                   • <strong>Open Stage Performance:</strong> $60-$120 registration fee based on participation type.
                 </p>
+
                 <p className="font-medium text-yellow-300">Note: You can select multiple participation events.</p>
               </div>
             </div>
