@@ -98,7 +98,7 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
     let minAge = 0;
     let maxAge = 100;
 
-    selectedEvents.forEach((eventId) => {
+    eventsNeedingForms.forEach((eventId) => {
       const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
       if (eventTicket) {
         minAge = Math.max(minAge, eventTicket.minage);
@@ -106,7 +106,7 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
       }
     });
 
-    console.log('Age range from events:', { minAge, maxAge, selectedEvents });
+    console.log('Age range from events:', { minAge, maxAge, eventsNeedingForms });
 
     // Filter age groups based on min/max age from API
     const filterAgeGroups = (ageGroups: AgeGroup[]): AgeGroup[] => {
@@ -151,12 +151,12 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
 
   // Check if we should show dropdown or input field based on age range
   const shouldShowDropdown = (): boolean => {
-    if (selectedEvents.length === 0) return false;
+    if (eventsNeedingForms.length === 0) return false;
 
     let minAge = 0;
     let maxAge = 100;
 
-    selectedEvents.forEach((eventId) => {
+    eventsNeedingForms.forEach((eventId) => {
       const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
       if (eventTicket) {
         minAge = Math.max(minAge, eventTicket.minage);
@@ -165,7 +165,7 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
     });
 
     const shouldShow = minAge === 1 && (maxAge === 17 || maxAge === 18);
-    console.log('Should show dropdown:', { minAge, maxAge, shouldShow, selectedEvents });
+    console.log('Should show dropdown:', { minAge, maxAge, shouldShow, eventsNeedingForms });
 
     // Show dropdown if age range is 3-17 or 3-18
     return shouldShow;
@@ -177,7 +177,13 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
 
     selectedEvents.forEach((eventId) => {
       const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
-      if (!eventTicket || !eventTicket.price) return;
+      if (!eventTicket) return;
+
+      // If no price or price is 0, add 0 to total (free events)
+      if (!eventTicket.price || eventTicket.price <= 1) {
+        total += 0;
+        return;
+      }
 
       const eventType = getEventType(eventTicket.name);
 
@@ -201,6 +207,18 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
     });
 
     return total;
+  };
+
+  // Check if event is free (price <= 1)
+  const isEventFree = (eventTicket: EventTicket): boolean => {
+    return !eventTicket.price || eventTicket.price <= 1;
+  };
+
+  // Check if event should show form (not free OR contains workshop)
+  const shouldShowEventForm = (eventTicket: EventTicket): boolean => {
+    const isFree = isEventFree(eventTicket);
+    const isWorkshop = eventTicket.name.toLowerCase().includes('workshop');
+    return !isFree || isWorkshop;
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -353,6 +371,17 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
     return null;
   }
 
+  // Filter events that need forms
+  const eventsNeedingForms = selectedEvents.filter((eventId) => {
+    const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+    return eventTicket && shouldShowEventForm(eventTicket);
+  });
+
+  // Don't render if no events need forms
+  if (eventsNeedingForms.length === 0) {
+    return null;
+  }
+
   const availableAgeGroups = getAgeGroups();
   const showDropdown = shouldShowDropdown();
   const totalPrice = calculateTotalPrice();
@@ -361,6 +390,7 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
     availableAgeGroups,
     showDropdown,
     selectedEvents,
+    eventsNeedingForms,
     eventTickets: eventTickets.length,
     totalPrice,
   });
@@ -373,7 +403,7 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
           <div>
             <h3 className="text-base font-semibold text-primaryDark mb-0.5">Selected Events</h3>
             <p className="text-xs text-primaryDark/70">
-              {selectedEvents.length} event{selectedEvents.length > 1 ? 's' : ''} selected
+              {eventsNeedingForms.length} event{eventsNeedingForms.length > 1 ? 's' : ''} requiring registration
             </p>
           </div>
           {totalPrice > 0 && (
@@ -421,7 +451,9 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
             {eventTicket.price && (
               <div className="text-right ml-2">
                 <p className="text-xs text-primaryDark/60">Price</p>
-                <p className="text-sm font-bold text-primaryDark">${eventTicket.price.toFixed(2)}</p>
+                <p className="text-sm font-bold text-primaryDark">
+                  {isEventFree(eventTicket) ? 'Free' : `$${eventTicket.price.toFixed(2)}`}
+                </p>
               </div>
             )}
           </div>
@@ -740,7 +772,7 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
 
       <div className="space-y-3">
         {/* Render individual forms for each selected event */}
-        {selectedEvents.map((eventId) => renderEventForm(eventId))}
+        {eventsNeedingForms.map((eventId) => renderEventForm(eventId))}
       </div>
     </div>
   );

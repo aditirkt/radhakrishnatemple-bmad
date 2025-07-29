@@ -191,23 +191,35 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
   // Memoized computed values
   const showUnifiedForm = useMemo(() => {
-    // Only show form if there are selected events AND at least one has price > 1
+    // Only show form if there are selected events AND at least one needs a form
     if (formData.selectedEvents.length === 0) return false;
 
-    // Check if any selected event has price > 1 (paid events)
-    const hasPaidEvents = formData.selectedEvents.some((eventId) => {
+    // Check if any selected event needs a form (paid events OR free events with "workshop")
+    const hasEventsNeedingForm = formData.selectedEvents.some((eventId) => {
       const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
-      return eventTicket && eventTicket.price > 1;
+      if (!eventTicket) return false;
+
+      // Show form for paid events (price > 1)
+      if (eventTicket.price > 1) return true;
+
+      // Show form for free events that contain "workshop"
+      if (eventTicket.price <= 1 && eventTicket.name.toLowerCase().includes('workshop')) return true;
+
+      return false;
     });
 
-    return hasPaidEvents;
+    return hasEventsNeedingForm;
   }, [formData.selectedEvents, eventTickets]);
 
   const participationEvents = useMemo(() => {
-    // Show all events that have a price > 0 (participation events) but exclude "in-person" tickets
-    const events = eventTickets.filter(
-      (ticket) => ticket.price > 0 && !ticket.name.toLowerCase().includes('in-person'),
-    );
+    // Show events that have a price > 0 OR are free events with "workshop", but exclude "in-person" tickets
+    const events = eventTickets.filter((ticket) => {
+      const isInPerson = ticket.name.toLowerCase().includes('in-person');
+      const isPaidEvent = ticket.price > 0;
+      const isFreeWorkshop = ticket.price <= 1 && ticket.name.toLowerCase().includes('workshop');
+
+      return !isInPerson && (isPaidEvent || isFreeWorkshop);
+    });
 
     return events;
   }, [eventTickets]);
