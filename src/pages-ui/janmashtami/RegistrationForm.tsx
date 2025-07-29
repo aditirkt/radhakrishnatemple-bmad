@@ -815,7 +815,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                 • <strong>Kids Workshop:</strong> Free registration for multiple participants.
               </p>
               <p>
-                • <strong>Open Stage Performance:</strong> $50-$100 registration fee based on participation type.
+                • <strong>Open Stage Performance:</strong> $60-$120 registration fee based on participation type.
               </p>
               <p className="text-yellow-300 font-medium">Note: You can select multiple participation events.</p>
             </div>
@@ -1272,7 +1272,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                   • <strong>Kids Workshop:</strong> Free registration for multiple participants.
                 </p>
                 <p>
-                  • <strong>Open Stage Performance:</strong> $50-$100 registration fee based on participation type.
+                  • <strong>Open Stage Performance:</strong> $60-$120 registration fee based on participation type.
                 </p>
                 <p className="font-medium text-yellow-300">Note: You can select multiple participation events.</p>
               </div>

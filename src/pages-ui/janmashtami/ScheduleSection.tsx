@@ -22,21 +22,6 @@ const scheduleData = [
         title: 'Kids Games',
         type: 'In Person',
       },
-      {
-        time: '5:30 PM - 8:00 PM',
-        title: 'Jhankis',
-        type: 'In Person',
-      },
-      {
-        time: '5:00 PM - 8:30 PM',
-        title: 'Vendors',
-        type: 'In Person',
-      },
-      {
-        time: '5:30 PM - 8:00 PM',
-        title: 'Food Stalls',
-        type: 'In Person',
-      },
     ],
   },
   {
@@ -44,8 +29,13 @@ const scheduleData = [
     date: 'Aug 15',
     sessions: [
       {
-        time: '5:00 PM - 7:00 PM',
-        title: 'Kids Workshop',
+        time: '5:00 PM - 6:00 PM',
+        title: 'Krishna Jhoolan Making Workshop',
+        type: 'In Person',
+      },
+      {
+        time: '6:00 PM - 7:00 PM',
+        title: 'Krishna Jhoolan Making Workshop',
         type: 'In Person',
       },
       {
@@ -56,21 +46,6 @@ const scheduleData = [
       {
         time: '7:00 PM - 8:00 PM',
         title: 'Krishna Leela Cultural Program',
-        type: 'In Person',
-      },
-      {
-        time: '5:00 PM - 8:00 PM',
-        title: 'Jhankis',
-        type: 'In Person',
-      },
-      {
-        time: '5:00 PM - 8:30 PM',
-        title: 'Vendors',
-        type: 'In Person',
-      },
-      {
-        time: '5:00 PM - 8:00 PM',
-        title: 'Food Stalls',
         type: 'In Person',
       },
     ],
@@ -120,11 +95,6 @@ const scheduleData = [
           'Jhoolan Midnight Celebration, Cake Cutting, Midnight Aarti & Archana, Cultural Program - midnight [by Vanditha ji] Live from 10 PM to midnight',
         type: 'In Person',
       },
-      {
-        time: '5:30 PM - 11:00 PM',
-        title: 'Food Stalls',
-        type: 'In Person',
-      },
     ],
   },
   {
@@ -138,12 +108,12 @@ const scheduleData = [
       },
       {
         time: '6:00 PM starts at 6:15 PM',
-        title: 'Cultural Program - 30-45 mins - Asha',
+        title: 'Cultural Program',
         type: 'In Person',
       },
       {
         time: '6:00 PM starts at 6:15 PM',
-        title: 'Bhakti Beats by Vivek ji - 15 mins',
+        title: 'Bhakti Beats',
         type: 'In Person',
       },
       {
@@ -159,16 +129,6 @@ const scheduleData = [
       {
         time: '7:50 PM - 8:00 PM',
         title: 'Fancy Dress results - Winner Announcements',
-        type: 'In Person',
-      },
-      {
-        time: '5:00 PM - 8:30 PM',
-        title: 'Vendors',
-        type: 'In Person',
-      },
-      {
-        time: '5:30 PM - 8:30 PM',
-        title: 'Food Counters',
         type: 'In Person',
       },
     ],
