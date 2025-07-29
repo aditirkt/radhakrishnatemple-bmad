@@ -23,8 +23,6 @@ const GallerySection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
-  const [isAutoplayActive, setIsAutoplayActive] = useState(true);
-  const autoplayRef = useRef<{ stop: () => void; play: () => void } | null>(null);
 
   // Detect mobile device
   useEffect(() => {
@@ -63,25 +61,6 @@ const GallerySection = () => {
       }),
     ],
   );
-
-  // Store autoplay reference and handle autoplay state
-  useEffect(() => {
-    if (emblaApi) {
-      autoplayRef.current = emblaApi.plugins().autoplay;
-
-      // Set up autoplay state tracking
-      const handleAutoplayPlay = () => setIsAutoplayActive(true);
-      const handleAutoplayStop = () => setIsAutoplayActive(false);
-
-      emblaApi.on('autoplay:play', handleAutoplayPlay);
-      emblaApi.on('autoplay:stop', handleAutoplayStop);
-
-      return () => {
-        emblaApi.off('autoplay:play', handleAutoplayPlay);
-        emblaApi.off('autoplay:stop', handleAutoplayStop);
-      };
-    }
-  }, [emblaApi]);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -122,36 +101,6 @@ const GallerySection = () => {
     if (!emblaApi) return;
     emblaApi.scrollNext();
   }, [emblaApi]);
-
-  // Autoplay control functions
-  const pauseAutoplay = useCallback(() => {
-    if (autoplayRef.current) {
-      autoplayRef.current.stop();
-    }
-  }, []);
-
-  const toggleAutoplay = useCallback(() => {
-    if (!autoplayRef.current) return;
-
-    if (isAutoplayActive) {
-      autoplayRef.current.stop();
-    } else {
-      autoplayRef.current.play();
-    }
-  }, [isAutoplayActive]);
-
-  // Handle user interactions to pause autoplay
-  useEffect(() => {
-    if (!emblaApi) return;
-
-    const handlePointerDown = () => pauseAutoplay();
-
-    emblaApi.on('pointerDown', handlePointerDown);
-
-    return () => {
-      emblaApi.off('pointerDown', handlePointerDown);
-    };
-  }, [emblaApi, pauseAutoplay]);
 
   return (
     <section className="py-8 sm:py-12 px-4 md:px-8 bg-primaryDark" id="gallery">
@@ -271,38 +220,14 @@ const GallerySection = () => {
           ))}
         </div>
 
-        {/* Autoplay controls and mobile swipe indicator */}
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-2 mt-4 sm:mt-6">
-          {/* Autoplay toggle button */}
-          <button
-            onClick={toggleAutoplay}
-            className="flex items-center gap-2 px-3 py-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full text-white text-sm transition-all duration-300"
-            aria-label={isAutoplayActive ? 'Pause autoplay' : 'Resume autoplay'}
-          >
-            {isAutoplayActive ? (
-              <>
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" />
-                </svg>
-                <span>Pause</span>
-              </>
-            ) : (
-              <>
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-                <span>Play</span>
-              </>
-            )}
-          </button>
-
-          {/* Mobile swipe indicator */}
-          {isMobile && (
+        {/* Mobile swipe indicator */}
+        {isMobile && (
+          <div className="flex justify-center mt-4 sm:mt-6">
             <div className="text-center text-white/60 text-sm">
               <span>Swipe to navigate</span>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );

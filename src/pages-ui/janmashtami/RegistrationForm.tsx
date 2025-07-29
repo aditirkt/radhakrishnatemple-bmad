@@ -270,7 +270,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     if (!formData.lastName.trim()) {
       newErrors.lastName = 'Last name is required';
     } else if (!validateName(formData.lastName)) {
-      newErrors.lastName = 'Last name should not contain numbers or special characters';
+      newErrors.lastName =
+        'Last name should not contain numbers or special characters. Single letters are not accepted.';
     }
 
     if (!formData.email.trim()) {
