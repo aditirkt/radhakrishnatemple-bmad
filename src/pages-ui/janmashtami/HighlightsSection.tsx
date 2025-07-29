@@ -28,8 +28,9 @@ const highlights: HighlightItem[] = [
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={1.5}
-          d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"
+          d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
         />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6v6m0 0l3 3m-3-3l-3 3" />
       </svg>
     ),
     day: 'Sunday',
@@ -39,7 +40,7 @@ const highlights: HighlightItem[] = [
 
   {
     id: 'fancy-dress',
-    title: 'Fancy Dress Competition ✨',
+    title: 'Kids Fancy Dress Competition',
     description: 'Dress up as Krishna, Radha, or other characters and win prizes!',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/fancy-dress.jpg`,
     details:
@@ -56,15 +57,15 @@ const highlights: HighlightItem[] = [
     ),
     day: 'Thursday',
     date: 'Aug 14',
-    time: '5:30 PM - 8:00 PM',
+    time: '5:30 PM - 7:00 PM',
   },
   {
-    id: 'kids-activities',
-    title: 'Kids Activities & Workshops 🎨',
-    description: 'Fun workshops, games, and creative activities for children.',
+    id: 'krishna-jhoolan',
+    title: 'Krishna Jhoolan Making Workshop',
+    description: 'Create beautiful Krishna Jhoolan (swing) decorations for the festival.',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/kids-activity.jpg`,
     details:
-      "Special activities and workshops designed for children to learn and have fun during the festival. From creative art workshops to exciting games, there's something for every child to enjoy and learn.",
+      'Join our special workshop to create beautiful Krishna Jhoolan (swing) decorations. Learn traditional techniques to make decorative swings that are used during Janmashtami celebrations. Perfect for families and children to participate together in this creative and spiritual activity.',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -77,11 +78,11 @@ const highlights: HighlightItem[] = [
     ),
     day: 'Friday',
     date: 'Aug 15',
-    time: '6:00 PM - 8:00 PM',
+    time: '5:00 PM - 6:00 PM & 6:00 PM - 7:00 PM',
   },
   {
     id: 'open-stage',
-    title: 'Open Stage Performances 🎶',
+    title: 'Open Stage Performances',
     description: 'Showcase your talent in singing, dancing, and cultural performances.',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/cultural-program.jpg`,
     details:
@@ -103,10 +104,10 @@ const highlights: HighlightItem[] = [
   {
     id: 'games-flashmobs',
     title: 'Jhankis, Games, & Bhakti Beats',
-    description: 'Interactive games, beautiful jhankis, and Bhakti Beats.',
+    description: 'Fun games, beautiful jhankis, Bhakti Beats, delicious food stalls, and amazing vendors!',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/games-flashmobs.jpg`,
     details:
-      'Enjoy interactive games, beautiful jhankis, and Bhakti Beats throughout the event. Participate in various activities that make the celebration more engaging and fun for everyone.',
+      'Enjoy interactive games, beautiful jhankis and Bhakti Beats throughout the event. Participate in various activities that make the celebration more engaging and fun for everyone. Vendors (5:00 - 8:30 PM on Aug 14, 15, 17) and Food Stalls will be available all days.',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -170,7 +171,7 @@ const HighlightsSection = () => {
   const [imageLoading, setImageLoading] = useState<{ [key: string]: boolean }>({});
 
   const openModal = (item: HighlightItem) => {
-    if (item.id === 'fancy-dress' || item.id === 'kids-activities') {
+    if (item.id === 'fancy-dress' || item.id === 'krishna-jhoolan') {
       // Scroll to registration section for these events
       const registrationSection = document.getElementById('registration');
       if (registrationSection) {
@@ -257,7 +258,7 @@ const HighlightsSection = () => {
               aria-label={`Learn more about ${item.title}`}
             >
               {/* Image Container */}
-              <div className="relative w-full h-40 sm:h-44 md:h-48 overflow-hidden">
+              <div className="relative w-full h-48 sm:h-52 md:h-56 overflow-hidden">
                 {imageLoading[item.id] !== false && (
                   <div className="absolute inset-0 bg-gray-100 animate-pulse flex items-center justify-center">
                     <div className="w-5 h-5 sm:w-6 sm:h-6 border-2 border-gray-300 border-t-primary rounded-full animate-spin"></div>
@@ -278,14 +279,17 @@ const HighlightsSection = () => {
 
               {/* Content */}
               <div className="p-3 sm:p-4 md:p-6">
-                {/* Icon */}
-                <div className="inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 bg-primary/10 rounded-lg mb-3 sm:mb-4 group-hover:bg-primary/20 transition-colors duration-300">
-                  <div className="text-primary group-hover:text-primaryDark transition-colors">{item.icon}</div>
+                {/* Icon and Title together */}
+                <div className="flex items-center gap-3 mb-4 sm:mb-5">
+                  <div className="inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-all duration-300 flex-shrink-0 shadow-sm group-hover:shadow-md">
+                    <div className="text-primary group-hover:text-primaryDark transition-colors scale-110">
+                      {item.icon}
+                    </div>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-marcellus text-gray-900 group-hover:text-primary transition-all duration-300 font-semibold">
+                    {item.title}
+                  </h3>
                 </div>
-
-                <h3 className="text-lg sm:text-xl font-marcellus text-gray-900 mb-2 sm:mb-3 group-hover:text-primary transition-colors duration-300">
-                  {item.title}
-                </h3>
 
                 {/* Date and Time Info */}
                 {item.day && item.date && item.time && (
@@ -309,38 +313,81 @@ const HighlightsSection = () => {
                           {item.day}, {item.date}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1 sm:gap-2">
-                        <svg
-                          className="w-3 h-3 sm:w-4 sm:h-4 text-primary flex-shrink-0"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.5}
-                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                          />
-                        </svg>
-                        <span className="text-xs sm:text-sm font-medium text-gray-700">{item.time}</span>
+                      <div className="flex flex-col gap-1">
+                        {item.id === 'krishna-jhoolan' ? (
+                          <>
+                            <div className="flex items-center gap-1 sm:gap-2">
+                              <svg
+                                className="w-3 h-3 sm:w-4 sm:h-4 text-primary flex-shrink-0"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={1.5}
+                                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                />
+                              </svg>
+                              <span className="text-xs sm:text-sm font-medium text-gray-700">
+                                <span className="font-semibold">Slot 1:</span> 5:00 PM - 6:00 PM
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-1 sm:gap-2">
+                              <svg
+                                className="w-3 h-3 sm:w-4 sm:h-4 text-primary flex-shrink-0"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={1.5}
+                                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                />
+                              </svg>
+                              <span className="text-xs sm:text-sm font-medium text-gray-700">
+                                <span className="font-semibold">Slot 2:</span> 6:00 PM - 7:00 PM
+                              </span>
+                            </div>
+                          </>
+                        ) : (
+                          <div className="flex items-center gap-1 sm:gap-2">
+                            <svg
+                              className="w-3 h-3 sm:w-4 sm:h-4 text-primary flex-shrink-0"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={1.5}
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                              />
+                            </svg>
+                            <span className="text-xs sm:text-sm font-medium text-gray-700">{item.time}</span>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
                 )}
 
-                <p className="text-gray-600 font-satoshi-regular leading-relaxed mb-3 sm:mb-4 text-sm">
+                <p className="text-gray-700 font-satoshi-regular leading-relaxed mb-4 sm:mb-5 text-sm sm:text-base">
                   {item.description}
                 </p>
 
-                {/* Modern CTA */}
-                <div className="flex items-center text-primary font-medium group-hover:text-primaryDark transition-colors">
-                  <span className="mr-2 text-sm">
-                    {item.id === 'fancy-dress' || item.id === 'kids-activities' ? 'Register Now' : 'Learn More'}
+                {/* Enhanced CTA */}
+                <div className="flex items-center text-primary font-semibold group-hover:text-primaryDark transition-all duration-300">
+                  <span className="mr-2 text-sm sm:text-base">
+                    {item.id === 'fancy-dress' || item.id === 'krishna-jhoolan' ? 'Register Now' : 'Learn More'}
                   </span>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform duration-200"
+                    className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-2 transition-transform duration-300"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -356,11 +403,11 @@ const HighlightsSection = () => {
         {/* Modern Modal */}
         {selected && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300"
+            className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300"
             onClick={closeModal}
           >
             <div
-              className="relative bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300"
+              className="relative bg-white rounded-xl sm:rounded-2xl max-w-sm sm:max-w-2xl w-full max-h-[90vh] sm:max-h-[85vh] overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300"
               onClick={(e: React.MouseEvent) => e.stopPropagation()}
             >
               {/* Close Button */}
@@ -381,24 +428,24 @@ const HighlightsSection = () => {
               </button>
 
               {/* Image */}
-              <div className="relative w-full h-72 overflow-hidden">
-                <img src={selected.image} alt={selected.title} className="object-cover object-center w-full h-full" />
+              <div className="relative w-full h-64 sm:h-80 overflow-hidden">
+                <img src={selected.image} alt={selected.title} className="object-contain object-center w-full h-full" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
               </div>
 
               {/* Content */}
-              <div className="p-6">
-                <div className="flex items-center mb-4">
-                  <div className="inline-flex items-center justify-center w-12 h-12 bg-primary/10 rounded-xl mr-4">
-                    <div className="text-primary text-xl">{selected.icon}</div>
+              <div className="p-4 sm:p-6">
+                <div className="flex items-center mb-3 sm:mb-4">
+                  <div className="inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 rounded-lg sm:rounded-xl mr-3 sm:mr-4">
+                    <div className="text-primary text-lg sm:text-xl">{selected.icon}</div>
                   </div>
-                  <h2 className="text-2xl font-marcellus text-gray-900">{selected.title}</h2>
+                  <h2 className="text-xl sm:text-2xl font-marcellus text-gray-900">{selected.title}</h2>
                 </div>
 
                 {/* Date and Time in Modal */}
                 {selected.day && selected.date && selected.time && (
-                  <div className="mb-4">
-                    <div className="flex items-center justify-between">
+                  <div className="mb-3 sm:mb-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <svg
                           className="w-4 h-4 text-primary flex-shrink-0"
@@ -417,32 +464,77 @@ const HighlightsSection = () => {
                           {selected.day}, {selected.date}
                         </span>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <svg
-                          className="w-4 h-4 text-primary flex-shrink-0"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.5}
-                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                          />
-                        </svg>
-                        <span className="text-sm font-medium text-gray-700">{selected.time}</span>
+                      <div className="flex flex-col gap-1">
+                        {selected.id === 'krishna-jhoolan' ? (
+                          <>
+                            <div className="flex items-center gap-2">
+                              <svg
+                                className="w-4 h-4 text-primary flex-shrink-0"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={1.5}
+                                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                />
+                              </svg>
+                              <span className="text-sm font-medium text-gray-700">
+                                <span className="font-semibold">Slot 1:</span> 5:00 PM - 6:00 PM
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <svg
+                                className="w-4 h-4 text-primary flex-shrink-0"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={1.5}
+                                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                />
+                              </svg>
+                              <span className="text-sm font-medium text-gray-700">
+                                <span className="font-semibold">Slot 2:</span> 6:00 PM - 7:00 PM
+                              </span>
+                            </div>
+                          </>
+                        ) : (
+                          <div className="flex items-center gap-2">
+                            <svg
+                              className="w-4 h-4 text-primary flex-shrink-0"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={1.5}
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                              />
+                            </svg>
+                            <span className="text-sm font-medium text-gray-700">{selected.time}</span>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
                 )}
 
-                <p className="text-gray-700 leading-relaxed text-base font-satoshi-regular mb-6">{selected.details}</p>
+                <p className="text-gray-700 leading-relaxed text-sm sm:text-base font-satoshi-regular mb-4 sm:mb-6">
+                  {selected.details}
+                </p>
 
                 {/* Action Buttons */}
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
                   {(selected.id === 'fancy-dress' ||
-                    selected.id === 'kids-activities' ||
+                    selected.id === 'krishna-jhoolan' ||
                     selected.id === 'open-stage') && (
                     <button
                       onClick={() => {
@@ -455,20 +547,20 @@ const HighlightsSection = () => {
                           });
                         }
                       }}
-                      className="flex-1 px-6 py-3 bg-primary text-white rounded-xl font-medium hover:bg-primaryDark transition-colors duration-200 shadow-lg hover:shadow-xl text-center"
+                      className="w-full sm:flex-1 px-4 sm:px-6 py-2.5 sm:py-3 bg-primary text-white rounded-lg sm:rounded-xl font-medium hover:bg-primaryDark transition-colors duration-200 shadow-lg hover:shadow-xl text-center text-sm sm:text-base"
                     >
                       Register Now
                     </button>
                   )}
                   <button
                     onClick={closeModal}
-                    className={`px-6 py-3 rounded-xl font-medium transition-all duration-200 text-center ${
-                      selected.id === 'fancy-dress' || selected.id === 'kids-activities' || selected.id === 'open-stage'
+                    className={`w-full sm:flex-1 px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg sm:rounded-xl font-medium transition-all duration-200 text-center text-sm sm:text-base ${
+                      selected.id === 'fancy-dress' || selected.id === 'krishna-jhoolan' || selected.id === 'open-stage'
                         ? 'border-2 border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-gray-300'
-                        : 'flex-1 bg-primary text-white hover:bg-primaryDark shadow-lg hover:shadow-xl'
+                        : 'bg-primary text-white hover:bg-primaryDark shadow-lg hover:shadow-xl'
                     }`}
                   >
-                    {selected.id === 'fancy-dress' || selected.id === 'kids-activities' || selected.id === 'open-stage'
+                    {selected.id === 'fancy-dress' || selected.id === 'krishna-jhoolan' || selected.id === 'open-stage'
                       ? 'Close'
                       : 'Got it'}
                   </button>
