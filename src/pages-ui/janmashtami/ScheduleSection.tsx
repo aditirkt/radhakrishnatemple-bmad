@@ -19,7 +19,7 @@ const scheduleData = [
       },
       {
         time: '5:30 PM - 8:00 PM',
-        title: 'Kids Games',
+        title: 'Kids Games & Jhankis',
         type: 'In Person',
       },
     ],
@@ -29,15 +29,11 @@ const scheduleData = [
     date: 'Aug 15',
     sessions: [
       {
-        time: '5:00 PM - 6:00 PM',
+        time: '5:00 PM - 6:00 PM and 6:00 PM - 7:00 PM',
         title: 'Krishna Jhoolan Making Workshop',
         type: 'In Person',
       },
-      {
-        time: '6:00 PM - 7:00 PM',
-        title: 'Krishna Jhoolan Making Workshop',
-        type: 'In Person',
-      },
+
       {
         time: '5:00 PM - 7:00 PM',
         title: 'Kids Games',
@@ -71,28 +67,24 @@ const scheduleData = [
       },
       {
         time: '1:00 PM - 4:00 PM',
-        title: 'Open Stage',
+        title: 'Janmashtami Special Open Stage',
         type: 'In Person',
       },
       {
-        time: '4:00 PM - 9:00 PM',
-        title: 'Janmashtami Mela',
+        time: '5:00 PM - 9:00 PM',
+        title: 'Janmashtami Family Corner - Kids Games, Jhankis, Food Stalls, etc.',
         type: 'In Person',
       },
+
       {
-        time: '7:00 PM starts',
-        title: 'Kirtans',
-        type: 'In Person',
-      },
-      {
-        time: '7:30 PM starts',
-        title: 'Abhishek',
+        time: '6 PM starts',
+        title: 'Krishna Abhishek',
         type: 'In Person',
       },
       {
         time: '7:00 PM - midnight',
         title:
-          'Jhoolan Midnight Celebration, Cake Cutting, Midnight Aarti & Archana, Cultural Program - midnight [by Vanditha ji] Live from 10 PM to midnight',
+          'Special Janmashtami Celebration - Krishna Jhoolan, Kirtans, Midnight Celebration with Cake Cutting, Midnight Aarti & Archana, Cultural Program',
         type: 'In Person',
       },
     ],
@@ -103,31 +95,27 @@ const scheduleData = [
     sessions: [
       {
         time: '10:30 AM - 12:30 PM',
-        title: 'Satsang with Swamiji',
+        title: 'Janmashtami Special Sunday Satsang with Swami Mukundananda',
         type: 'In Person',
       },
       {
-        time: '6:00 PM starts at 6:15 PM',
+        time: '6:00 PM starts',
         title: 'Cultural Program',
         type: 'In Person',
       },
       {
-        time: '6:00 PM starts at 6:15 PM',
+        time: '6:00 PM starts',
         title: 'Bhakti Beats',
         type: 'In Person',
       },
       {
-        time: '7:00 PM - 7:20 PM',
-        title: 'Maharashtra Mandal Activity',
+        time: '7:00 PM',
+        title: 'Dahi Handi Celebration',
         type: 'In Person',
       },
+
       {
-        time: '7:20 PM - 7:50 PM',
-        title: 'Maharashtra Mandal Activity',
-        type: 'In Person',
-      },
-      {
-        time: '7:50 PM - 8:00 PM',
+        time: '8:00 PM',
         title: 'Fancy Dress results - Winner Announcements',
         type: 'In Person',
       },
