@@ -14,6 +14,7 @@ interface FormData {
   participantOrGroupName: string;
   soloParticipantName: string;
   soloParticipantAgeGroup: string;
+  workshopTimeSlot?: string;
 }
 
 interface EventFormData extends FormData {
@@ -34,6 +35,7 @@ interface EventFormData extends FormData {
   };
   eventType?: 'normal' | 'group' | 'solo';
   totalPrice?: number;
+  workshopTimeSlot?: string;
 }
 
 interface EventFormProps {
@@ -68,11 +70,18 @@ const getEventType = (eventName: string): 'normal' | 'group' | 'solo' => {
   return 'normal';
 };
 
+// Workshop detection
+const isWorkshopEvent = (eventName: string): boolean => {
+  const name = eventName.toLowerCase();
+  return name.includes('workshop');
+};
+
 const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange, errors = {}, eventTickets = [] }) => {
   const [formData, setFormData] = useState<FormData>({
     participantOrGroupName: '',
     soloParticipantName: '',
     soloParticipantAgeGroup: '',
+    workshopTimeSlot: '',
   });
   const [eventParticipants, setEventParticipants] = useState<{
     [eventId: string]: {
@@ -272,11 +281,13 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
               participants: eventParticipants[selectedEvents[0]]?.participants || [],
               eventParticipants,
               totalPrice,
+              workshopTimeSlot: updatedFormData.workshopTimeSlot,
             }
           : {
               ...updatedFormData,
               eventParticipants,
               totalPrice,
+              workshopTimeSlot: updatedFormData.workshopTimeSlot,
             };
 
       onFormDataChange(eventData);
@@ -316,11 +327,13 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
               participants: updatedEventParticipants[selectedEvents[0]]?.participants || [],
               eventParticipants: updatedEventParticipants,
               totalPrice,
+              workshopTimeSlot: formData.workshopTimeSlot,
             }
           : {
               ...formData,
               eventParticipants: updatedEventParticipants,
               totalPrice,
+              workshopTimeSlot: formData.workshopTimeSlot,
             };
 
       onFormDataChange(eventData);
@@ -360,11 +373,13 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
               participants: updatedEventParticipants[selectedEvents[0]]?.participants || [],
               eventParticipants: updatedEventParticipants,
               totalPrice,
+              workshopTimeSlot: formData.workshopTimeSlot,
             }
           : {
               ...formData,
               eventParticipants: updatedEventParticipants,
               totalPrice,
+              workshopTimeSlot: formData.workshopTimeSlot,
             };
 
       onFormDataChange(eventData);
@@ -391,6 +406,7 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
         participantOrGroupName: '',
         soloParticipantName: '',
         soloParticipantAgeGroup: '',
+        workshopTimeSlot: '',
       });
       setEventParticipants({});
     } else {
@@ -686,6 +702,31 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
         {/* Normal Event Fields */}
         {eventType === 'normal' && (
           <div className="space-y-3">
+            {/* Workshop Time Slot Selection */}
+            {isWorkshopEvent(eventTicket.name) && (
+              <div>
+                <label className="block text-xs font-medium text-primaryDark mb-1">Time Slot *</label>
+                <select
+                  value={formData.workshopTimeSlot}
+                  onChange={handleChange}
+                  name="workshopTimeSlot"
+                  className={`w-full px-3 py-2 bg-white/80 border rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 text-sm text-primaryDark transition-all duration-200 ${
+                    errors.Event_workshopTimeSlot || (!formData.workshopTimeSlot && isWorkshopEvent(eventTicket.name))
+                      ? 'border-red-400'
+                      : 'border-primary/30'
+                  }`}
+                  required
+                >
+                  <option value="">Select time slot</option>
+                  <option value="5PM-6PM">5:00 PM - 6:00 PM</option>
+                  <option value="6PM-7PM">6:00 PM - 7:00 PM</option>
+                </select>
+                {errors.Event_workshopTimeSlot && (
+                  <p className="text-red-400 text-xs mt-1">{errors.Event_workshopTimeSlot}</p>
+                )}
+              </div>
+            )}
+
             <div>
               <label className="block text-xs font-medium text-primaryDark mb-1">Number of Participants *</label>
               <select
