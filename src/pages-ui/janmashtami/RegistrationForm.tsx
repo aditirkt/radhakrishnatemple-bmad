@@ -190,6 +190,23 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     void fetchEventTickets();
   }, [uuid]);
 
+  // Helper functions - moved before useMemo to avoid initialization errors
+  const isDahiHandiEvent = (eventName: string): boolean => {
+    const name = eventName.toLowerCase();
+    return name.includes('dahi handi') || name.includes('dahi handi');
+  };
+
+  // Kids Games detection
+  const isKidsGamesEvent = (eventName: string): boolean => {
+    const name = eventName.toLowerCase();
+    return (
+      name.includes('kids games') ||
+      name.includes('kids game') ||
+      name.includes('children games') ||
+      name.includes('children game')
+    );
+  };
+
   // Memoized computed values
   const showUnifiedForm = useMemo(() => {
     // Only show form if there are selected events AND at least one needs a form
@@ -213,6 +230,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         // - Open stage performances
         // - Solo performances
         // - Group performances
+        // - Dahi Handi events (optional)
+        // - Kids Games events (optional)
         if (
           eventName.includes('workshop') ||
           eventName.includes('fancy dress') ||
@@ -220,20 +239,17 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           eventName.includes('solo') ||
           eventName.includes('group') ||
           eventName.includes('ensemble') ||
-          eventName.includes('team')
+          eventName.includes('team') ||
+          isDahiHandiEvent(eventTicket.name) ||
+          isKidsGamesEvent(eventTicket.name)
         ) {
           return true;
         }
 
         // Events that DON'T need forms (simple registrations):
-        // - Dahi handi
         // - Online interaction
         // - General attendance events
-        if (
-          eventName.includes('dahi handi') ||
-          eventName.includes('online interaction') ||
-          eventName.includes('attendance')
-        ) {
+        if (eventName.includes('online interaction') || eventName.includes('attendance')) {
           return false;
         }
       }
@@ -326,7 +342,37 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     }
 
     // EventForm validation - Check required fields for selected events
-    if (formData.selectedEvents.length > 0 && unifiedFormData) {
+    // Only validate if there are events that actually need form data
+    const hasEventsNeedingValidation = formData.selectedEvents.some((eventId) => {
+      const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+      if (!eventTicket) return false;
+
+      const eventName = eventTicket.name.toLowerCase();
+      const isWorkshopEvent = eventName.includes('workshop');
+      const needsValidation =
+        eventTicket.price > 1 ||
+        eventName.includes('workshop') ||
+        eventName.includes('fancy dress') ||
+        eventName.includes('open stage') ||
+        eventName.includes('solo') ||
+        eventName.includes('group') ||
+        eventName.includes('ensemble') ||
+        eventName.includes('team');
+
+      return needsValidation;
+    });
+
+    // Check if we have events that need validation but no form data
+    const hasOnlyOptionalEvents = formData.selectedEvents.every((eventId) => {
+      const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+      if (!eventTicket) return false;
+      return isDahiHandiEvent(eventTicket.name) || isKidsGamesEvent(eventTicket.name);
+    });
+
+    // If we have only optional events and no form data, skip validation
+    if (hasOnlyOptionalEvents && !unifiedFormData) {
+      // No validation needed for optional events without form data
+    } else if (formData.selectedEvents.length > 0 && showUnifiedForm && unifiedFormData && hasEventsNeedingValidation) {
       formData.selectedEvents.forEach((eventId) => {
         const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
         if (!eventTicket) return;
@@ -334,6 +380,17 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         const eventType = getEventType(eventTicket.name);
         const eventParticipantData = unifiedFormData.eventParticipants?.[eventId];
         const isWorkshopEvent = eventTicket.name.toLowerCase().includes('workshop');
+
+        // Skip validation for events that don't actually need form data
+        const eventName = eventTicket.name.toLowerCase();
+        const isSimpleFreeEvent =
+          eventTicket.price <= 1 &&
+          (eventName.includes('online interaction') ||
+            eventName.includes('attendance') ||
+            isDahiHandiEvent(eventTicket.name) ||
+            isKidsGamesEvent(eventTicket.name));
+
+        if (isSimpleFreeEvent) return;
 
         // Solo event validation
         if (eventType === 'solo') {
@@ -377,10 +434,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
             eventName.includes('ensemble') ||
             eventName.includes('team');
 
-          const isSimpleEvent =
-            eventName.includes('dahi handi') ||
-            eventName.includes('online interaction') ||
-            eventName.includes('attendance');
+          const isSimpleEvent = eventName.includes('online interaction') || eventName.includes('attendance');
 
           // For paid events, require participant information
           if (eventTicket.price > 1) {
@@ -420,7 +474,30 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
               }
             }
           }
-          // For simple free events (like dahi handi, online interaction), no validation needed
+          // For Dahi Handi and Kids Games events - optional participant information
+          else if (
+            eventTicket.price <= 1 &&
+            (isDahiHandiEvent(eventTicket.name) || isKidsGamesEvent(eventTicket.name))
+          ) {
+            // Optional participant information - no validation required
+            // But if participants are provided, validate them
+            if (eventParticipantData?.totalNumberOfParticipants && eventParticipantData.participants) {
+              const participantCount = parseInt(eventParticipantData.totalNumberOfParticipants);
+              if (participantCount >= 1) {
+                eventParticipantData.participants.forEach((participant, index) => {
+                  if (!participant.name?.trim()) {
+                    newErrors[`Event_${eventId}_participant_${index}_name`] =
+                      `Participant ${index + 1} name is required`;
+                  }
+                  if (!participant.ageGroup?.trim()) {
+                    newErrors[`Event_${eventId}_participant_${index}_ageGroup`] =
+                      `Participant ${index + 1} age group is required`;
+                  }
+                });
+              }
+            }
+          }
+          // For simple free events (like online interaction), no validation needed
           else if (eventTicket.price <= 1 && isSimpleEvent) {
             // No participant validation required for simple events
           }
@@ -705,8 +782,102 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
               }
 
               return eventInfo;
+            } else if (isDahiHandiEvent(eventTicket.name)) {
+              // For Dahi Handi events - include team name if provided
+              let eventInfo = `Event: ${eventTicket.name}`;
+
+              if (unifiedFormData?.participantOrGroupName) {
+                eventInfo += ` | Team Name: ${unifiedFormData.participantOrGroupName}`;
+              }
+
+              // Add participant details if available
+              if (
+                formData.selectedEvents.length === 1 &&
+                unifiedFormData?.participants &&
+                unifiedFormData.participants.length > 0
+              ) {
+                // Single event - use legacy participants array
+                const participantDetails = unifiedFormData.participants
+                  .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                  .map((participant) => {
+                    return `${participant.name} - Age: ${participant.ageGroup}`;
+                  })
+                  .join(', ');
+
+                if (participantDetails) {
+                  eventInfo += ` | Participants: ${participantDetails}`;
+                }
+              } else if (formData.selectedEvents.length > 1 && unifiedFormData?.eventParticipants) {
+                // Multiple events - use individual event participants
+                const eventParticipantData = unifiedFormData.eventParticipants[eventId];
+                if (
+                  eventParticipantData &&
+                  eventParticipantData.participants &&
+                  eventParticipantData.participants.length > 0
+                ) {
+                  const participantDetails = eventParticipantData.participants
+                    .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                    .map((participant) => {
+                      return `${participant.name} - Age: ${participant.ageGroup}`;
+                    })
+                    .join(', ');
+
+                  if (participantDetails) {
+                    eventInfo += ` | Participants: ${participantDetails}`;
+                  }
+                }
+              }
+
+              return eventInfo;
+            } else if (isKidsGamesEvent(eventTicket.name)) {
+              // For Kids Games events - include parent/guardian name if provided
+              let eventInfo = `Event: ${eventTicket.name}`;
+
+              if (unifiedFormData?.participantOrGroupName) {
+                eventInfo += ` | Parent/Guardian: ${unifiedFormData.participantOrGroupName}`;
+              }
+
+              // Add participant details if available
+              if (
+                formData.selectedEvents.length === 1 &&
+                unifiedFormData?.participants &&
+                unifiedFormData.participants.length > 0
+              ) {
+                // Single event - use legacy participants array
+                const participantDetails = unifiedFormData.participants
+                  .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                  .map((participant) => {
+                    return `${participant.name} - Age: ${participant.ageGroup}`;
+                  })
+                  .join(', ');
+
+                if (participantDetails) {
+                  eventInfo += ` | Participants: ${participantDetails}`;
+                }
+              } else if (formData.selectedEvents.length > 1 && unifiedFormData?.eventParticipants) {
+                // Multiple events - use individual event participants
+                const eventParticipantData = unifiedFormData.eventParticipants[eventId];
+                if (
+                  eventParticipantData &&
+                  eventParticipantData.participants &&
+                  eventParticipantData.participants.length > 0
+                ) {
+                  const participantDetails = eventParticipantData.participants
+                    .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                    .map((participant) => {
+                      return `${participant.name} - Age: ${participant.ageGroup}`;
+                    })
+                    .join(', ');
+
+                  if (participantDetails) {
+                    eventInfo += ` | Participants: ${participantDetails}`;
+                  }
+                }
+              }
+
+              return eventInfo;
             } else {
-              // For other free events (dahi handi, online interactive session, etc.) - only event name
+              // For other free events (online interactive session, etc.) - only event name
               return `Event: ${eventTicket.name}`;
             }
           }
@@ -1001,6 +1172,13 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
               </p>
               <p>
                 • <strong>Open Stage Performance:</strong> $60-$120 registration fee based on participation type.
+              </p>
+              <p>
+                • <strong>Dahi Handi:</strong> Open to all participants (Free).{' '}
+                <span className="text-yellow-300 font-medium">Mandatory practice sessions for all participants.</span>
+              </p>
+              <p>
+                • <strong>Kids Games:</strong> Free games and activities for children.
               </p>
 
               <p className="text-yellow-300 font-medium">Note: You can select multiple participation events.</p>
@@ -1459,6 +1637,13 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                 </p>
                 <p>
                   • <strong>Open Stage Performance:</strong> $60-$120 registration fee based on participation type.
+                </p>
+                <p>
+                  • <strong>Dahi Handi:</strong> Open to all participants (Free).{' '}
+                  <span className="text-yellow-300 font-medium">Mandatory practice sessions for all participants.</span>
+                </p>
+                <p>
+                  • <strong>Kids Games:</strong> Free games and activities for children.
                 </p>
 
                 <p className="font-medium text-yellow-300">Note: You can select multiple participation events.</p>

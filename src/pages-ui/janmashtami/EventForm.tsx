@@ -15,6 +15,9 @@ interface FormData {
   soloParticipantName: string;
   soloParticipantAgeGroup: string;
   workshopTimeSlot?: string;
+  eventNames?: {
+    [eventId: string]: string;
+  };
 }
 
 interface EventFormData extends FormData {
@@ -76,12 +79,30 @@ const isWorkshopEvent = (eventName: string): boolean => {
   return name.includes('workshop');
 };
 
+// Dahi Handi detection
+const isDahiHandiEvent = (eventName: string): boolean => {
+  const name = eventName.toLowerCase();
+  return name.includes('dahi handi') || name.includes('dahi handi');
+};
+
+// Kids Games detection
+const isKidsGamesEvent = (eventName: string): boolean => {
+  const name = eventName.toLowerCase();
+  return (
+    name.includes('kids games') ||
+    name.includes('kids game') ||
+    name.includes('children games') ||
+    name.includes('children game')
+  );
+};
+
 const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange, errors = {}, eventTickets = [] }) => {
   const [formData, setFormData] = useState<FormData>({
     participantOrGroupName: '',
     soloParticipantName: '',
     soloParticipantAgeGroup: '',
     workshopTimeSlot: '',
+    eventNames: {},
   });
   const [eventParticipants, setEventParticipants] = useState<{
     [eventId: string]: {
@@ -234,6 +255,8 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
     // - Open stage performances
     // - Solo performances
     // - Group performances
+    // - Dahi Handi events
+    // - Kids Games events
     if (eventTicket.price && eventTicket.price > 1) return true;
 
     if (
@@ -243,20 +266,17 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
       eventName.includes('solo') ||
       eventName.includes('group') ||
       eventName.includes('ensemble') ||
-      eventName.includes('team')
+      eventName.includes('team') ||
+      isDahiHandiEvent(eventTicket.name) ||
+      isKidsGamesEvent(eventTicket.name)
     ) {
       return true;
     }
 
     // Events that DON'T need forms (simple registrations):
-    // - Dahi handi
     // - Online interaction
     // - General attendance events
-    if (
-      eventName.includes('dahi handi') ||
-      eventName.includes('online interaction') ||
-      eventName.includes('attendance')
-    ) {
+    if (eventName.includes('online interaction') || eventName.includes('attendance')) {
       return false;
     }
 
@@ -266,6 +286,43 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     const updatedFormData = { ...formData, [name]: value };
+    setFormData(updatedFormData);
+
+    // Notify parent component of form data changes
+    if (onFormDataChange) {
+      const totalPrice = calculateTotalPrice();
+
+      // For single events, provide legacy format for backward compatibility
+      const eventData =
+        selectedEvents.length === 1
+          ? {
+              ...updatedFormData,
+              totalNumberOfParticipants: eventParticipants[selectedEvents[0]]?.totalNumberOfParticipants || '',
+              participants: eventParticipants[selectedEvents[0]]?.participants || [],
+              eventParticipants,
+              totalPrice,
+              workshopTimeSlot: updatedFormData.workshopTimeSlot,
+            }
+          : {
+              ...updatedFormData,
+              eventParticipants,
+              totalPrice,
+              workshopTimeSlot: updatedFormData.workshopTimeSlot,
+            };
+
+      onFormDataChange(eventData);
+    }
+  };
+
+  // Handle event-specific name changes
+  const handleEventNameChange = (eventId: string, value: string) => {
+    const updatedFormData = {
+      ...formData,
+      eventNames: {
+        ...formData.eventNames,
+        [eventId]: value,
+      },
+    };
     setFormData(updatedFormData);
 
     // Notify parent component of form data changes
@@ -407,10 +464,22 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
         soloParticipantName: '',
         soloParticipantAgeGroup: '',
         workshopTimeSlot: '',
+        eventNames: {},
       });
       setEventParticipants({});
     } else {
-      // Preserve existing event data
+      // Preserve existing event data but remove names for deselected events
+      const updatedEventNames = { ...formData.eventNames };
+      currentEventIds.forEach((eventId) => {
+        if (!newEventIds.includes(eventId)) {
+          delete updatedEventNames[eventId];
+        }
+      });
+
+      setFormData({
+        ...formData,
+        eventNames: updatedEventNames,
+      });
       setEventParticipants(updatedEventParticipants);
     }
   }, [selectedEvents]);
@@ -477,13 +546,21 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
     const showParticipantDetails = participantCount > 1;
 
     const typeLabels = {
-      normal: 'Individual Event',
+      normal: isDahiHandiEvent(eventTicket.name)
+        ? 'Dahi Handi Event'
+        : isKidsGamesEvent(eventTicket.name)
+          ? 'Kids Games Event'
+          : 'Individual Event',
       group: 'Group Performance',
       solo: 'Solo Performance',
     };
 
     const typeColors = {
-      normal: 'from-blue-500/10 to-blue-600/10 border-blue-500/20',
+      normal: isDahiHandiEvent(eventTicket.name)
+        ? 'from-orange-500/10 to-orange-600/10 border-orange-500/20'
+        : isKidsGamesEvent(eventTicket.name)
+          ? 'from-pink-500/10 to-pink-600/10 border-pink-500/20'
+          : 'from-blue-500/10 to-blue-600/10 border-blue-500/20',
       group: 'from-green-500/10 to-green-600/10 border-green-500/20',
       solo: 'from-purple-500/10 to-purple-600/10 border-purple-500/20',
     };
@@ -727,33 +804,87 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
               </div>
             )}
 
-            <div>
-              <label className="block text-xs font-medium text-primaryDark mb-1">Number of Participants *</label>
-              <select
-                value={eventData.totalNumberOfParticipants}
-                onChange={(e) => handleEventParticipantChange(eventId, e.target.value)}
-                className={`w-full px-3 py-2 bg-white/80 border rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 text-sm text-primaryDark transition-all duration-200 ${
-                  errors[`Event_${eventId}_totalNumberOfParticipants`] ||
-                  (!eventData.totalNumberOfParticipants && eventType === 'normal')
-                    ? 'border-red-400'
-                    : 'border-primary/30'
-                }`}
-                required
-              >
-                <option value="">Select participants</option>
-                {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
-                  <option key={num} value={num.toString()}>
-                    {num} {num === 1 ? 'participant' : 'participants'}
-                  </option>
-                ))}
-              </select>
-              {errors[`Event_${eventId}_totalNumberOfParticipants`] && (
-                <p className="text-red-400 text-xs mt-1">{errors[`Event_${eventId}_totalNumberOfParticipants`]}</p>
-              )}
-            </div>
+            {/* Dahi Handi Event Fields */}
+            {isDahiHandiEvent(eventTicket.name) && (
+              <div>
+                <label className="block text-xs font-medium text-primaryDark mb-1">Team Name (Optional)</label>
+                <input
+                  type="text"
+                  value={formData.eventNames?.[eventId] || ''}
+                  onChange={(e) => handleEventNameChange(eventId, e.target.value)}
+                  className="w-full px-3 py-2 bg-white/80 border border-primary/30 rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 text-sm text-primaryDark placeholder-primaryDark/40 transition-all duration-200"
+                  placeholder="Enter team name"
+                />
+              </div>
+            )}
 
-            {/* Individual Participant Details - Show for all participants */}
-            {participantCount > 0 && (
+            {/* Kids Games Event Fields */}
+            {isKidsGamesEvent(eventTicket.name) && (
+              <div>
+                <label className="block text-xs font-medium text-primaryDark mb-1">
+                  Parent/Guardian Name (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={formData.eventNames?.[eventId] || ''}
+                  onChange={(e) => handleEventNameChange(eventId, e.target.value)}
+                  className="w-full px-3 py-2 bg-white/80 border border-primary/30 rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 text-sm text-primaryDark placeholder-primaryDark/40 transition-all duration-200"
+                  placeholder="Enter parent/guardian name"
+                />
+              </div>
+            )}
+
+            {/* Show participant fields for Dahi Handi and Kids Games events */}
+            {(isDahiHandiEvent(eventTicket.name) || isKidsGamesEvent(eventTicket.name)) && (
+              <div>
+                <label className="block text-xs font-medium text-primaryDark mb-1">
+                  Number of Participants (Optional)
+                </label>
+                <select
+                  value={eventData.totalNumberOfParticipants}
+                  onChange={(e) => handleEventParticipantChange(eventId, e.target.value)}
+                  className="w-full px-3 py-2 bg-white/80 border border-primary/30 rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 text-sm text-primaryDark transition-all duration-200"
+                >
+                  <option value="">Select participants (optional)</option>
+                  {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
+                    <option key={num} value={num.toString()}>
+                      {num} {num === 1 ? 'participant' : 'participants'}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* Show required participant fields for other normal events */}
+            {!isDahiHandiEvent(eventTicket.name) && !isKidsGamesEvent(eventTicket.name) && (
+              <div>
+                <label className="block text-xs font-medium text-primaryDark mb-1">Number of Participants *</label>
+                <select
+                  value={eventData.totalNumberOfParticipants}
+                  onChange={(e) => handleEventParticipantChange(eventId, e.target.value)}
+                  className={`w-full px-3 py-2 bg-white/80 border rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 text-sm text-primaryDark transition-all duration-200 ${
+                    errors[`Event_${eventId}_totalNumberOfParticipants`] ||
+                    (!eventData.totalNumberOfParticipants && eventType === 'normal')
+                      ? 'border-red-400'
+                      : 'border-primary/30'
+                  }`}
+                  required
+                >
+                  <option value="">Select participants</option>
+                  {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
+                    <option key={num} value={num.toString()}>
+                      {num} {num === 1 ? 'participant' : 'participants'}
+                    </option>
+                  ))}
+                </select>
+                {errors[`Event_${eventId}_totalNumberOfParticipants`] && (
+                  <p className="text-red-400 text-xs mt-1">{errors[`Event_${eventId}_totalNumberOfParticipants`]}</p>
+                )}
+              </div>
+            )}
+
+            {/* Individual Participant Details - Show for all participants except Kids Games */}
+            {participantCount > 0 && !isKidsGamesEvent(eventTicket.name) && (
               <div className="space-y-3">
                 <h4 className="text-xs font-semibold text-primaryDark pt-2 border-t border-primary/10">
                   Participant Details
