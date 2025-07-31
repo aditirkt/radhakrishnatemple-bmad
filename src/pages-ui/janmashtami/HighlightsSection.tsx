@@ -86,7 +86,7 @@ const highlights: HighlightItem[] = [
     description: 'Showcase your talent in singing, dancing, and cultural performances.',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/cultural-program.jpg`,
     details:
-      'Take the stage and showcase your talents in singing, dancing, or cultural performances. Open stage for all age groups with exciting prizes. Join us in celebrating the spirit of Janmashtami through your artistic expressions. 4-minute dance performances. Individual registration: $60, Group registration: $120.',
+      'Take the stage and showcase your talents in singing and dancing. Perform solo or as a group and celebrate the spirit of Janmashtami through your artistic expressions. 4-minute dance or singing performances. Individual registration: $60, Group registration: $120.',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -107,7 +107,7 @@ const highlights: HighlightItem[] = [
     description: 'Fun games, beautiful jhankis, Bhakti Beats, delicious food stalls, and amazing vendors!',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/games-flashmobs.jpg`,
     details:
-      'Enjoy interactive games, beautiful jhankis and Bhakti Beats throughout the event. Participate in various activities that make the celebration more engaging and fun for everyone. Vendors (5:00 - 8:30 PM on Aug 14, 15, 17) and Food Stalls will be available all days.',
+      'Enjoy interactive games for kids, beautiful jhankis and Bhakti Beats during Janmashtami Mahotsav. Participate in various activities that make the celebration more engaging and fun for everyone. Vendors and delicious food every day!',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
