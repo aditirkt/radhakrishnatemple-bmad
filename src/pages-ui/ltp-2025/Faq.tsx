@@ -37,7 +37,7 @@ const FAQSection = () => {
   ];
 
   return (
-    <section className="bg-whiteBeige p-8">
+    <section className="bg-whiteBeige p-8" id="faq">
       <div className="container mx-auto">
         <div className="flex flex-col md:flex-row">
           {/* Left side - FAQs heading */}

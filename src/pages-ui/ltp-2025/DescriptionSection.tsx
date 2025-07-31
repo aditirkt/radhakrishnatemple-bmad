@@ -57,7 +57,7 @@ const DescriptionSection = () => {
 
   return (
     <>
-      <section className="bg-white50 relative z-10 px-6 py-16">
+      <section className="bg-white50 relative z-10 px-6 py-16" id="description">
         <div className="mx-auto max-w-5xl text-center">
           <h2 className="mb-8 text-3xl font-bold font-marcellus text-gold md:text-4xl">
             Life transformation with Swami Mukundananda

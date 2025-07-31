@@ -121,7 +121,7 @@ export default function ProgramHighlights() {
   };
 
   return (
-    <section id="LTP_Highlights" className="bg-gray-100 py-16" ref={sectionRef}>
+    <section id="highlights" className="bg-gray-100 py-16" ref={sectionRef}>
       <div className="mx-auto flex max-w-6xl flex-col items-center px-4">
         <div className="mb-16 max-w-2xl text-center" data-aos="fade-up" data-aos-duration="800">
           <h2 className="text-center mb-6 text-4xl md:text-5xl font-marcellus text-primary aos-init aos-animate">

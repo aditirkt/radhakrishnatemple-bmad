@@ -122,7 +122,7 @@ const TestimonialsSection: React.FC = () => {
   };
 
   return (
-    <section ref={sectionRef} className="py-20 bg-white">
+    <section ref={sectionRef} className="py-20 bg-white" id="testimonials">
       <div className="container mx-auto px-4">
         <h2
           data-aos="fade-up"

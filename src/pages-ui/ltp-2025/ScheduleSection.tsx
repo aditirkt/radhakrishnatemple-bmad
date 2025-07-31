@@ -25,7 +25,7 @@ export default function ProgramSchedule() {
   }, []);
 
   return (
-    <section id="LTP_Schedule" className="bg-white py-16 md:py-24 lg:py-32 relative text-primaryDark">
+    <section id="schedule" className="bg-white py-16 md:py-24 lg:py-32 relative text-primaryDark">
       <h2 data-aos="fade-up" className="text-center mb-12 text-4xl md:text-5xl font-marcellus text-primary">
         Program Schedule
       </h2>
