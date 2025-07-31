@@ -580,7 +580,13 @@ const RegistrationForm = () => {
     let isValid = true;
 
     // Validate primary registrant
-    const primaryErrors: any = {};
+    const primaryErrors: {
+      firstName?: string;
+      lastName?: string;
+      email?: string;
+      phone?: string;
+      city?: string;
+    } = {};
 
     const firstNameValidation = validateName(primaryRegistrant.firstName);
     if (!firstNameValidation.isValid) {
@@ -617,10 +623,22 @@ const RegistrationForm = () => {
     }
 
     // Validate family members
-    const familyErrors: any = {};
+    const familyErrors: {
+      [key: string]: {
+        firstName?: string;
+        lastName?: string;
+        email?: string;
+        phone?: string;
+      };
+    } = {};
 
     familyMembers.forEach((member) => {
-      const memberErrors: any = {};
+      const memberErrors: {
+        firstName?: string;
+        lastName?: string;
+        email?: string;
+        phone?: string;
+      } = {};
 
       const memberFirstNameValidation = validateName(member.firstName);
       if (!memberFirstNameValidation.isValid) {
@@ -662,9 +680,7 @@ const RegistrationForm = () => {
     return isValid;
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
+  const submitRegistration = async () => {
     // Validate form before submission
     if (!validateForm()) {
       setFeedback('Please fix the validation errors before submitting.');
@@ -734,7 +750,7 @@ const RegistrationForm = () => {
         setFamilyMembers([]);
         setValidationErrors({});
       } else {
-        const error = await response.json();
+        const error = (await response.json()) as { message?: string };
 
         setFeedback(error.message || 'Registration failed. Please try again.');
       }
@@ -743,6 +759,11 @@ const RegistrationForm = () => {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    await submitRegistration();
   };
 
   return (
@@ -1002,8 +1023,8 @@ const RegistrationForm = () => {
                         {familyMembers.length >= 10 && (
                           <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-4 text-center">
                             <p className="text-amber-200 font-medium">Maximum family members reached (10/10)</p>
-                            <p className="text-amber-200/70 text-sm mt-1">
-                              You've added the maximum number of family members allowed.
+                            <p className="mt-1 text-sm text-amber-200/70">
+                              You&apos;ve added the maximum number of family members allowed.
                             </p>
                           </div>
                         )}
@@ -1052,9 +1073,9 @@ const RegistrationForm = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  onClick={(e) => {
+                  onClick={async (e) => {
                     e.preventDefault();
-                    handleSubmit(e as any);
+                    await submitRegistration();
                   }}
                   className={`w-full rounded-full py-4 text-lg font-semibold text-white transition ${
                     isSubmitting ? 'bg-gray-500 cursor-not-allowed opacity-70' : 'bg-primary hover:opacity-90'
