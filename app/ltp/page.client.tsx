@@ -33,9 +33,9 @@ export default function PageClient() {
       <ScheduleSection />
       <ProgramHighlights />
       <Sponsorship />
+      <RegistrationForm />
       <Gallery />
       <TestimonialsSection />
-      <RegistrationForm />
       <UpcomingEvents />
       <Volunteer />
       <SponsorsSection />
