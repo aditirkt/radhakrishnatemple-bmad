@@ -348,7 +348,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       if (!eventTicket) return false;
 
       const eventName = eventTicket.name.toLowerCase();
-      const isWorkshopEvent = eventName.includes('workshop');
+
       const needsValidation =
         eventTicket.price > 1 ||
         eventName.includes('workshop') ||

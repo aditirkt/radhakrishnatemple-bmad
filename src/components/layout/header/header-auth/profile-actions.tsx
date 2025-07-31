@@ -39,7 +39,7 @@ export const ProfileActions = () => {
     if (accessToken) {
       void fetchAccountDetails(accessToken, true);
     }
-  }, []);
+  }, [accessToken, fetchAccountDetails]);
 
   return (
     <div

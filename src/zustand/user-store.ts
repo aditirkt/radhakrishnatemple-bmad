@@ -54,12 +54,41 @@ export const useUserStore = create<UserStore>((set, get) => ({
   fetchAccountDetails: async (accessToken: string, withAvatar?: boolean) => {
     const toggleLoading = useLoadingStore.getState().toggleLoading;
 
+    // Check if access token is provided
+    if (!accessToken) {
+      console.warn('No access token provided for fetchAccountDetails');
+      return;
+    }
+
     try {
       toggleLoading(true);
       const { data: accountDetails } = await getAccountDetails(accessToken, withAvatar);
       set({ accountDetails });
     } catch (error) {
-      console.error(error);
+      console.error('Error fetching account details:', error);
+
+      // Handle 401 Unauthorized error
+      if (error && typeof error === 'object' && 'response' in error) {
+        const axiosError = error as any;
+        if (axiosError.response?.status === 401) {
+          console.warn('Unauthorized access - attempting token refresh');
+
+          // Try to refresh the token
+          const refreshToken = useAuthStore.getState().refreshToken;
+          const newToken = await refreshToken();
+
+          if (newToken) {
+            // Retry the request with the new token
+            try {
+              const { data: accountDetails } = await getAccountDetails(newToken, withAvatar);
+              set({ accountDetails });
+              return; // Success, exit early
+            } catch (retryError) {
+              console.error('Retry failed after token refresh:', retryError);
+            }
+          }
+        }
+      }
     } finally {
       toggleLoading(false);
     }
@@ -67,13 +96,49 @@ export const useUserStore = create<UserStore>((set, get) => ({
   updateAccountDetails: async (accessToken: string, body: Omit<UserAccountDetails, 'avatarUrl'>) => {
     const refetchAccountDetails = get().fetchAccountDetails;
     const toggleLoading = useLoadingStore.getState().toggleLoading;
+
+    // Check if access token is provided
+    if (!accessToken) {
+      toast.error('Authentication required. Please sign in again.');
+      return;
+    }
+
     try {
       toggleLoading(true);
       await updateAccountDetails(accessToken, body);
       await refetchAccountDetails(accessToken, true);
     } catch (error) {
+      console.error('Error updating account details:', error);
+
+      // Handle 401 Unauthorized error
+      if (error && typeof error === 'object' && 'response' in error) {
+        const axiosError = error as any;
+        if (axiosError.response?.status === 401) {
+          console.warn('Unauthorized access - attempting token refresh');
+
+          // Try to refresh the token
+          const refreshToken = useAuthStore.getState().refreshToken;
+          const newToken = await refreshToken();
+
+          if (newToken) {
+            // Retry the request with the new token
+            try {
+              await updateAccountDetails(newToken, body);
+              await refetchAccountDetails(newToken, true);
+              return; // Success, exit early
+            } catch (retryError) {
+              console.error('Retry failed after token refresh:', retryError);
+              toast.error('Session expired. Please sign in again.');
+              return;
+            }
+          } else {
+            toast.error('Session expired. Please sign in again.');
+            return;
+          }
+        }
+      }
+
       toast.error((error as Error).message || 'Something went wrong!');
-      console.error(error);
     } finally {
       toggleLoading(false);
     }
@@ -116,7 +181,52 @@ export const useUserStore = create<UserStore>((set, get) => ({
         donationHistoryOffset: nextOffset,
       });
     } catch (error) {
-      console.error(error);
+      console.error('Error fetching donation history:', error);
+
+      // Handle 401 Unauthorized error
+      if (error && typeof error === 'object' && 'response' in error) {
+        const axiosError = error as any;
+        if (axiosError.response?.status === 401) {
+          console.warn('Unauthorized access - attempting token refresh');
+
+          // Try to refresh the token
+          const refreshToken = useAuthStore.getState().refreshToken;
+          const newToken = await refreshToken();
+
+          if (newToken) {
+            // Retry the request with the new token
+            try {
+              const {
+                data: { transactions: newTransactions, count },
+              } = await getDonationsHistory(newToken, limit, offset);
+
+              const nextOffset = currentOffset + (count - transactions.length > limit ? limit : count - currentOffset);
+
+              if (refetch) {
+                set({
+                  donationHistory: {
+                    transactions: newTransactions,
+                    count,
+                  },
+                  donationHistoryOffset: newTransactions.length,
+                });
+                return;
+              }
+
+              set({
+                donationHistory: {
+                  transactions: [...transactions, ...newTransactions],
+                  count,
+                },
+                donationHistoryOffset: nextOffset,
+              });
+              return; // Success, exit early
+            } catch (retryError) {
+              console.error('Retry failed after token refresh:', retryError);
+            }
+          }
+        }
+      }
     } finally {
       toggleLoading(false);
     }
