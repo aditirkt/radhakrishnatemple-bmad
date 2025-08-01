@@ -9,12 +9,34 @@ const faqs = [
       'Janmashtami is the celebration of the birth of Lord Krishna, observed with devotional singing, dancing, and festivities.',
   },
   {
-    question: 'Is there a registration fee?',
-    answer: 'Entry is free for all, but registration is required for certain activities and competitions.',
+    question: 'When is Janmashtami celebrated at the Radha Krishna Temple of Dallas?',
+    answer:
+      'Janmashtami at the Radha Krishna Temple of Dallas is observed as a multi‑day Mahotsav featuring cultural programs, devotional events, and midnight aarti. Recent and upcoming dates include: Janmashtami Mahotsav 2025: August 14–17, 2025, including midnight celebration on August 16–17, plus Dahi Handi on Sunday, August 17',
   },
   {
-    question: 'How can I participate in the Fancy Dress competition?',
-    answer: 'Register online using the Fancy Dress Registration link above.',
+    question: 'Where can I park at the Radha Krishna Temple during Janmashtami celebrations?',
+    answer:
+      'Due to the large gathering expected for Holika Dahan, parking at the temple may be limited. Attendees may need to park in designated areas across the street from the temple. It is recommended to arrive early to secure parking and settle in comfortably for the celebrations. Volunteers will be available to guide you to the appropriate parking spots.',
+  },
+  {
+    question: 'What special events take place during the Janmashtami celebrations at Radha Krishna Temple?',
+    answer:
+      "The temple hosts a variety of spiritually enriching events such as Krishna Janmotsav, Bhagavad Gita chanting, cultural dance and drama by children and youth, Dahi Handi, Radha Krishna Jhulan, and devotional singing leading up to the midnight celebration of Lord Krishna's birth.",
+  },
+  {
+    question: 'Is there any dress code or cultural attire recommended for attending the Janmashtami event?',
+    answer:
+      'While there is no mandatory dress code, traditional Indian attire is encouraged to honor the cultural and spiritual essence of Janmashtami. Many attendees wear colorful festive clothes, especially children who enjoy dressing up as Radha or Krishna.',
+  },
+  {
+    question: 'Are there any volunteer opportunities during the Janmashtami festival?',
+    answer:
+      'Yes, Radha Krishna Temple offers several seva (volunteer) opportunities during Janmashtami for individuals and families. Volunteers can help with decorations, food service, event coordination, parking, and crowd management, gaining spiritual merit through selfless service. Sign-up at: https://www.radhakrishnatemple.net/volunteer',
+  },
+  {
+    question: 'Can I make a donation for Janmashtami celebrations?',
+    answer:
+      'Absolutely. Devotees can sponsor various parts of the celebration such as the Krishna Abhishek, Jhulan, aarti, prasadam, or cultural programs. For donations visit: https://www.radhakrishnatemple.net/janmashtami/#sevas',
   },
   {
     question: 'Will the event be streamed online?',
@@ -66,7 +88,24 @@ const FaqSection = () => {
 
                   {activeIndex === index && (
                     <div className="mt-4 pl-10">
-                      <p className="text-gray-700">{faq.answer}</p>
+                      <p className="text-gray-700">
+                        {faq.answer.split(' ').map((word, wordIndex) => {
+                          if (word.startsWith('http')) {
+                            return (
+                              <a
+                                key={wordIndex}
+                                href={word}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-brightGold hover:text-primary underline"
+                              >
+                                {word}
+                              </a>
+                            );
+                          }
+                          return word + ' ';
+                        })}
+                      </p>
                     </div>
                   )}
                 </div>
