@@ -62,7 +62,7 @@ export default function HeroSection() {
             Register Now
           </Link>
           <Link
-            href="#LTP_Schedule"
+            href="#schedule"
             className="border border-white rounded-md text-white uppercase tracking-wider px-8 sm:px-12 py-3 font-marcellus text-lg transition duration-300 hover:bg-white hover:text-primary"
           >
             Schedule
