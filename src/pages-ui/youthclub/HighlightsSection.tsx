@@ -16,7 +16,6 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-// Get the base image URL from environment variable, fallback to empty string for local development
 const IMAGE_BASE_URL = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
 const programHighlights = [
@@ -25,42 +24,36 @@ const programHighlights = [
     text: '4 Pillars for Holistic Development',
     image: `${IMAGE_BASE_URL}/youthclub/holistic-development.webp`,
     description: 'Comprehensive development through leadership, excellence, service, and career exploration',
-    iconBg: 'bg-primary',
   },
   {
     icon: BookOpen,
     text: 'Wisdom from Swami Mukundananda Ji',
     image: `${IMAGE_BASE_URL}/youthclub/swamiji-wisdom.webp`,
     description: 'Learn from the profound teachings and spiritual wisdom of our revered spiritual leader',
-    iconBg: 'bg-primary',
   },
   {
     icon: Mic,
     text: 'Expert Speakers',
     image: `${IMAGE_BASE_URL}/youthclub/expert-speakers.webp`,
     description: 'Interactive sessions with industry professionals and spiritual mentors',
-    iconBg: 'bg-primary',
   },
   {
     icon: Target,
     text: 'Capstone Project',
     image: `${IMAGE_BASE_URL}/youthclub/capstone.webp`,
     description: 'Apply your learning through meaningful real-world projects',
-    iconBg: 'bg-primary',
   },
   {
     icon: HandHeart,
     text: 'Community Service Opportunities',
     image: `${IMAGE_BASE_URL}/youthclub/community-service.webp`,
     description: 'Make a positive impact through various community service initiatives',
-    iconBg: 'bg-primary',
   },
   {
     icon: Zap,
     text: 'Special Workshops',
     image: `${IMAGE_BASE_URL}/youthclub/workshop.jpg`,
     description: 'Enhance skills through specialized workshops and practical training',
-    iconBg: 'bg-primary',
   },
 ];
 
@@ -117,7 +110,7 @@ const specialWorkshops = [
 export default function HighlightsSection() {
   return (
     <section className="py-20 bg-primaryDark relative overflow-hidden">
-      {/* Subtle background elements */}
+      {/* Background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
           className="absolute top-10 right-10 w-64 h-64 rounded-full bg-primary/5"
@@ -146,7 +139,7 @@ export default function HighlightsSection() {
         />
       </div>
 
-      <div className="container mx-auto px-4 relative">
+      <div className="container mx-auto px-4 relative max-w-7xl">
         {/* Header Section */}
         <motion.div
           className="text-center mb-16"
@@ -162,7 +155,7 @@ export default function HighlightsSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <Sparkles className="w-5 h-5 text-gold" />
+            <Sparkles className="w-5 h-5 text-brightGold" />
             <span className="font-satoshi-medium text-white">Program Highlights</span>
           </motion.div>
 
@@ -174,7 +167,7 @@ export default function HighlightsSection() {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             What Makes Our
-            <span className="block text-gold">Program Special</span>
+            <span className="block text-brightGold">Program Special</span>
           </motion.h2>
 
           <motion.p
@@ -189,53 +182,64 @@ export default function HighlightsSection() {
         </motion.div>
 
         {/* Program Highlights Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-20 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
           {programHighlights.map((highlight, index) => (
             <motion.div
               key={index}
-              className="group relative"
+              className="group relative h-full"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: index * 0.15 }}
             >
-              {/* Card Container */}
-              <div className="relative bg-white/95 rounded-xl shadow-lg overflow-hidden group-hover:shadow-xl transition-all duration-300 group-hover:scale-[1.02] group-hover:-translate-y-1">
+              <div className="relative bg-gradient-to-br from-white via-white to-cream-light rounded-2xl shadow-xl overflow-hidden group-hover:shadow-2xl transition-all duration-500 group-hover:scale-[1.03] group-hover:-translate-y-2 h-full flex flex-col">
+                {/* Decorative corner accent */}
+                <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-primary/20 to-transparent rounded-bl-full z-10" />
+
                 {/* Image Section */}
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative h-56 overflow-hidden flex-shrink-0">
                   <img
                     src={highlight.image}
                     alt={highlight.text}
                     width={400}
                     height={300}
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700"
                   />
-                  {/* Enhanced filter overlay for better readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
 
                   {/* Icon Badge */}
-                  <div className="absolute top-3 left-3">
-                    <div
-                      className={`w-10 h-10 ${highlight.iconBg} rounded-lg flex items-center justify-center shadow-lg`}
+                  <div className="absolute top-4 left-4 z-20">
+                    <motion.div
+                      className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shadow-lg border-2 border-white/30 backdrop-blur-sm"
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      transition={{ duration: 0.3 }}
                     >
-                      <highlight.icon className="w-5 h-5 text-white" />
-                    </div>
+                      <highlight.icon className="w-6 h-6 text-white" />
+                    </motion.div>
                   </div>
 
                   {/* Title Overlay */}
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <h3 className="text-white font-marcellus text-base leading-tight drop-shadow-lg">
+                  <div className="absolute bottom-4 left-4 right-4 z-20">
+                    <h3 className="text-white font-marcellus text-lg leading-tight drop-shadow-lg mb-2">
                       {highlight.text}
                     </h3>
+                    <div className="w-12 h-0.5 bg-brightGold rounded-full" />
                   </div>
                 </div>
 
                 {/* Content Section */}
-                <div className="p-4">
-                  <p className="text-primary-text font-satoshi-regular text-sm leading-relaxed">
-                    {highlight.description}
-                  </p>
+                <div className="p-6 relative flex-grow flex flex-col">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-50" />
+                  <div className="relative z-10 flex-grow">
+                    <p className="text-primary-text font-satoshi-regular text-sm leading-relaxed">
+                      {highlight.description}
+                    </p>
+                  </div>
                 </div>
+
+                {/* Hover glow effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
               </div>
             </motion.div>
           ))}
@@ -256,7 +260,7 @@ export default function HighlightsSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <Award className="w-5 h-5 text-gold" />
+            <Award className="w-5 h-5 text-brightGold" />
             <span className="font-satoshi-medium text-white">Core Foundation</span>
           </motion.div>
 
@@ -268,7 +272,7 @@ export default function HighlightsSection() {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             4 Pillars for
-            <span className="block text-gold">Holistic Development</span>
+            <span className="block text-brightGold">Holistic Development</span>
           </motion.h2>
 
           <motion.p
@@ -286,16 +290,16 @@ export default function HighlightsSection() {
           {fourPillars.map((pillar, index) => (
             <motion.div
               key={index}
-              className="group relative"
+              className="group relative h-full"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: index * 0.1 }}
             >
-              <div className="bg-white/95 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-1">
-                <div className="flex flex-col items-center text-center">
+              <div className="bg-white/95 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-1 h-full flex flex-col">
+                <div className="flex flex-col items-center text-center flex-grow">
                   <motion.div
-                    className="w-14 h-14 bg-primary rounded-xl flex items-center justify-center mb-4 shadow-md"
+                    className="w-14 h-14 bg-primary rounded-xl flex items-center justify-center mb-4 shadow-md flex-shrink-0"
                     whileHover={{ scale: 1.05 }}
                     transition={{ duration: 0.3 }}
                   >
@@ -303,8 +307,9 @@ export default function HighlightsSection() {
                   </motion.div>
 
                   <h3 className="text-lg font-marcellus text-heading mb-3 leading-tight">{pillar.text}</h3>
-
-                  <p className="text-primary-text font-satoshi-regular text-sm leading-relaxed">{pillar.description}</p>
+                  <p className="text-primary-text font-satoshi-regular text-sm leading-relaxed flex-grow">
+                    {pillar.description}
+                  </p>
                 </div>
               </div>
             </motion.div>
@@ -326,7 +331,7 @@ export default function HighlightsSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <Zap className="w-5 h-5 text-gold" />
+            <Zap className="w-5 h-5 text-brightGold" />
             <span className="font-satoshi-medium text-white">Additional Skills</span>
           </motion.div>
 
@@ -338,7 +343,7 @@ export default function HighlightsSection() {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             Special
-            <span className="block text-gold">Workshops</span>
+            <span className="block text-brightGold">Workshops</span>
           </motion.h2>
 
           <motion.p
@@ -356,16 +361,16 @@ export default function HighlightsSection() {
           {specialWorkshops.map((workshop, index) => (
             <motion.div
               key={index}
-              className="group relative"
+              className="group relative h-full"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: index * 0.1 }}
             >
-              <div className="bg-white/95 p-5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-1">
-                <div className="flex flex-col items-center text-center">
+              <div className="bg-white/95 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-1 h-full flex flex-col">
+                <div className="flex flex-col items-center text-center flex-grow">
                   <motion.div
-                    className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-3 shadow-md"
+                    className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-3 shadow-md flex-shrink-0"
                     whileHover={{ scale: 1.05 }}
                     transition={{ duration: 0.3 }}
                   >
@@ -373,8 +378,7 @@ export default function HighlightsSection() {
                   </motion.div>
 
                   <h3 className="text-base font-marcellus text-heading mb-2 leading-tight">{workshop.text}</h3>
-
-                  <p className="text-primary-text font-satoshi-regular text-sm leading-relaxed">
+                  <p className="text-primary-text font-satoshi-regular text-sm leading-relaxed flex-grow">
                     {workshop.description}
                   </p>
                 </div>

@@ -61,7 +61,7 @@ export function Gallery({ eventData }: GalleryProps) {
   const getGalleryImages = React.useMemo(() => {
     // Fallback images for youth club - using general temple and community images
     const fallbackImages = [
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-1.JPG`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-1.jpg`,
       `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-2.JPG`,
       `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-3.JPG`,
       `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-4.JPG`,
