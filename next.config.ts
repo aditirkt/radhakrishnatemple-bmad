@@ -69,6 +69,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'radhakrishnatemple.net',
       },
+      {
+        protocol: 'https',
+        hostname: 'picsum.photos',
+      },
     ],
   },
 };
