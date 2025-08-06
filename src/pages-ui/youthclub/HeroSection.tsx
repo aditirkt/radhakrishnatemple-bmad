@@ -82,7 +82,7 @@ export default function HeroSection() {
           transition={{ duration: 0.6, delay: 0.6 }}
         >
           Unparalleled youth program designed to develop leadership, communication, and character through wisdom from
-          Swami Mukundananda Ji's teachings
+          Swami Mukundananda Ji&apos;s teachings
         </motion.p>
         <motion.div
           className="flex flex-wrap justify-center gap-6 mb-8"

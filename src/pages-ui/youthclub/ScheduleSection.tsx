@@ -66,7 +66,8 @@ export default function ScheduleSection() {
                 </div>
                 <p className="text-lg font-satoshi-bold text-blue-800 mb-2">6:30 PM – 8:00 PM</p>
                 <p className="text-sm text-blue-700 font-satoshi-medium mb-3">
-                  We're exploring a new Friday batch. This is not formal enrollment—simply an expression of interest.
+                  We&apos;re exploring a new Friday batch. This is not formal enrollment—simply an expression of
+                  interest.
                 </p>
                 <a
                   href="https://forms.gle/gTfVkpDxXJzeNGFM6"
