@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import Image from 'next/image';
+
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 
@@ -61,18 +61,16 @@ export function Gallery({ eventData }: GalleryProps) {
   const getGalleryImages = React.useMemo(() => {
     // Fallback images for youth club - using general temple and community images
     const fallbackImages = [
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Gallery-1.webp`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Gallery-2.webp`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Gallery-3.webp`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Gallery-4.webp`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Gallery-5.webp`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Gallery-6.webp`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Gallery-7.webp`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Gallery-8.webp`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Gallery-9.webp`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Gallery-10.webp`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-1.webp`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Highlights-2.webp`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-1.JPG`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-2.JPG`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-3.JPG`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-4.JPG`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-5.JPG`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-6.JPG`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-7.JPG`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-8.JPG`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-9.JPG`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-10.JPG`,
     ];
 
     if (!eventData?.Content) return fallbackImages;
@@ -141,18 +139,15 @@ export function Gallery({ eventData }: GalleryProps) {
           <div className="embla__container flex">
             {getGalleryImages.map((src: string, index: number) => (
               <div
-                className="embla__slide flex-shrink-0 px-2 w-[85%] sm:w-[60%] md:w-[40%] lg:w-[30%] xl:w-[25%]"
+                className="embla__slide flex-shrink-0 px-2 w-[85%] sm:w-[60%] md:w-[40%] lg:w-[30%] xl:w-[25%] flex items-center justify-center"
                 key={index}
               >
                 {/* Use next/image but with unoptimized for external URLs */}
-                <Image
+                <img
                   src={src}
                   alt={`Youth Club Gallery Image ${index + 1}`}
-                  width={600}
-                  height={600}
-                  className="object-cover object-center h-40 sm:h-48 md:h-56 lg:h-72 w-full rounded-2xl md:rounded-3xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                  className="object-cover object-center h-32 sm:h-36 md:h-40 lg:h-48 w-full rounded-2xl md:rounded-3xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
                   loading="lazy"
-                  unoptimized={true} // Use unoptimized for external URLs
                 />
               </div>
             ))}

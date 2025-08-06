@@ -76,7 +76,7 @@ export default function FAQSection() {
               transition={{ duration: 0.6 }}
             >
               <img
-                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/youth-club-faq.webp`}
+                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/youth-club-faq.JPG`}
                 alt="RKT Youth Club FAQ"
                 className="w-full h-full object-cover"
               />
