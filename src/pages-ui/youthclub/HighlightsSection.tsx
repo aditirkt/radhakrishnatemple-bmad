@@ -15,48 +15,50 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import Image from 'next/image';
+
+// Get the base image URL from environment variable, fallback to empty string for local development
+const IMAGE_BASE_URL = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
 const programHighlights = [
   {
     icon: Award,
     text: '4 Pillars for Holistic Development',
-    image: 'https://picsum.photos/400/300?random=1',
+    image: `${IMAGE_BASE_URL}/youthclub/holistic-development.webp`,
     description: 'Comprehensive development through leadership, excellence, service, and career exploration',
     iconBg: 'bg-primary',
   },
   {
     icon: BookOpen,
     text: 'Wisdom from Swami Mukundananda Ji',
-    image: 'https://picsum.photos/400/300?random=2',
+    image: `${IMAGE_BASE_URL}/youthclub/swamiji-wisdom.webp`,
     description: 'Learn from the profound teachings and spiritual wisdom of our revered spiritual leader',
     iconBg: 'bg-primary',
   },
   {
     icon: Mic,
     text: 'Expert Speakers',
-    image: 'https://picsum.photos/400/300?random=3',
+    image: `${IMAGE_BASE_URL}/youthclub/expert-speakers.webp`,
     description: 'Interactive sessions with industry professionals and spiritual mentors',
     iconBg: 'bg-primary',
   },
   {
     icon: Target,
     text: 'Capstone Project',
-    image: 'https://picsum.photos/400/300?random=4',
+    image: `${IMAGE_BASE_URL}/youthclub/capstone.webp`,
     description: 'Apply your learning through meaningful real-world projects',
     iconBg: 'bg-primary',
   },
   {
     icon: HandHeart,
     text: 'Community Service Opportunities',
-    image: 'https://picsum.photos/400/300?random=5',
+    image: `${IMAGE_BASE_URL}/youthclub/community-service.webp`,
     description: 'Make a positive impact through various community service initiatives',
     iconBg: 'bg-primary',
   },
   {
     icon: Zap,
     text: 'Special Workshops',
-    image: 'https://picsum.photos/400/300?random=6',
+    image: `${IMAGE_BASE_URL}/youthclub/workshop.jpg`,
     description: 'Enhance skills through specialized workshops and practical training',
     iconBg: 'bg-primary',
   },
@@ -201,10 +203,11 @@ export default function HighlightsSection() {
               <div className="relative bg-white/95 rounded-xl shadow-lg overflow-hidden group-hover:shadow-xl transition-all duration-300 group-hover:scale-[1.02] group-hover:-translate-y-1">
                 {/* Image Section */}
                 <div className="relative h-48 overflow-hidden">
-                  <Image
+                  <img
                     src={highlight.image}
                     alt={highlight.text}
-                    fill
+                    width={400}
+                    height={300}
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   {/* Enhanced filter overlay for better readability */}
