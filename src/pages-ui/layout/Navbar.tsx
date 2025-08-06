@@ -170,6 +170,10 @@ const Navbar = () => {
           title: 'Hindi Class',
           href: 'https://www.radhakrishnatemple.net/balmukund#hindi-class',
         },
+        {
+          title: 'Gujarati Class',
+          href: 'https://www.radhakrishnatemple.net/balmukund#gujarati-class',
+        },
       ],
     },
     {
