@@ -142,8 +142,8 @@ export default function RegistrationSection() {
                       Friday Batch - Coming Soon
                     </h5>
                     <p className="text-sm text-primary-text/80 mb-4">
-                      We're exploring a new Friday batch (6:30 PM - 8:00 PM). This is not formal enrollment—simply an
-                      expression of interest.
+                      We&apos;re exploring a new Friday batch (6:30 PM - 8:00 PM). This is not formal enrollment—simply
+                      an expression of interest.
                     </p>
                     <a
                       href="https://forms.gle/gTfVkpDxXJzeNGFM6"
