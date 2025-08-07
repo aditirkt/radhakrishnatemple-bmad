@@ -62,15 +62,15 @@ export function Gallery({ eventData }: GalleryProps) {
     // Fallback images for youth club - using general temple and community images
     const fallbackImages = [
       `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-1.jpg`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-2.JPG`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-3.JPG`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-4.JPG`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-5.JPG`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-6.JPG`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-7.JPG`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-8.JPG`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-9.JPG`,
-      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-10.JPG`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-2.jpg`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-3.jpg`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-4.jpg`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-5.jpg`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-6.jpg`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-7.jpg`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-8.jpg`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-9.jpg`,
+      `${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/Gallery-10.jpg`,
     ];
 
     if (!eventData?.Content) return fallbackImages;

@@ -129,9 +129,35 @@ export default function RegistrationSection() {
                     </div>
                   </div>
 
+                  {/* Express Interest Form */}
+                  <motion.div
+                    className="mt-8 bg-gradient-to-r from-blue-50 to-indigo-50/50 p-6 rounded-[25px] border border-blue-200/50"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.3 }}
+                  >
+                    <h5 className="font-satoshi-bold text-heading mb-4 flex items-center gap-2">
+                      <Calendar className="w-5 h-5 text-blue-600" />
+                      Friday Batch - Coming Soon
+                    </h5>
+                    <p className="text-sm text-primary-text/80 mb-4">
+                      We&apos;re exploring a new Friday batch (6:30 PM - 8:00 PM). This is not formal enrollment—simply
+                      an expression of interest.
+                    </p>
+                    <a
+                      href="https://forms.gle/gTfVkpDxXJzeNGFM6"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center text-sm font-satoshi-medium text-blue-600 hover:text-blue-800 transition-colors"
+                    >
+                      Express Interest →
+                    </a>
+                  </motion.div>
+
                   {/* Important Information */}
                   <motion.div
-                    className="mt-12 bg-gradient-to-r from-slate-50 to-blue-50/50 p-6 rounded-[25px] border border-slate-200/50"
+                    className="mt-8 bg-gradient-to-r from-slate-50 to-blue-50/50 p-6 rounded-[25px] border border-slate-200/50"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}

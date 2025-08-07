@@ -68,7 +68,7 @@ const fourPillars = [
     icon: Award,
     text: 'Human Excellence',
     description:
-      'Cultivate character, integrity, and excellence in all aspects of life through wisdom from ancient teachings and modern applications.',
+      'Cultivate character, integrity, and excellence in all aspects of life through wisdom from timeless teachings and modern applications.',
   },
   {
     icon: Heart,
@@ -80,7 +80,7 @@ const fourPillars = [
     icon: Briefcase,
     text: 'Career Exploration',
     description:
-      'Explore various career paths, develop professional skills, and gain insights into different industries and opportunities.',
+      'Explore various career paths, including entrepreneurship, develop professional skills, and gain insights into different industries and opportunities.',
   },
 ];
 

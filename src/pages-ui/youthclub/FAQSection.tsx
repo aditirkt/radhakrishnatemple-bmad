@@ -31,6 +31,11 @@ export default function FAQSection() {
       answer:
         'The registration fee is not refundable. Parents are encouraged to attend the orientation session to understand the program details and talk to the instructors before enrolling. However, if unavoidable reasons arise, such as schedule conflicts, please contact our enrollment coordinator for options.',
     },
+    {
+      question: 'Will the children receive volunteering opportunities?',
+      answer:
+        'Yes! We offer a variety of volunteering opportunities; all coordinated under one roof, to inspire children to serve the community and grow through meaningful experiences.',
+    },
   ];
 
   return (
