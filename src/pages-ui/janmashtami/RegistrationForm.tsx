@@ -1017,7 +1017,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       setIsSubmitted(true);
 
       // Call the signups API after successful free registration
-      callSignupsAPI();
+      void callSignupsAPI();
 
       // Reset all form data
       setFormData({
@@ -1115,7 +1115,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     setIsSubmitted(true);
 
     // Call the signups API after successful payment
-    callSignupsAPI();
+    void callSignupsAPI();
   };
 
   // Function to call the signups API
