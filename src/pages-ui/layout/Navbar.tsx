@@ -92,11 +92,11 @@ const Navbar = () => {
           href: 'https://www.radhakrishnatemple.net/pooja-services',
         },
         {
-          title: 'Temple Timings',
+          title: 'Hall Rentals',
           href: 'https://www.radhakrishnatemple.net/event-venue',
         },
         {
-          title: 'Classroom Rentals',
+          title: 'Yugal Kunj / Cafeteria',
           href: 'https://www.radhakrishnatemple.net/tiffin',
         },
       ],
@@ -112,7 +112,7 @@ const Navbar = () => {
       items: [
         {
           title: 'Sunday Satsang',
-          href: 'https://www.radhakrishnatemple.net/weekly-satsang',
+          href: 'https://www.radhakrishnatemple.net/sunday-satsang',
         },
         {
           title: 'Weekly Offerings',
@@ -167,8 +167,12 @@ const Navbar = () => {
           href: 'https://www.radhakrishnatemple.net/carnatic-music',
         },
         {
-          title: 'Hindi Class',
+          title: 'Hindi Classes',
           href: 'https://www.radhakrishnatemple.net/balmukund#hindi-class',
+        },
+        {
+          title: 'Gujarati Classes',
+          href: 'https://www.radhakrishnatemple.net/gujarati-classes-in-dallas',
         },
       ],
     },
@@ -183,7 +187,7 @@ const Navbar = () => {
         },
         {
           title: 'Donate',
-          href: 'https://www.paypal.com/donate?token=D9VUuxNGyFyYNHWqLWNSQAkGuPqvjwPPCqY6OIuYdMmR0kypks_Mf_cRmB-270mWHc9QS4NbqxtdiQh-&locale.x=BM',
+          href: 'https://www.radhakrishnatemple.net/donation',
         },
         {
           title: 'Temple Needs',
