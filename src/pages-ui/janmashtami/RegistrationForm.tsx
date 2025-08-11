@@ -634,46 +634,110 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     await submitRegistration();
   };
 
-  // Create a unified registration function to eliminate duplication
-  const createEventRegistration = async (isForPayment: boolean = false) => {
-    // Build comment with main form data and specialized form data
-    let comment = '';
+  // Helper function to build participant details comment
+  const buildParticipantDetailsComment = () => {
+    if (formData.selectedEvents.length === 0) return '';
 
-    // Check if any participation events are selected
-    const hasParticipationEvents = formData.selectedEvents.length > 0;
-    if (hasParticipationEvents) {
-      // Build detailed comment for participation events
-      const participationEventDetails = formData.selectedEvents
-        .map((eventId: string) => {
-          const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
-          if (!eventTicket) return null;
+    const participationEventDetails = formData.selectedEvents
+      .map((eventId: string) => {
+        const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+        if (!eventTicket) return null;
 
-          const eventName = eventTicket.name.toLowerCase();
-          const isWorkshopEvent = eventName.includes('workshop');
-          const isFreeEvent = eventTicket.price <= 1;
+        const eventName = eventTicket.name.toLowerCase();
+        const isWorkshopEvent = eventName.includes('workshop');
+        const isFreeEvent = eventTicket.price <= 1;
 
-          // For paid events, include all details
-          if (!isFreeEvent) {
-            let eventInfo = `Event: ${eventTicket.name} | Price: $${eventTicket.price}`;
+        // For paid events, include all details
+        if (!isFreeEvent) {
+          let eventInfo = `Event: ${eventTicket.name} | Price: $${eventTicket.price}`;
 
-            // Add unified form data if available
-            if (unifiedFormData) {
-              // Add participant/group name if available
-              if (unifiedFormData.participantOrGroupName) {
-                eventInfo += ` | Participant/Group: ${unifiedFormData.participantOrGroupName}`;
+          // Add unified form data if available
+          if (unifiedFormData) {
+            // Add participant/group name if available
+            if (unifiedFormData.participantOrGroupName) {
+              eventInfo += ` | Participant/Group: ${unifiedFormData.participantOrGroupName}`;
+            }
+
+            // Add total number of participants if available
+            if (unifiedFormData.totalNumberOfParticipants) {
+              eventInfo += ` | Number of Participants: ${unifiedFormData.totalNumberOfParticipants}`;
+            }
+
+            // Add age group if available
+            if (unifiedFormData.ageGroup) {
+              eventInfo += ` | Age Group: ${unifiedFormData.ageGroup}`;
+            }
+
+            // Add individual participant details for this specific event
+            if (
+              formData.selectedEvents.length === 1 &&
+              unifiedFormData.participants &&
+              unifiedFormData.participants.length > 0
+            ) {
+              // Single event - use legacy participants array
+              const participantDetails = unifiedFormData.participants
+                .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                .map((participant) => {
+                  return `${participant.name} - Age: ${participant.ageGroup}`;
+                })
+                .join(', ');
+
+              if (participantDetails) {
+                eventInfo += ` | Participants: ${participantDetails}`;
               }
+            } else if (formData.selectedEvents.length > 1 && unifiedFormData.eventParticipants) {
+              // Multiple events - use individual event participants
+              const eventParticipantData = unifiedFormData.eventParticipants[eventId];
+              if (
+                eventParticipantData &&
+                eventParticipantData.participants &&
+                eventParticipantData.participants.length > 0
+              ) {
+                const participantDetails = eventParticipantData.participants
+                  .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                  .map((participant) => {
+                    return `${participant.name} - Age: ${participant.ageGroup}`;
+                  })
+                  .join(', ');
 
-              // Add total number of participants if available
+                if (participantDetails) {
+                  eventInfo += ` | Participants: ${participantDetails}`;
+                }
+              }
+            }
+
+            // Add solo participant information if this is a solo event
+            const isSoloEvent =
+              eventTicket &&
+              (eventTicket.name.toLowerCase().includes('solo singing') ||
+                eventTicket.name.toLowerCase().includes('solo dance'));
+
+            if (isSoloEvent && unifiedFormData.soloParticipantName && unifiedFormData.soloParticipantAgeGroup) {
+              eventInfo += ` | Solo Performer: ${unifiedFormData.soloParticipantName} (${unifiedFormData.soloParticipantAgeGroup})`;
+            }
+          }
+
+          return eventInfo;
+        }
+
+        // For free events - different logic based on event type
+        if (isFreeEvent) {
+          // For workshops - include number of participants, time slot, name, age
+          if (isWorkshopEvent) {
+            let eventInfo = `Event: ${eventTicket.name}`;
+
+            if (unifiedFormData) {
+              // Add number of participants
               if (unifiedFormData.totalNumberOfParticipants) {
                 eventInfo += ` | Number of Participants: ${unifiedFormData.totalNumberOfParticipants}`;
               }
 
-              // Add age group if available
-              if (unifiedFormData.ageGroup) {
-                eventInfo += ` | Age Group: ${unifiedFormData.ageGroup}`;
+              // Add workshop time slot
+              if (unifiedFormData.workshopTimeSlot) {
+                eventInfo += ` | Time Slot: ${unifiedFormData.workshopTimeSlot}`;
               }
 
-              // Add individual participant details for this specific event
+              // Add participant details (name and age)
               if (
                 formData.selectedEvents.length === 1 &&
                 unifiedFormData.participants &&
@@ -710,193 +774,127 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                   }
                 }
               }
+            }
 
-              // Add solo participant information if this is a solo event
-              const isSoloEvent =
-                eventTicket &&
-                (eventTicket.name.toLowerCase().includes('solo singing') ||
-                  eventTicket.name.toLowerCase().includes('solo dance'));
+            return eventInfo;
+          } else if (isDahiHandiEvent(eventTicket.name)) {
+            // For Dahi Handi events - include team name if provided
+            let eventInfo = `Event: ${eventTicket.name}`;
 
-              if (isSoloEvent && unifiedFormData.soloParticipantName && unifiedFormData.soloParticipantAgeGroup) {
-                eventInfo += ` | Solo Performer: ${unifiedFormData.soloParticipantName} (${unifiedFormData.soloParticipantAgeGroup})`;
+            if (unifiedFormData?.participantOrGroupName) {
+              eventInfo += ` | Team Name: ${unifiedFormData.participantOrGroupName}`;
+            }
+
+            // Add participant details if available
+            if (
+              formData.selectedEvents.length === 1 &&
+              unifiedFormData?.participants &&
+              unifiedFormData.participants.length > 0
+            ) {
+              // Single event - use legacy participants array
+              const participantDetails = unifiedFormData.participants
+                .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                .map((participant) => {
+                  return `${participant.name} - Age: ${participant.ageGroup}`;
+                })
+                .join(', ');
+
+              if (participantDetails) {
+                eventInfo += ` | Participants: ${participantDetails}`;
+              }
+            } else if (formData.selectedEvents.length > 1 && unifiedFormData?.eventParticipants) {
+              // Multiple events - use individual event participants
+              const eventParticipantData = unifiedFormData.eventParticipants[eventId];
+              if (
+                eventParticipantData &&
+                eventParticipantData.participants &&
+                eventParticipantData.participants.length > 0
+              ) {
+                const participantDetails = eventParticipantData.participants
+                  .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                  .map((participant) => {
+                    return `${participant.name} - Age: ${participant.ageGroup}`;
+                  })
+                  .join(', ');
+
+                if (participantDetails) {
+                  eventInfo += ` | Participants: ${participantDetails}`;
+                }
               }
             }
 
             return eventInfo;
-          }
+          } else if (isKidsGamesEvent(eventTicket.name)) {
+            // For Kids Games events - include parent/guardian name if provided
+            let eventInfo = `Event: ${eventTicket.name}`;
 
-          // For free events - different logic based on event type
-          if (isFreeEvent) {
-            // For workshops - include number of participants, time slot, name, age
-            if (isWorkshopEvent) {
-              let eventInfo = `Event: ${eventTicket.name}`;
-
-              if (unifiedFormData) {
-                // Add number of participants
-                if (unifiedFormData.totalNumberOfParticipants) {
-                  eventInfo += ` | Number of Participants: ${unifiedFormData.totalNumberOfParticipants}`;
-                }
-
-                // Add workshop time slot
-                if (unifiedFormData.workshopTimeSlot) {
-                  eventInfo += ` | Time Slot: ${unifiedFormData.workshopTimeSlot}`;
-                }
-
-                // Add participant details (name and age)
-                if (
-                  formData.selectedEvents.length === 1 &&
-                  unifiedFormData.participants &&
-                  unifiedFormData.participants.length > 0
-                ) {
-                  // Single event - use legacy participants array
-                  const participantDetails = unifiedFormData.participants
-                    .filter((participant) => participant.name?.trim() && participant.ageGroup)
-                    .map((participant) => {
-                      return `${participant.name} - Age: ${participant.ageGroup}`;
-                    })
-                    .join(', ');
-
-                  if (participantDetails) {
-                    eventInfo += ` | Participants: ${participantDetails}`;
-                  }
-                } else if (formData.selectedEvents.length > 1 && unifiedFormData.eventParticipants) {
-                  // Multiple events - use individual event participants
-                  const eventParticipantData = unifiedFormData.eventParticipants[eventId];
-                  if (
-                    eventParticipantData &&
-                    eventParticipantData.participants &&
-                    eventParticipantData.participants.length > 0
-                  ) {
-                    const participantDetails = eventParticipantData.participants
-                      .filter((participant) => participant.name?.trim() && participant.ageGroup)
-                      .map((participant) => {
-                        return `${participant.name} - Age: ${participant.ageGroup}`;
-                      })
-                      .join(', ');
-
-                    if (participantDetails) {
-                      eventInfo += ` | Participants: ${participantDetails}`;
-                    }
-                  }
-                }
-              }
-
-              return eventInfo;
-            } else if (isDahiHandiEvent(eventTicket.name)) {
-              // For Dahi Handi events - include team name if provided
-              let eventInfo = `Event: ${eventTicket.name}`;
-
-              if (unifiedFormData?.participantOrGroupName) {
-                eventInfo += ` | Team Name: ${unifiedFormData.participantOrGroupName}`;
-              }
-
-              // Add participant details if available
-              if (
-                formData.selectedEvents.length === 1 &&
-                unifiedFormData?.participants &&
-                unifiedFormData.participants.length > 0
-              ) {
-                // Single event - use legacy participants array
-                const participantDetails = unifiedFormData.participants
-                  .filter((participant) => participant.name?.trim() && participant.ageGroup)
-                  .map((participant) => {
-                    return `${participant.name} - Age: ${participant.ageGroup}`;
-                  })
-                  .join(', ');
-
-                if (participantDetails) {
-                  eventInfo += ` | Participants: ${participantDetails}`;
-                }
-              } else if (formData.selectedEvents.length > 1 && unifiedFormData?.eventParticipants) {
-                // Multiple events - use individual event participants
-                const eventParticipantData = unifiedFormData.eventParticipants[eventId];
-                if (
-                  eventParticipantData &&
-                  eventParticipantData.participants &&
-                  eventParticipantData.participants.length > 0
-                ) {
-                  const participantDetails = eventParticipantData.participants
-                    .filter((participant) => participant.name?.trim() && participant.ageGroup)
-                    .map((participant) => {
-                      return `${participant.name} - Age: ${participant.ageGroup}`;
-                    })
-                    .join(', ');
-
-                  if (participantDetails) {
-                    eventInfo += ` | Participants: ${participantDetails}`;
-                  }
-                }
-              }
-
-              return eventInfo;
-            } else if (isKidsGamesEvent(eventTicket.name)) {
-              // For Kids Games events - include parent/guardian name if provided
-              let eventInfo = `Event: ${eventTicket.name}`;
-
-              if (unifiedFormData?.participantOrGroupName) {
-                eventInfo += ` | Parent/Guardian: ${unifiedFormData.participantOrGroupName}`;
-              }
-
-              // Add participant details if available
-              if (
-                formData.selectedEvents.length === 1 &&
-                unifiedFormData?.participants &&
-                unifiedFormData.participants.length > 0
-              ) {
-                // Single event - use legacy participants array
-                const participantDetails = unifiedFormData.participants
-                  .filter((participant) => participant.name?.trim() && participant.ageGroup)
-                  .map((participant) => {
-                    return `${participant.name} - Age: ${participant.ageGroup}`;
-                  })
-                  .join(', ');
-
-                if (participantDetails) {
-                  eventInfo += ` | Participants: ${participantDetails}`;
-                }
-              } else if (formData.selectedEvents.length > 1 && unifiedFormData?.eventParticipants) {
-                // Multiple events - use individual event participants
-                const eventParticipantData = unifiedFormData.eventParticipants[eventId];
-                if (
-                  eventParticipantData &&
-                  eventParticipantData.participants &&
-                  eventParticipantData.participants.length > 0
-                ) {
-                  const participantDetails = eventParticipantData.participants
-                    .filter((participant) => participant.name?.trim() && participant.ageGroup)
-                    .map((participant) => {
-                      return `${participant.name} - Age: ${participant.ageGroup}`;
-                    })
-                    .join(', ');
-
-                  if (participantDetails) {
-                    eventInfo += ` | Participants: ${participantDetails}`;
-                  }
-                }
-              }
-
-              return eventInfo;
-            } else {
-              // For other free events (online interactive session, etc.) - only event name
-              return `Event: ${eventTicket.name}`;
+            if (unifiedFormData?.participantOrGroupName) {
+              eventInfo += ` | Parent/Guardian: ${unifiedFormData.participantOrGroupName}`;
             }
+
+            // Add participant details if available
+            if (
+              formData.selectedEvents.length === 1 &&
+              unifiedFormData?.participants &&
+              unifiedFormData.participants.length > 0
+            ) {
+              // Single event - use legacy participants array
+              const participantDetails = unifiedFormData.participants
+                .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                .map((participant) => {
+                  return `${participant.name} - Age: ${participant.ageGroup}`;
+                })
+                .join(', ');
+
+              if (participantDetails) {
+                eventInfo += ` | Participants: ${participantDetails}`;
+              }
+            } else if (formData.selectedEvents.length > 1 && unifiedFormData?.eventParticipants) {
+              // Multiple events - use individual event participants
+              const eventParticipantData = unifiedFormData.eventParticipants[eventId];
+              if (
+                eventParticipantData &&
+                eventParticipantData.participants &&
+                eventParticipantData.participants.length > 0
+              ) {
+                const participantDetails = eventParticipantData.participants
+                  .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                  .map((participant) => {
+                    return `${participant.name} - Age: ${participant.ageGroup}`;
+                  })
+                  .join(', ');
+
+                if (participantDetails) {
+                  eventInfo += ` | Participants: ${participantDetails}`;
+                }
+              }
+            }
+
+            return eventInfo;
+          } else {
+            // For other free events (online interactive session, etc.) - only event name
+            return `Event: ${eventTicket.name}`;
           }
+        }
 
-          return null;
-        })
-        .filter(Boolean)
-        .join('; ');
+        return null;
+      })
+      .filter(Boolean)
+      .join('; ');
 
-      comment = participationEventDetails;
-    } else {
-      // If no participation events selected, set a default comment
-      comment = '';
-    }
+    return participationEventDetails;
+  };
+
+  // Create a unified registration function to eliminate duplication
+  const createEventRegistration = async (isForPayment: boolean = false) => {
+    // Build comment with main form data and specialized form data
+    const comment = buildParticipantDetailsComment();
 
     let payload;
 
     // Check if this is a free registration (total fees <= 1)
     const isFreeRegistration = totalFees <= 1;
+    const hasParticipationEvents = formData.selectedEvents.length > 0;
 
     if (hasParticipationEvents && !isFreeRegistration) {
       // Use new payload structure for paid participation events
@@ -904,7 +902,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         contactInformation: {
           firstName: formData.firstName,
           lastName: formData.lastName,
-          email: formData.email,
+          email: formData.email.toLowerCase(),
           phoneNumber: `${formData.countryCode}${formData.phone}`,
           consentToContact: true,
         },
@@ -945,7 +943,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         contactInformation: {
           firstName: formData.firstName,
           lastName: formData.lastName,
-          email: formData.email,
+          email: formData.email.toLowerCase(),
           phoneNumber: `${formData.countryCode}${formData.phone}`,
           consentToContact: true,
         },
@@ -1129,7 +1127,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           phoneNumber: `${formData.countryCode}${formData.phone}`,
           email: formData.email,
         },
-        comment: '',
+        comment: buildParticipantDetailsComment(),
         selectedSignupsOpportunities: formData.selectedEvents.map((eventId) => {
           const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
           const eventName = eventTicket ? eventTicket.name.toLowerCase() : '';
