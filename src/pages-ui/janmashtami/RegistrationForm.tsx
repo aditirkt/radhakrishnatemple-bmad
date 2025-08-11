@@ -1132,8 +1132,32 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         comment: '',
         selectedSignupsOpportunities: formData.selectedEvents.map((eventId) => {
           const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+          const eventName = eventTicket ? eventTicket.name.toLowerCase() : '';
+
+          // Map event names to specific IDs
+          let staticEventId = 0;
+          if (eventName.includes('kids games')) {
+            staticEventId = 24;
+          } else if (eventName.includes('krishna jhoolan making workshop')) {
+            staticEventId = 9;
+          } else if (eventName.includes('open stage: group singing')) {
+            staticEventId = 10;
+          } else if (eventName.includes('open stage: group dance')) {
+            staticEventId = 11;
+          } else if (eventName.includes('online interactive session')) {
+            staticEventId = 14;
+          } else if (eventName.includes('open stage: solo dance')) {
+            staticEventId = 15;
+          } else if (eventName.includes('dahi handi')) {
+            staticEventId = 16;
+          } else if (eventName.includes('open stage: solo singing')) {
+            staticEventId = 13;
+          } else if (eventName.includes('fancy dress')) {
+            staticEventId = 12;
+          }
+
           return {
-            id: eventTicket ? eventTicket.id : 0,
+            id: staticEventId,
             title: eventTicket ? eventTicket.name : 'Unknown Event',
           };
         }),
