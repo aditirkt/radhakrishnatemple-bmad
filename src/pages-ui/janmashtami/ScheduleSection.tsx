@@ -85,7 +85,7 @@ const scheduleData = [
         time: '7:00 PM - midnight',
         title:
           'Special Janmashtami Celebration - Krishna Jhoolan, Kirtans, Midnight Celebration with Cake Cutting, Midnight Aarti & Archana, Cultural Program',
-        type: 'In Person',
+        type: 'In Person & Online',
       },
     ],
   },
@@ -96,7 +96,7 @@ const scheduleData = [
       {
         time: '10:30 AM - 12:30 PM',
         title: 'Janmashtami Special Sunday Satsang with Swami Mukundananda',
-        type: 'In Person',
+        type: 'In Person & Online',
       },
       {
         time: '6:00 PM starts',
@@ -123,10 +123,15 @@ const scheduleData = [
   },
 ];
 
-const badgeClass = (type: string) =>
-  type === 'Online'
-    ? 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-primaryLight text-primaryDark border border-primary/30 ml-2'
-    : 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gold/20 text-gold border border-gold/40 ml-2';
+const badgeClass = (type: string) => {
+  if (type === 'Online') {
+    return 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-primaryLight text-primaryDark border border-primary/30 ml-2';
+  } else if (type === 'In Person & Online') {
+    return 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-primaryLight text-primaryDark border border-primary/30 ml-2';
+  } else {
+    return 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gold/20 text-gold border border-gold/40 ml-2';
+  }
+};
 
 const ScheduleSection = () => {
   return (
@@ -195,6 +200,42 @@ const ScheduleSection = () => {
                               />
                             </svg>
                             Online
+                          </>
+                        ) : session.type === 'In Person & Online' ? (
+                          <>
+                            <svg
+                              className="inline w-3 h-3 mr-1"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                              />
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="2"
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                              />
+                            </svg>
+                            <svg
+                              className="inline w-3 h-3 ml-1 mr-1"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+                              />
+                            </svg>
+                            In Person & Online
                           </>
                         ) : (
                           <>
@@ -278,6 +319,42 @@ const ScheduleSection = () => {
                             </svg>
                             Online
                           </>
+                        ) : session.type === 'In Person & Online' ? (
+                          <>
+                            <svg
+                              className="inline w-3 h-3 mr-1"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                              />
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="2"
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                              />
+                            </svg>
+                            <svg
+                              className="inline w-3 h-3 ml-1 mr-1"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+                              />
+                            </svg>
+                            In Person & Online
+                          </>
                         ) : (
                           <>
                             <svg
@@ -360,6 +437,42 @@ const ScheduleSection = () => {
                             </svg>
                             Online
                           </>
+                        ) : session.type === 'In Person & Online' ? (
+                          <>
+                            <svg
+                              className="inline w-3 h-3 mr-1"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                              />
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="2"
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                              />
+                            </svg>
+                            <svg
+                              className="inline w-3 h-3 ml-1 mr-1"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+                              />
+                            </svg>
+                            In Person & Online
+                          </>
                         ) : (
                           <>
                             <svg
@@ -441,6 +554,42 @@ const ScheduleSection = () => {
                               />
                             </svg>
                             Online
+                          </>
+                        ) : session.type === 'In Person & Online' ? (
+                          <>
+                            <svg
+                              className="inline w-3 h-3 mr-1"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                              />
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="2"
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                              />
+                            </svg>
+                            <svg
+                              className="inline w-3 h-3 ml-1 mr-1"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+                              />
+                            </svg>
+                            In Person & Online
                           </>
                         ) : (
                           <>
