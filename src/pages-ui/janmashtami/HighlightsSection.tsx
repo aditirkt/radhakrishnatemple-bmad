@@ -12,6 +12,7 @@ type HighlightItem = {
   date?: string;
   time?: string;
   day?: string;
+  isMenu?: boolean;
 };
 
 const highlights: HighlightItem[] = [
@@ -102,6 +103,31 @@ const highlights: HighlightItem[] = [
     time: '1:00 PM - 4:00 PM',
   },
   {
+    id: 'janmashtami-menu',
+    title: 'Janmashtami Menu',
+    description: 'Delicious Sattvik food without garlic & onion. Special Vrat thali and live counters.',
+    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/janmashtami-food.webp`,
+    details:
+      'Experience the divine taste of Sattvik food prepared specially for Janmashtami. Our cafeteria offers traditional fasting-friendly dishes, live dosa counter, chaat corner, and refreshing drinks. Perfect for families celebrating the festival.',
+    icon: (
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+          d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+        />
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+          d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+        />
+      </svg>
+    ),
+    isMenu: true,
+  },
+  {
     id: 'games-flashmobs',
     title: 'Jhankis, Games, & Bhakti Beats',
     description: 'Fun games, beautiful jhankis, Bhakti Beats, delicious food stalls, and amazing vendors!',
@@ -166,9 +192,53 @@ const highlights: HighlightItem[] = [
   },
 ];
 
+// Menu Popup Component
+const MenuPopup = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
+  if (!isOpen) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300"
+      onClick={onClose}
+    >
+      <div
+        className="relative bg-white rounded-xl sm:rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300"
+        onClick={(e: React.MouseEvent) => e.stopPropagation()}
+      >
+        {/* Close Button */}
+        <button
+          onClick={onClose}
+          className="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/90 hover:bg-white shadow-lg transition-all duration-200 hover:scale-110"
+          aria-label="Close menu"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-5 h-5 text-gray-600"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        {/* Menu Image with Scroll */}
+        <div className="w-full max-h-[70vh] overflow-y-auto p-4">
+          <img
+            src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/janmashtami-menu.jpeg`}
+            alt="Janmashtami Menu"
+            className="w-full h-auto object-contain"
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const HighlightsSection = () => {
   const [selected, setSelected] = useState<HighlightItem | null>(null);
   const [imageLoading, setImageLoading] = useState<{ [key: string]: boolean }>({});
+  const [showMenu, setShowMenu] = useState(false);
 
   const openModal = (item: HighlightItem) => {
     if (item.id === 'fancy-dress' || item.id === 'krishna-jhoolan') {
@@ -180,11 +250,16 @@ const HighlightsSection = () => {
           block: 'start',
         });
       }
+    } else if (item.id === 'janmashtami-menu') {
+      // Show menu popup
+      setShowMenu(true);
     } else {
       setSelected(item);
     }
   };
+
   const closeModal = () => setSelected(null);
+  const closeMenu = () => setShowMenu(false);
 
   const handleImageLoad = (id: string) => {
     setImageLoading((prev) => ({ ...prev, [id]: false }));
@@ -569,6 +644,9 @@ const HighlightsSection = () => {
             </div>
           </div>
         )}
+
+        {/* Menu Popup */}
+        <MenuPopup isOpen={showMenu} onClose={closeMenu} />
       </div>
     </section>
   );

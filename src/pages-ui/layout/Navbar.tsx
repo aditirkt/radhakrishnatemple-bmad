@@ -69,16 +69,16 @@ const Navbar = () => {
           href: 'https://www.radhakrishnatemple.net/sites/default/files/Documents/RKT-Calendar-2025.pdf',
         },
         {
-          title: 'Dallas Yoga Fest',
-          href: 'https://www.radhakrishnatemple.net/dallas-yoga-fest',
+          title: 'Janmashtami 2025',
+          href: 'https://www.radhakrishnatemple.net/janmashtami',
         },
         {
-          title: 'Sanskriti',
-          href: 'https://www.radhakrishnatemple.net/sanskriti',
+          title: 'Ganesh Chaturthi',
+          href: 'https://www.radhakrishnatemple.net/ganesh-chaturthi',
         },
         {
-          title: 'Programs With Swamiji',
-          href: 'https://www.radhakrishnatemple.net/programs-swami-mukundananda',
+          title: 'Spiritual Retreat',
+          href: 'https://www.jkyog.org/dallas-spiritual-retreat-with-swami-mukundanandaa',
         },
       ],
     },
@@ -92,12 +92,16 @@ const Navbar = () => {
           href: 'https://www.radhakrishnatemple.net/pooja-services',
         },
         {
-          title: 'Temple Timings',
+          title: 'Hall Rentals',
           href: 'https://www.radhakrishnatemple.net/event-venue',
         },
         {
-          title: 'Classroom Rentals',
+          title: 'Yugal Kunj / Cafeteria',
           href: 'https://www.radhakrishnatemple.net/tiffin',
+        },
+        {
+          title: 'Kirtans at Home',
+          href: 'https://www.radhakrishnatemple.net/kirtan-at-home',
         },
       ],
     },
@@ -112,7 +116,7 @@ const Navbar = () => {
       items: [
         {
           title: 'Sunday Satsang',
-          href: 'https://www.radhakrishnatemple.net/weekly-satsang',
+          href: 'https://www.radhakrishnatemple.net/sunday-satsang',
         },
         {
           title: 'Weekly Offerings',
@@ -167,8 +171,12 @@ const Navbar = () => {
           href: 'https://www.radhakrishnatemple.net/carnatic-music',
         },
         {
-          title: 'Hindi Class',
+          title: 'Hindi Classes',
           href: 'https://www.radhakrishnatemple.net/balmukund#hindi-class',
+        },
+        {
+          title: 'Gujarati Classes',
+          href: 'https://www.radhakrishnatemple.net/gujarati-classes-in-dallas',
         },
       ],
     },
@@ -183,7 +191,7 @@ const Navbar = () => {
         },
         {
           title: 'Donate',
-          href: 'https://www.paypal.com/donate?token=D9VUuxNGyFyYNHWqLWNSQAkGuPqvjwPPCqY6OIuYdMmR0kypks_Mf_cRmB-270mWHc9QS4NbqxtdiQh-&locale.x=BM',
+          href: 'https://www.radhakrishnatemple.net/donation',
         },
         {
           title: 'Temple Needs',
