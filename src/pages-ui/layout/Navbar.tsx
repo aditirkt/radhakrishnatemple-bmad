@@ -69,16 +69,16 @@ const Navbar = () => {
           href: 'https://www.radhakrishnatemple.net/sites/default/files/Documents/RKT-Calendar-2025.pdf',
         },
         {
-          title: 'Dallas Yoga Fest',
-          href: 'https://www.radhakrishnatemple.net/dallas-yoga-fest',
+          title: 'Janmashtami 2025',
+          href: 'https://www.radhakrishnatemple.net/janmashtami',
         },
         {
-          title: 'Sanskriti',
-          href: 'https://www.radhakrishnatemple.net/sanskriti',
+          title: 'Ganesh Chaturthi',
+          href: 'https://www.radhakrishnatemple.net/ganesh-chaturthi',
         },
         {
-          title: 'Programs With Swamiji',
-          href: 'https://www.radhakrishnatemple.net/programs-swami-mukundananda',
+          title: 'Spiritual Retreat',
+          href: 'https://www.jkyog.org/dallas-spiritual-retreat-with-swami-mukundanandaa',
         },
       ],
     },
@@ -98,6 +98,10 @@ const Navbar = () => {
         {
           title: 'Yugal Kunj / Cafeteria',
           href: 'https://www.radhakrishnatemple.net/tiffin',
+        },
+        {
+          title: 'Kirtans at Home',
+          href: 'https://www.radhakrishnatemple.net/kirtan-at-home',
         },
       ],
     },

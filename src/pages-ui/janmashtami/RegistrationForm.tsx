@@ -1016,9 +1016,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       setShowWhatsAppLink(true);
       setIsSubmitted(true);
 
-      // Call the signups API after successful free registration
-      void callSignupsAPI();
-
       // Reset all form data
       setFormData({
         firstName: '',
@@ -1113,51 +1110,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     );
     setShowWhatsAppLink(true);
     setIsSubmitted(true);
-
-    // Call the signups API after successful payment
-    void callSignupsAPI();
-  };
-
-  // Function to call the signups API
-  const callSignupsAPI = async () => {
-    try {
-      // Prepare the signups API payload
-      const signupsPayload = {
-        contactDetails: {
-          firstName: formData.firstName,
-          lastName: formData.lastName,
-          phoneNumber: `${formData.countryCode}${formData.phone}`,
-          email: formData.email,
-        },
-        comment: '',
-        selectedSignupsOpportunities: formData.selectedEvents.map((eventId) => {
-          const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
-          return {
-            id: eventTicket ? eventTicket.id : 0,
-            title: eventTicket ? eventTicket.name : 'Unknown Event',
-          };
-        }),
-        slug: 'janmashtami',
-      };
-
-      // Make the API call
-      const response = await fetch('https://api.jkyog.org/api/signups', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(signupsPayload),
-      });
-
-      if (!response.ok) {
-        console.warn('Signups API call failed:', response.status, response.statusText);
-      } else {
-        console.log('Signups API call successful');
-      }
-    } catch (error) {
-      console.warn('Error calling signups API:', error);
-      // Don't show error to user as this is a background API call
-    }
   };
 
   // Payment Summary Component
