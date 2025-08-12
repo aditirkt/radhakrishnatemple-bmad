@@ -263,7 +263,7 @@ const HighlightsSection = () => {
   const closeMenu = () => setShowMenu(false);
   const closeImagePopup = () => setShowImagePopup(false);
 
-  const handleImageClick = (item: HighlightItem, e: React.MouseEvent) => {
+  const handleImageClick = (item: HighlightItem, e: React.MouseEvent | React.KeyboardEvent) => {
     e.stopPropagation(); // Prevent event from bubbling up to the card click
     if (item.id === 'janmashtami-menu') {
       setShowImagePopup(true);
@@ -352,7 +352,7 @@ const HighlightsSection = () => {
                     ? (e: React.KeyboardEvent) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          handleImageClick(item, e as any);
+                          handleImageClick(item, e);
                         }
                       }
                     : undefined
