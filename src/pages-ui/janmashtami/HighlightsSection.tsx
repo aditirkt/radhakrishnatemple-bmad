@@ -238,6 +238,8 @@ const MenuPopup = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }
 const HighlightsSection = () => {
   const [selected, setSelected] = useState<HighlightItem | null>(null);
   const [imageLoading, setImageLoading] = useState<{ [key: string]: boolean }>({});
+  const [showMenu, setShowMenu] = useState(false);
+  const [showImagePopup, setShowImagePopup] = useState(false);
 
   const openModal = (item: HighlightItem) => {
     if (item.id === 'fancy-dress' || item.id === 'krishna-jhoolan') {
@@ -249,12 +251,24 @@ const HighlightsSection = () => {
           block: 'start',
         });
       }
+    } else if (item.id === 'janmashtami-menu') {
+      // Redirect to tiffin page
+      window.open('https://www.radhakrishnatemple.net/tiffin', '_blank');
     } else {
       setSelected(item);
     }
   };
 
   const closeModal = () => setSelected(null);
+  const closeMenu = () => setShowMenu(false);
+  const closeImagePopup = () => setShowImagePopup(false);
+
+  const handleImageClick = (item: HighlightItem, e: React.MouseEvent | React.KeyboardEvent) => {
+    e.stopPropagation(); // Prevent event from bubbling up to the card click
+    if (item.id === 'janmashtami-menu') {
+      setShowImagePopup(true);
+    }
+  };
 
   const handleImageLoad = (id: string) => {
     setImageLoading((prev) => ({ ...prev, [id]: false }));
@@ -338,7 +352,7 @@ const HighlightsSection = () => {
                     ? (e: React.KeyboardEvent) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          handleImageClick(item, e as any);
+                          handleImageClick(item, e);
                         }
                       }
                     : undefined
@@ -651,6 +665,53 @@ const HighlightsSection = () => {
                       : 'Got it'}
                   </button>
                 </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Menu Popup */}
+        <MenuPopup isOpen={showMenu} onClose={closeMenu} />
+
+        {/* Image Popup for Janmashtami Menu */}
+        {showImagePopup && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300"
+            onClick={closeImagePopup}
+          >
+            <div
+              className="relative bg-white rounded-xl sm:rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300"
+              onClick={(e: React.MouseEvent) => e.stopPropagation()}
+            >
+              {/* Close Button */}
+              <button
+                onClick={closeImagePopup}
+                className="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/90 hover:bg-white shadow-lg transition-all duration-200 hover:scale-110"
+                aria-label="Close image popup"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-5 h-5 text-gray-600"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+
+              {/* Janmashtami Menu Image */}
+              <div className="w-full max-h-[70vh] overflow-y-auto p-4">
+                <img
+                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/janmashtami-menu.jpeg`}
+                  alt="Janmashtami Menu"
+                  className="w-full h-auto object-contain"
+                />
+              </div>
+
+              {/* Title */}
+              <div className="p-4 border-t border-gray-200 bg-gray-50">
+                <h3 className="text-lg font-marcellus text-gray-900 text-center">Janmashtami Menu</h3>
               </div>
             </div>
           </div>
