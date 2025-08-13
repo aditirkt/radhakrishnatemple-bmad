@@ -11,6 +11,7 @@ import { CheckoutForm } from '../payment-summary/checkout-form';
 import PaymentSummary from '../payment-summary/payment-summary';
 
 import EventForm from './EventForm';
+import { termsAndConditions } from './terms-and-conditions';
 
 interface RegistrationFormProps {
   uuid?: string;
@@ -128,6 +129,52 @@ const InputField = ({
   </div>
 );
 
+// Modal component for Terms and Conditions
+const TermsModal = ({
+  showTermsModal,
+  setShowTermsModal,
+}: {
+  showTermsModal: boolean;
+  setShowTermsModal: (show: boolean) => void;
+}) => {
+  if (!showTermsModal) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
+      <div className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-lg bg-white p-6 shadow-xl">
+        {/* Header */}
+        <div className="mb-4 flex items-center justify-between border-b border-gray-200 pb-4">
+          <h2 className="text-2xl font-bold text-gray-800">{termsAndConditions.title}</h2>
+          <button
+            onClick={() => setShowTermsModal(false)}
+            className="rounded-full p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+          >
+            <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Content */}
+        <div
+          className="text-gray-800 leading-relaxed"
+          dangerouslySetInnerHTML={{ __html: termsAndConditions.content }}
+        />
+
+        {/* Footer */}
+        <div className="mt-6 flex justify-end border-t border-gray-200 pt-4">
+          <button
+            onClick={() => setShowTermsModal(false)}
+            className="rounded-lg bg-primaryDark px-6 py-2 text-white hover:bg-opacity-90"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1cf5-4694-b0d1-409b45ced656' }) => {
   const [formData, setFormData] = useState({
     firstName: '',
@@ -152,6 +199,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
   const [showPaymentSummary, setShowPaymentSummary] = useState(false);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const [showTermsModal, setShowTermsModal] = useState(false);
 
   // Fetch event tickets from API - Enhanced error handling
   useEffect(() => {
@@ -1484,14 +1532,13 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                   <div className="text-center pt-4">
                     <p className="text-xs text-black/60">
                       By registering, you acknowledge the{' '}
-                      <a
-                        href="https://www.radhakrishnatemple.net/terms-and-conditions"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-black/80 hover:text-black underline transition-colors duration-200"
+                      <button
+                        type="button"
+                        onClick={() => setShowTermsModal(true)}
+                        className="text-black/80 hover:text-black underline transition-colors duration-200 cursor-pointer"
                       >
                         Terms & Conditions
-                      </a>
+                      </button>
                     </p>
                   </div>
                 </form>
@@ -1665,6 +1712,9 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           </div>
         </div>
       </div>
+
+      {/* Terms and Conditions Modal */}
+      <TermsModal showTermsModal={showTermsModal} setShowTermsModal={setShowTermsModal} />
     </section>
   );
 };
