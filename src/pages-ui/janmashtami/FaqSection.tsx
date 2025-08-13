@@ -16,7 +16,7 @@ const faqs = [
   {
     question: 'Where can I park at the Radha Krishna Temple during Janmashtami celebrations?',
     answer:
-      'Due to the large gathering expected for Holika Dahan, parking at the temple may be limited. Attendees may need to park in designated areas across the street from the temple. It is recommended to arrive early to secure parking and settle in comfortably for the celebrations. Volunteers will be available to guide you to the appropriate parking spots.',
+      'Due to the large gathering expected for Janmashtami, parking at the temple may be limited. Attendees may need to park in designated areas across the street from the temple. It is recommended to arrive early to secure parking and settle in comfortably for the celebrations. Volunteers will be available to guide you to the appropriate parking spots.',
   },
   {
     question: 'What special events take place during the Janmashtami celebrations at Radha Krishna Temple?',
