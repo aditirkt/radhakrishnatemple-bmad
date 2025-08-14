@@ -146,7 +146,7 @@ export default function Footer() {
             Volunteer
           </Link>
           <Link
-            href="https://www.radhakrishnatemple.net/volunteer"
+            href="https://www.radhakrishnatemple.net/donation"
             className="transition-all duration-300 hover:text-primary"
           >
             Donate
