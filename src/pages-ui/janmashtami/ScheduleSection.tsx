@@ -9,7 +9,7 @@ const scheduleData = [
     sessions: [
       {
         time: '5:30 PM - 7:00 PM',
-        title: 'Kids Fancy Dress Competition',
+        title: 'Kids Fancy Dress Competition (Walk-ins only)',
         type: 'In Person',
       },
       {
