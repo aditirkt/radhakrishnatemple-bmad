@@ -3,7 +3,9 @@
 import { useEffect, useState } from 'react';
 
 import Link from 'next/link';
+
 import { isWeeklyPuja } from '@/utils/event-utils';
+
 import { WeeklyPujaTag } from '@/components/WeeklyPujaTag';
 
 // Define types for the API response
