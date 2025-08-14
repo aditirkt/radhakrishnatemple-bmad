@@ -16,13 +16,6 @@ const FancyDressSection = () => {
             <p className="text-primary font-satoshi-regular mb-8 max-w-xl mx-auto lg:mx-0">
               Join the fun at Janmashtami 2025! Showcase your creative costume ideas in our exciting fancy dress
               competition.
-              <br />
-              <span className="text-sm text-gray-600 mt-2 block">
-                • Age groups: 0-3, 4-5, 6-8, 9-17 years
-                <br />
-                • $10 registration fee (payable at venue)
-                <br />• Prizes for winners in each category
-              </span>
             </p>
           </div>
           <div className="lg:w-1/2">
