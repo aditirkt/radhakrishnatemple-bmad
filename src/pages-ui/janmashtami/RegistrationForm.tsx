@@ -1693,7 +1693,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
             </div>
           )}
 
-          {/* Desktop Sidebar - Event Registration Details and Form */}
+          {/* Desktop Sidebar  - Event Registration Details and Form */}
           <div className="hidden lg:flex flex-col space-y-4">
             {/* Event Registration Details - Desktop Only */}
             <div className="p-4 bg-white/8 rounded-2xl border border-white/20">
