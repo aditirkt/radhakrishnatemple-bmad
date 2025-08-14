@@ -17,29 +17,6 @@ export const CommunityOfferings = () => {
       image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/kirtans.jpg`,
       hasLink: true,
     },
-    {
-      id: 2,
-      title: 'Art Classes',
-      dateText: 'Every Sunday',
-      dateRange: 'Weekly',
-      time: '1:30 pm - 2:30 pm',
-      location: 'Radha Krishna Temple',
-      address: '1450 North Watters Road, Allen, TX 75013',
-      link: 'https://lp.constantcontactpages.com/ev/reg/fx2ut93',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/art-classes.jpg`,
-      hasLink: true,
-    },
-    {
-      id: 3,
-      title: 'Bal Mukund Varshikotsav - Annual Day',
-      dateText: 'May 18, 2025',
-      dateRange: '18 May 2025',
-      time: '10:30 am - 12:30 pm',
-      location: 'Radha Krishna Temple',
-      address: '1450 North Watters Road, Allen, TX 75013',
-      image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/varshikotsav.jpg`,
-      hasLink: false,
-    },
   ];
 
   return (

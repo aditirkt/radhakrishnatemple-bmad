@@ -16,6 +16,7 @@ import RegistrationSection from '@/pages-ui/youthclub/RegistrationSection';
 import FAQSection from '@/pages-ui/youthclub/FAQSection';
 import ContactSection from '@/pages-ui/youthclub/ContactSection';
 import { Gallery as GallerySection } from '@/pages-ui/youthclub/GallerySection';
+import VideoSection from '@/pages-ui/youthclub/VideoSection';
 
 export default function PageClient() {
   useEffect(() => {
@@ -61,6 +62,7 @@ export default function PageClient() {
       <ScheduleSection />
       <RegistrationSection />
       <GallerySection />
+      <VideoSection />
       <FAQSection />
       <ContactSection />
       <Footer />

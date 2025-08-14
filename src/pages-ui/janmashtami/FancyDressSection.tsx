@@ -1,27 +1,22 @@
 const FancyDressSection = () => {
-  const scrollToRegistration = () => {
-    const registrationSection = document.getElementById('registration');
-    if (registrationSection) {
-      registrationSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <section className="py-16 bg-white50">
       <div className="container mx-auto px-4">
         <div className="flex flex-col lg:flex-row items-center gap-12 max-w-6xl mx-auto">
           <div className="lg:w-1/2 text-center lg:text-left">
-            <h2 className="text-3xl md:text-4xl font-marcellus text-primary mb-4">Fancy Dress Applications</h2>
+            <h2 className="text-3xl md:text-4xl font-marcellus text-primary mb-4">Fancy Dress Competition</h2>
+            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6">
+              <p className="text-amber-800 font-medium mb-2">⚠️ Registration Closed</p>
+              <p className="text-amber-700 text-sm">
+                Online registration for the Fancy Dress Competition is now closed.
+                <br />
+                <strong>Walk-in registrations only</strong> - Come to the event venue to participate!
+              </p>
+            </div>
             <p className="text-primary font-satoshi-regular mb-8 max-w-xl mx-auto lg:mx-0">
-              Join the fun at Janmashtami 2025! Register now for our fancy dress competition and showcase your creative
-              costume ideas.
+              Join the fun at Janmashtami 2025! Showcase your creative costume ideas in our exciting fancy dress
+              competition.
             </p>
-            <button
-              onClick={scrollToRegistration}
-              className="bg-gold text-white font-marcellus px-8 py-4 rounded-md text-lg shadow-lg transition hover:bg-gold/80"
-            >
-              Register for Fancy Dress
-            </button>
           </div>
           <div className="lg:w-1/2">
             <img

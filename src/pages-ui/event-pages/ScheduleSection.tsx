@@ -154,8 +154,13 @@ const ScheduleSection: React.FC<ScheduleSectionProps> = ({ eventData }) => {
     if (eventData?.StartTime) {
       try {
         const startDate = parseISO(eventData.StartTime);
-        // Check if the date is in the future
-        if (startDate > new Date()) {
+        // Check if the date is today or in the future
+        const today = new Date();
+        today.setHours(0, 0, 0, 0); // Reset time to start of day
+        const eventDate = new Date(startDate);
+        eventDate.setHours(0, 0, 0, 0); // Reset time to start of day
+
+        if (eventDate >= today) {
           formattedDate = format(startDate, 'MMMM d, yyyy');
 
           if (eventData.EndTime) {
@@ -202,8 +207,13 @@ const ScheduleSection: React.FC<ScheduleSectionProps> = ({ eventData }) => {
             try {
               // Format date
               const date = parseISO(slot.Date);
-              // Check if the date is in the future
-              if (date > new Date()) {
+              // Check if the date is today or in the future
+              const today = new Date();
+              today.setHours(0, 0, 0, 0); // Reset time to start of day
+              const eventDate = new Date(date);
+              eventDate.setHours(0, 0, 0, 0); // Reset time to start of day
+
+              if (eventDate >= today) {
                 slotDateString = format(date, 'MMMM d, yyyy');
 
                 // For StartTime in format HH:MM:SS, we need to combine with the date

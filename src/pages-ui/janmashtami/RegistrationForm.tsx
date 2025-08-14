@@ -274,7 +274,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
 
         // Events that need participant forms:
         // - Workshop events
-        // - Fancy dress competition
         // - Open stage performances
         // - Solo performances
         // - Group performances
@@ -282,7 +281,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         // - Kids Games events (optional)
         if (
           eventName.includes('workshop') ||
-          eventName.includes('fancy dress') ||
           eventName.includes('open stage') ||
           eventName.includes('solo') ||
           eventName.includes('group') ||
@@ -309,13 +307,14 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
   }, [formData.selectedEvents, eventTickets]);
 
   const participationEvents = useMemo(() => {
-    // Show events that have a price > 0 OR are free events, but exclude "in-person" tickets
+    // Show events that have a price > 0 OR are free events, but exclude "in-person" tickets and fancy dress (walk-in only)
     const events = eventTickets.filter((ticket) => {
       const isInPerson = ticket.name.toLowerCase().includes('in-person');
+      const isFancyDress = ticket.name.toLowerCase().includes('fancy dress');
       const isPaidEvent = ticket.price > 0;
       const isFreeEvent = ticket.price <= 1;
 
-      return !isInPerson && (isPaidEvent || isFreeEvent);
+      return !isInPerson && !isFancyDress && (isPaidEvent || isFreeEvent);
     });
 
     return events;
@@ -400,7 +399,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       const needsValidation =
         eventTicket.price > 1 ||
         eventName.includes('workshop') ||
-        eventName.includes('fancy dress') ||
         eventName.includes('open stage') ||
         eventName.includes('solo') ||
         eventName.includes('group') ||
@@ -475,7 +473,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
           // Check if this event needs participant information
           const eventName = eventTicket.name.toLowerCase();
           const needsParticipantInfo =
-            eventName.includes('fancy dress') ||
             eventName.includes('open stage') ||
             eventName.includes('solo') ||
             eventName.includes('group') ||
@@ -653,10 +650,45 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
   }, []);
 
   const handleEventSelection = (eventId: string, checked: boolean) => {
-    setFormData((prev) => ({
-      ...prev,
-      selectedEvents: checked ? [...prev.selectedEvents, eventId] : prev.selectedEvents.filter((id) => id !== eventId),
-    }));
+    setFormData((prev) => {
+      // If trying to select an event
+      if (checked) {
+        // Check if the event being selected is a paid event
+        const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+        const isPaidEvent = eventTicket && eventTicket.price > 1;
+
+        // If this is a paid event, clear all other events and select only this one
+        if (isPaidEvent) {
+          return {
+            ...prev,
+            selectedEvents: [eventId],
+          };
+        }
+
+        // If this is a free event, check if there's already a paid event selected
+        const hasPaidEventSelected = prev.selectedEvents.some((selectedId) => {
+          const selectedTicket = eventTickets.find((ticket) => ticket.id.toString() === selectedId);
+          return selectedTicket && selectedTicket.price > 1;
+        });
+
+        // If there's already a paid event selected, don't allow selecting additional events
+        if (hasPaidEventSelected) {
+          return prev; // Don't change anything
+        }
+
+        // Otherwise, add the event normally
+        return {
+          ...prev,
+          selectedEvents: [...prev.selectedEvents, eventId],
+        };
+      } else {
+        // If unchecking an event, just remove it
+        return {
+          ...prev,
+          selectedEvents: prev.selectedEvents.filter((id) => id !== eventId),
+        };
+      }
+    });
   };
 
   const handleUnifiedFormDataChange = (data: UnifiedFormData) => {
@@ -682,46 +714,110 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     await submitRegistration();
   };
 
-  // Create a unified registration function to eliminate duplication
-  const createEventRegistration = async (isForPayment: boolean = false) => {
-    // Build comment with main form data and specialized form data
-    let comment = '';
+  // Helper function to build participant details comment
+  const buildParticipantDetailsComment = () => {
+    if (formData.selectedEvents.length === 0) return '';
 
-    // Check if any participation events are selected
-    const hasParticipationEvents = formData.selectedEvents.length > 0;
-    if (hasParticipationEvents) {
-      // Build detailed comment for participation events
-      const participationEventDetails = formData.selectedEvents
-        .map((eventId: string) => {
-          const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
-          if (!eventTicket) return null;
+    const participationEventDetails = formData.selectedEvents
+      .map((eventId: string) => {
+        const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+        if (!eventTicket) return null;
 
-          const eventName = eventTicket.name.toLowerCase();
-          const isWorkshopEvent = eventName.includes('workshop');
-          const isFreeEvent = eventTicket.price <= 1;
+        const eventName = eventTicket.name.toLowerCase();
+        const isWorkshopEvent = eventName.includes('workshop');
+        const isFreeEvent = eventTicket.price <= 1;
 
-          // For paid events, include all details
-          if (!isFreeEvent) {
-            let eventInfo = `Event: ${eventTicket.name} | Price: $${eventTicket.price}`;
+        // For paid events, include all details
+        if (!isFreeEvent) {
+          let eventInfo = `Event: ${eventTicket.name} | Price: $${eventTicket.price}`;
 
-            // Add unified form data if available
-            if (unifiedFormData) {
-              // Add participant/group name if available
-              if (unifiedFormData.participantOrGroupName) {
-                eventInfo += ` | Participant/Group: ${unifiedFormData.participantOrGroupName}`;
+          // Add unified form data if available
+          if (unifiedFormData) {
+            // Add participant/group name if available
+            if (unifiedFormData.participantOrGroupName) {
+              eventInfo += ` | Participant/Group: ${unifiedFormData.participantOrGroupName}`;
+            }
+
+            // Add total number of participants if available
+            if (unifiedFormData.totalNumberOfParticipants) {
+              eventInfo += ` | Number of Participants: ${unifiedFormData.totalNumberOfParticipants}`;
+            }
+
+            // Add age group if available
+            if (unifiedFormData.ageGroup) {
+              eventInfo += ` | Age Group: ${unifiedFormData.ageGroup}`;
+            }
+
+            // Add individual participant details for this specific event
+            if (
+              formData.selectedEvents.length === 1 &&
+              unifiedFormData.participants &&
+              unifiedFormData.participants.length > 0
+            ) {
+              // Single event - use legacy participants array
+              const participantDetails = unifiedFormData.participants
+                .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                .map((participant) => {
+                  return `${participant.name} - Age: ${participant.ageGroup}`;
+                })
+                .join(', ');
+
+              if (participantDetails) {
+                eventInfo += ` | Participants: ${participantDetails}`;
               }
+            } else if (formData.selectedEvents.length > 1 && unifiedFormData.eventParticipants) {
+              // Multiple events - use individual event participants
+              const eventParticipantData = unifiedFormData.eventParticipants[eventId];
+              if (
+                eventParticipantData &&
+                eventParticipantData.participants &&
+                eventParticipantData.participants.length > 0
+              ) {
+                const participantDetails = eventParticipantData.participants
+                  .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                  .map((participant) => {
+                    return `${participant.name} - Age: ${participant.ageGroup}`;
+                  })
+                  .join(', ');
 
-              // Add total number of participants if available
+                if (participantDetails) {
+                  eventInfo += ` | Participants: ${participantDetails}`;
+                }
+              }
+            }
+
+            // Add solo participant information if this is a solo event
+            const isSoloEvent =
+              eventTicket &&
+              (eventTicket.name.toLowerCase().includes('solo singing') ||
+                eventTicket.name.toLowerCase().includes('solo dance'));
+
+            if (isSoloEvent && unifiedFormData.soloParticipantName && unifiedFormData.soloParticipantAgeGroup) {
+              eventInfo += ` | Solo Performer: ${unifiedFormData.soloParticipantName} (${unifiedFormData.soloParticipantAgeGroup})`;
+            }
+          }
+
+          return eventInfo;
+        }
+
+        // For free events - different logic based on event type
+        if (isFreeEvent) {
+          // For workshops - include number of participants, time slot, name, age
+          if (isWorkshopEvent) {
+            let eventInfo = `Event: ${eventTicket.name}`;
+
+            if (unifiedFormData) {
+              // Add number of participants
               if (unifiedFormData.totalNumberOfParticipants) {
                 eventInfo += ` | Number of Participants: ${unifiedFormData.totalNumberOfParticipants}`;
               }
 
-              // Add age group if available
-              if (unifiedFormData.ageGroup) {
-                eventInfo += ` | Age Group: ${unifiedFormData.ageGroup}`;
+              // Add workshop time slot
+              if (unifiedFormData.workshopTimeSlot) {
+                eventInfo += ` | Time Slot: ${unifiedFormData.workshopTimeSlot}`;
               }
 
-              // Add individual participant details for this specific event
+              // Add participant details (name and age)
               if (
                 formData.selectedEvents.length === 1 &&
                 unifiedFormData.participants &&
@@ -758,193 +854,127 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                   }
                 }
               }
+            }
 
-              // Add solo participant information if this is a solo event
-              const isSoloEvent =
-                eventTicket &&
-                (eventTicket.name.toLowerCase().includes('solo singing') ||
-                  eventTicket.name.toLowerCase().includes('solo dance'));
+            return eventInfo;
+          } else if (isDahiHandiEvent(eventTicket.name)) {
+            // For Dahi Handi events - include team name if provided
+            let eventInfo = `Event: ${eventTicket.name}`;
 
-              if (isSoloEvent && unifiedFormData.soloParticipantName && unifiedFormData.soloParticipantAgeGroup) {
-                eventInfo += ` | Solo Performer: ${unifiedFormData.soloParticipantName} (${unifiedFormData.soloParticipantAgeGroup})`;
+            if (unifiedFormData?.participantOrGroupName) {
+              eventInfo += ` | Team Name: ${unifiedFormData.participantOrGroupName}`;
+            }
+
+            // Add participant details if available
+            if (
+              formData.selectedEvents.length === 1 &&
+              unifiedFormData?.participants &&
+              unifiedFormData.participants.length > 0
+            ) {
+              // Single event - use legacy participants array
+              const participantDetails = unifiedFormData.participants
+                .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                .map((participant) => {
+                  return `${participant.name} - Age: ${participant.ageGroup}`;
+                })
+                .join(', ');
+
+              if (participantDetails) {
+                eventInfo += ` | Participants: ${participantDetails}`;
+              }
+            } else if (formData.selectedEvents.length > 1 && unifiedFormData?.eventParticipants) {
+              // Multiple events - use individual event participants
+              const eventParticipantData = unifiedFormData.eventParticipants[eventId];
+              if (
+                eventParticipantData &&
+                eventParticipantData.participants &&
+                eventParticipantData.participants.length > 0
+              ) {
+                const participantDetails = eventParticipantData.participants
+                  .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                  .map((participant) => {
+                    return `${participant.name} - Age: ${participant.ageGroup}`;
+                  })
+                  .join(', ');
+
+                if (participantDetails) {
+                  eventInfo += ` | Participants: ${participantDetails}`;
+                }
               }
             }
 
             return eventInfo;
-          }
+          } else if (isKidsGamesEvent(eventTicket.name)) {
+            // For Kids Games events - include parent/guardian name if provided
+            let eventInfo = `Event: ${eventTicket.name}`;
 
-          // For free events - different logic based on event type
-          if (isFreeEvent) {
-            // For workshops - include number of participants, time slot, name, age
-            if (isWorkshopEvent) {
-              let eventInfo = `Event: ${eventTicket.name}`;
-
-              if (unifiedFormData) {
-                // Add number of participants
-                if (unifiedFormData.totalNumberOfParticipants) {
-                  eventInfo += ` | Number of Participants: ${unifiedFormData.totalNumberOfParticipants}`;
-                }
-
-                // Add workshop time slot
-                if (unifiedFormData.workshopTimeSlot) {
-                  eventInfo += ` | Time Slot: ${unifiedFormData.workshopTimeSlot}`;
-                }
-
-                // Add participant details (name and age)
-                if (
-                  formData.selectedEvents.length === 1 &&
-                  unifiedFormData.participants &&
-                  unifiedFormData.participants.length > 0
-                ) {
-                  // Single event - use legacy participants array
-                  const participantDetails = unifiedFormData.participants
-                    .filter((participant) => participant.name?.trim() && participant.ageGroup)
-                    .map((participant) => {
-                      return `${participant.name} - Age: ${participant.ageGroup}`;
-                    })
-                    .join(', ');
-
-                  if (participantDetails) {
-                    eventInfo += ` | Participants: ${participantDetails}`;
-                  }
-                } else if (formData.selectedEvents.length > 1 && unifiedFormData.eventParticipants) {
-                  // Multiple events - use individual event participants
-                  const eventParticipantData = unifiedFormData.eventParticipants[eventId];
-                  if (
-                    eventParticipantData &&
-                    eventParticipantData.participants &&
-                    eventParticipantData.participants.length > 0
-                  ) {
-                    const participantDetails = eventParticipantData.participants
-                      .filter((participant) => participant.name?.trim() && participant.ageGroup)
-                      .map((participant) => {
-                        return `${participant.name} - Age: ${participant.ageGroup}`;
-                      })
-                      .join(', ');
-
-                    if (participantDetails) {
-                      eventInfo += ` | Participants: ${participantDetails}`;
-                    }
-                  }
-                }
-              }
-
-              return eventInfo;
-            } else if (isDahiHandiEvent(eventTicket.name)) {
-              // For Dahi Handi events - include team name if provided
-              let eventInfo = `Event: ${eventTicket.name}`;
-
-              if (unifiedFormData?.participantOrGroupName) {
-                eventInfo += ` | Team Name: ${unifiedFormData.participantOrGroupName}`;
-              }
-
-              // Add participant details if available
-              if (
-                formData.selectedEvents.length === 1 &&
-                unifiedFormData?.participants &&
-                unifiedFormData.participants.length > 0
-              ) {
-                // Single event - use legacy participants array
-                const participantDetails = unifiedFormData.participants
-                  .filter((participant) => participant.name?.trim() && participant.ageGroup)
-                  .map((participant) => {
-                    return `${participant.name} - Age: ${participant.ageGroup}`;
-                  })
-                  .join(', ');
-
-                if (participantDetails) {
-                  eventInfo += ` | Participants: ${participantDetails}`;
-                }
-              } else if (formData.selectedEvents.length > 1 && unifiedFormData?.eventParticipants) {
-                // Multiple events - use individual event participants
-                const eventParticipantData = unifiedFormData.eventParticipants[eventId];
-                if (
-                  eventParticipantData &&
-                  eventParticipantData.participants &&
-                  eventParticipantData.participants.length > 0
-                ) {
-                  const participantDetails = eventParticipantData.participants
-                    .filter((participant) => participant.name?.trim() && participant.ageGroup)
-                    .map((participant) => {
-                      return `${participant.name} - Age: ${participant.ageGroup}`;
-                    })
-                    .join(', ');
-
-                  if (participantDetails) {
-                    eventInfo += ` | Participants: ${participantDetails}`;
-                  }
-                }
-              }
-
-              return eventInfo;
-            } else if (isKidsGamesEvent(eventTicket.name)) {
-              // For Kids Games events - include parent/guardian name if provided
-              let eventInfo = `Event: ${eventTicket.name}`;
-
-              if (unifiedFormData?.participantOrGroupName) {
-                eventInfo += ` | Parent/Guardian: ${unifiedFormData.participantOrGroupName}`;
-              }
-
-              // Add participant details if available
-              if (
-                formData.selectedEvents.length === 1 &&
-                unifiedFormData?.participants &&
-                unifiedFormData.participants.length > 0
-              ) {
-                // Single event - use legacy participants array
-                const participantDetails = unifiedFormData.participants
-                  .filter((participant) => participant.name?.trim() && participant.ageGroup)
-                  .map((participant) => {
-                    return `${participant.name} - Age: ${participant.ageGroup}`;
-                  })
-                  .join(', ');
-
-                if (participantDetails) {
-                  eventInfo += ` | Participants: ${participantDetails}`;
-                }
-              } else if (formData.selectedEvents.length > 1 && unifiedFormData?.eventParticipants) {
-                // Multiple events - use individual event participants
-                const eventParticipantData = unifiedFormData.eventParticipants[eventId];
-                if (
-                  eventParticipantData &&
-                  eventParticipantData.participants &&
-                  eventParticipantData.participants.length > 0
-                ) {
-                  const participantDetails = eventParticipantData.participants
-                    .filter((participant) => participant.name?.trim() && participant.ageGroup)
-                    .map((participant) => {
-                      return `${participant.name} - Age: ${participant.ageGroup}`;
-                    })
-                    .join(', ');
-
-                  if (participantDetails) {
-                    eventInfo += ` | Participants: ${participantDetails}`;
-                  }
-                }
-              }
-
-              return eventInfo;
-            } else {
-              // For other free events (online interactive session, etc.) - only event name
-              return `Event: ${eventTicket.name}`;
+            if (unifiedFormData?.participantOrGroupName) {
+              eventInfo += ` | Parent/Guardian: ${unifiedFormData.participantOrGroupName}`;
             }
+
+            // Add participant details if available
+            if (
+              formData.selectedEvents.length === 1 &&
+              unifiedFormData?.participants &&
+              unifiedFormData.participants.length > 0
+            ) {
+              // Single event - use legacy participants array
+              const participantDetails = unifiedFormData.participants
+                .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                .map((participant) => {
+                  return `${participant.name} - Age: ${participant.ageGroup}`;
+                })
+                .join(', ');
+
+              if (participantDetails) {
+                eventInfo += ` | Participants: ${participantDetails}`;
+              }
+            } else if (formData.selectedEvents.length > 1 && unifiedFormData?.eventParticipants) {
+              // Multiple events - use individual event participants
+              const eventParticipantData = unifiedFormData.eventParticipants[eventId];
+              if (
+                eventParticipantData &&
+                eventParticipantData.participants &&
+                eventParticipantData.participants.length > 0
+              ) {
+                const participantDetails = eventParticipantData.participants
+                  .filter((participant) => participant.name?.trim() && participant.ageGroup)
+                  .map((participant) => {
+                    return `${participant.name} - Age: ${participant.ageGroup}`;
+                  })
+                  .join(', ');
+
+                if (participantDetails) {
+                  eventInfo += ` | Participants: ${participantDetails}`;
+                }
+              }
+            }
+
+            return eventInfo;
+          } else {
+            // For other free events (online interactive session, etc.) - only event name
+            return `Event: ${eventTicket.name}`;
           }
+        }
 
-          return null;
-        })
-        .filter(Boolean)
-        .join('; ');
+        return null;
+      })
+      .filter(Boolean)
+      .join('; ');
 
-      comment = participationEventDetails;
-    } else {
-      // If no participation events selected, set a default comment
-      comment = '';
-    }
+    return participationEventDetails;
+  };
+
+  // Create a unified registration function to eliminate duplication
+  const createEventRegistration = async (isForPayment: boolean = false) => {
+    // Build comment with main form data and specialized form data
+    const comment = buildParticipantDetailsComment();
 
     let payload;
 
     // Check if this is a free registration (total fees <= 1)
     const isFreeRegistration = totalFees <= 1;
+    const hasParticipationEvents = formData.selectedEvents.length > 0;
 
     if (hasParticipationEvents && !isFreeRegistration) {
       // Use new payload structure for paid participation events
@@ -952,7 +982,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         contactInformation: {
           firstName: formData.firstName,
           lastName: formData.lastName,
-          email: formData.email,
+          email: formData.email.toLowerCase(),
           phoneNumber: `${formData.countryCode}${formData.phone}`,
           consentToContact: true,
         },
@@ -966,12 +996,21 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         },
         saveForFutureUse: true,
         discoveryMethod: '',
-        ticketType:
-          formData.selectedEvents.length === 1
-            ? eventTickets.find((ticket) => formData.selectedEvents.includes(ticket.id.toString()))?.name || ''
-            : formData.selectedEvents.length > 1
-              ? 'in-person'
-              : '',
+        ticketType: (() => {
+          // Find the ticket with the highest price among selected events
+          let highestPriceTicket: EventTicket | undefined = undefined;
+          let highestPrice = 0;
+
+          for (const eventId of formData.selectedEvents) {
+            const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+            if (eventTicket && eventTicket.price > highestPrice) {
+              highestPrice = eventTicket.price;
+              highestPriceTicket = eventTicket;
+            }
+          }
+
+          return highestPriceTicket ? highestPriceTicket.name : '';
+        })(),
         familyMembers: [],
         promocode: '',
         registrationFormat: 'in_person',
@@ -993,7 +1032,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
         contactInformation: {
           firstName: formData.firstName,
           lastName: formData.lastName,
-          email: formData.email,
+          email: formData.email.toLowerCase(),
           phoneNumber: `${formData.countryCode}${formData.phone}`,
           consentToContact: true,
         },
@@ -1063,6 +1102,9 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
       setFeedback('Thank you! Your submission has been received!');
       setShowWhatsAppLink(true);
       setIsSubmitted(true);
+
+      // Call the signups API after successful free registration
+      void callSignupsAPI();
 
       // Reset all form data
       setFormData({
@@ -1158,6 +1200,75 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
     );
     setShowWhatsAppLink(true);
     setIsSubmitted(true);
+
+    // Call the signups API after successful payment
+    void callSignupsAPI();
+  };
+
+  // Function to call the signups API
+  const callSignupsAPI = async () => {
+    try {
+      // Prepare the signups API payload
+      const signupsPayload = {
+        contactDetails: {
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          phoneNumber: `${formData.countryCode}${formData.phone}`,
+          email: formData.email,
+        },
+        comment: buildParticipantDetailsComment(),
+        selectedSignupsOpportunities: formData.selectedEvents.map((eventId) => {
+          const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+          const eventName = eventTicket ? eventTicket.name.toLowerCase() : '';
+
+          // Map event names to specific IDs
+          let staticEventId = 0;
+          if (eventName.includes('kids games')) {
+            staticEventId = 24;
+          } else if (eventName.includes('krishna jhoolan making workshop')) {
+            staticEventId = 9;
+          } else if (eventName.includes('open stage: group singing')) {
+            staticEventId = 10;
+          } else if (eventName.includes('open stage: group dance')) {
+            staticEventId = 11;
+          } else if (eventName.includes('online interactive session')) {
+            staticEventId = 14;
+          } else if (eventName.includes('open stage: solo dance')) {
+            staticEventId = 15;
+          } else if (eventName.includes('dahi handi')) {
+            staticEventId = 16;
+          } else if (eventName.includes('open stage: solo singing')) {
+            staticEventId = 13;
+          } else if (eventName.includes('fancy dress')) {
+            staticEventId = 12;
+          }
+
+          return {
+            id: staticEventId,
+            title: eventTicket ? eventTicket.name : 'Unknown Event',
+          };
+        }),
+        slug: 'janmashtami',
+      };
+
+      // Make the API call
+      const response = await fetch('https://api.jkyog.org/api/signups', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(signupsPayload),
+      });
+
+      if (!response.ok) {
+        console.warn('Signups API call failed:', response.status, response.statusText);
+      } else {
+        console.log('Signups API call successful');
+      }
+    } catch (error) {
+      console.warn('Error calling signups API:', error);
+      // Don't show error to user as this is a background API call
+    }
   };
 
   // Payment Summary Component
@@ -1213,7 +1324,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
             <h4 className="text-sm font-bold text-white mb-3 uppercase tracking-wide">Event Registration Details</h4>
             <div className="space-y-2 text-xs text-white/80">
               <p>
-                • <strong>Fancy Dress Competition:</strong> $10 registration fee with age group categories.
+                • <strong>Fancy Dress Competition:</strong> Walk-in only on the day of the event. Online registration
+                closed.
               </p>
               <p>
                 • <strong>Krishna Jhoolan Making Workshop:</strong> Free Workshop.
@@ -1334,69 +1446,128 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                           Participation Events
                         </label>
                         <span className="text-black/60 text-xs bg-white/10 px-2 py-1 rounded-full">
-                          Optional - Select One or More
+                          {formData.selectedEvents.some((eventId) => {
+                            const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+                            return eventTicket && eventTicket.price > 1;
+                          })
+                            ? 'Paid Event - Only One Allowed'
+                            : 'Optional - Select One or More'}
                         </span>
                       </div>
+
+                      {/* Information about paid events */}
+                      {formData.selectedEvents.some((eventId) => {
+                        const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+                        return eventTicket && eventTicket.price > 1;
+                      }) && (
+                        <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                          <div className="flex items-center text-blue-800 text-sm">
+                            <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                              <path
+                                fillRule="evenodd"
+                                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                                clipRule="evenodd"
+                              />
+                            </svg>
+                            <span>
+                              <strong>Paid Event Selected:</strong> Only one paid event can be selected at a time. The
+                              price depends on the ticket type, so other events cannot be combined with paid events.
+                            </span>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Fancy Dress Walk-in Notice */}
+                      <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg">
+                        <div className="flex items-center text-amber-800 text-sm">
+                          <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" />
+                          </svg>
+                          <span>
+                            <strong>Fancy Dress Competition:</strong> Online registration is closed. This event is now
+                            walk-in only on the day of the event.
+                          </span>
+                        </div>
+                      </div>
                       <div className="space-y-2">
-                        {participationEvents.map((event) => (
-                          <div
-                            key={event.id}
-                            className={`relative transition-all duration-300 cursor-pointer p-3 rounded-2xl border hover:scale-[1.02] hover:shadow-lg ${
-                              formData.selectedEvents.includes(event.id.toString())
-                                ? 'bg-white/15 border-primaryDark/40 shadow-lg'
-                                : 'bg-white/5 border-primaryDark/20 hover:border-white/30 hover:bg-white/8'
-                            }`}
-                            onClick={() => {
-                              handleEventSelection(
-                                event.id.toString(),
-                                !formData.selectedEvents.includes(event.id.toString()),
-                              );
-                            }}
-                          >
-                            <div className="flex items-start space-x-3">
-                              <div className="relative mt-0.5">
-                                <input
-                                  type="checkbox"
-                                  id={event.id.toString()}
-                                  checked={formData.selectedEvents.includes(event.id.toString())}
-                                  onChange={(e) => handleEventSelection(event.id.toString(), e.target.checked)}
-                                  className="sr-only"
-                                />
-                                <div
-                                  className={`flex items-center justify-center w-5 h-5 rounded-lg border-2 transition-all duration-300 ${
-                                    formData.selectedEvents.includes(event.id.toString())
-                                      ? 'bg-primary border-primary text-black'
-                                      : 'border-primaryDark/40'
-                                  }`}
-                                >
-                                  {formData.selectedEvents.includes(event.id.toString()) && (
-                                    <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                        {participationEvents.map((event) => {
+                          const isSelected = formData.selectedEvents.includes(event.id.toString());
+                          //const isPaidEvent = event.price > 1;
+                          const hasPaidEventSelected = formData.selectedEvents.some((eventId) => {
+                            const eventTicket = eventTickets.find((ticket) => ticket.id.toString() === eventId);
+                            return eventTicket && eventTicket.price > 1;
+                          });
+                          const isDisabled = !isSelected && hasPaidEventSelected;
+
+                          return (
+                            <div
+                              key={event.id}
+                              className={`relative transition-all duration-300 p-3 rounded-2xl border ${
+                                isDisabled
+                                  ? 'cursor-not-allowed opacity-50 bg-gray-100 border-gray-300'
+                                  : isSelected
+                                    ? 'cursor-pointer bg-white/15 border-primaryDark/40 shadow-lg hover:scale-[1.02] hover:shadow-lg'
+                                    : 'cursor-pointer bg-white/5 border-primaryDark/20 hover:border-white/30 hover:bg-white/8 hover:scale-[1.02] hover:shadow-lg'
+                              }`}
+                              onClick={() => {
+                                if (!isDisabled) {
+                                  handleEventSelection(event.id.toString(), !isSelected);
+                                }
+                              }}
+                            >
+                              <div className="flex items-start space-x-3">
+                                <div className="relative mt-0.5">
+                                  <input
+                                    type="checkbox"
+                                    id={event.id.toString()}
+                                    checked={formData.selectedEvents.includes(event.id.toString())}
+                                    onChange={(e) => handleEventSelection(event.id.toString(), e.target.checked)}
+                                    disabled={isDisabled}
+                                    className="sr-only"
+                                  />
+                                  <div
+                                    className={`flex items-center justify-center w-5 h-5 rounded-lg border-2 transition-all duration-300 ${
+                                      formData.selectedEvents.includes(event.id.toString())
+                                        ? 'bg-primary border-primary text-black'
+                                        : 'border-primaryDark/40'
+                                    }`}
+                                  >
+                                    {formData.selectedEvents.includes(event.id.toString()) && (
+                                      <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                                        <path
+                                          fillRule="evenodd"
+                                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                          clipRule="evenodd"
+                                        />
+                                      </svg>
+                                    )}
+                                  </div>
+                                </div>
+                                <div className="flex-1">
+                                  <div className="text-sm font-semibold text-black leading-tight mb-1">
+                                    {event.name}
+                                    {isDisabled && (
+                                      <span className="ml-2 text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
+                                        (Unavailable - Paid event selected)
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div className="text-xs text-black/70 flex items-center">
+                                    <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                      <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z" />
                                       <path
                                         fillRule="evenodd"
-                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c-.563-.649-1.413-1.076-2.354-1.253V5z"
                                         clipRule="evenodd"
                                       />
                                     </svg>
-                                  )}
-                                </div>
-                              </div>
-                              <div className="flex-1">
-                                <div className="text-sm font-semibold text-black leading-tight mb-1">{event.name}</div>
-                                <div className="text-xs text-black/70 flex items-center">
-                                  <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z" />
-                                    <path
-                                      fillRule="evenodd"
-                                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z"
-                                      clipRule="evenodd"
-                                    />
-                                  </svg>
-                                  {event.price === 1 ? 'Free' : `$${event.price}`}
+                                    {event.price === 1 ? 'Free' : `$${event.price}`}
+                                  </div>
                                 </div>
                               </div>
                             </div>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
@@ -1677,7 +1848,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
               <h4 className="text-sm font-bold text-white mb-3 uppercase tracking-wide">Event Registration Details</h4>
               <div className="space-y-2 text-xs text-primaryLight">
                 <p>
-                  • <strong>Fancy Dress Competition:</strong> $10 registration fee with age group categories.
+                  • <strong>Fancy Dress Competition:</strong> Walk-in only on the day of the event. Online registration
+                  closed.
                 </p>
                 <p>
                   • <strong>Krishna Jhoolan Making Workshop:</strong> Free Workshop.

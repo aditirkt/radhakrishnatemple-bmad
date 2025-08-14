@@ -52,7 +52,7 @@ export default function HeroSection() {
         />
       </motion.div>
       <img
-        src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/banner.jpeg`}
+        src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/youthclub/banner.jpg`}
         alt="RKT Youth Club Program"
         className="absolute inset-0 w-full h-full object-cover"
       />

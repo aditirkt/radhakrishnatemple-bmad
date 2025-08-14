@@ -42,10 +42,10 @@ const highlights: HighlightItem[] = [
   {
     id: 'fancy-dress',
     title: 'Kids Fancy Dress Competition',
-    description: 'Dress up as Krishna, Radha, or other characters and win prizes!',
+    description: 'Dress up as Krishna, Radha, or other characters and win prizes! (Walk-ins only)',
     image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/janmashtami/fancy-dress.jpg`,
     details:
-      'Participate in the popular fancy dress competition and showcase your creativity as Krishna, Radha, or other divine characters. Win exciting prizes and create unforgettable memories. Open for all age groups.',
+      'Participate in the popular fancy dress competition and showcase your creativity as Krishna, Radha, or other divine characters. Win exciting prizes and create unforgettable memories. Open for all age groups. Online registration is closed - walk-in registrations only at the venue.',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
