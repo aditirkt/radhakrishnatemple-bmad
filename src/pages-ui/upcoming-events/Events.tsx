@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 
 import Link from 'next/link';
+import { isWeeklyPuja } from '@/utils/event-utils';
+import { WeeklyPujaTag } from '@/components/WeeklyPujaTag';
 
 // Define types for the API response
 interface EventVenue {
@@ -259,6 +261,13 @@ export const UpcomingEvents = () => {
                     <span className="block text-lg font-normal font-sans text-gray-600 mt-1 italic">
                       {event.attributes.EventSubtitle}
                     </span>
+                  )}
+
+                  {/* Weekly Puja Tag - Simple right corner placement */}
+                  {isWeeklyPuja(event.attributes.EndTime) && (
+                    <div className="absolute top-0 right-0">
+                      <WeeklyPujaTag />
+                    </div>
                   )}
                 </h3>
 
