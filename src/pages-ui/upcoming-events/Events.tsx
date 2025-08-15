@@ -21,6 +21,7 @@ interface EventVenue {
 }
 
 interface EventAttributes {
+  HomepageImage: string | null;
   WebsiteURL: string;
   ImageURL: string | null;
   BannerURL: string | null;
@@ -373,7 +374,12 @@ export const UpcomingEvents = () => {
                   <div className="relative w-full h-64 md:h-auto" style={{ paddingBottom: '75%' }}>
                     {/* Standard img tag instead of Next.js Image */}
                     <img
-                      src={event.attributes.BannerURL || event.attributes.ImageURL || '/images/event-placeholder.jpg'}
+                      src={
+                        event.attributes.HomepageImage ||
+                        event.attributes.BannerURL ||
+                        event.attributes.ImageURL ||
+                        '/images/event-placeholder.jpg'
+                      }
                       alt={event.attributes.EventTitle}
                       className="absolute inset-0 w-full h-full object-cover object-center"
                     />
