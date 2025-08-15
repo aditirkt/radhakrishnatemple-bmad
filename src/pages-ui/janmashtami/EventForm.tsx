@@ -796,7 +796,6 @@ const EventForm: React.FC<EventFormProps> = ({ selectedEvents, onFormDataChange,
                 >
                   <option value="">Select time slot</option>
                   <option value="5PM-6PM">5:00 PM - 6:00 PM</option>
-                  <option value="6PM-7PM">6:00 PM - 7:00 PM</option>
                 </select>
                 {errors.Event_workshopTimeSlot && (
                   <p className="text-red-400 text-xs mt-1">{errors.Event_workshopTimeSlot}</p>
