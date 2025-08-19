@@ -9,6 +9,7 @@ import Sponsorship from '@/pages-ui/puja-services/sponsorship';
 import Navbar from '@/pages-ui/layout/Navbar';
 import Footer from '@/pages-ui/layout/Footer';
 import Registration from '@/pages-ui/puja-services/registration';
+import HeroSection from '@/pages-ui/puja-services/HeroSection';
 
 export default function Home() {
   // Initialize AOS in useEffect to ensure it only runs on the client side
@@ -19,6 +20,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
+      <HeroSection />
       <Registration />
       <section className="bg-primaryLight py-20">
         <div className="max-w-7xl mx-auto px-6">

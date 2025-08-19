@@ -217,7 +217,6 @@ const RegistrationForm: React.FC = () => {
       <section className="bg-primaryDark min-h-screen flex items-center justify-center px-6 py-16" id="register">
         <div className="mx-auto w-full max-w-2xl">
           <div className="bg-gradient-to-br from-white50/20 to-primaryLight/10 backdrop-blur-xl rounded-3xl p-12 border border-primaryLight/30 shadow-2xl text-center space-y-8">
-            <div className="text-8xl animate-bounce">✓</div>
             <h2 className="text-4xl font-bold md:text-5xl text-marcellus bg-gradient-to-r from-white50 to-primaryLight bg-clip-text text-transparent">
               Registration Successful!
             </h2>
@@ -251,27 +250,6 @@ const RegistrationForm: React.FC = () => {
 
   return (
     <>
-      {/* Hero Banner Section */}
-      <section className="relative w-full h-[70vh] min-h-[500px] overflow-hidden">
-        <img
-          src="https://d11n2py6p6cfxh.cloudfront.net/DSC_08908_d12d19b066.JPG"
-          alt="Sacred Temple Atmosphere - Divine Blessings"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-primaryDark/90 via-primaryDark/60 to-primaryDark/40"></div>
-        <div className="absolute inset-0 flex items-end justify-center pb-20">
-          <div className="text-center max-w-4xl mx-auto px-6">
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 text-marcellus leading-tight">
-              Sacred Puja Services
-            </h1>
-            <p className="text-xl md:text-2xl text-primaryLight/90 max-w-3xl mx-auto leading-relaxed mb-8">
-              Experience the divine connection through our sacred rituals and spiritual ceremonies. Book your spiritual
-              journey today and receive blessings from the divine.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Registration Section */}
       <section className="bg-primaryDark px-6 py-20" id="register">
         <div className="mx-auto w-full max-w-7xl">
@@ -500,7 +478,7 @@ const RegistrationForm: React.FC = () => {
                       <DatePicker
                         value={formData.selectedDate}
                         onChange={handleDateChange}
-                        min={new Date().toISOString().split('T')[0]}
+                        min={new Date().toLocaleDateString('en-CA')}
                         required={true}
                         colorScheme="primary"
                       />

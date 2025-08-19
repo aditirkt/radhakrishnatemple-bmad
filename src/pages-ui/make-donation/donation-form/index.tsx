@@ -57,7 +57,7 @@ const initialValues: DonationFormValues = {
   comment: '',
   consentToContact: false,
   coverFees: false,
-  donationDate: new Date().toISOString().split('T')[0], // Default to today's date
+  donationDate: new Date().toLocaleDateString('en-CA'), // Default to today's date
 };
 
 // 2. Update the initialErrors object
