@@ -12,7 +12,6 @@ import Registration from '@/pages-ui/puja-services/registration';
 import HeroSection from '@/pages-ui/puja-services/HeroSection';
 
 export default function Home() {
-  // Initialize AOS in useEffect to ensure it only runs on the client side
   useEffect(() => {
     AOS.init();
   }, []);
