@@ -203,7 +203,7 @@ const RegistrationForm: React.FC = () => {
         const errorData = await response.json();
         const errorMessage =
           typeof errorData.message === 'string' ? errorData.message : 'Registration failed. Please try again.';
-        setFeedback(errorMessage);
+        setFeedback(errorMessage as string);
       }
     } catch {
       setFeedback('An error occurred. Please try again later.');
@@ -218,7 +218,7 @@ const RegistrationForm: React.FC = () => {
         <div className="mx-auto w-full max-w-2xl">
           <div className="bg-gradient-to-br from-white50/20 to-primaryLight/10 backdrop-blur-xl rounded-3xl p-12 border border-primaryLight/30 shadow-2xl text-center space-y-8">
             <div className="text-8xl animate-bounce">✓</div>
-            <h2 className="text-4xl font-bold text-white50 md:text-5xl text-marcellus bg-gradient-to-r from-white50 to-primaryLight bg-clip-text text-transparent">
+            <h2 className="text-4xl font-bold md:text-5xl text-marcellus bg-gradient-to-r from-white50 to-primaryLight bg-clip-text text-transparent">
               Registration Successful!
             </h2>
             <p className="text-xl text-primaryLight/90 leading-relaxed">{feedback}</p>
