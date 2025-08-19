@@ -320,7 +320,7 @@ export default function Sponsorship({ pujaType }: SponsorshipProps) {
           </div>
           {searchQuery && (
             <p className="mt-2 text-sm text-gray-500 text-center">
-              Showing results for: <span className="font-semibold text-primary">"{searchQuery}"</span>
+              Showing results for: <span className="font-semibold text-primary">&ldquo;{searchQuery}&rdquo;</span>
             </p>
           )}
         </div>
@@ -479,7 +479,7 @@ export default function Sponsorship({ pujaType }: SponsorshipProps) {
                     </div>
                     <h3 className="text-xl font-semibold text-gray-600 mb-2">No puja services found</h3>
                     <p className="text-gray-500">
-                      No puja services match your search for "{searchQuery}". Try a different search term.
+                      No puja services match your search for &ldquo;{searchQuery}&rdquo;. Try a different search term.
                     </p>
                   </div>
                 );
