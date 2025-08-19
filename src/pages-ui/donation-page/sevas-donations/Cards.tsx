@@ -289,7 +289,7 @@ export const SevaTable = ({
                       text={''}
                     />
                     <div className="flex flex-col cursor-pointer" onClick={handleSelectItem}>
-                      <span className="text-sm lg:text-lg text-primaryDark font-bold ml-2 mr-2">
+                      <span className="text-sm lg:text-[16px] text-primaryDark font-bold ml-2 mr-2">
                         {eventSeva?.Title}
                       </span>
                       {/* Show date and schedule title for daily schedule sevas */}
