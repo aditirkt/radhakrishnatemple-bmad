@@ -22,7 +22,7 @@ interface RegistrationFormData {
 }
 
 // Constants
-const EVENT_UUID = '3a198067-d470-40e9-bb5e-19ecaa0ce277';
+const EVENT_UUID = '19150986-e9a6-4ce0-951b-1f3e34ec2390';
 const WHATSAPP_JOIN_LINK = 'https://rktdallas.live/JoinWhatsApp/RKTInspirations';
 const WHATSAPP_GROUP_LINK = 'https://chat.whatsapp.com/your-whatsapp-link'; // TODO: Update with actual WhatsApp group link
 
