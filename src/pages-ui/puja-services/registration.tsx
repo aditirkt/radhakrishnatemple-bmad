@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+
 import { DatePicker } from '@/components/datepicker/datepicker';
 
 interface RegistrationFormData {
@@ -204,7 +205,7 @@ const RegistrationForm: React.FC = () => {
           typeof errorData.message === 'string' ? errorData.message : 'Registration failed. Please try again.';
         setFeedback(errorMessage);
       }
-    } catch (error) {
+    } catch {
       setFeedback('An error occurred. Please try again later.');
     } finally {
       setIsSubmitting(false);
@@ -607,8 +608,8 @@ const RegistrationForm: React.FC = () => {
                         The Sacred Temple Experience
                       </h4>
                       <p className="text-sm leading-relaxed pl-11">
-                        Every time we visit a temple and have God's darshan, we feel reinvigorated, and a sense of calm
-                        descends on the storm of our thoughts.
+                        Every time we visit a temple and have God&apos;s darshan, we feel reinvigorated, and a sense of
+                        calm descends on the storm of our thoughts.
                       </p>
                       <p className="text-sm leading-relaxed pl-11">
                         When we gather together with our family and friends to perform a pooja, or offer aarti, flowers,
@@ -625,9 +626,9 @@ const RegistrationForm: React.FC = () => {
                         Special Occasions & Blessings
                       </h4>
                       <p className="text-sm leading-relaxed pl-11">
-                        It is an incredible blessing to be able to visit a place of prayer and receive God's blessings,
-                        particularly on special occasions such as birthdays, anniversaries, starting a new job, or
-                        opening a new business, and several such joyous occurrences in life.
+                        It is an incredible blessing to be able to visit a place of prayer and receive God&apos;s
+                        blessings, particularly on special occasions such as birthdays, anniversaries, starting a new
+                        job, or opening a new business, and several such joyous occurrences in life.
                       </p>
                       <p className="text-sm leading-relaxed pl-11">
                         However, our hectic schedules and modern life style, especially in the US, do not permit us to
@@ -657,7 +658,7 @@ const RegistrationForm: React.FC = () => {
                       </h4>
                       <p className="text-sm mb-4 pl-11">
                         Please call us at <span className="font-semibold text-white50">+1 (469) 795-9130</span> for
-                        scheduling the Pooja's.
+                        scheduling the Pooja&apos;s.
                       </p>
                       <div className="text-sm space-y-3 pl-11">
                         <div className="flex items-center">
