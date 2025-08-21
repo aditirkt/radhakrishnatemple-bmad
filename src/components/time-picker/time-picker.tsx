@@ -64,6 +64,8 @@ export const TimePicker = ({
       const displayHour = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
       return `${displayHour}:${minutes} ${ampm}`;
     } catch {
+      // eslint-disable-next-line no-console
+      console.error('Error formatting display time:', timeString);
       return timeString;
     }
   };
