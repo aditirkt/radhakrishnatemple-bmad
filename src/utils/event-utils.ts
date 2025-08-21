@@ -1,6 +1,7 @@
 import { parseISO } from 'date-fns';
 
 /**
+ * resolving conflicts
  * Utility functions for event-related operations
  */
 
