@@ -111,10 +111,13 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
     }
 
     if (activeStep >= 2) {
-      const { passed, errors } = validatePersonalInformation({
-        ...formValues,
-        amount: selectedAmount.toString(),
-      });
+      const { passed, errors } = validatePersonalInformation(
+        {
+          ...formValues,
+          amount: selectedAmount.toString(),
+        },
+        slug,
+      );
 
       if (!passed) {
         setContactDetailsErrors(errors);
@@ -127,11 +130,29 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
     if (activeStep === 3) {
       setLoading(true);
 
-      const { comment, ...contactDetails } = formValues;
+      // Extract only the basic contact details, excluding puja services fields
+      const { comment, pujaDate, pujaTime, address, city, state, zipCode, ...contactDetails } = formValues;
+
+      // Build enhanced comment for puja services
+      let enhancedComment = comment || '';
+      if (slug === 'puja-services') {
+        const pujaInfo = [
+          `${pujaDate || 'Not specified'}`,
+          `${pujaTime || 'Not specified'}`,
+          `${address || 'Not specified'}`,
+          `${city || 'Not specified'}`,
+          `${state || 'Not specified'}`,
+          `${zipCode || 'Not specified'}`,
+        ].join(' | ');
+
+        enhancedComment = (
+          enhancedComment ? `${enhancedComment}\n\nPuja Services Information:\n${pujaInfo}` : pujaInfo
+        ).substring(0, 100);
+      }
 
       const params: SevaOpportunitiesParams = {
         contactDetails,
-        comment,
+        comment: enhancedComment,
         paymentType: paymentService,
         selectedSevaOpportunities: Array.from(userChoiseItems).map((id) => {
           return {
@@ -213,6 +234,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
                     ...contactDetailsErrors,
                     amount: selectedAmount.toString(),
                   }}
+                  slug={slug}
                 />
               </div>
             </>
@@ -229,6 +251,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
                     ...contactDetailsErrors,
                     amount: selectedAmount.toString(),
                   }}
+                  slug={slug}
                 />
               </div>
               <Heading variant="h5" title="Your choice" classes="mb-2 text-start" />
