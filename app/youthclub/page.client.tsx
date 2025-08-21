@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect } from 'react';
-import Head from 'next/head';
 import Script from 'next/script';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -25,36 +24,6 @@ export default function PageClient() {
 
   return (
     <>
-      <Head>
-        {/* Adding the Event Schema to improve search engine visibility */}
-        <script type="application/ld+json">
-          {`
-            {
-              "@context": "https://schema.org",
-              "@type": "Event",
-              "name": "RKT Youth Club 2025-2026",
-              "description": "Holistic youth development program for ages 13+. Learn leadership, communication, human excellence, service mindset, and career exploration.",
-              "image": "https://www.radhakrishnatemple.net/youthclub/youth-club-hero.webp",
-              "startDate": "2025-08-16",
-              "endDate": "2026-05-31",
-              "eventStatus": "https://schema.org/EventScheduled",
-              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-              "location": {
-                "@type": "Place",
-                "name": "Radha Krishna Temple",
-                "address": {
-                  "@type": "PostalAddress",
-                  "streetAddress": "1450 N. Watters Road",
-                  "addressLocality": "Allen",
-                  "addressRegion": "TX",
-                  "postalCode": "75013",
-                  "addressCountry": "US"
-                }
-              }
-            }
-          `}
-        </script>
-      </Head>
       <Navbar />
       <HeroSection />
       <DescriptionSection />
@@ -67,35 +36,56 @@ export default function PageClient() {
       <ContactSection />
       <Footer />
 
-      {/* Event Schema for SEO */}
+      {/* Course Schema for SEO */}
       <Script
-        id="event-schema"
+        id="youth-club-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'Event',
-            name: 'RKT Youth Club Program',
+            '@type': 'Course',
+            name: 'Youth Club at Radhakrishna Temple',
             description:
-              'Holistic youth development program focusing on leadership, communication, human excellence, service mindset, and career exploration.',
-            startDate: '2025-08-16',
-            endDate: '2026-05-31',
-            location: {
-              '@type': 'Place',
-              name: 'Radha Krishna Temple',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: '1450 N. Watters Road',
-                addressLocality: 'Allen',
-                addressRegion: 'TX',
-                postalCode: '75013',
-                addressCountry: 'US',
-              },
-            },
-            organizer: {
+              'Join the Youth Club at Radhakrishna Temple to develop leadership skills, engage in meaningful activities, and cultivate a deeper understanding of spiritual values. Designed for teenagers and young adults seeking personal growth and community engagement.',
+            provider: {
               '@type': 'Organization',
-              name: 'Radha Krishna Temple',
-              url: 'https://radhakrishnatemple.net',
+              name: 'Radhakrishna Temple',
+              url: 'https://www.radhakrishnatemple.net',
+            },
+            hasCourseInstance: {
+              '@type': 'CourseInstance',
+              name: 'Youth Club - Regular Sessions',
+              courseMode: 'Offline',
+              location: {
+                '@type': 'Place',
+                name: 'Radhakrishna Temple',
+                address: {
+                  '@type': 'PostalAddress',
+                  streetAddress: '1450 N Watters Rd',
+                  addressLocality: 'Allen',
+                  addressRegion: 'TX',
+                  postalCode: '75013',
+                  addressCountry: 'US',
+                },
+              },
+              eventSchedule: {
+                '@type': 'Schedule',
+                repeatFrequency: 'https://schema.org/Weekly',
+                byDay: ['https://schema.org/Sunday'],
+                startTime: '12:00',
+                endTime: '13:30',
+              },
+              offers: {
+                '@type': 'Offer',
+                price: '120',
+                priceCurrency: 'USD',
+                availability: 'https://schema.org/InStock',
+                validFrom: '2025-01-01',
+              },
+              audience: {
+                '@type': 'Audience',
+                audienceType: 'Teenagers and Young Adults aged 13 to 21 years',
+              },
             },
           }),
         }}
