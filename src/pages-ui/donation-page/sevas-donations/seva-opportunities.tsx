@@ -15,6 +15,13 @@ export type SevaOpportunitiesFormValues = {
   phoneNumber: string;
   email: string;
   comment: string;
+  // Puja services specific fields
+  pujaDate?: string;
+  pujaTime?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  zipCode?: string;
 };
 
 export type SevaOpportunitiesValidationErrors = Omit<SevaOpportunitiesFormValues, 'comment'>;
@@ -25,6 +32,13 @@ export const initialValuesSevas: SevaOpportunitiesFormValues = {
   phoneNumber: '',
   email: '',
   comment: '',
+  // Initialize puja services fields
+  pujaDate: '',
+  pujaTime: '',
+  address: '',
+  city: '',
+  state: '',
+  zipCode: '',
 };
 
 export const initialErrors: SevaOpportunitiesValidationErrors = {
@@ -32,6 +46,13 @@ export const initialErrors: SevaOpportunitiesValidationErrors = {
   lastName: '',
   phoneNumber: '',
   email: '',
+  // Initialize puja services error fields
+  pujaDate: '',
+  pujaTime: '',
+  address: '',
+  city: '',
+  state: '',
+  zipCode: '',
 };
 
 export interface SevaOpportunitiesProps {

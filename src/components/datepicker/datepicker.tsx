@@ -15,10 +15,10 @@ interface DatePickerProps {
 }
 
 export const DatePicker = ({
-  value = new Date().toISOString().split('T')[0],
+  value = new Date().toLocaleDateString('en-CA'), // Use en-CA format (YYYY-MM-DD) which is timezone-safe
   onChange,
   error,
-  min = new Date().toISOString().split('T')[0],
+  min = new Date().toLocaleDateString('en-CA'), // Use en-CA format for min as well
   max,
   required = true,
   colorScheme = 'primary', // Default to primary color
@@ -26,8 +26,24 @@ export const DatePicker = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const [isFocused, setIsFocused] = useState(false);
 
+  // Debug logging
+  console.log('DatePicker render - value:', value);
+  console.log('DatePicker render - min:', min);
+  console.log('DatePicker render - current local date:', new Date().toLocaleDateString('en-CA'));
+
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    onChange(e.target.value);
+    console.log('DatePicker handleChange - raw input value:', e.target.value);
+
+    // Parse the date string and ensure it's in local timezone
+    const [year, month, day] = e.target.value.split('-').map(Number);
+    const localDate = new Date(year, month - 1, day); // month is 0-indexed
+    const localDateString = localDate.toLocaleDateString('en-CA');
+
+    console.log('DatePicker handleChange - parsed components:', { year, month, day });
+    console.log('DatePicker handleChange - local date object:', localDate);
+    console.log('DatePicker handleChange - local date string:', localDateString);
+
+    onChange(e.target.value); // Keep the original YYYY-MM-DD format for the input
   };
 
   const handleClick = () => {
@@ -60,15 +76,30 @@ export const DatePicker = ({
   // Format the display date in a more readable way
   const formatDisplayDate = (dateString: string) => {
     try {
-      const date = new Date(dateString);
-      if (isNaN(date.getTime())) return '';
+      console.log('formatDisplayDate - input dateString:', dateString);
 
-      return new Intl.DateTimeFormat('en-US', {
+      // Parse the date string and ensure it's in local timezone
+      const [year, month, day] = dateString.split('-').map(Number);
+      const localDate = new Date(year, month - 1, day); // month is 0-indexed
+
+      console.log('formatDisplayDate - parsed components:', { year, month, day });
+      console.log('formatDisplayDate - local date object:', localDate);
+
+      if (isNaN(localDate.getTime())) {
+        console.log('formatDisplayDate - invalid date');
+        return '';
+      }
+
+      const formattedDate = new Intl.DateTimeFormat('en-US', {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
-      }).format(date);
-    } catch {
+      }).format(localDate);
+
+      console.log('formatDisplayDate - formatted result:', formattedDate);
+      return formattedDate;
+    } catch (error) {
+      console.error('formatDisplayDate - error:', error);
       return dateString;
     }
   };

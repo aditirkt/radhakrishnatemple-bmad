@@ -115,6 +115,9 @@ export const UpcomingEvents = () => {
 
           if (!hasRKTPlatform) return false;
 
+          // Exclude events with slug 'puja-services'
+          if (event.attributes.EventURLSlug === 'puja-services') return false;
+
           const startTime = event.attributes.StartTime ? new Date(event.attributes.StartTime) : null;
           const endTime = event.attributes.EndTime ? new Date(event.attributes.EndTime) : null;
           const now = new Date();
@@ -266,8 +269,9 @@ export const UpcomingEvents = () => {
                     </span>
                   )}
 
-                  {/* Weekly Puja Tag - Simple right corner placement */}
-                  {isWeeklyPuja(event.attributes.EndTime) && (
+
+                 {/* Weekly Puja Tag - Simple right corner placement  */}
+                  {isWeeklyPuja(event.attributes.StartTime, event.attributes.EndTime) && (
                     <div className="absolute top-0 right-0">
                       <WeeklyPujaTag />
                     </div>

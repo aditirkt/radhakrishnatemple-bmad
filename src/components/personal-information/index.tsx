@@ -110,7 +110,7 @@ export const PersonalInformation: FC<PersonalInformationProps> = ({
         <div className="flex flex-col gap-1">
           <span className="ml-5 font-satoshi-medium text-sm leading-6 text-heading">Seva Date *</span>
           <DatePicker
-            value={formValues.donationDate || new Date().toISOString().split('T')[0]}
+            value={formValues.donationDate || new Date().toLocaleDateString('en-CA')}
             onChange={(value) => handleFormValues('donationDate', value)}
             error={errors.donationDate}
             colorScheme="primary"
