@@ -230,10 +230,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
                 <PersonalInformation
                   {...formValues}
                   handleFormValues={handleFormValues}
-                  errors={{
-                    ...contactDetailsErrors,
-                    amount: selectedAmount.toString(),
-                  }}
+                  errors={contactDetailsErrors}
                   slug={slug}
                 />
               </div>
@@ -247,10 +244,7 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
                 <PersonalInformation
                   {...formValues}
                   handleFormValues={handleFormValues}
-                  errors={{
-                    ...contactDetailsErrors,
-                    amount: selectedAmount.toString(),
-                  }}
+                  errors={contactDetailsErrors}
                   slug={slug}
                 />
               </div>
