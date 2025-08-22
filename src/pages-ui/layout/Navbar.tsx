@@ -69,12 +69,8 @@ const Navbar = () => {
           href: 'https://www.radhakrishnatemple.net/sites/default/files/Documents/RKT-Calendar-2025.pdf',
         },
         {
-          title: 'Dallas Yoga Fest',
-          href: 'https://www.radhakrishnatemple.net/dallas-yoga-fest',
-        },
-        {
-          title: 'Sanskriti',
-          href: 'https://www.radhakrishnatemple.net/sanskriti',
+          title: 'Ganesh Chaturthi',
+          href: 'https://www.radhakrishnatemple.net/ganesh-chaturthi',
         },
         {
           title: 'Programs With Swamiji',
