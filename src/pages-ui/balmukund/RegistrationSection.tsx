@@ -32,10 +32,33 @@ export default function RegistrationSection() {
                       <Gift className="w-5 h-5 text-primary" />
                       <span className="font-satoshi-medium text-primary-text">Includes Starter Kit</span>
                     </div>
-                    <p className="text-4xl font-marcellus text-heading mb-2">$400</p>
-                    <p className="text-primary-text font-satoshi-regular">
+                    <p className="text-primary-text font-satoshi-regular mb-6">
                       (includes Balmukund bag, t-shirt, folder, pencil pouch, printed material etc.)
                     </p>
+
+                    {/* Pricing Structure */}
+                    <div className="space-y-4 text-left max-w-md mx-auto">
+                      <div className="bg-primaryLight rounded-[20px] p-4">
+                        <h4 className="font-satoshi-bold text-lg text-primary mb-2">Regular Pricing - $400</h4>
+                        <p className="text-sm text-primary-text font-satoshi-regular">
+                          Full Year: 2025-2026; Standard rate after Early Bird ends, until classes begin
+                        </p>
+                      </div>
+
+                      <div className="bg-green-50 border-2 border-green-200 rounded-[20px] p-4">
+                        <h4 className="font-satoshi-bold text-lg text-green-700 mb-2">Early Bird Rate – $375</h4>
+                        <p className="text-sm text-primary-text font-satoshi-regular">
+                          Discounted price for those who register before the deadline, June 10th
+                        </p>
+                      </div>
+
+                      <div className="bg-orange-50 border-2 border-orange-200 rounded-[20px] p-4">
+                        <h4 className="font-satoshi-bold text-lg text-orange-700 mb-2">Post-Deadline Rate – $425</h4>
+                        <p className="text-sm text-primary-text font-satoshi-regular">
+                          Applies once classes have started or after the registration deadline, Aug 15th
+                        </p>
+                      </div>
+                    </div>
                   </div>
 
                   {/* Session Registration Links */}
@@ -46,7 +69,7 @@ export default function RegistrationSection() {
                         Click on your preferred session time below to register
                       </p>
                     </div>
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-2 max-w-2xl mx-auto">
                       <motion.a
                         href="https://www.tickettailor.com/events/balmukund/1693655"
                         target="_blank"
@@ -64,7 +87,7 @@ export default function RegistrationSection() {
                       </motion.a>
 
                       <motion.a
-                        href="http://tickettailor.com/events/balmukund/1661553"
+                        href="https://app.tickettailor.com/events/balmukund/1661549"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group relative flex flex-col items-center justify-center gap-3 bg-primary text-white p-6 rounded-[30px] hover:bg-primary/90 transition-all duration-300 transform hover:scale-[1.02] shadow-md border-2 border-transparent hover:border-white"
@@ -73,23 +96,7 @@ export default function RegistrationSection() {
                       >
                         <Calendar className="w-8 h-8" />
                         <div className="text-center">
-                          <span className="block font-satoshi-bold text-lg mb-1">Sunday Session 1</span>
-                          <span className="text-sm text-white/90">9 AM - 10:45 AM</span>
-                        </div>
-                        <ArrowRight className="w-5 h-5 absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                      </motion.a>
-
-                      <motion.a
-                        href="https://app.tickettailor.com/events/balmukund/1661549"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group relative flex flex-col items-center justify-center gap-3 bg-primary text-white p-6 rounded-[30px] hover:bg-primary/90 transition-all duration-300 transform hover:scale-[1.02] shadow-md border-2 border-transparent hover:border-white sm:col-span-2 lg:col-span-1"
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                      >
-                        <Calendar className="w-8 h-8" />
-                        <div className="text-center">
-                          <span className="block font-satoshi-bold text-lg mb-1">Sunday Session 2</span>
+                          <span className="block font-satoshi-bold text-lg mb-1">Sunday Session</span>
                           <span className="text-sm text-white/90">11 AM - 1 PM</span>
                         </div>
                         <ArrowRight className="w-5 h-5 absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
