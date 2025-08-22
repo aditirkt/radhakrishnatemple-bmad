@@ -1,8 +1,7 @@
 import { Metadata } from 'next';
-import Script from 'next/script';
 
 export const metadata: Metadata = {
-  title: 'RKT Youth Club 2025-2026 | Holistic Youth Development Program | Radha Krishna Temple Dallas',
+  title: 'Youth Club at Radhakrishna Temple Dallas',
   description:
     'Join RKT Youth Club for holistic youth development. Ages 13+. Learn leadership, communication, human excellence, service mindset, and career exploration. Saturday & Sunday batches available.',
   keywords: [
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
     'teen spiritual development',
   ],
   openGraph: {
-    title: 'RKT Youth Club 2025-2026 | Holistic Youth Development Program | Radha Krishna Temple',
+    title: 'Youth Club at RadhaKrishna Temple Dallas',
     description:
       'Holistic youth development program for ages 13+. Learn leadership, communication, human excellence, service mindset, and career exploration. Saturday & Sunday batches available.',
     url: 'https://www.radhakrishnatemple.net/youthclub',
@@ -32,7 +31,7 @@ export const metadata: Metadata = {
         url: 'https://www.radhakrishnatemple.net/youthclub/youth-club-hero.webp',
         width: 1200,
         height: 630,
-        alt: 'RKT Youth Club Holistic Youth Development Program at Radha Krishna Temple Allen TX',
+        alt: 'Youth Club at Radha Krishna Temple Allen TX',
       },
     ],
   },
@@ -69,87 +68,7 @@ export const metadata: Metadata = {
   },
 };
 
-// JSON-LD Schema for RKT Youth Club Program
-const youthClubSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Course',
-  name: 'RKT Youth Club Holistic Youth Development Program',
-  description:
-    'Holistic youth development program for ages 13+ focusing on leadership, communication, human excellence, service mindset, and career exploration.',
-  provider: {
-    '@type': 'Organization',
-    name: 'Radha Krishna Temple',
-    url: 'https://radhakrishnatemple.net',
-    logo: 'https://www.radhakrishnatemple.net/logo.webp',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '1450 N. Watters Road',
-      addressLocality: 'Allen',
-      addressRegion: 'TX',
-      postalCode: '75013',
-      addressCountry: 'US',
-    },
-    telephone: '469-795-9130',
-    sameAs: [
-      'https://www.facebook.com/radhakrishnatemple',
-      'https://www.instagram.com/radhakrishnatemple',
-      'https://www.youtube.com/@radhakrishnatemple',
-    ],
-  },
-  coursePrerequisites: 'Youth 13+ years',
-  educationalLevel: 'High School',
-  timeRequired: 'P1H30M',
-  courseMode: 'Offline',
-  location: {
-    '@type': 'Place',
-    name: 'Radha Krishna Temple',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '1450 N. Watters Road',
-      addressLocality: 'Allen',
-      addressRegion: 'TX',
-      postalCode: '75013',
-      addressCountry: 'US',
-    },
-  },
-  startDate: '2025-08-16',
-  endDate: '2026-05-31',
-  schedule: [
-    {
-      '@type': 'Schedule',
-      byDay: 'Saturday',
-      startTime: '14:30',
-      endTime: '16:00',
-    },
-    {
-      '@type': 'Schedule',
-      byDay: 'Sunday',
-      startTime: '10:30',
-      endTime: '12:00',
-    },
-  ],
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
-  },
-};
-
-export function YouthClubScripts() {
-  return (
-    <>
-      <Script
-        id="youth-club-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(youthClubSchema),
-        }}
-      />
-    </>
-  );
-}
-
+// Schema is now handled in the client component following balmukund/prem yoga pattern
 export default function PageServer() {
-  return <YouthClubScripts />;
+  return null;
 }
