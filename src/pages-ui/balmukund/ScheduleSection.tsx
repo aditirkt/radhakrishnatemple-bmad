@@ -14,15 +14,10 @@ export default function ScheduleSection() {
                     <p className="text-lg font-satoshi-medium text-primary-text">10:00 AM – 12:00 Noon</p>
                   </div>
                   <div className="text-center">
-                    <h3 className="text-2xl font-marcellus text-heading mb-4">Sunday Sessions</h3>
+                    <h3 className="text-2xl font-marcellus text-heading mb-4">Sunday Session</h3>
                     <div className="space-y-2">
                       <div>
-                        <span className="block text-lg font-satoshi-medium text-primary-text">Session 1</span>
-                        <span className="text-primary-text font-satoshi-regular">9:00 – 10:45 AM</span>
-                      </div>
-                      <div>
-                        <span className="block text-lg font-satoshi-medium text-primary-text">Session 2</span>
-                        <span className="text-primary-text font-satoshi-regular">11:00 AM – 1:00 PM</span>
+                        <span className="block text-lg font-satoshi-medium text-primary-text">11:00 AM – 1:00 PM</span>
                       </div>
                     </div>
                   </div>

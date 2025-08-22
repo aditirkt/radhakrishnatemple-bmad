@@ -116,16 +116,7 @@ export default function HeroSection() {
               Saturday Session (10 AM - 12 Noon)
             </motion.button>
           </a>
-          <a href="http://tickettailor.com/events/balmukund/1661553" target="_blank" rel="noopener noreferrer">
-            <motion.button
-              className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-satoshi-medium hover:bg-primary/90 transition-colors shadow-lg"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Calendar className="w-5 h-5" />
-              Sunday Session 1 (9 AM - 10:45 AM)
-            </motion.button>
-          </a>
+
           <a href="https://app.tickettailor.com/events/balmukund/1661549" target="_blank" rel="noopener noreferrer">
             <motion.button
               className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-satoshi-medium hover:bg-primary/90 transition-colors shadow-lg"
@@ -133,7 +124,7 @@ export default function HeroSection() {
               whileTap={{ scale: 0.95 }}
             >
               <Calendar className="w-5 h-5" />
-              Sunday Session 2 (11 AM - 1 PM)
+              Sunday Session (11 AM - 1 PM)
             </motion.button>
           </a>
         </motion.div>

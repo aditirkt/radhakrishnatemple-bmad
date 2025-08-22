@@ -4,7 +4,7 @@ import Script from 'next/script';
 export const metadata: Metadata = {
   title: 'Bal Mukund Classes 2025-2026 | Character Building Program | Radha Krishna Temple Dallas',
   description:
-    'Enroll your child in Bal Mukund character-building program at Radha Krishna Temple, Allen TX. Vedic wisdom classes for ages 5-15. Every Sunday 9 AM & 11 AM. Register now for $375 early bird!',
+    'Enroll your child in Bal Mukund character-building program at Radha Krishna Temple, Allen TX. Vedic wisdom classes for ages 5-15. Every Sunday 11 AM. Register now for $375 early bird!',
   keywords: [
     'Bal Mukund classes',
     'character building program',
@@ -126,8 +126,8 @@ const balMukundSchema = {
   schedule: {
     '@type': 'Schedule',
     dayOfWeek: 'Sunday',
-    startTime: ['09:00', '11:00'],
-    endTime: ['10:45', '13:00'],
+    startTime: '11:00',
+    endTime: '13:00',
     repeatFrequency: 'P1W', // Weekly
   },
   location: {
