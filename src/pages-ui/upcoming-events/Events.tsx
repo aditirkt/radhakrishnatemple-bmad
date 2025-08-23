@@ -269,8 +269,7 @@ export const UpcomingEvents = () => {
                     </span>
                   )}
 
-
-                 {/* Weekly Puja Tag - Simple right corner placement  */}
+                  {/* Weekly Puja Tag - Simple right corner placement  */}
                   {isWeeklyPuja(event.attributes.StartTime, event.attributes.EndTime) && (
                     <div className="absolute top-0 right-0">
                       <WeeklyPujaTag />

@@ -14,7 +14,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(({ error, button, 
         'flex justify-between font-satoshi-regular rounded-[56px] border pl-5 pr-2 cursor-pointer',
         button ? 'py-2' : 'py-3',
         props.disabled ? 'bg-disabled' : 'bg-white',
-        error ? 'border-red-500' : 'border-rose-300',
+        error ? 'border-red-500' : 'border-dark-beige',
         props.className,
       )}
     >

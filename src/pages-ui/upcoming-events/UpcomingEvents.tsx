@@ -15,11 +15,6 @@ const Tabs = () => {
       content: <UpcomingEvents />,
     },
     {
-      id: 'Tab2',
-      label: 'Weekly Poojas',
-      content: 'Currently no events are available',
-    },
-    {
       id: 'Tab3',
       label: 'Community Offerings',
       content: <CommunityOfferings />,

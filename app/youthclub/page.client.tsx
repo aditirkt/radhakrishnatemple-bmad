@@ -52,10 +52,24 @@ export default function PageClient() {
               name: 'Radhakrishna Temple',
               url: 'https://www.radhakrishnatemple.net',
             },
+            offers: {
+              '@type': 'Offer',
+              price: '120',
+              priceCurrency: 'USD',
+              availability: 'https://schema.org/InStock',
+              validFrom: '2025-01-01',
+            },
             hasCourseInstance: {
               '@type': 'CourseInstance',
               name: 'Youth Club - Regular Sessions',
-              courseMode: 'Offline',
+              courseMode: 'https://schema.org/Offline',
+              courseSchedule: {
+                '@type': 'Schedule',
+                repeatFrequency: 'https://schema.org/Weekly',
+                byDay: ['https://schema.org/Sunday'],
+                startTime: '12:00',
+                endTime: '13:30',
+              },
               location: {
                 '@type': 'Place',
                 name: 'Radhakrishna Temple',
@@ -67,20 +81,6 @@ export default function PageClient() {
                   postalCode: '75013',
                   addressCountry: 'US',
                 },
-              },
-              eventSchedule: {
-                '@type': 'Schedule',
-                repeatFrequency: 'https://schema.org/Weekly',
-                byDay: ['https://schema.org/Sunday'],
-                startTime: '12:00',
-                endTime: '13:30',
-              },
-              offers: {
-                '@type': 'Offer',
-                price: '120',
-                priceCurrency: 'USD',
-                availability: 'https://schema.org/InStock',
-                validFrom: '2025-01-01',
               },
               audience: {
                 '@type': 'Audience',
