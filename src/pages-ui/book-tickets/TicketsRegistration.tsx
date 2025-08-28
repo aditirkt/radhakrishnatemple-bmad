@@ -1,11 +1,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+
 import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 
-import { useUserStore } from './../../zustand/user-store';
 import { CheckoutForm } from '../payment-summary/checkout-form';
+import { useUserStore } from './../../zustand/user-store';
+
 import { validateName, validateEmail, validatePhone, validateCity } from './utils/validation';
 import {
   EventTicket,
@@ -16,6 +18,7 @@ import {
   PrimaryRegistrant,
   ValidationErrors,
 } from './types';
+
 import PaymentSummary from './components/PaymentSummary';
 import RegistrationFormView from './components/RegistrationFormView';
 
@@ -189,7 +192,7 @@ const RegistrationForm = () => {
       }
     };
 
-    fetchTicketsAndAddons();
+    void fetchTicketsAndAddons();
   }, []);
 
   // Handle ticket quantity changes

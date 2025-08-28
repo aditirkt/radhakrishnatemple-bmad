@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
+
 import { FamilyMember, PrimaryRegistrant, ValidationErrors } from '../types';
 
 interface RegistrantFormProps {

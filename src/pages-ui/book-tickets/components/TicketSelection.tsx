@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { EventAddon, SelectedAddon, SelectedBaseTicket } from '../types';
 
 interface TicketSelectionProps {

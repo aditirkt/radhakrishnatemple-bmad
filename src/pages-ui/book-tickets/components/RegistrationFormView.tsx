@@ -1,6 +1,8 @@
 import React from 'react';
+
 import RegistrantForm from './RegistrantForm';
 import TicketSelection from './TicketSelection';
+
 import {
   EventTicket,
   EventAddon,
@@ -383,7 +385,21 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
             disabled={isSubmitting}
             onClick={(e) => {
               e.preventDefault();
-              onSubmit(e as any);
+              // Call onSubmit with a minimal event object
+              const minimalEvent = {
+                preventDefault: () => {},
+                target: e.target,
+                currentTarget: e.currentTarget,
+                type: 'submit',
+                bubbles: false,
+                cancelable: false,
+                defaultPrevented: false,
+                eventPhase: 0,
+                isTrusted: false,
+                timeStamp: Date.now(),
+                nativeEvent: e.nativeEvent,
+              } as unknown as React.FormEvent<HTMLFormElement>;
+              onSubmit(minimalEvent);
             }}
             className={`w-full rounded-full py-4 text-lg font-semibold text-white transition ${
               isSubmitting ? 'bg-gray-500 cursor-not-allowed opacity-70' : 'bg-primary hover:opacity-90'
