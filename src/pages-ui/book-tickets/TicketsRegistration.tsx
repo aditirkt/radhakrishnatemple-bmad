@@ -6,6 +6,7 @@ import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 
 import { CheckoutForm } from '../payment-summary/checkout-form';
+
 import { useUserStore } from './../../zustand/user-store';
 
 import { validateName, validateEmail, validatePhone, validateCity } from './utils/validation';
@@ -20,6 +21,7 @@ import {
 } from './types';
 
 import PaymentSummary from './components/PaymentSummary';
+
 import RegistrationFormView from './components/RegistrationFormView';
 
 // Create a singleton Stripe instance

@@ -1,8 +1,5 @@
 import React from 'react';
 
-import RegistrantForm from './RegistrantForm';
-import TicketSelection from './TicketSelection';
-
 import {
   EventTicket,
   EventAddon,
@@ -12,6 +9,9 @@ import {
   PrimaryRegistrant,
   ValidationErrors,
 } from '../types';
+
+import RegistrantForm from './RegistrantForm';
+import TicketSelection from './TicketSelection';
 
 interface RegistrationFormViewProps {
   isLoadingTickets: boolean;

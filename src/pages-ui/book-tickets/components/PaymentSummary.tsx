@@ -1,10 +1,12 @@
 import React from 'react';
 
+import { PrimaryRegistrant, SelectedBaseTicket, SelectedAddon, EventAddon } from '../types';
+
 interface PaymentSummaryProps {
-  primaryRegistrant: any;
-  selectedBaseTicket: any;
-  selectedAddons: any[];
-  addons: any[];
+  primaryRegistrant: PrimaryRegistrant;
+  selectedBaseTicket: SelectedBaseTicket | null;
+  selectedAddons: SelectedAddon[];
+  addons: EventAddon[];
   getTotalPrice: () => number;
   isSubmitting: boolean;
   onBack: () => void;
@@ -94,7 +96,7 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
 
               // Add main ticket
               if (selectedBaseTicket) {
-                const key = selectedBaseTicket.ticketName.toLowerCase();
+                const key: string = selectedBaseTicket.ticketName.toLowerCase();
                 const addonData = addons.find((a) => a.title.toLowerCase() === key);
                 if (addonData) {
                   const totalQuantity = selectedAddons.find((addon) => addon.addonId === addonData.id)?.quantity || 1;
@@ -112,7 +114,7 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
                 const addonData = addons.find((a) => a.id === addon.addonId);
                 if (!addonData) return;
 
-                const key = addon.addonTitle.toLowerCase();
+                const key: string = addon.addonTitle.toLowerCase();
                 const price = parseFloat(addonData.usdPrice);
 
                 // Skip if this is the main ticket type (already added above)
@@ -122,8 +124,10 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
 
                 if (ticketSummary.has(key)) {
                   // Combine with existing ticket type
-                  const existing = ticketSummary.get(key)!;
-                  existing.quantity += addon.quantity;
+                  const existing = ticketSummary.get(key);
+                  if (existing) {
+                    existing.quantity += addon.quantity;
+                  }
                 } else {
                   // Add new ticket type
                   ticketSummary.set(key, {
