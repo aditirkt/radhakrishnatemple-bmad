@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { FamilyMember, PrimaryRegistrant, ValidationErrors } from '../types';
+import { DatePicker } from '../../../components/datepicker/datepicker';
 
 interface RegistrantFormProps {
   data: FamilyMember | PrimaryRegistrant;
@@ -250,6 +251,39 @@ const RegistrantForm: React.FC<RegistrantFormProps> = ({
               {getFieldError('city')}
             </p>
           )}
+        </div>
+      )}
+
+      {/* Start Date - only for primary registrant */}
+      {!isFamily && (
+        <div className="flex flex-col space-y-2">
+          <label className="font-semibold text-white">
+            Start Date <span className="text-gray-400">(Optional)</span>
+          </label>
+          <DatePicker
+            value={(data as PrimaryRegistrant).startDate || ''}
+            onChange={(value) => onChange(data.id, 'startDate', value)}
+            error={getFieldError('startDate')}
+            required={false}
+            colorScheme="dark"
+          />
+        </div>
+      )}
+
+      {/* End Date - only for primary registrant */}
+      {!isFamily && (
+        <div className="flex flex-col space-y-2">
+          <label className="font-semibold text-white">
+            End Date <span className="text-gray-400">(Optional)</span>
+          </label>
+          <DatePicker
+            value={(data as PrimaryRegistrant).endDate || ''}
+            onChange={(value) => onChange(data.id, 'endDate', value)}
+            error={getFieldError('endDate')}
+            min={(data as PrimaryRegistrant).startDate || undefined}
+            required={false}
+            colorScheme="dark"
+          />
         </div>
       )}
     </div>

@@ -62,6 +62,8 @@ export interface PrimaryRegistrant {
   city: string;
   countryCode: string;
   joinWhatsApp: boolean;
+  startDate: string;
+  endDate: string;
 }
 
 export interface ValidationErrors {
@@ -71,6 +73,8 @@ export interface ValidationErrors {
     email?: string;
     phone?: string;
     city?: string;
+    startDate?: string;
+    endDate?: string;
   };
   family?: {
     [key: string]:

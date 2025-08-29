@@ -122,6 +122,8 @@ const RegistrationForm = () => {
     city: accountDetails.city || '',
     countryCode: '+1',
     joinWhatsApp: true,
+    startDate: '',
+    endDate: '',
   });
 
   // Family members state
@@ -152,6 +154,8 @@ const RegistrationForm = () => {
         city: accountDetails.city || '',
         countryCode: '+1',
         joinWhatsApp: true,
+        startDate: '',
+        endDate: '',
       });
     }
   }, [accountDetails]);
@@ -270,6 +274,22 @@ const RegistrationForm = () => {
           break;
         case 'city':
           validationResult = validateCity(value);
+          break;
+        case 'startDate':
+          // Start date is optional, but if provided, validate it's before end date
+          if (value && primaryRegistrant.endDate && value >= primaryRegistrant.endDate) {
+            validationResult = { isValid: false, message: 'Start date must be before end date' };
+          } else {
+            validationResult = { isValid: true, message: '' };
+          }
+          break;
+        case 'endDate':
+          // End date is optional, but if provided, validate it's after start date
+          if (value && primaryRegistrant.startDate && value <= primaryRegistrant.startDate) {
+            validationResult = { isValid: false, message: 'End date must be after start date' };
+          } else {
+            validationResult = { isValid: true, message: '' };
+          }
           break;
       }
 
@@ -472,6 +492,8 @@ const RegistrationForm = () => {
         city: '',
         countryCode: '+1',
         joinWhatsApp: true,
+        startDate: '',
+        endDate: '',
       });
 
       setFamilyMembers([]);
@@ -551,9 +573,9 @@ const RegistrationForm = () => {
         saveForFutureUse: true,
         discoveryMethod: '',
         additionalInformation: {
-          arrivalDate: new Date().toISOString().split('T')[0],
+          arrivalDate: primaryRegistrant.startDate || new Date().toISOString().split('T')[0],
           arrivalTime: '00:00:00',
-          departureDate: new Date().toISOString().split('T')[0],
+          departureDate: primaryRegistrant.endDate || new Date().toISOString().split('T')[0],
           departureTime: '00:00:00',
         },
         comment: '',
@@ -562,7 +584,9 @@ const RegistrationForm = () => {
           firstName: member.firstName,
           lastName: member.lastName,
           email: member.email.toLowerCase(),
-          phoneNumber: member.phone ? `${member.countryCode}${member.phone}` : '',
+          age: 30,
+          gender: 'male',
+          ticketType: selectedBaseTicket ? selectedBaseTicket.ticketName.toLowerCase() : '',
         })),
         eventAddons: (() => {
           const addonItems: Array<{
@@ -604,6 +628,61 @@ const RegistrationForm = () => {
           });
 
           return addonItems;
+        })(),
+        subevents: (() => {
+          const subeventItems: Array<{
+            id: number;
+            name: string;
+            startDate: string;
+            endDate: string;
+            description: string;
+          }> = [];
+
+          // Add base ticket as a subevent
+          if (selectedBaseTicket) {
+            const matchingAddon = addons.find(
+              (a) => a.title.toLowerCase() === selectedBaseTicket.ticketName.toLowerCase(),
+            );
+            if (matchingAddon) {
+              subeventItems.push({
+                id: matchingAddon.id,
+                name: `${selectedBaseTicket.ticketName} Ticket`,
+                startDate: primaryRegistrant.startDate
+                  ? new Date(primaryRegistrant.startDate).toISOString()
+                  : new Date().toISOString(),
+                endDate: primaryRegistrant.endDate
+                  ? new Date(primaryRegistrant.endDate).toISOString()
+                  : new Date().toISOString(),
+                description: `Registration for ${selectedBaseTicket.ticketName.toLowerCase()} ticket`,
+              });
+            }
+          }
+
+          // Add other addons as subevents
+          selectedAddons.forEach((selectedTicket) => {
+            const ticket = addons.find((t) => t.id === selectedTicket.addonId);
+            if (ticket && selectedBaseTicket) {
+              if (ticket.title.toLowerCase() === selectedBaseTicket.ticketName.toLowerCase()) {
+                return; // Skip if this is the main ticket type
+              }
+            }
+
+            if (ticket) {
+              subeventItems.push({
+                id: ticket.id,
+                name: ticket.title,
+                startDate: primaryRegistrant.startDate
+                  ? new Date(primaryRegistrant.startDate).toISOString()
+                  : new Date().toISOString(),
+                endDate: primaryRegistrant.endDate
+                  ? new Date(primaryRegistrant.endDate).toISOString()
+                  : new Date().toISOString(),
+                description: `Registration for ${ticket.title} - Quantity: ${selectedTicket.quantity}`,
+              });
+            }
+          });
+
+          return subeventItems;
         })(),
         paymentService: isForPayment ? 'stripe' : undefined,
       };
@@ -698,6 +777,8 @@ const RegistrationForm = () => {
       city: '',
       countryCode: '+1',
       joinWhatsApp: true,
+      startDate: '',
+      endDate: '',
     });
     setFamilyMembers([]);
     setSelectedAddons([]);
