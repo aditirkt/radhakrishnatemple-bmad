@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { FamilyMember, PrimaryRegistrant, ValidationErrors } from '../types';
-import { DatePicker } from '../../../components/datepicker/datepicker';
 
 interface RegistrantFormProps {
   data: FamilyMember | PrimaryRegistrant;
@@ -10,6 +9,7 @@ interface RegistrantFormProps {
   isFamily?: boolean;
   familyIndex?: number;
   errors?: ValidationErrors;
+  isFamilyTicket?: boolean; // New prop to identify family pass tickets
 }
 
 const RegistrantForm: React.FC<RegistrantFormProps> = ({
@@ -19,6 +19,7 @@ const RegistrantForm: React.FC<RegistrantFormProps> = ({
   isFamily = false,
   familyIndex = 0,
   errors,
+  isFamilyTicket = false,
 }) => {
   const countryCodes = [
     { code: '+1', label: 'United States' },
@@ -48,15 +49,23 @@ const RegistrantForm: React.FC<RegistrantFormProps> = ({
   return (
     <div className={`space-y-6 ${isFamily ? 'bg-white/5 p-4 rounded-lg border border-white/20' : ''}`}>
       {isFamily && (
-        <div className="flex justify-between items-center mb-2">
-          <h3 className="text-xl font-semibold text-white">Family Member {familyIndex + 1}</h3>
-          {onRemove && (
+        <div className="mb-2 flex items-center justify-between">
+          <h3 className="text-xl font-semibold text-white"> Member {familyIndex + 1}</h3>
+          {onRemove && !isFamilyTicket && (
             <button
               type="button"
               onClick={() => onRemove(data.id)}
-              className="text-red-300 hover:text-red-100 text-sm font-medium"
+              className="text-red-400 hover:text-red-300 transition-colors p-1"
+              title="Remove family member"
             >
-              Remove
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                />
+              </svg>
             </button>
           )}
         </div>
@@ -251,39 +260,6 @@ const RegistrantForm: React.FC<RegistrantFormProps> = ({
               {getFieldError('city')}
             </p>
           )}
-        </div>
-      )}
-
-      {/* Start Date - only for primary registrant */}
-      {!isFamily && (
-        <div className="flex flex-col space-y-2">
-          <label className="font-semibold text-white">
-            Start Date <span className="text-gray-400">(Optional)</span>
-          </label>
-          <DatePicker
-            value={(data as PrimaryRegistrant).startDate || ''}
-            onChange={(value) => onChange(data.id, 'startDate', value)}
-            error={getFieldError('startDate')}
-            required={false}
-            colorScheme="dark"
-          />
-        </div>
-      )}
-
-      {/* End Date - only for primary registrant */}
-      {!isFamily && (
-        <div className="flex flex-col space-y-2">
-          <label className="font-semibold text-white">
-            End Date <span className="text-gray-400">(Optional)</span>
-          </label>
-          <DatePicker
-            value={(data as PrimaryRegistrant).endDate || ''}
-            onChange={(value) => onChange(data.id, 'endDate', value)}
-            error={getFieldError('endDate')}
-            min={(data as PrimaryRegistrant).startDate || undefined}
-            required={false}
-            colorScheme="dark"
-          />
         </div>
       )}
     </div>

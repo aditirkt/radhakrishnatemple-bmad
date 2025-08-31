@@ -57,7 +57,7 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
                       name="ticketType"
                       checked={selectedQuantity > 0}
                       onChange={() => handleTicketTypeChange(ticket.id)}
-                      className="sr-only"
+                      className="hidden"
                     />
                     <div
                       className={`flex items-center justify-center w-4 h-4 rounded border transition-all duration-300 ${
@@ -81,6 +81,7 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
                       <h4 className="text-base font-medium text-white">{ticket.title}</h4>
                     </div>
                     <p className="text-white/70 text-sm">${ticket.usdPrice} per ticket</p>
+                    {ticket.description && <p className="text-white/60 text-xs mt-1 italic">{ticket.description}</p>}
                   </div>
                 </div>
 

@@ -12,6 +12,7 @@ import {
 
 import RegistrantForm from './RegistrantForm';
 import TicketSelection from './TicketSelection';
+import DateSelectionSection from './DateSelectionSection';
 
 interface RegistrationFormViewProps {
   isLoadingTickets: boolean;
@@ -27,11 +28,13 @@ interface RegistrationFormViewProps {
   onBaseTicketSelection: (ticketId: number) => void;
   onTicketChange: (ticketId: number, quantity: number) => void;
   onPrimaryChange: (id: string, field: string, value: string | boolean) => void;
+  onDateChange: (field: string, value: string | string[]) => void;
   onFamilyMemberChange: (id: string, field: string, value: string | boolean) => void;
   onAddFamilyMember: () => void;
   onRemoveFamilyMember: (id: string) => void;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   getTotalPrice: () => number;
+  getRequiredFamilyMemberCount: () => number;
 }
 
 const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
@@ -48,11 +51,13 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   onBaseTicketSelection,
   onTicketChange,
   onPrimaryChange,
+  onDateChange,
   onFamilyMemberChange,
   onAddFamilyMember,
   onRemoveFamilyMember,
   onSubmit,
   getTotalPrice,
+  getRequiredFamilyMemberCount,
 }) => {
   return (
     <>
@@ -106,7 +111,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                                 name="baseTicketType"
                                 checked={selectedBaseTicket?.ticketId === ticket.id}
                                 onChange={() => onBaseTicketSelection(ticket.id)}
-                                className="sr-only"
+                                className="hidden"
                               />
                               <div
                                 className={`flex items-center justify-center w-4 h-4 rounded-full border transition-all duration-300 ${
@@ -122,7 +127,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                             </div>
                             <div className="flex-1">
                               <div className="flex items-center gap-2">
-                                <h4 className="text-base font-medium text-white">{ticket.name}</h4>
+                                <h3 className="text-base font-medium text-white">{ticket.name}</h3>
                               </div>
                               <p className="text-white/80 text-sm mt-1">Ticket price</p>
                             </div>
@@ -175,19 +180,44 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
               />
             </div>
 
-            {/* Add Family Member Button */}
-            <div className="mb-0 md:mb-6">
-              <button
-                type="button"
-                onClick={onAddFamilyMember}
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-white/20 to-white/10 hover:from-white/30 hover:to-white/20 backdrop-blur-sm border border-white/20 text-white px-6 py-3 rounded-full font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                </svg>
-                Add Your Family Member
-              </button>
-            </div>
+            {/* Add Family Member Button - Only show when tickets are selected */}
+            {selectedAddons.length > 0 && (
+              <div className="mb-0 md:mb-6">
+                <div className="space-y-3">
+                  <div className="text-center">
+                    <p className="text-white/80 text-sm">
+                      Additional Members: {familyMembers.length} / {getRequiredFamilyMemberCount()}
+                      {selectedAddons.some((addon) => {
+                        const addonData = addons.find((a) => a.id === addon.addonId);
+                        return addonData && addonData.title.toLowerCase().includes('family');
+                      }) && ' (Family Pass - 4 people total)'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onAddFamilyMember}
+                    disabled={familyMembers.length >= getRequiredFamilyMemberCount()}
+                    className={`inline-flex items-center gap-2 backdrop-blur-sm border border-white/20 text-white px-6 py-3 rounded-full font-medium transition-all duration-200 ${
+                      familyMembers.length >= getRequiredFamilyMemberCount()
+                        ? 'bg-gray-500/50 cursor-not-allowed opacity-50'
+                        : 'bg-gradient-to-r from-white/20 to-white/10 hover:from-white/30 hover:to-white/20 hover:scale-105 hover:shadow-lg'
+                    }`}
+                  >
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                      />
+                    </svg>
+                    {familyMembers.length >= getRequiredFamilyMemberCount()
+                      ? 'Maximum Members Added'
+                      : 'Add Your Family Member'}
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* Desktop-only: Join WhatsApp, Terms, and Submit */}
             <div className="hidden md:block">
@@ -264,9 +294,50 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
           </form>
         </div>
 
-        {/* Right Column - Image and Family Members */}
+        {/* Right Column - Date Selection, Image, and Family Members */}
         <div className="w-full md:w-1/2">
           <div className="flex flex-col space-y-6 h-full">
+            {/* Date Selection Section - Only show when tickets are selected */}
+            {selectedBaseTicket && (
+              <div className="bg-white/5 rounded-lg p-4">
+                <DateSelectionSection
+                  ticketType={selectedBaseTicket.ticketType}
+                  startDate={primaryRegistrant.startDate}
+                  endDate={primaryRegistrant.endDate}
+                  selectedDates={primaryRegistrant.selectedDates}
+                  onDateChange={onDateChange}
+                  hasGarbaWorkshop={
+                    selectedAddons.some((addon) => {
+                      const addonData = addons.find((a) => a.id === addon.addonId);
+                      return (
+                        addonData &&
+                        addonData.title.toLowerCase().includes('garba') &&
+                        addonData.title.toLowerCase().includes('workshop')
+                      );
+                    }) || selectedBaseTicket.ticketType === 'garba-workshop'
+                  }
+                  hasMainEventTicket={
+                    selectedBaseTicket.ticketType !== 'garba-workshop' ||
+                    selectedAddons.some((addon) => {
+                      const addonData = addons.find((a) => a.id === addon.addonId);
+                      return (
+                        addonData &&
+                        (addonData.title.toLowerCase().includes('adult') ||
+                          addonData.title.toLowerCase().includes('kids') ||
+                          addonData.title.toLowerCase().includes('family') ||
+                          addonData.title.toLowerCase().includes('7-day'))
+                      );
+                    })
+                  }
+                  errors={{
+                    startDate: validationErrors.primary?.startDate,
+                    endDate: validationErrors.primary?.endDate,
+                    selectedDates: validationErrors.primary?.selectedDates,
+                  }}
+                />
+              </div>
+            )}
+
             {/* Image - Only show when no family members and on desktop */}
             {familyMembers.length === 0 && (
               <div className="hidden md:flex items-center justify-center h-full">
@@ -284,7 +355,13 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                 <div className="flex items-center justify-between">
                   <h2 className="text-lg font-semibold text-white">Family Members</h2>
                   <div className="bg-white/10 rounded-full px-3 py-1 border border-white/10">
-                    <span className="text-white/80 text-sm font-medium">{familyMembers.length} of 10 added</span>
+                    <span className="text-white/80 text-sm font-medium">
+                      {familyMembers.length} of {getRequiredFamilyMemberCount()} added
+                      {selectedAddons.some((addon) => {
+                        const addonData = addons.find((a) => a.id === addon.addonId);
+                        return addonData && addonData.title.toLowerCase().includes('family');
+                      }) && ' (Family Pass)'}
+                    </span>
                   </div>
                 </div>
 
@@ -298,46 +375,13 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                         isFamily={true}
                         familyIndex={index}
                         errors={validationErrors}
+                        isFamilyTicket={selectedAddons.some((addon) => {
+                          const addonData = addons.find((a) => a.id === addon.addonId);
+                          return addonData && addonData.title.toLowerCase().includes('family');
+                        })}
                       />
                     </div>
                   ))}
-
-                  {familyMembers.length < 10 && (
-                    <div className="pt-2">
-                      <button
-                        type="button"
-                        onClick={onAddFamilyMember}
-                        className="w-full group relative overflow-hidden bg-gradient-to-r from-white/10 to-white/5 hover:from-white/20 hover:to-white/10 border-2 border-dashed border-white/20 hover:border-white/40 text-white py-3 rounded-lg font-medium transition-all duration-300 hover:scale-[1.02]"
-                      >
-                        <div className="flex items-center justify-center gap-2">
-                          <div className="w-5 h-5 bg-white/20 rounded-full flex items-center justify-center group-hover:bg-white/30 transition-colors">
-                            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                              />
-                            </svg>
-                          </div>
-                          <span className="text-base">Add Family Member</span>
-                        </div>
-                        <div className="text-sm text-white/60 mt-1">
-                          {10 - familyMembers.length} more {10 - familyMembers.length === 1 ? 'spot' : 'spots'}{' '}
-                          available
-                        </div>
-                      </button>
-                    </div>
-                  )}
-
-                  {familyMembers.length >= 10 && (
-                    <div className="bg-amber-500/10 border border-amber-500/20 rounded p-3 text-center">
-                      <p className="text-amber-200 font-medium">Maximum family members reached (10/10)</p>
-                      <p className="mt-1 text-sm text-amber-200/70">
-                        You&apos;ve added the maximum number of family members allowed.
-                      </p>
-                    </div>
-                  )}
                 </div>
               </div>
             )}

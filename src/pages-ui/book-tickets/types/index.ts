@@ -26,6 +26,18 @@ export interface EventAddon {
   updatedAt: string;
 }
 
+// Ticket type categories for date logic
+export type TicketType = 'garba-workshop' | 'adult-pass' | 'kids-pass' | 'family-pass' | '7-day-adult' | '7-day-kids';
+
+// Date selection interface
+export interface DateSelection {
+  startDate: string;
+  endDate: string;
+  selectedDates: string[];
+  isDateRequired: boolean;
+  isDateEditable: boolean;
+}
+
 // Selected base ticket interface
 export interface SelectedBaseTicket {
   ticketId: number;
@@ -33,6 +45,7 @@ export interface SelectedBaseTicket {
   price: number;
   quantity: number;
   totalPrice: number;
+  ticketType: TicketType;
 }
 
 // Selected addon interface
@@ -64,6 +77,7 @@ export interface PrimaryRegistrant {
   joinWhatsApp: boolean;
   startDate: string;
   endDate: string;
+  selectedDates: string[];
 }
 
 export interface ValidationErrors {
@@ -75,6 +89,7 @@ export interface ValidationErrors {
     city?: string;
     startDate?: string;
     endDate?: string;
+    selectedDates?: string;
   };
   family?: {
     [key: string]:
