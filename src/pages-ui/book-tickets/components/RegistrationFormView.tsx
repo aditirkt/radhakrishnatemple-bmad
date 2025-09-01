@@ -437,8 +437,8 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                     <div className="flex-1">
                       <h3 className="text-yellow-400 font-medium">Family Pass Selected</h3>
                       <p className="text-yellow-300 text-sm mt-1">
-                        You've selected a family pass but the family member forms haven't appeared yet. Click the
-                        "Create Family Member Forms" button above to create them.
+                        You&apos;ve selected a family pass but the family member forms haven&apos;t appeared yet. Click
+                        the &ldquo;Create Family Member Forms&rdquo; button above to create them.
                       </p>
                     </div>
                     <button
