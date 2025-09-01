@@ -8,8 +8,8 @@ import {
   GARBA_WORKSHOP_DATES,
   PASS_TICKET_START_DATE,
   PASS_TICKET_END_DATE,
-  SEVEN_DAY_START_DATE,
-  SEVEN_DAY_END_DATE,
+  TEN_DAY_START_DATE,
+  TEN_DAY_END_DATE,
 } from '../utils/date-logic';
 
 import { DatePicker } from '../../../components/datepicker/datepicker';
@@ -55,14 +55,8 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
       const dates = getAvailableDatesForPicker(ticketType);
       setDateRules(rules);
       setAvailableDates(dates);
-
-      // Auto-set dates for 7-day passes
-      if (ticketType === '7-day-adult' || ticketType === '7-day-kids') {
-        onDateChange('startDate', SEVEN_DAY_START_DATE);
-        onDateChange('endDate', SEVEN_DAY_END_DATE);
-      }
     }
-  }, [ticketType, onDateChange]);
+  }, [ticketType]);
 
   if (!ticketType || !dateRules) {
     return null;
@@ -127,13 +121,13 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
 
   const renderFixedDates = () => (
     <div className="space-y-3">
-      <p className="text-white/80 text-sm">Your 7-day pass covers the following dates:</p>
+      <p className="text-white/80 text-sm">Your 10-day pass covers the following dates:</p>
       <div className="bg-primary/10 border border-primary/30 rounded-lg p-4">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-white font-medium">
               {(() => {
-                const [year, month, day] = SEVEN_DAY_START_DATE.split('-').map(Number);
+                const [year, month, day] = TEN_DAY_START_DATE.split('-').map(Number);
                 return new Date(year, month - 1, day).toLocaleDateString('en-US', {
                   weekday: 'long',
                   year: 'numeric',
@@ -152,7 +146,7 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
           <div className="text-right">
             <p className="text-white font-medium">
               {(() => {
-                const [year, month, day] = SEVEN_DAY_END_DATE.split('-').map(Number);
+                const [year, month, day] = TEN_DAY_END_DATE.split('-').map(Number);
                 return new Date(year, month - 1, day).toLocaleDateString('en-US', {
                   weekday: 'long',
                   year: 'numeric',
@@ -184,8 +178,8 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
           {(ticketType === 'adult-pass' || ticketType === 'kids-pass' || ticketType === 'family-pass') &&
             renderDateRangePicker()}
 
-          {/* Show fixed dates for 7-Day Pass tickets */}
-          {(ticketType === '7-day-adult' || ticketType === '7-day-kids') && renderFixedDates()}
+          {/* Show fixed dates for 10-Day Pass tickets */}
+          {(ticketType === 'all-10-day-adult' || ticketType === 'all-10-day-kids') && renderFixedDates()}
 
           {/* Show date range picker when base ticket is workshop but main event tickets are in addons */}
           {ticketType === 'garba-workshop' && hasMainEventTicket && (

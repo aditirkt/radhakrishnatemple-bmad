@@ -27,7 +27,13 @@ export interface EventAddon {
 }
 
 // Ticket type categories for date logic
-export type TicketType = 'garba-workshop' | 'adult-pass' | 'kids-pass' | 'family-pass' | '7-day-adult' | '7-day-kids';
+export type TicketType =
+  | 'garba-workshop'
+  | 'adult-pass'
+  | 'kids-pass'
+  | 'family-pass'
+  | 'all-10-day-adult'
+  | 'all-10-day-kids';
 
 // Date selection interface
 export interface DateSelection {

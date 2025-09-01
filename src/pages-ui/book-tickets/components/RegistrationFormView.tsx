@@ -325,7 +325,8 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                         (addonData.title.toLowerCase().includes('adult') ||
                           addonData.title.toLowerCase().includes('kids') ||
                           addonData.title.toLowerCase().includes('family') ||
-                          addonData.title.toLowerCase().includes('7-day'))
+                          addonData.title.toLowerCase().includes('10-day') ||
+                          addonData.title.toLowerCase().includes('all 10 day'))
                       );
                     })
                   }

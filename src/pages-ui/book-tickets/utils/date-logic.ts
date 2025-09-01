@@ -7,9 +7,9 @@ export const GARBA_WORKSHOP_DATES = ['2025-09-13', '2025-09-20'];
 export const PASS_TICKET_START_DATE = '2025-09-21';
 export const PASS_TICKET_END_DATE = '2025-10-01';
 
-// Date range for 7-Day Pass tickets
-export const SEVEN_DAY_START_DATE = '2025-09-21';
-export const SEVEN_DAY_END_DATE = '2025-10-01';
+// Date range for 10-Day Pass tickets
+export const TEN_DAY_START_DATE = '2025-09-21';
+export const TEN_DAY_END_DATE = '2025-10-01';
 
 // Function to determine ticket type from ticket name
 export const getTicketType = (ticketName: string): TicketType => {
@@ -17,11 +17,11 @@ export const getTicketType = (ticketName: string): TicketType => {
 
   if (name.includes('garba') && name.includes('workshop')) {
     return 'garba-workshop';
-  } else if (name.includes('7-day') || name.includes('7 day')) {
+  } else if (name.includes('10-day') || name.includes('10 day') || name.includes('all 10 day')) {
     if (name.includes('adult')) {
-      return '7-day-adult';
+      return 'all-10-day-adult';
     } else if (name.includes('kids') || name.includes('kid')) {
-      return '7-day-kids';
+      return 'all-10-day-kids';
     }
   } else if (name.includes('adult')) {
     return 'adult-pass';
@@ -58,11 +58,11 @@ export const getDateSelectionRules = (ticketType: TicketType): DateSelection => 
         isDateEditable: true,
       };
 
-    case '7-day-adult':
-    case '7-day-kids':
+    case 'all-10-day-adult':
+    case 'all-10-day-kids':
       return {
-        startDate: SEVEN_DAY_START_DATE,
-        endDate: SEVEN_DAY_END_DATE,
+        startDate: TEN_DAY_START_DATE,
+        endDate: TEN_DAY_END_DATE,
         selectedDates: [],
         isDateRequired: false, // Dates are auto-set
         isDateEditable: false, // Dates cannot be changed
@@ -135,8 +135,8 @@ export const validateDatesForTicket = (
       return { isValid: true, message: '' };
     }
 
-    case '7-day-adult':
-    case '7-day-kids': {
+    case 'all-10-day-adult':
+    case 'all-10-day-kids': {
       // Validate workshop dates if any are selected
       if (selectedDates.length > 0) {
         const invalidWorkshopDates = selectedDates.filter((date) => !GARBA_WORKSHOP_DATES.includes(date));
@@ -172,11 +172,11 @@ export const getAvailableDatesForPicker = (ticketType: TicketType) => {
         availableDates: [],
       };
 
-    case '7-day-adult':
-    case '7-day-kids':
+    case 'all-10-day-adult':
+    case 'all-10-day-kids':
       return {
-        min: SEVEN_DAY_START_DATE,
-        max: SEVEN_DAY_END_DATE,
+        min: TEN_DAY_START_DATE,
+        max: TEN_DAY_END_DATE,
         availableDates: [],
       };
 
@@ -210,9 +210,9 @@ export const getDateRangeDescription = (ticketType: TicketType): string => {
     case 'family-pass':
       return 'Available dates: September 21 – October 1, 2025';
 
-    case '7-day-adult':
-    case '7-day-kids':
-      return 'Fixed dates: September 21 – October 1, 2025 (7-day pass)';
+    case 'all-10-day-adult':
+    case 'all-10-day-kids':
+      return 'Fixed dates: September 21 – October 1, 2025 (10-day pass)';
 
     default:
       return '';

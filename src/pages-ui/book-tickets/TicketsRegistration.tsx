@@ -19,7 +19,7 @@ import {
   PrimaryRegistrant,
   ValidationErrors,
 } from './types';
-import { getTicketType, validateDatesForTicket } from './utils/date-logic';
+import { getTicketType, validateDatesForTicket, TEN_DAY_START_DATE, TEN_DAY_END_DATE } from './utils/date-logic';
 
 import PaymentSummary from './components/PaymentSummary';
 
@@ -89,14 +89,22 @@ const RegistrationForm = () => {
         ]);
       }
 
+      const ticketType = getTicketType(ticket.name);
+
       setSelectedBaseTicket({
         ticketId: ticket.id,
         ticketName: ticket.name,
         price: ticket.price,
         quantity: 1,
         totalPrice: ticket.price,
-        ticketType: getTicketType(ticket.name),
+        ticketType: ticketType,
       });
+
+      // Auto-set dates for 10-day passes
+      if (ticketType === 'all-10-day-adult' || ticketType === 'all-10-day-kids') {
+        handleDateChange('startDate', TEN_DAY_START_DATE);
+        handleDateChange('endDate', TEN_DAY_END_DATE);
+      }
 
       // Auto-manage family members after selecting base ticket
       setTimeout(() => {
@@ -472,7 +480,8 @@ const RegistrationForm = () => {
         const isAdultTicket =
           ticket.title.toLowerCase().includes('adult') ||
           ticket.title.toLowerCase().includes('pass') ||
-          ticket.title.toLowerCase().includes('7-day');
+          ticket.title.toLowerCase().includes('10-day') ||
+          ticket.title.toLowerCase().includes('all 10 day');
         const isKidsTicket =
           ticket.title.toLowerCase().includes('kids') || ticket.title.toLowerCase().includes('child');
 
@@ -680,7 +689,8 @@ const RegistrationForm = () => {
             (addonData.title.toLowerCase().includes('adult') ||
               addonData.title.toLowerCase().includes('kids') ||
               addonData.title.toLowerCase().includes('family') ||
-              addonData.title.toLowerCase().includes('7-day'))
+              addonData.title.toLowerCase().includes('10-day') ||
+              addonData.title.toLowerCase().includes('all 10 day'))
           );
         });
 
@@ -697,7 +707,8 @@ const RegistrationForm = () => {
               (addonData.title.toLowerCase().includes('adult') ||
                 addonData.title.toLowerCase().includes('kids') ||
                 addonData.title.toLowerCase().includes('family') ||
-                addonData.title.toLowerCase().includes('7-day'))
+                addonData.title.toLowerCase().includes('10-day') ||
+                addonData.title.toLowerCase().includes('all 10 day'))
             );
           });
           if (mainEventAddon) {
