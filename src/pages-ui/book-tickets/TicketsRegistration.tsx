@@ -637,6 +637,12 @@ const RegistrationForm = () => {
 
   // Validate form before submission
   const validateForm = () => {
+    console.log('validateForm called with:', {
+      selectedBaseTicket,
+      selectedAddons: selectedAddons.length,
+      primaryRegistrant,
+    });
+
     // Check if no tickets are selected (normal registration)
     const noTicketsSelected = !selectedBaseTicket && selectedAddons.length === 0;
 
@@ -657,14 +663,20 @@ const RegistrationForm = () => {
 
     // For ticket registration, validate ticket selection
     if (!selectedBaseTicket) {
+      console.log('Validation failed: No selectedBaseTicket');
       setFeedback('Please select a base ticket type (Kids or Adult) before submitting.');
       return false;
     }
 
-    if (selectedAddons.length === 0) {
-      setFeedback('Please select at least one addon before submitting.');
+    // Check if there are any addons selected (including the base ticket addon)
+    const hasSelectedAddons = selectedAddons.length > 0;
+    if (!hasSelectedAddons) {
+      console.log('Validation failed: No selectedAddons');
+      setFeedback('Please select at least one ticket before submitting.');
       return false;
     }
+
+    console.log('Ticket validation passed');
 
     // Validate dates based on ticket types
     if (selectedBaseTicket) {
@@ -719,6 +731,12 @@ const RegistrationForm = () => {
           }
         }
 
+        console.log('Validating main event dates:', {
+          mainTicketType,
+          startDate: primaryRegistrant.startDate,
+          endDate: primaryRegistrant.endDate,
+        });
+
         const mainEventValidation = validateDatesForTicket(
           mainTicketType,
           primaryRegistrant.startDate,
@@ -726,14 +744,25 @@ const RegistrationForm = () => {
           [], // No selected dates for main event
         );
 
+        console.log('Main event validation result:', mainEventValidation);
+
         if (!mainEventValidation.isValid) {
+          console.log('Main event validation failed:', mainEventValidation.message);
           setFeedback(mainEventValidation.message);
           return false;
         }
+
+        console.log('Main event validation passed');
       }
 
       // Validate workshop dates if workshop is selected
       if (hasGarbaWorkshop || selectedBaseTicket.ticketType === 'garba-workshop') {
+        console.log('Validating workshop dates:', {
+          hasGarbaWorkshop,
+          ticketType: selectedBaseTicket.ticketType,
+          selectedDates: primaryRegistrant.selectedDates,
+        });
+
         const workshopValidation = validateDatesForTicket(
           'garba-workshop',
           '', // No start/end date for workshop
@@ -741,28 +770,49 @@ const RegistrationForm = () => {
           primaryRegistrant.selectedDates,
         );
 
+        console.log('Workshop validation result:', workshopValidation);
+
         if (!workshopValidation.isValid) {
+          console.log('Workshop validation failed:', workshopValidation.message);
           setFeedback(workshopValidation.message);
           return false;
         }
+
+        console.log('Workshop validation passed');
       }
     }
 
+    console.log('Checking for paid addons...');
     const hasPaidAddons = selectedAddons.some((addon) => {
       const addonData = addons.find((a) => a.id === addon.addonId);
-      return addonData && parseFloat(addonData.usdPrice) > 0;
+      const isPaid = addonData && parseFloat(addonData.usdPrice) > 0;
+      console.log('Addon check:', {
+        addonId: addon.addonId,
+        addonTitle: addon.addonTitle,
+        isPaid,
+        price: addonData?.usdPrice,
+      });
+      return isPaid;
     });
 
+    console.log('Has paid addons:', hasPaidAddons);
+
     if (hasPaidAddons) {
+      console.log('Paid addons found, redirecting to payment summary');
       setShowPaymentSummary(true);
       return false;
     }
 
+    console.log('All validations passed!');
     return true;
   };
 
   const submitRegistration = async () => {
+    console.log('submitRegistration called');
+    console.log('validateForm result:', validateForm());
+
     if (!validateForm()) {
+      console.log('Validation failed, setting feedback');
       setFeedback('Please fix the validation errors before submitting.');
       return;
     }
@@ -825,6 +875,13 @@ const RegistrationForm = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    console.log('Submit button clicked');
+    console.log('Current state:', {
+      selectedBaseTicket,
+      selectedAddons,
+      primaryRegistrant,
+      familyMembers,
+    });
     await submitRegistration();
   };
 

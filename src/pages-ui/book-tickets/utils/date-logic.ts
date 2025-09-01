@@ -117,8 +117,8 @@ export const validateDatesForTicket = (
           };
         }
 
-        if (start >= end) {
-          return { isValid: false, message: 'Start date must be before end date' };
+        if (start > end) {
+          return { isValid: false, message: 'Start date must be before or equal to end date' };
         }
       } else {
         return { isValid: false, message: 'Please select start and end dates' };
