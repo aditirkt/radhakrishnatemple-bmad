@@ -43,7 +43,9 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
     min?: string;
     max?: string;
     availableDates: string[];
-  }>({});
+  }>({
+    availableDates: [],
+  });
 
   useEffect(() => {
     if (ticketType) {
