@@ -35,6 +35,7 @@ interface RegistrationFormViewProps {
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   getTotalPrice: () => number;
   getRequiredFamilyMemberCount: () => number;
+  onEnsureFamilyMembers: () => void;
 }
 
 const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
@@ -58,6 +59,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   onSubmit,
   getTotalPrice,
   getRequiredFamilyMemberCount,
+  onEnsureFamilyMembers,
 }) => {
   return (
     <>
@@ -128,6 +130,11 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                             <div className="flex-1">
                               <div className="flex items-center gap-2">
                                 <h3 className="text-base font-medium text-white">{ticket.name}</h3>
+                                {ticket.name.toLowerCase().includes('family') && (
+                                  <span className="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded-full border border-green-500/40">
+                                    2 Adults + 2 Kids
+                                  </span>
+                                )}
                               </div>
                               <p className="text-white/80 text-sm mt-1">Ticket price</p>
                             </div>
@@ -193,6 +200,32 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                       }) && ' (Family Pass - 4 people total)'}
                     </p>
                   </div>
+
+                  {/* Special button for family pass users */}
+                  {selectedAddons.some((addon) => {
+                    const addonData = addons.find((a) => a.id === addon.addonId);
+                    return addonData && addonData.title.toLowerCase().includes('family');
+                  }) &&
+                    familyMembers.length !== 3 && (
+                      <div className="text-center mb-3">
+                        <button
+                          type="button"
+                          onClick={onEnsureFamilyMembers}
+                          className="inline-flex items-center gap-2 backdrop-blur-sm border border-yellow-400/60 text-yellow-400 px-4 py-2 rounded-full font-medium transition-all duration-200 bg-yellow-400/20 hover:bg-yellow-400/30 hover:scale-105"
+                        >
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                            />
+                          </svg>
+                          Create Family Member Forms
+                        </button>
+                      </div>
+                    )}
+
                   <button
                     type="button"
                     onClick={onAddFamilyMember}
@@ -343,7 +376,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
             {familyMembers.length === 0 && (
               <div className="hidden md:flex items-center justify-center h-full">
                 <img
-                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/images/SwamijiDancing.JPG`}
+                  src={`${process.env.NODE_ENV === 'development' ? '/images/SwamijiDancing.JPG' : `${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/images/SwamijiDancing.JPG`}`}
                   alt="Swamiji Dancing"
                   className="w-full h-full object-cover rounded-lg"
                 />
@@ -351,7 +384,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
             )}
 
             {/* Family Members Section */}
-            {familyMembers.length > 0 && (
+            {familyMembers.length > 0 ? (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="text-lg font-semibold text-white">Family Members</h2>
@@ -385,6 +418,39 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                   ))}
                 </div>
               </div>
+            ) : (
+              // Show message when family pass is selected but no family members
+              selectedAddons.some((addon) => {
+                const addonData = addons.find((a) => a.id === addon.addonId);
+                return addonData && addonData.title.toLowerCase().includes('family');
+              }) && (
+                <div className="bg-yellow-500/20 border border-yellow-500/40 rounded-lg p-4">
+                  <div className="flex items-center gap-3">
+                    <svg className="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
+                      />
+                    </svg>
+                    <div className="flex-1">
+                      <h3 className="text-yellow-400 font-medium">Family Pass Selected</h3>
+                      <p className="text-yellow-300 text-sm mt-1">
+                        You've selected a family pass but the family member forms haven't appeared yet. Click the
+                        "Create Family Member Forms" button above to create them.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={onEnsureFamilyMembers}
+                      className="bg-yellow-500/20 hover:bg-yellow-500/30 border border-yellow-500/40 text-yellow-400 px-3 py-2 rounded-lg text-sm font-medium transition-colors"
+                    >
+                      Force Create Forms
+                    </button>
+                  </div>
+                </div>
+              )
             )}
           </div>
         </div>
