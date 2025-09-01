@@ -17,27 +17,27 @@ const SponsorsSection: React.FC = () => {
     /*{
       id: 1,
       name: 'Patel Brothers',
-      src: `${process.env.NEXT_PUBLIC_IMAGE_URL}/sponsors/Patel-brothers.png`,
+      src: `${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/sponsors/Patel-brothers.png`,
     },
     {
       id: 2,
       name: 'India Bazaar',
-      src: `${process.env.NEXT_PUBLIC_IMAGE_URL}/sponsors/indiabazaar.png`,
+      src: `${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/sponsors/indiabazaar.png`,
     },*/
     {
       id: 3,
       name: 'DFW ICS',
-      src: `${process.env.NEXT_PUBLIC_IMAGE_URL}/sponsors/DFWICS-logo.jpg`,
+      src: `${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/sponsors/DFWICS-logo.jpg`,
     },
     {
       id: 4,
       name: 'SB International',
-      src: `${process.env.NEXT_PUBLIC_IMAGE_URL}/sponsors/SB-International-logo.jpg`,
+      src: `${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/sponsors/SB-International-logo.jpg`,
     },
     {
       id: 5,
       name: 'Gupta Agarwal',
-      src: `${process.env.NEXT_PUBLIC_IMAGE_URL}/sponsors/Gupta-Agarwal-Charity.jpg`,
+      src: `${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/sponsors/Gupta-Agarwal-Charity.jpg`,
     },
   ];
 

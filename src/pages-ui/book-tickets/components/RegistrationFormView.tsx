@@ -343,7 +343,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
             {familyMembers.length === 0 && (
               <div className="hidden md:flex items-center justify-center h-full">
                 <img
-                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/SwamijiDancing.JPG`}
+                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/images/SwamijiDancing.JPG`}
                   alt="Swamiji Dancing"
                   className="w-full h-full object-cover rounded-lg"
                 />
