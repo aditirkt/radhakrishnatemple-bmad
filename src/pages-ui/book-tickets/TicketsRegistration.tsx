@@ -18,12 +18,10 @@ import {
   FamilyMember,
   PrimaryRegistrant,
   ValidationErrors,
-  TicketType,
 } from './types';
 import { getTicketType, validateDatesForTicket } from './utils/date-logic';
 
 import PaymentSummary from './components/PaymentSummary';
-import DateSelectionSection from './components/DateSelectionSection';
 
 import RegistrationFormView from './components/RegistrationFormView';
 
@@ -335,7 +333,7 @@ const RegistrationForm = () => {
     }
   };
 
-  // Handle date changes from the DateSelectionSection
+  // Handle date changes
   const handleDateChange = (field: string, value: string | string[]) => {
     if (field === 'selectedDates') {
       setPrimaryRegistrant((prev) => ({

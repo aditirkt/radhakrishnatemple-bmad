@@ -87,7 +87,7 @@ export const validateDatesForTicket = (
   selectedDates: string[],
 ): { isValid: boolean; message: string } => {
   switch (ticketType) {
-    case 'garba-workshop':
+    case 'garba-workshop': {
       if (selectedDates.length === 0) {
         return { isValid: false, message: 'Please select at least one date for Garba Workshop' };
       }
@@ -99,10 +99,11 @@ export const validateDatesForTicket = (
       }
 
       return { isValid: true, message: '' };
+    }
 
     case 'adult-pass':
     case 'kids-pass':
-    case 'family-pass':
+    case 'family-pass': {
       if (startDate && endDate) {
         const start = new Date(startDate);
         const end = new Date(endDate);
@@ -132,9 +133,10 @@ export const validateDatesForTicket = (
       }
 
       return { isValid: true, message: '' };
+    }
 
     case '7-day-adult':
-    case '7-day-kids':
+    case '7-day-kids': {
       // Validate workshop dates if any are selected
       if (selectedDates.length > 0) {
         const invalidWorkshopDates = selectedDates.filter((date) => !GARBA_WORKSHOP_DATES.includes(date));
@@ -144,6 +146,7 @@ export const validateDatesForTicket = (
       }
       // Dates are auto-set, no validation needed
       return { isValid: true, message: '' };
+    }
 
     default:
       return { isValid: true, message: '' };

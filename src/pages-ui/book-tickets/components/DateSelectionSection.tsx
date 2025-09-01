@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+
 import { TicketType, DateSelection as DateSelectionType } from '../types';
 import {
   getDateSelectionRules,
@@ -10,6 +11,7 @@ import {
   SEVEN_DAY_START_DATE,
   SEVEN_DAY_END_DATE,
 } from '../utils/date-logic';
+
 import { DatePicker } from '../../../components/datepicker/datepicker';
 
 interface DateSelectionSectionProps {
@@ -233,7 +235,7 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
         <div className="mt-6 pt-4 border-t border-white/20">
           <h4 className="text-md font-semibold text-white mb-3">Garba Workshop Dates</h4>
           <div className="space-y-3">
-            <p className="text-white/80 text-sm">Select the workshop dates you'd like to attend:</p>
+            <p className="text-white/80 text-sm">Select the workshop dates you&apos;d like to attend:</p>
             <div className="grid grid-cols-1 gap-2">
               {GARBA_WORKSHOP_DATES.map((date) => {
                 const isSelected = selectedDates.includes(date);
