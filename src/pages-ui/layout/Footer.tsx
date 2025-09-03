@@ -71,7 +71,7 @@ export default function Footer() {
       <div className="container mx-auto px-4">
         {/* Logo */}
         <img
-          src={process.env.NEXT_PUBLIC_IMAGE_URL + '/Logo-gold.svg'}
+          src={(process.env.NEXT_PUBLIC_IMAGE_URL || '') + '/Logo-gold.svg'}
           alt="Radha Krishna Temple of Dallas"
           className="mx-auto mb-6 h-24"
         />
