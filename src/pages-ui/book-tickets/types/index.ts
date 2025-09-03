@@ -72,6 +72,13 @@ export interface FamilyMember {
   countryCode: string;
 }
 
+export interface KidsForm {
+  id: string;
+  firstName: string;
+  lastName: string;
+  age: number;
+}
+
 export interface PrimaryRegistrant {
   id: string;
   firstName: string;
@@ -104,6 +111,15 @@ export interface ValidationErrors {
           lastName?: string;
           email?: string;
           phone?: string;
+        }
+      | undefined;
+  };
+  kids?: {
+    [key: string]:
+      | {
+          firstName?: string;
+          lastName?: string;
+          age?: string;
         }
       | undefined;
   };

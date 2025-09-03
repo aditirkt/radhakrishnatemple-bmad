@@ -13,7 +13,7 @@ export const TEN_DAY_END_DATE = '2025-10-01';
 
 // Function to determine ticket type from ticket name
 export const getTicketType = (ticketName: string): TicketType => {
-  const name = ticketName.toLowerCase();
+  const name = ticketName.toLowerCase().trim();
 
   if (name.includes('garba') && name.includes('workshop')) {
     return 'garba-workshop';
@@ -187,16 +187,6 @@ export const getAvailableDatesForPicker = (ticketType: TicketType) => {
         availableDates: [],
       };
   }
-};
-
-// Function to format date for display
-export const formatDateForDisplay = (dateString: string): string => {
-  const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
 };
 
 // Function to get date range description for display

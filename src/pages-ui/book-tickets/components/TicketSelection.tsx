@@ -34,19 +34,36 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
       {tickets
         .sort((a, b) => a.id - b.id)
         .map((ticket) => {
+          // Only consider it a main ticket type if it's an exact match and not a special pass
           const isMainTicketType =
-            selectedBaseTicket && ticket.title.toLowerCase() === selectedBaseTicket.ticketName.toLowerCase();
+            selectedBaseTicket &&
+            ticket.title.toLowerCase() === selectedBaseTicket.ticketName.toLowerCase() &&
+            !ticket.title.toLowerCase().includes('all 10 day') &&
+            !ticket.title.toLowerCase().includes('family pass');
           const selectedQuantity = getSelectedQuantity(ticket.id);
+
+          // Check if Adult or Kid addons should be disabled
+          const isAll10DayPassSelected =
+            selectedBaseTicket &&
+            (selectedBaseTicket.ticketName.toLowerCase().includes('all 10 day pass - adult') ||
+              selectedBaseTicket.ticketName.toLowerCase().includes('all 10 day pass - kids'));
+
+          const isAdultOrKidAddon =
+            ticket.title.toLowerCase().includes('adult') || ticket.title.toLowerCase().includes('kid');
+
+          const shouldDisableAddon = isAll10DayPassSelected && isAdultOrKidAddon;
 
           return (
             <div
               key={ticket.id}
               className={`relative transition-all duration-300 p-3 rounded-lg ${
-                selectedQuantity > 0
-                  ? 'cursor-pointer bg-white/10 border border-primary/30'
-                  : 'cursor-pointer bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/8'
+                shouldDisableAddon
+                  ? 'cursor-not-allowed bg-white/3 border border-white/5 opacity-50'
+                  : selectedQuantity > 0
+                    ? 'cursor-pointer bg-white/10 border border-primary/30'
+                    : 'cursor-pointer bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/8'
               }`}
-              onClick={() => handleTicketTypeChange(ticket.id)}
+              onClick={() => !shouldDisableAddon && handleTicketTypeChange(ticket.id)}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
@@ -61,7 +78,11 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
                     />
                     <div
                       className={`flex items-center justify-center w-4 h-4 rounded border transition-all duration-300 ${
-                        selectedQuantity > 0 ? 'bg-primary border-primary text-black' : 'border-white/40'
+                        shouldDisableAddon
+                          ? 'border-white/20 bg-white/5'
+                          : selectedQuantity > 0
+                            ? 'bg-primary border-primary text-black'
+                            : 'border-white/40'
                       }`}
                     >
                       {selectedQuantity > 0 && (
@@ -78,19 +99,41 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
 
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
-                      <h4 className="text-base font-medium text-white">{ticket.title}</h4>
+                      <h4 className={`text-base font-medium ${shouldDisableAddon ? 'text-white/50' : 'text-white'}`}>
+                        {ticket.title}
+                      </h4>
+                      {shouldDisableAddon && (
+                        <span className="bg-gray-500/20 text-gray-400 text-xs px-2 py-1 rounded-full border border-gray-500/40">
+                          Disabled
+                        </span>
+                      )}
+                      {(ticket.title.toLowerCase().includes('garba workshop') ||
+                        ticket.title.toLowerCase().includes('workshop')) &&
+                        !shouldDisableAddon && (
+                          <span className="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded-full border border-blue-500/40">
+                            1 Adult
+                          </span>
+                        )}
                     </div>
-                    <p className="text-white/70 text-sm">${ticket.usdPrice} per ticket</p>
-                    {ticket.description && <p className="text-white/60 text-xs mt-1 italic">{ticket.description}</p>}
+                    <p className={`text-sm ${shouldDisableAddon ? 'text-white/40' : 'text-white/70'}`}>
+                      ${ticket.usdPrice} per ticket
+                    </p>
+                    {ticket.description && (
+                      <p className={`text-xs mt-1 italic ${shouldDisableAddon ? 'text-white/30' : 'text-white/60'}`}>
+                        {ticket.description}
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 <div className="flex items-center space-x-2">
                   <div className="text-right">
-                    <p className="text-xl font-bold text-white">${ticket.usdPrice}</p>
+                    <p className={`text-xl font-bold ${shouldDisableAddon ? 'text-white/50' : 'text-white'}`}>
+                      ${ticket.usdPrice}
+                    </p>
                   </div>
 
-                  {selectedQuantity > 0 && (
+                  {selectedQuantity > 0 && !shouldDisableAddon && (
                     <div className="flex items-center space-x-2 bg-white/10 rounded px-2 py-1">
                       {ticket.title !== 'Family Pass' && (
                         <>

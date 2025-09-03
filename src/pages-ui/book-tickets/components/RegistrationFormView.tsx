@@ -6,11 +6,13 @@ import {
   SelectedBaseTicket,
   SelectedAddon,
   FamilyMember,
+  KidsForm,
   PrimaryRegistrant,
   ValidationErrors,
 } from '../types';
 
 import RegistrantForm from './RegistrantForm';
+import KidsFormComponent from './KidsForm';
 import TicketSelection from './TicketSelection';
 import DateSelectionSection from './DateSelectionSection';
 
@@ -23,6 +25,7 @@ interface RegistrationFormViewProps {
   selectedAddons: SelectedAddon[];
   primaryRegistrant: PrimaryRegistrant;
   familyMembers: FamilyMember[];
+  kidsForms: KidsForm[];
   validationErrors: ValidationErrors;
   isSubmitting: boolean;
   onBaseTicketSelection: (ticketId: number) => void;
@@ -32,6 +35,9 @@ interface RegistrationFormViewProps {
   onFamilyMemberChange: (id: string, field: string, value: string | boolean) => void;
   onAddFamilyMember: () => void;
   onRemoveFamilyMember: (id: string) => void;
+  onKidsFormChange: (id: string, field: string, value: string | number) => void;
+
+  onRemoveKidsForm: (id: string) => void;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   getTotalPrice: () => number;
   getRequiredFamilyMemberCount: () => number;
@@ -47,6 +53,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   selectedAddons,
   primaryRegistrant,
   familyMembers,
+  kidsForms,
   validationErrors,
   isSubmitting,
   onBaseTicketSelection,
@@ -56,6 +63,9 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   onFamilyMemberChange,
   onAddFamilyMember,
   onRemoveFamilyMember,
+  onKidsFormChange,
+
+  onRemoveKidsForm,
   onSubmit,
   getTotalPrice,
   getRequiredFamilyMemberCount,
@@ -133,6 +143,12 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                                 {ticket.name.toLowerCase().includes('family') && (
                                   <span className="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded-full border border-green-500/40">
                                     2 Adults + 2 Kids
+                                  </span>
+                                )}
+                                {(ticket.name.toLowerCase().includes('garba workshop') ||
+                                  ticket.name.toLowerCase().includes('workshop')) && (
+                                  <span className="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded-full border border-blue-500/40">
+                                    1 Adult
                                   </span>
                                 )}
                               </div>
@@ -319,7 +335,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                       Submitting...
                     </div>
                   ) : (
-                    `Submit Registration${familyMembers.length > 0 ? `s (${1 + familyMembers.length} total)` : ''}${selectedAddons.length > 0 ? ` - $${getTotalPrice()}` : ''}`
+                    `Submit Registration${familyMembers.length > 0 ? `s (${1 + familyMembers.length} total)` : ''}${selectedBaseTicket || selectedAddons.length > 0 ? ` - $${getTotalPrice()}` : ''}`
                   )}
                 </button>
               </div>
@@ -372,8 +388,8 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
               </div>
             )}
 
-            {/* Image - Only show when no family members and on desktop */}
-            {familyMembers.length === 0 && (
+            {/* Image - Only show when no tickets are selected and on desktop */}
+            {!selectedBaseTicket && selectedAddons.length === 0 && (
               <div className="hidden md:flex items-center justify-center h-full">
                 <img
                   src={`${process.env.NODE_ENV === 'development' ? '/images/SwamijiDancing.JPG' : `${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/images/SwamijiDancing.JPG`}`}
@@ -448,6 +464,80 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                     >
                       Force Create Forms
                     </button>
+                  </div>
+                </div>
+              )
+            )}
+
+            {/* Kids Forms Section */}
+            {kidsForms.length > 0 ? (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-lg font-semibold text-white">Kids Forms</h2>
+                  <div className="bg-white/10 rounded-full px-3 py-1 border border-white/10">
+                    <span className="text-white/80 text-sm font-medium">
+                      {kidsForms.length} kids form{kidsForms.length !== 1 ? 's' : ''} added
+                    </span>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  {kidsForms.map((form, index) => (
+                    <div key={form.id}>
+                      <KidsFormComponent
+                        data={form}
+                        onChange={onKidsFormChange}
+                        onRemove={
+                          // Only allow removing kids forms if it's not a family pass
+                          !(
+                            selectedAddons.some((addon) => {
+                              const addonData = addons.find((a) => a.id === addon.addonId);
+                              return addonData && addonData.title.toLowerCase().includes('family');
+                            }) ||
+                            (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family'))
+                          )
+                            ? onRemoveKidsForm
+                            : undefined
+                        }
+                        kidsIndex={index}
+                        errors={validationErrors}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              // Show message when kids tickets are selected but no kids forms
+              (selectedAddons.some((addon) => {
+                const addonData = addons.find((a) => a.id === addon.addonId);
+                return (
+                  addonData &&
+                  (addonData.title.toLowerCase().includes('kids') ||
+                    addonData.title.toLowerCase().includes('child') ||
+                    addonData.title.toLowerCase().trim() === 'kid')
+                );
+              }) ||
+                (selectedBaseTicket &&
+                  (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+                    selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+                    selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid'))) && (
+                <div className="bg-blue-500/20 border border-blue-500/40 rounded-lg p-4">
+                  <div className="flex items-center gap-3">
+                    <svg className="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                    <div className="flex-1">
+                      <h3 className="text-blue-400 font-medium">Kids Tickets Selected</h3>
+                      <p className="text-blue-300 text-sm mt-1">
+                        You&apos;ve selected kids tickets but the kids forms haven&apos;t appeared yet. The forms will
+                        be created automatically when you select tickets.
+                      </p>
+                    </div>
                   </div>
                 </div>
               )
