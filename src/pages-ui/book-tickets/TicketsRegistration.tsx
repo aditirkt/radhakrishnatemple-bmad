@@ -971,7 +971,6 @@ const RegistrationForm = () => {
     }
 
     let totalTicketsNeeded = 0;
-    let adultTicketCount = 0;
 
     // Count total tickets needed (excluding the primary registrant)
     for (const addon of selectedAddons) {
@@ -992,9 +991,6 @@ const RegistrationForm = () => {
 
         if (isAdultTicket || isKidsTicket) {
           totalTicketsNeeded += addon.quantity;
-          if (isAdultTicket) {
-            adultTicketCount += addon.quantity;
-          }
         }
       }
     }
@@ -1013,7 +1009,6 @@ const RegistrationForm = () => {
       // Only subtract 1 if the base ticket is an adult ticket
       if (isBaseTicketAdult) {
         totalTicketsNeeded = Math.max(0, totalTicketsNeeded - 1);
-        adultTicketCount = Math.max(0, adultTicketCount - 1);
       }
     }
 
@@ -1697,7 +1692,7 @@ const RegistrationForm = () => {
               selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid') &&
             !selectedBaseTicket.ticketName.toLowerCase().includes('all 10 day pass');
 
-          const adultCount = isKidsMainTicket ? familyMembers.length : 1 + familyMembers.length; // Primary registrant + family members are adults (unless kids main ticket)
+          const adultCount = 1 + familyMembers.length; // Primary registrant + family members are adults
           const kidsCount = kidsForms.length; // Kids forms are kids
 
           // Check if both adults and kids are selected (regardless of main ticket type)
@@ -1745,6 +1740,25 @@ const RegistrationForm = () => {
                   });
                 }
               }
+
+              // Add workshop and dandiya addons when both adults and kids are selected
+              selectedAddons.forEach((selectedTicket) => {
+                const ticket = addons.find((t) => t.id === selectedTicket.addonId);
+                if (ticket) {
+                  const isWorkshopOrDandiya =
+                    ticket.title.toLowerCase().includes('workshop') ||
+                    ticket.title.toLowerCase().includes('dandiya') ||
+                    ticket.title.toLowerCase().includes('garba');
+
+                  if (isWorkshopOrDandiya) {
+                    addonItems.push({
+                      eventAddonId: selectedTicket.addonId,
+                      quantity: selectedTicket.quantity,
+                      usdPrice: parseFloat(ticket.usdPrice),
+                    });
+                  }
+                }
+              });
             } else if (isAdultMainTicket) {
               // Adult main ticket logic
 
@@ -1780,6 +1794,25 @@ const RegistrationForm = () => {
                   });
                 }
               }
+
+              // Add workshop and dandiya addons for adult main tickets
+              selectedAddons.forEach((selectedTicket) => {
+                const ticket = addons.find((t) => t.id === selectedTicket.addonId);
+                if (ticket) {
+                  const isWorkshopOrDandiya =
+                    ticket.title.toLowerCase().includes('workshop') ||
+                    ticket.title.toLowerCase().includes('dandiya') ||
+                    ticket.title.toLowerCase().includes('garba');
+
+                  if (isWorkshopOrDandiya) {
+                    addonItems.push({
+                      eventAddonId: selectedTicket.addonId,
+                      quantity: selectedTicket.quantity,
+                      usdPrice: parseFloat(ticket.usdPrice),
+                    });
+                  }
+                }
+              });
             } else if (isKidsMainTicket) {
               // Kids main ticket logic - only add kids addons for full days
 
@@ -1801,6 +1834,25 @@ const RegistrationForm = () => {
                   });
                 }
               }
+
+              // Add workshop and dandiya addons for kids main tickets
+              selectedAddons.forEach((selectedTicket) => {
+                const ticket = addons.find((t) => t.id === selectedTicket.addonId);
+                if (ticket) {
+                  const isWorkshopOrDandiya =
+                    ticket.title.toLowerCase().includes('workshop') ||
+                    ticket.title.toLowerCase().includes('dandiya') ||
+                    ticket.title.toLowerCase().includes('garba');
+
+                  if (isWorkshopOrDandiya) {
+                    addonItems.push({
+                      eventAddonId: selectedTicket.addonId,
+                      quantity: selectedTicket.quantity,
+                      usdPrice: parseFloat(ticket.usdPrice),
+                    });
+                  }
+                }
+              });
 
               // Auto-create kids forms when Kids is main ticket
               if (kidsCount === 0) {
@@ -1867,7 +1919,17 @@ const RegistrationForm = () => {
           const shouldProcessAddons =
             !selectedBaseTicket || // No base ticket selected
             isAll10DayPass || // All 10 Day Pass selected (allow workshop/dandiya)
-            (!hasBothAdultsAndKids && !isAdultMainTicket && !isKidsMainTicket); // Only process addons for non-adult/kids main tickets and not when both are selected
+            (!hasBothAdultsAndKids && !isAdultMainTicket && !isKidsMainTicket) || // Only process addons for non-adult/kids main tickets and not when both are selected
+            (isKidsMainTicket &&
+              selectedAddons.some((addon) => {
+                const addonData = addons.find((a) => a.id === addon.addonId);
+                return (
+                  addonData &&
+                  (addonData.title.toLowerCase().includes('workshop') ||
+                    addonData.title.toLowerCase().includes('dandiya') ||
+                    addonData.title.toLowerCase().includes('garba'))
+                );
+              })); // Allow workshop/dandiya addons for kids main tickets
 
           if (shouldProcessAddons) {
             selectedAddons.forEach((selectedTicket) => {
@@ -1888,6 +1950,18 @@ const RegistrationForm = () => {
 
                   if (!isWorkshopOrDandiya) {
                     return; // Skip Adult/Kid addons for All 10 Day Pass
+                  }
+                }
+
+                // For kids main tickets, only allow workshop/dandiya addons (skip adult/kid addons)
+                if (isKidsMainTicket) {
+                  const isWorkshopOrDandiya =
+                    ticket.title.toLowerCase().includes('workshop') ||
+                    ticket.title.toLowerCase().includes('dandiya') ||
+                    ticket.title.toLowerCase().includes('garba');
+
+                  if (!isWorkshopOrDandiya) {
+                    return; // Skip Adult/Kid addons for kids main tickets
                   }
                 }
                 // Check if this is an adult or kids ticket
