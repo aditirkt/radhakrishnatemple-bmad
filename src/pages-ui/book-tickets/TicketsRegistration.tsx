@@ -273,10 +273,12 @@ const RegistrationForm = () => {
     if (selectedBaseTicket) {
       // Check if this is a kids main ticket - if so, skip main ticket price calculation
       // since we'll use the add-on price instead to avoid double counting
+      // But exclude All 10 Day Pass tickets as they are fixed-price tickets
       const isKidsMainTicket =
-        selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
-        selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
-        selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid';
+        !selectedBaseTicket.ticketName.toLowerCase().includes('all 10 day pass') &&
+        (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+          selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+          selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid');
 
       if (!isKidsMainTicket) {
         // Check if this is a fixed-price ticket (All 10 Day Pass, Garba Workshop, etc.)
@@ -1620,6 +1622,26 @@ const RegistrationForm = () => {
 
           if (hasAdults && hasKids) {
             return 'Adult'; // When both are selected, use Adult as main ticket type
+          }
+
+          // Check if the main ticket is "All 10 Day Pass - Kids"
+          if (
+            selectedBaseTicket &&
+            selectedBaseTicket.ticketName.toLowerCase().includes('all 10 day pass') &&
+            (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+              selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+              selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid')
+          ) {
+            return 'All 10 Day Pass - Kids';
+          }
+
+          // Check if the main ticket is "All 10 Day Pass - Adult"
+          if (
+            selectedBaseTicket &&
+            selectedBaseTicket.ticketName.toLowerCase().includes('all 10 day pass') &&
+            selectedBaseTicket.ticketName.toLowerCase().includes('adult')
+          ) {
+            return 'All 10 Day Pass - Adult';
           }
 
           // Check if the main ticket is a kid ticket and return "Kid Pass"
