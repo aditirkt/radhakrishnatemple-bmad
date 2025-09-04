@@ -35,12 +35,12 @@ const KidsFormComponent: React.FC<KidsFormProps> = ({ data, onChange, kidsIndex 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* First Name Field */}
         <div className="space-y-2">
-          <label htmlFor={`kids-firstName-${data.id}`} className="block text-sm font-medium text-white">
+          <label htmlFor={`kids-${data.id}-firstName`} className="block text-sm font-medium text-white">
             First Name *
           </label>
           <input
             type="text"
-            id={`kids-firstName-${data.id}`}
+            id={`kids-${data.id}-firstName`}
             name="firstName"
             value={data.firstName}
             onChange={handleChange}
@@ -57,12 +57,12 @@ const KidsFormComponent: React.FC<KidsFormProps> = ({ data, onChange, kidsIndex 
 
         {/* Last Name Field */}
         <div className="space-y-2">
-          <label htmlFor={`kids-lastName-${data.id}`} className="block text-sm font-medium text-white">
+          <label htmlFor={`kids-${data.id}-lastName`} className="block text-sm font-medium text-white">
             Last Name *
           </label>
           <input
             type="text"
-            id={`kids-lastName-${data.id}`}
+            id={`kids-${data.id}-lastName`}
             name="lastName"
             value={data.lastName}
             onChange={handleChange}
@@ -79,12 +79,12 @@ const KidsFormComponent: React.FC<KidsFormProps> = ({ data, onChange, kidsIndex 
 
         {/* Age Field */}
         <div className="space-y-2">
-          <label htmlFor={`kids-age-${data.id}`} className="block text-sm font-medium text-white">
+          <label htmlFor={`kids-${data.id}-age`} className="block text-sm font-medium text-white">
             Age *
           </label>
           <input
             type="number"
-            id={`kids-age-${data.id}`}
+            id={`kids-${data.id}-age`}
             name="age"
             value={data.age}
             onChange={handleChange}

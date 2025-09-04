@@ -678,6 +678,11 @@ const RegistrationForm = () => {
       [field]: value,
     }));
 
+    // Clear feedback when user starts typing
+    if (feedback) {
+      setFeedback('');
+    }
+
     // Real-time validation
     if (typeof value === 'string') {
       let validationResult: { isValid: boolean; message: string } | null = null;
@@ -736,6 +741,11 @@ const RegistrationForm = () => {
 
   // Handle date changes
   const handleDateChange = (field: string, value: string | string[]) => {
+    // Clear feedback when user changes dates
+    if (feedback) {
+      setFeedback('');
+    }
+
     if (field === 'selectedDates') {
       setPrimaryRegistrant((prev) => ({
         ...prev,
@@ -764,6 +774,11 @@ const RegistrationForm = () => {
 
   const handleFamilyMemberChange = (id: string, field: string, value: string | boolean) => {
     setFamilyMembers((prev) => prev.map((member) => (member.id === id ? { ...member, [field]: value } : member)));
+
+    // Clear feedback when user starts typing
+    if (feedback) {
+      setFeedback('');
+    }
 
     // Real-time validation for family members
     if (typeof value === 'string') {
@@ -815,6 +830,11 @@ const RegistrationForm = () => {
 
   const handleKidsFormChange = (id: string, field: string, value: string | number) => {
     setKidsForms((prev) => prev.map((form) => (form.id === id ? { ...form, [field]: value } : form)));
+
+    // Clear feedback when user starts typing
+    if (feedback) {
+      setFeedback('');
+    }
 
     // Real-time validation for kids forms
     if (typeof value === 'string') {
@@ -1342,23 +1362,199 @@ const RegistrationForm = () => {
     }
   }, [selectedAddons]);
 
+  // Scroll to field and highlight it
+  const scrollToField = (fieldId: string) => {
+    const element = document.getElementById(fieldId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      element.focus();
+      // Add red border temporarily
+      element.style.borderColor = '#ef4444';
+      element.style.borderWidth = '2px';
+      setTimeout(() => {
+        element.style.borderColor = '';
+        element.style.borderWidth = '';
+      }, 3000);
+    }
+  };
+
+  // Validate primary registrant form
+  const validatePrimaryRegistrant = () => {
+    // Check required fields and scroll to first missing one
+    if (!primaryRegistrant.firstName) {
+      scrollToField('primary-firstName');
+      return { isValid: false, message: 'First Name is required' };
+    }
+    if (!primaryRegistrant.lastName) {
+      scrollToField('primary-lastName');
+      return { isValid: false, message: 'Last Name is required' };
+    }
+    if (!primaryRegistrant.email) {
+      scrollToField('primary-email');
+      return { isValid: false, message: 'Email is required' };
+    }
+    if (!primaryRegistrant.phone) {
+      scrollToField('primary-phone');
+      return { isValid: false, message: 'Phone is required' };
+    }
+    if (!primaryRegistrant.city) {
+      scrollToField('primary-city');
+      return { isValid: false, message: 'City is required' };
+    }
+
+    // Validate individual fields
+    const nameValidation = validateName(primaryRegistrant.firstName);
+    if (!nameValidation.isValid) {
+      scrollToField('primary-firstName');
+      return { isValid: false, message: nameValidation.message };
+    }
+
+    const lastNameValidation = validateName(primaryRegistrant.lastName);
+    if (!lastNameValidation.isValid) {
+      scrollToField('primary-lastName');
+      return { isValid: false, message: lastNameValidation.message };
+    }
+
+    const emailValidation = validateEmail(primaryRegistrant.email);
+    if (!emailValidation.isValid) {
+      scrollToField('primary-email');
+      return { isValid: false, message: emailValidation.message };
+    }
+
+    const phoneValidation = validatePhone(primaryRegistrant.phone, primaryRegistrant.countryCode);
+    if (!phoneValidation.isValid) {
+      scrollToField('primary-phone');
+      return { isValid: false, message: phoneValidation.message };
+    }
+
+    const cityValidation = validateCity(primaryRegistrant.city);
+    if (!cityValidation.isValid) {
+      scrollToField('primary-city');
+      return { isValid: false, message: cityValidation.message };
+    }
+
+    return { isValid: true, message: '' };
+  };
+
+  // Validate family members
+  const validateFamilyMembers = () => {
+    for (let i = 0; i < familyMembers.length; i++) {
+      const member = familyMembers[i];
+      const memberPrefix = `family-${member.id}`;
+
+      if (!member.firstName) {
+        scrollToField(`${memberPrefix}-firstName`);
+        return { isValid: false, message: `Family Member ${i + 1} - First Name is required` };
+      }
+      if (!member.lastName) {
+        scrollToField(`${memberPrefix}-lastName`);
+        return { isValid: false, message: `Family Member ${i + 1} - Last Name is required` };
+      }
+      if (!member.email) {
+        scrollToField(`${memberPrefix}-email`);
+        return { isValid: false, message: `Family Member ${i + 1} - Email is required` };
+      }
+      // Phone is optional for family members, so we skip the required check
+
+      const nameValidation = validateName(member.firstName);
+      if (!nameValidation.isValid) {
+        scrollToField(`${memberPrefix}-firstName`);
+        return { isValid: false, message: nameValidation.message };
+      }
+
+      const lastNameValidation = validateName(member.lastName);
+      if (!lastNameValidation.isValid) {
+        scrollToField(`${memberPrefix}-lastName`);
+        return { isValid: false, message: lastNameValidation.message };
+      }
+
+      const emailValidation = validateEmail(member.email);
+      if (!emailValidation.isValid) {
+        scrollToField(`${memberPrefix}-email`);
+        return { isValid: false, message: emailValidation.message };
+      }
+
+      // Only validate phone if it's provided (phone is optional for family members)
+      if (member.phone) {
+        const phoneValidation = validatePhone(member.phone, member.countryCode);
+        if (!phoneValidation.isValid) {
+          scrollToField(`${memberPrefix}-phone`);
+          return { isValid: false, message: phoneValidation.message };
+        }
+      }
+    }
+
+    return { isValid: true, message: '' };
+  };
+
+  // Validate kids forms
+  const validateKidsForms = () => {
+    for (let i = 0; i < kidsForms.length; i++) {
+      const form = kidsForms[i];
+      const formPrefix = `kids-${form.id}`;
+
+      if (!form.firstName) {
+        scrollToField(`${formPrefix}-firstName`);
+        return { isValid: false, message: `Kids Form ${i + 1} - First Name is required` };
+      }
+      if (!form.lastName) {
+        scrollToField(`${formPrefix}-lastName`);
+        return { isValid: false, message: `Kids Form ${i + 1} - Last Name is required` };
+      }
+      if (!form.age) {
+        scrollToField(`${formPrefix}-age`);
+        return { isValid: false, message: `Kids Form ${i + 1} - Age is required` };
+      }
+
+      const nameValidation = validateName(form.firstName);
+      if (!nameValidation.isValid) {
+        scrollToField(`${formPrefix}-firstName`);
+        return { isValid: false, message: nameValidation.message };
+      }
+
+      const lastNameValidation = validateName(form.lastName);
+      if (!lastNameValidation.isValid) {
+        scrollToField(`${formPrefix}-lastName`);
+        return { isValid: false, message: lastNameValidation.message };
+      }
+
+      // Validate age
+      if (form.age < 1 || form.age > 17) {
+        scrollToField(`${formPrefix}-age`);
+        return { isValid: false, message: 'Age must be between 1 and 17' };
+      }
+    }
+
+    return { isValid: true, message: '' };
+  };
+
   // Validate form before submission
   const validateForm = () => {
     // Check if no tickets are selected (normal registration)
     const noTicketsSelected = !selectedBaseTicket && selectedAddons.length === 0;
 
+    // Validate primary registrant form
+    const primaryValidation = validatePrimaryRegistrant();
+    if (!primaryValidation.isValid) {
+      setFeedback(primaryValidation.message);
+      return false;
+    }
+
+    // Validate family members if they exist
+    const familyValidation = validateFamilyMembers();
+    if (!familyValidation.isValid) {
+      setFeedback(familyValidation.message);
+      return false;
+    }
+
+    // Validate kids forms if they exist
+    const kidsValidation = validateKidsForms();
+    if (!kidsValidation.isValid) {
+      setFeedback(kidsValidation.message);
+      return false;
+    }
+
     if (noTicketsSelected) {
-      // For normal registration, only validate basic form fields
-      if (
-        !primaryRegistrant.firstName ||
-        !primaryRegistrant.lastName ||
-        !primaryRegistrant.email ||
-        !primaryRegistrant.phone ||
-        !primaryRegistrant.city
-      ) {
-        setFeedback('Please fill in all required fields (First Name, Last Name, Email, Phone, City).');
-        return false;
-      }
       return true;
     }
 
@@ -1439,6 +1635,18 @@ const RegistrationForm = () => {
         );
 
         if (!mainEventValidation.isValid) {
+          // Scroll to the main event date selection section
+          const mainEventSection = document.getElementById('main-event-dates');
+          if (mainEventSection) {
+            mainEventSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            // Add red border to the section
+            mainEventSection.style.borderColor = '#ef4444';
+            mainEventSection.style.borderWidth = '2px';
+            setTimeout(() => {
+              mainEventSection.style.borderColor = '';
+              mainEventSection.style.borderWidth = '';
+            }, 3000);
+          }
           setFeedback(mainEventValidation.message);
           return false;
         }
@@ -1454,6 +1662,18 @@ const RegistrationForm = () => {
         );
 
         if (!workshopValidation.isValid) {
+          // Scroll to the Garba Workshop date selection section
+          const garbaSection = document.getElementById('garba-workshop-dates');
+          if (garbaSection) {
+            garbaSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            // Add red border to the section
+            garbaSection.style.borderColor = '#ef4444';
+            garbaSection.style.borderWidth = '2px';
+            setTimeout(() => {
+              garbaSection.style.borderColor = '';
+              garbaSection.style.borderWidth = '';
+            }, 3000);
+          }
           setFeedback(workshopValidation.message);
           return false;
         }
@@ -1478,7 +1698,7 @@ const RegistrationForm = () => {
 
   const submitRegistration = async () => {
     if (!validateForm()) {
-      setFeedback('Please fix the validation errors before submitting.');
+      //setFeedback('Please fix the validation errors before submitting.');
       return;
     }
 
@@ -2489,6 +2709,30 @@ const RegistrationForm = () => {
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center px-6 py-8">
         <h1 className="mb-10 text-center text-5xl font-bold font-marcellus text-white md:text-6xl">Register Now</h1>
 
+        {/* Error/Feedback Display */}
+        {feedback && !isSubmitted && (
+          <div className="w-full max-w-2xl mx-auto mb-6">
+            <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-4">
+              <div className="flex items-center gap-3">
+                <svg
+                  className="w-5 h-5 text-red-400 flex-shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
+                  />
+                </svg>
+                <p className="text-red-300">{feedback}</p>
+              </div>
+            </div>
+          </div>
+        )}
+
         {isSubmitted ? (
           // Success View
           <div className="w-full max-w-2xl mx-auto text-center">
@@ -2613,7 +2857,6 @@ const RegistrationForm = () => {
             onPrimaryChange={handlePrimaryChange}
             onDateChange={handleDateChange}
             onFamilyMemberChange={handleFamilyMemberChange}
-            onAddFamilyMember={addFamilyMember}
             onRemoveFamilyMember={removeFamilyMember}
             onKidsFormChange={handleKidsFormChange}
             onRemoveKidsForm={removeKidsForm}

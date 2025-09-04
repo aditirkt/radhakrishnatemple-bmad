@@ -33,7 +33,7 @@ const RegistrantForm: React.FC<RegistrantFormProps> = ({
     onChange(data.id, name, finalValue);
   };
 
-  const fieldPrefix = isFamily ? `family-${familyIndex}` : 'primary';
+  const fieldPrefix = isFamily ? `family-${data.id}` : 'primary';
   const fieldErrors = isFamily ? errors?.family?.[data.id] : errors?.primary;
 
   const getFieldError = (fieldName: string) => {

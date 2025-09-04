@@ -82,7 +82,7 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
   };
 
   const renderDateRangePicker = () => (
-    <div className="space-y-4">
+    <div id="main-event-dates" className="space-y-4">
       <p className="text-white/80 text-sm">Select your preferred date range:</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -226,7 +226,7 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
 
       {/* Garba Workshop Date Selection */}
       {hasGarbaWorkshop && (
-        <div className="mt-6 pt-4 border-t border-white/20">
+        <div id="garba-workshop-dates" className="mt-6 pt-4 border-t border-white/20">
           <h4 className="text-md font-semibold text-white mb-3">Garba Workshop Dates</h4>
           <div className="space-y-3">
             <p className="text-white/80 text-sm">Select the workshop dates you&apos;d like to attend:</p>

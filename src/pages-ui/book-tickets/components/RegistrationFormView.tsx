@@ -33,7 +33,6 @@ interface RegistrationFormViewProps {
   onPrimaryChange: (id: string, field: string, value: string | boolean) => void;
   onDateChange: (field: string, value: string | string[]) => void;
   onFamilyMemberChange: (id: string, field: string, value: string | boolean) => void;
-  onAddFamilyMember: () => void;
   onRemoveFamilyMember: (id: string) => void;
   onKidsFormChange: (id: string, field: string, value: string | number) => void;
   onRemoveKidsForm: (id: string) => void;
@@ -60,7 +59,6 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   onPrimaryChange,
   onDateChange,
   onFamilyMemberChange,
-  onAddFamilyMember,
   onRemoveFamilyMember: _onRemoveFamilyMember, // eslint-disable-line @typescript-eslint/no-unused-vars
   onKidsFormChange,
   onRemoveKidsForm: _onRemoveKidsForm, // eslint-disable-line @typescript-eslint/no-unused-vars
@@ -72,7 +70,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   return (
     <>
       <div className="flex w-full flex-col md:gap-20 md:flex-row md:items-stretch">
-        {/* Left Column - Primary Registrant Form */}
+        {/* Left Column - Ticket Selection and Date Selection */}
         <div className="w-full md:w-1/2 flex flex-col">
           {/* Ticket Selection */}
           <div className="mb-8">
@@ -188,161 +186,9 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
             )}
           </div>
 
-          {/* Required Fields Notice */}
-          <div className="mb-4 p-2 bg-blue-500/10 border border-blue-500/20 rounded">
-            <p className="text-blue-300 text-sm flex items-center gap-2">
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                  fillRule="evenodd"
-                  d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                  clipRule="evenodd"
-                />
-              </svg>
-              Fields marked with <span className="text-red-400 font-semibold">*</span> are required
-            </p>
-          </div>
-
-          <form className="space-y-0" onSubmit={onSubmit}>
-            {/* Primary Registrant */}
-            <div className="mb-6">
-              <RegistrantForm
-                data={primaryRegistrant}
-                onChange={onPrimaryChange}
-                isFamily={false}
-                errors={validationErrors}
-              />
-            </div>
-
-            {/* Add Family Member Button - Only show when tickets are selected */}
-            {selectedAddons.length > 0 && (
-              <div className="mb-0 md:mb-6">
-                <div className="space-y-3">
-                  {/* Special button for family pass users */}
-                  {selectedAddons.some((addon) => {
-                    const addonData = addons.find((a) => a.id === addon.addonId);
-                    return addonData && addonData.title.toLowerCase().includes('family');
-                  }) &&
-                    familyMembers.length !== 3 && (
-                      <div className="text-center mb-3">
-                        <button
-                          type="button"
-                          onClick={onEnsureFamilyMembers}
-                          className="inline-flex items-center gap-2 backdrop-blur-sm border border-yellow-400/60 text-yellow-400 px-4 py-2 rounded-full font-medium transition-all duration-200 bg-yellow-400/20 hover:bg-yellow-400/30 hover:scale-105"
-                        >
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-                            />
-                          </svg>
-                          Create Family Member Forms
-                        </button>
-                      </div>
-                    )}
-
-                  {familyMembers.length < getRequiredFamilyMemberCount() && (
-                    <button
-                      type="button"
-                      onClick={onAddFamilyMember}
-                      className="inline-flex items-center gap-2 backdrop-blur-sm border border-white/20 text-white px-6 py-3 rounded-full font-medium transition-all duration-200 bg-gradient-to-r from-white/20 to-white/10 hover:from-white/30 hover:to-white/20 hover:scale-105 hover:shadow-lg"
-                    >
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                        />
-                      </svg>
-                      Add Your Family Member
-                    </button>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Desktop-only: Join WhatsApp, Terms, and Submit */}
-            <div className="hidden md:block">
-              {/* Join WhatsApp */}
-              <div className="mt-4 flex items-center">
-                <input
-                  type="checkbox"
-                  id="joinWhatsApp-desktop"
-                  name="joinWhatsApp"
-                  checked={primaryRegistrant.joinWhatsApp}
-                  onChange={(e) => onPrimaryChange('primary', 'joinWhatsApp', e.target.checked)}
-                  className="mr-2"
-                />
-                <label htmlFor="joinWhatsApp-desktop" className="text-sm text-white">
-                  <strong>Join RKT WhatsApp Inspirations</strong>
-                </label>
-              </div>
-
-              <div className="text-md mb-4 text-white">
-                <p>Please uncheck if you are already a part of RKT Inspiration WhatsApp</p>
-                <p className="mt-2">
-                  I acknowledge the
-                  <a
-                    href="https://www.radhakrishnatemple.net/terms-and-conditions"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary hover:underline"
-                  >
-                    {' '}
-                    Terms & Conditions
-                  </a>
-                </p>
-              </div>
-
-              {/* Submit */}
-              <div className="pt-4">
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className={`w-full rounded-full py-4 text-lg font-semibold text-white transition ${
-                    isSubmitting ? 'bg-gray-500 cursor-not-allowed opacity-70' : 'bg-primary hover:opacity-90'
-                  }`}
-                >
-                  {isSubmitting ? (
-                    <div className="flex items-center justify-center gap-2">
-                      <svg
-                        className="animate-spin h-5 w-5 text-white"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                      >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        ></circle>
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        ></path>
-                      </svg>
-                      Submitting...
-                    </div>
-                  ) : (
-                    `Submit Registration${familyMembers.length > 0 ? `s (${1 + familyMembers.length} total)` : ''} - $${getTotalPrice()}`
-                  )}
-                </button>
-              </div>
-            </div>
-          </form>
-        </div>
-
-        {/* Right Column - Date Selection, Image, and Family Members */}
-        <div className="w-full md:w-1/2">
-          <div className="flex flex-col space-y-6 h-full">
-            {/* Date Selection Section - Only show when tickets are selected */}
-            {(selectedBaseTicket || selectedAddons.length > 0) && (
+          {/* Date Selection Section - Only show when tickets are selected */}
+          {(selectedBaseTicket || selectedAddons.length > 0) && (
+            <div className="mb-8">
               <div className="bg-white/5 rounded-lg p-4">
                 <DateSelectionSection
                   ticketType={selectedBaseTicket?.ticketType || 'adult-pass'}
@@ -382,19 +228,70 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                   }}
                 />
               </div>
-            )}
+            </div>
+          )}
+        </div>
 
-            {/* Image - Only show when no tickets are selected and on desktop */}
-            {!selectedBaseTicket && selectedAddons.length === 0 && (
-              <div className="hidden md:flex items-center justify-center h-full">
-                <img
-                  src={`${process.env.NODE_ENV === 'development' ? '/images/SwamijiDancing.JPG' : `${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/images/SwamijiDancing.JPG`}`}
-                  alt="Swamiji Dancing"
-                  className="w-full h-full object-cover rounded-lg"
+        {/* Right Column - Primary Registrant Form and Family Members */}
+        <div className="w-full md:w-1/2">
+          <div className="flex flex-col space-y-6 h-full">
+            {/* Required Fields Notice */}
+            <div className="mb-4 p-2 bg-blue-500/10 border border-blue-500/20 rounded">
+              <p className="text-blue-300 text-sm flex items-center gap-2">
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path
+                    fillRule="evenodd"
+                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+                Fields marked with <span className="text-red-400 font-semibold">*</span> are required
+              </p>
+            </div>
+
+            <form className="space-y-0" onSubmit={onSubmit}>
+              {/* Primary Registrant */}
+              <div className="mb-6">
+                <RegistrantForm
+                  data={primaryRegistrant}
+                  onChange={onPrimaryChange}
+                  isFamily={false}
+                  errors={validationErrors}
                 />
               </div>
-            )}
 
+              {/* Add Family Member Button - Only show when tickets are selected */}
+              {selectedAddons.length > 0 && (
+                <div className="mb-0 md:mb-6">
+                  <div className="space-y-3">
+                    {/* Special button for family pass users */}
+                    {selectedAddons.some((addon) => {
+                      const addonData = addons.find((a) => a.id === addon.addonId);
+                      return addonData && addonData.title.toLowerCase().includes('family');
+                    }) &&
+                      familyMembers.length !== 3 && (
+                        <div className="text-center mb-3">
+                          <button
+                            type="button"
+                            onClick={onEnsureFamilyMembers}
+                            className="inline-flex items-center gap-2 backdrop-blur-sm border border-yellow-400/60 text-yellow-400 px-4 py-2 rounded-full font-medium transition-all duration-200 bg-yellow-400/20 hover:bg-yellow-400/30 hover:scale-105"
+                          >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                              />
+                            </svg>
+                            Create Family Member Forms
+                          </button>
+                        </div>
+                      )}
+                  </div>
+                </div>
+              )}
+            </form>
             {/* Family Members Section */}
             {familyMembers.length > 0 ? (
               <div className="space-y-4">
@@ -490,91 +387,98 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                 </div>
               </div>
             )}
-          </div>
-        </div>
-      </div>
 
-      {/* Mobile-only: Join WhatsApp, Terms, and Submit - appears after all forms */}
-      <div className="block md:hidden mt-8">
-        {/* Join WhatsApp */}
-        <div className="flex items-center">
-          <input
-            type="checkbox"
-            id="joinWhatsApp-mobile"
-            name="joinWhatsApp"
-            checked={primaryRegistrant.joinWhatsApp}
-            onChange={(e) => onPrimaryChange('primary', 'joinWhatsApp', e.target.checked)}
-            className="mr-2"
-          />
-          <label htmlFor="joinWhatsApp-mobile" className="text-sm text-white">
-            <strong>Join RKT WhatsApp Inspirations</strong>
-          </label>
-        </div>
-
-        <div className="text-md mb-4 text-white">
-          <p>Please uncheck if you are already a part of RKT Inspiration WhatsApp</p>
-          <p className="mt-2">
-            I acknowledge the
-            <a
-              href="https://www.radhakrishnatemple.net/terms-and-conditions"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primaryDark hover:underline"
-            >
-              {' '}
-              Terms & Conditions
-            </a>
-          </p>
-        </div>
-
-        {/* Submit */}
-        <div className="pt-4">
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            onClick={(e) => {
-              e.preventDefault();
-              // Call onSubmit with a minimal event object
-              const minimalEvent = {
-                preventDefault: () => {},
-                target: e.target,
-                currentTarget: e.currentTarget,
-                type: 'submit',
-                bubbles: false,
-                cancelable: false,
-                defaultPrevented: false,
-                eventPhase: 0,
-                isTrusted: false,
-                timeStamp: Date.now(),
-                nativeEvent: e.nativeEvent,
-              } as unknown as React.FormEvent<HTMLFormElement>;
-              onSubmit(minimalEvent);
-            }}
-            className={`w-full rounded-full py-4 text-lg font-semibold text-white transition ${
-              isSubmitting ? 'bg-gray-500 cursor-not-allowed opacity-70' : 'bg-primary hover:opacity-90'
-            }`}
-          >
-            {isSubmitting ? (
-              <div className="flex items-center justify-center gap-2">
-                <svg
-                  className="animate-spin h-5 w-5 text-white"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                  ></path>
-                </svg>
-                Submitting...
+            {/* Submit Button - appears after all forms */}
+            <div className="mt-8">
+              {/* Join WhatsApp */}
+              <div className="mt-4 flex items-center">
+                <input
+                  type="checkbox"
+                  id="joinWhatsApp-desktop"
+                  name="joinWhatsApp"
+                  checked={primaryRegistrant.joinWhatsApp}
+                  onChange={(e) => onPrimaryChange('primary', 'joinWhatsApp', e.target.checked)}
+                  className="mr-2"
+                />
+                <label htmlFor="joinWhatsApp-desktop" className="text-sm text-white">
+                  <strong>Join RKT WhatsApp Inspirations</strong>
+                </label>
               </div>
-            ) : (
-              `Submit Registration${familyMembers.length > 0 ? `s (${1 + familyMembers.length} total)` : ''} - $${getTotalPrice()}`
-            )}
-          </button>
+
+              <div className="text-md mb-4 text-white">
+                <p>Please uncheck if you are already a part of RKT Inspiration WhatsApp</p>
+                <p className="mt-2">
+                  I acknowledge the
+                  <a
+                    href="https://www.radhakrishnatemple.net/terms-and-conditions"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary hover:underline"
+                  >
+                    {' '}
+                    Terms & Conditions
+                  </a>
+                </p>
+              </div>
+
+              {/* Submit */}
+              <div className="pt-4">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    // Call onSubmit with a minimal event object
+                    const minimalEvent = {
+                      preventDefault: () => {},
+                      target: e.target,
+                      currentTarget: e.currentTarget,
+                      type: 'submit',
+                      bubbles: false,
+                      cancelable: false,
+                      defaultPrevented: false,
+                      eventPhase: 0,
+                      isTrusted: false,
+                      timeStamp: Date.now(),
+                      nativeEvent: e.nativeEvent,
+                    } as unknown as React.FormEvent<HTMLFormElement>;
+                    onSubmit(minimalEvent);
+                  }}
+                  className={`w-full rounded-full py-4 text-lg font-semibold text-white transition ${
+                    isSubmitting ? 'bg-gray-500 cursor-not-allowed opacity-70' : 'bg-primary hover:opacity-90'
+                  }`}
+                >
+                  {isSubmitting ? (
+                    <div className="flex items-center justify-center gap-2">
+                      <svg
+                        className="animate-spin h-5 w-5 text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        ></circle>
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                        ></path>
+                      </svg>
+                      Submitting...
+                    </div>
+                  ) : (
+                    `Submit Registration - $${getTotalPrice()}`
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </>
