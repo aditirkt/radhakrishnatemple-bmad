@@ -2614,9 +2614,7 @@ const RegistrationForm = () => {
             onDateChange={handleDateChange}
             onFamilyMemberChange={handleFamilyMemberChange}
             onAddFamilyMember={addFamilyMember}
-            onRemoveFamilyMember={removeFamilyMember}
             onKidsFormChange={handleKidsFormChange}
-            onRemoveKidsForm={removeKidsForm}
             onSubmit={handleSubmit}
             getTotalPrice={getTotalPrice}
             getRequiredFamilyMemberCount={getRequiredFamilyMemberCount}

@@ -34,7 +34,9 @@ interface RegistrationFormViewProps {
   onDateChange: (field: string, value: string | string[]) => void;
   onFamilyMemberChange: (id: string, field: string, value: string | boolean) => void;
   onAddFamilyMember: () => void;
+  onRemoveFamilyMember: (id: string) => void;
   onKidsFormChange: (id: string, field: string, value: string | number) => void;
+  onRemoveKidsForm: (id: string) => void;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   getTotalPrice: () => number;
   getRequiredFamilyMemberCount: () => number;
@@ -59,7 +61,9 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   onDateChange,
   onFamilyMemberChange,
   onAddFamilyMember,
+  onRemoveFamilyMember: _onRemoveFamilyMember,
   onKidsFormChange,
+  onRemoveKidsForm: _onRemoveKidsForm,
   onSubmit,
   getTotalPrice,
   getRequiredFamilyMemberCount,
