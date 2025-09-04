@@ -173,8 +173,26 @@ const RegistrationForm = () => {
         ticketType: ticketType,
       });
 
-      // Auto-set dates for 10-day passes
-      if (ticketType === 'all-10-day-adult' || ticketType === 'all-10-day-kids') {
+      // Uncheck Day Pass addons when conflicting base tickets are selected
+      const ticketTitle = ticket.name.toLowerCase();
+      if (ticketTitle.includes('all 10 day pass') || ticketTitle.includes('family pass')) {
+        console.log('Base ticket selected, unchecking Day Pass addons:', ticket.name);
+        setSelectedAddons((prev) => {
+          return prev.filter((addon) => {
+            const addonData = addons.find((a) => a.id === addon.addonId);
+            if (!addonData) return true;
+
+            // Remove Day Pass addons (Adult/Kid)
+            const isDayPassAddon =
+              addonData.title.toLowerCase().includes('adult') || addonData.title.toLowerCase().includes('kid');
+
+            return !isDayPassAddon;
+          });
+        });
+      }
+
+      // Auto-set dates for 10-day passes, family pass, and day pass
+      if (ticketType === 'all-10-day-adult' || ticketType === 'all-10-day-kids' || ticketType === 'family-pass') {
         handleDateChange('startDate', TEN_DAY_START_DATE);
         handleDateChange('endDate', TEN_DAY_END_DATE);
 
@@ -545,6 +563,7 @@ const RegistrationForm = () => {
         return prev.filter((t) => t.addonId !== ticketId);
       } else {
         // Auto-select base ticket if no base ticket is selected and this is a main ticket type
+        // Only do this for exact matches, not for Day Pass addons
         if (!selectedBaseTicket && quantity > 0) {
           const matchingBaseTicket = baseTickets.find((bt) => bt.name.toLowerCase() === ticket.title.toLowerCase());
 
@@ -557,36 +576,8 @@ const RegistrationForm = () => {
               totalPrice: matchingBaseTicket.price,
               ticketType: getTicketType(matchingBaseTicket.name),
             });
-          } else {
-            // Try partial match for kids/adult tickets
-            const isKidsTicket =
-              ticket.title.toLowerCase().includes('kids') ||
-              ticket.title.toLowerCase().includes('child') ||
-              ticket.title.toLowerCase().trim() === 'kid';
-            const isAdultTicket = ticket.title.toLowerCase().includes('adult');
-
-            if (isKidsTicket || isAdultTicket) {
-              const partialMatchBaseTicket = baseTickets.find((bt) => {
-                const isBaseTicketKids =
-                  bt.name.toLowerCase().includes('kids') ||
-                  bt.name.toLowerCase().includes('child') ||
-                  bt.name.toLowerCase().trim() === 'kid';
-                const isBaseTicketAdult = bt.name.toLowerCase().includes('adult');
-                return (isKidsTicket && isBaseTicketKids) || (isAdultTicket && isBaseTicketAdult);
-              });
-
-              if (partialMatchBaseTicket) {
-                setSelectedBaseTicket({
-                  ticketId: partialMatchBaseTicket.id,
-                  ticketName: partialMatchBaseTicket.name.trim(),
-                  price: partialMatchBaseTicket.price,
-                  quantity: 1,
-                  totalPrice: partialMatchBaseTicket.price,
-                  ticketType: getTicketType(partialMatchBaseTicket.name),
-                });
-              }
-            }
           }
+          // Removed partial matching logic to prevent Day Pass addons from auto-selecting base tickets
         }
 
         if (existing) {
@@ -631,6 +622,24 @@ const RegistrationForm = () => {
                   }
                 : null,
             );
+          }
+
+          // Check if this is a Day Pass addon and uncheck conflicting base tickets
+          if (ticket.title.toLowerCase().includes('adult') || ticket.title.toLowerCase().includes('kid')) {
+            // This is a Day Pass addon, uncheck conflicting base tickets
+            if (selectedBaseTicket) {
+              const baseTicketTitle = selectedBaseTicket.ticketName.toLowerCase();
+              if (baseTicketTitle.includes('all 10 day pass') || baseTicketTitle.includes('family pass')) {
+                console.log('Day Pass addon selected, unchecking base ticket:', selectedBaseTicket.ticketName);
+                setSelectedBaseTicket(null);
+              }
+            }
+
+            // Set default dates for Day Pass addons if no dates are currently set
+            if (!primaryRegistrant.startDate || !primaryRegistrant.endDate) {
+              handleDateChange('startDate', TEN_DAY_START_DATE);
+              handleDateChange('endDate', TEN_DAY_END_DATE);
+            }
           }
 
           return newAddons;
@@ -1105,11 +1114,13 @@ const RegistrationForm = () => {
   // Auto-manage family members when selectedAddons changes
   useEffect(() => {
     if (selectedAddons.length > 0 || selectedBaseTicket) {
-      // Check if family ticket is selected
-      const hasFamilyTicketSelected = selectedAddons.some((addon) => {
-        const ticket = addons.find((t) => t.id === addon.addonId);
-        return ticket && ticket.title.toLowerCase().includes('family');
-      });
+      // Check if family ticket is selected (either as main ticket or addon)
+      const hasFamilyTicketSelected =
+        (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family')) ||
+        selectedAddons.some((addon) => {
+          const ticket = addons.find((t) => t.id === addon.addonId);
+          return ticket && ticket.title.toLowerCase().includes('family');
+        });
 
       // Check if main ticket is a kids ticket
       const isKidsMainTicket =
@@ -1582,7 +1593,7 @@ const RegistrationForm = () => {
             }) ||
             (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family'));
 
-          return hasFamilyPass ? 'Test' : '';
+          return hasFamilyPass ? 'FAMILYPASS' : '';
         })(),
         contactInformation: {
           firstName: primaryRegistrant.firstName,
@@ -1609,19 +1620,47 @@ const RegistrationForm = () => {
         },
         comment: '',
         ticketType: (() => {
-          // If both kids and adults are selected, prioritize Adult as the main ticket type
-          const hasAdults =
-            familyMembers.length > 0 ||
-            (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('adult'));
-          const hasKids =
-            kidsForms.length > 0 ||
-            (selectedBaseTicket &&
-              (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
-                selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
-                selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid'));
+          // Check if Day Pass is selected (from addons) - this takes precedence over base tickets
+          const hasDayPass = selectedAddons.some((addon) => {
+            const addonData = addons.find((a) => a.id === addon.addonId);
+            return (
+              addonData &&
+              (addonData.title.toLowerCase().includes('adult') || addonData.title.toLowerCase().includes('kid')) &&
+              !addonData.title.toLowerCase().includes('all 10 day pass')
+            );
+          });
 
-          if (hasAdults && hasKids) {
-            return 'Adult'; // When both are selected, use Adult as main ticket type
+          if (hasDayPass) {
+            // Check if both adults and kids are selected for Day Pass
+            const hasAdultsInDayPass = selectedAddons.some((addon) => {
+              const addonData = addons.find((a) => a.id === addon.addonId);
+              return (
+                addonData &&
+                addonData.title.toLowerCase().includes('adult') &&
+                !addonData.title.toLowerCase().includes('all 10 day pass')
+              );
+            });
+            const hasKidsInDayPass = selectedAddons.some((addon) => {
+              const addonData = addons.find((a) => a.id === addon.addonId);
+              return (
+                addonData &&
+                (addonData.title.toLowerCase().includes('kid') || addonData.title.toLowerCase().includes('kids')) &&
+                !addonData.title.toLowerCase().includes('all 10 day pass')
+              );
+            });
+
+            if (hasAdultsInDayPass && hasKidsInDayPass) {
+              return 'Adult'; // When both are selected, use Adult as main ticket type
+            } else if (hasKidsInDayPass) {
+              return 'Kid';
+            } else if (hasAdultsInDayPass) {
+              return 'Adult';
+            }
+          }
+
+          // Check if the main ticket is a family pass
+          if (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family')) {
+            return 'Family Pass';
           }
 
           // Check if the main ticket is "All 10 Day Pass - Kids"
@@ -1644,14 +1683,34 @@ const RegistrationForm = () => {
             return 'All 10 Day Pass - Adult';
           }
 
-          // Check if the main ticket is a kid ticket and return "Kid Pass"
+          // If both kids and adults are selected, prioritize Adult as the main ticket type
+          const hasAdults =
+            familyMembers.length > 0 ||
+            (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('adult'));
+          const hasKids =
+            kidsForms.length > 0 ||
+            (selectedBaseTicket &&
+              (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+                selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+                selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid'));
+
+          if (hasAdults && hasKids) {
+            return 'Adult'; // When both are selected, use Adult as main ticket type
+          }
+
+          // Check if the main ticket is Garba Workshop (only if no Day Pass is selected)
+          if (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('garba workshop')) {
+            return 'Garba Workshop Pass';
+          }
+
+          // Check if the main ticket is a kid ticket and return "Kid"
           if (
             selectedBaseTicket &&
             (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
               selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
               selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid')
           ) {
-            return 'Kid Pass';
+            return 'Kid';
           }
 
           return selectedBaseTicket ? selectedBaseTicket.ticketName : '';
@@ -1686,7 +1745,10 @@ const RegistrationForm = () => {
               email: primaryRegistrant.email.toLowerCase(), // Use parent/adult email for kids
               age: form.age,
               gender: 'male',
-              ticketType: 'Kids',
+              ticketType:
+                selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family')
+                  ? 'Kid Pass'
+                  : 'Kids',
             });
           });
 
@@ -1727,6 +1789,41 @@ const RegistrationForm = () => {
             if (isAll10DayPass) {
               // For All 10 Day Pass tickets, don't add any Adult or Kid addons
               // Only add workshop or dandiya addons if they are selected
+            } else if (selectedBaseTicket.ticketName.toLowerCase().includes('family')) {
+              // Family pass logic - only add adult addons and workshop/dandiya addons
+
+              // Adults: Get addons for additional days only (base day is covered by family pass)
+              if (additionalDays > 0 && adultCount > 0) {
+                const adultAddon = addons.find((a) => a.title.toLowerCase().includes('adult'));
+                if (adultAddon) {
+                  const adultAddonQuantity = adultCount * additionalDays;
+                  addonItems.push({
+                    eventAddonId: adultAddon.id,
+                    quantity: adultAddonQuantity,
+                    usdPrice: parseFloat(adultAddon.usdPrice),
+                    note: `${adultCount} adults × ${additionalDays} additional days = ${adultAddonQuantity}`,
+                  });
+                }
+              }
+
+              // Add workshop and dandiya addons for family pass
+              selectedAddons.forEach((selectedTicket) => {
+                const ticket = addons.find((t) => t.id === selectedTicket.addonId);
+                if (ticket) {
+                  const isWorkshopOrDandiya =
+                    ticket.title.toLowerCase().includes('workshop') ||
+                    ticket.title.toLowerCase().includes('dandiya') ||
+                    ticket.title.toLowerCase().includes('garba');
+
+                  if (isWorkshopOrDandiya) {
+                    addonItems.push({
+                      eventAddonId: selectedTicket.addonId,
+                      quantity: selectedTicket.quantity,
+                      usdPrice: parseFloat(ticket.usdPrice),
+                    });
+                  }
+                }
+              });
             } else if (hasBothAdultsAndKids) {
               // When both adults and kids are selected, prioritize Adult as main ticket type
 
@@ -1895,6 +1992,24 @@ const RegistrationForm = () => {
               );
               if (matchingAddon) {
                 const baseQuantity = selectedAddons.find((addon) => addon.addonId === matchingAddon.id)?.quantity || 1;
+
+                // Check if this is a family pass
+                const isFamilyPass = matchingAddon.title.toLowerCase().includes('family');
+
+                if (isFamilyPass && totalDays > 1) {
+                  // For family pass with 2+ days, add adult addons for additional days
+                  const adultAddon = addons.find((a) => a.title.toLowerCase().includes('adult'));
+                  if (adultAddon) {
+                    const additionalDays = totalDays; // Subtract 1 for the base day covered by family pass
+                    const adultAddonQuantity = adultCount * additionalDays;
+                    addonItems.push({
+                      eventAddonId: adultAddon.id,
+                      quantity: adultAddonQuantity,
+                      usdPrice: parseFloat(adultAddon.usdPrice),
+                      note: `${adultCount} adults × ${additionalDays} additional days = ${adultAddonQuantity}`,
+                    });
+                  }
+                }
 
                 // Check if this is an adult or kids ticket
                 const isAdultTicket = matchingAddon.title.toLowerCase().includes('adult');
@@ -2070,14 +2185,17 @@ const RegistrationForm = () => {
                 if (kidsAddon) {
                   subeventItems.push({
                     id: kidsAddon.id,
-                    name: 'Kids',
+                    name:
+                      selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family')
+                        ? 'Kid Pass'
+                        : 'Kids',
                     startDate: primaryRegistrant.startDate
                       ? new Date(primaryRegistrant.startDate).toISOString()
                       : new Date().toISOString(),
                     endDate: primaryRegistrant.endDate
                       ? new Date(primaryRegistrant.endDate).toISOString()
                       : new Date().toISOString(),
-                    description: `Registration for Kids - Quantity: ${kidsCount}`,
+                    description: `Registration for ${selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family') ? 'Kid Pass' : 'Kids'} - Quantity: ${kidsCount}`,
                   });
                 }
               }
@@ -2112,14 +2230,17 @@ const RegistrationForm = () => {
                 if (kidsAddon) {
                   subeventItems.push({
                     id: kidsAddon.id,
-                    name: 'Kids',
+                    name:
+                      selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family')
+                        ? 'Kid Pass'
+                        : 'Kids',
                     startDate: primaryRegistrant.startDate
                       ? new Date(primaryRegistrant.startDate).toISOString()
                       : new Date().toISOString(),
                     endDate: primaryRegistrant.endDate
                       ? new Date(primaryRegistrant.endDate).toISOString()
                       : new Date().toISOString(),
-                    description: `Registration for Kids - Quantity: ${kidsCount}`,
+                    description: `Registration for ${selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family') ? 'Kid Pass' : 'Kids'} - Quantity: ${kidsCount}`,
                   });
                 }
               }

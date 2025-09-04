@@ -5,7 +5,6 @@ import { FamilyMember, PrimaryRegistrant, ValidationErrors } from '../types';
 interface RegistrantFormProps {
   data: FamilyMember | PrimaryRegistrant;
   onChange: (id: string, field: string, value: string | boolean) => void;
-  onRemove?: (id: string) => void;
   isFamily?: boolean;
   familyIndex?: number;
   errors?: ValidationErrors;
@@ -15,7 +14,6 @@ interface RegistrantFormProps {
 const RegistrantForm: React.FC<RegistrantFormProps> = ({
   data,
   onChange,
-  onRemove,
   isFamily = false,
   familyIndex = 0,
   errors,
@@ -49,25 +47,8 @@ const RegistrantForm: React.FC<RegistrantFormProps> = ({
   return (
     <div className={`space-y-6 ${isFamily ? 'bg-white/5 p-4 rounded-lg border border-white/20' : ''}`}>
       {isFamily && (
-        <div className="mb-2 flex items-center justify-between">
+        <div className="mb-2">
           <h3 className="text-xl font-semibold text-white"> Member {familyIndex + 1}</h3>
-          {onRemove && !isFamilyTicket && (
-            <button
-              type="button"
-              onClick={() => onRemove(data.id)}
-              className="text-red-400 hover:text-red-300 transition-colors p-1"
-              title="Remove family member"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                />
-              </svg>
-            </button>
-          )}
         </div>
       )}
 

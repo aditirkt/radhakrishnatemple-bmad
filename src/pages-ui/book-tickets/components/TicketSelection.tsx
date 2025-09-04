@@ -7,6 +7,7 @@ interface TicketSelectionProps {
   selectedTickets: SelectedAddon[];
   onTicketChange: (ticketId: number, quantity: number) => void;
   selectedBaseTicket: SelectedBaseTicket | null;
+  onBaseTicketSelection: (ticketId: number) => void;
 }
 
 const TicketSelection: React.FC<TicketSelectionProps> = ({
@@ -14,6 +15,7 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
   selectedTickets,
   onTicketChange,
   selectedBaseTicket,
+  onBaseTicketSelection,
 }) => {
   const getSelectedQuantity = (ticketId: number) => {
     const selectedTicket = selectedTickets.find((t) => t.addonId === ticketId);
@@ -22,158 +24,263 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
 
   const handleTicketTypeChange = (ticketId: number) => {
     const currentQuantity = getSelectedQuantity(ticketId);
+    const ticket = tickets.find((t) => t.id === ticketId);
+
     if (currentQuantity > 0) {
       onTicketChange(ticketId, 0);
     } else {
       onTicketChange(ticketId, 1);
+
+      // If this is a Day Pass Adult or Kid ticket, automatically select the corresponding main ticket
+      if (ticket && (ticket.title.toLowerCase().includes('adult') || ticket.title.toLowerCase().includes('kid'))) {
+        // Only auto-select if this is a Day Pass addon (not All 10 Day Pass tickets)
+        const isDayPassAddon = adultKidTickets.some((t) => t.id === ticketId);
+
+        if (isDayPassAddon) {
+          // For Day Pass tickets, we don't need to auto-select a base ticket
+          // because Day Pass tickets are addons, not base tickets
+          // The base ticket selection should be handled separately
+          console.log('Day Pass addon selected:', ticket.title);
+        }
+      }
     }
   };
 
-  return (
-    <div className="space-y-3">
-      {tickets
-        .sort((a, b) => a.id - b.id)
-        .map((ticket) => {
-          // Only consider it a main ticket type if it's an exact match and not a special pass
-          const isMainTicketType =
-            selectedBaseTicket &&
-            ticket.title.toLowerCase() === selectedBaseTicket.ticketName.toLowerCase() &&
-            !ticket.title.toLowerCase().includes('all 10 day') &&
-            !ticket.title.toLowerCase().includes('family pass');
-          const selectedQuantity = getSelectedQuantity(ticket.id);
+  // Separate Adult and Kid tickets from other tickets (exclude All 10 Day Pass tickets)
+  const adultKidTickets = tickets.filter(
+    (ticket) =>
+      (ticket.title.toLowerCase().includes('adult') || ticket.title.toLowerCase().includes('kid')) &&
+      !ticket.title.toLowerCase().includes('all 10 day pass'),
+  );
 
-          // Check if Adult or Kid addons should be disabled
-          const isAll10DayPassSelected =
-            selectedBaseTicket &&
-            (selectedBaseTicket.ticketName.toLowerCase().includes('all 10 day pass - adult') ||
-              selectedBaseTicket.ticketName.toLowerCase().includes('all 10 day pass - kids'));
+  // Separate Garba Workshop tickets
+  const garbaWorkshopTickets = tickets.filter(
+    (ticket) =>
+      ticket.title.toLowerCase().includes('garba workshop') || ticket.title.toLowerCase().includes('workshop'),
+  );
 
-          const isAdultOrKidAddon =
-            ticket.title.toLowerCase().includes('adult') || ticket.title.toLowerCase().includes('kid');
+  const otherTickets = tickets.filter(
+    (ticket) =>
+      !ticket.title.toLowerCase().includes('adult') &&
+      !ticket.title.toLowerCase().includes('kid') &&
+      !ticket.title.toLowerCase().includes('garba workshop') &&
+      !ticket.title.toLowerCase().includes('workshop'),
+  );
 
-          const shouldDisableAddon = isAll10DayPassSelected && isAdultOrKidAddon;
+  // Check if Day Pass is selected (either Adult or Kid is selected)
+  const isDayPassSelected = adultKidTickets.some((ticket) => getSelectedQuantity(ticket.id) > 0);
 
-          return (
+  // Check if Garba Workshop is selected
+  const isGarbaWorkshopSelected = garbaWorkshopTickets.some((ticket) => getSelectedQuantity(ticket.id) > 0);
+
+  const renderTicket = (ticket: any) => {
+    const selectedQuantity = getSelectedQuantity(ticket.id);
+
+    // Check if Adult or Kid addons should be disabled
+    const isAll10DayPassSelected =
+      selectedBaseTicket &&
+      (selectedBaseTicket.ticketName.toLowerCase().includes('all 10 day pass - adult') ||
+        selectedBaseTicket.ticketName.toLowerCase().includes('all 10 day pass - kids'));
+
+    const isFamilyPassSelected = selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family');
+
+    const isGarbaWorkshopSelected =
+      selectedBaseTicket &&
+      (selectedBaseTicket.ticketName.toLowerCase().includes('garba workshop') ||
+        selectedBaseTicket.ticketName.toLowerCase().includes('workshop'));
+
+    const isAdultOrKidAddon =
+      ticket.title.toLowerCase().includes('adult') || ticket.title.toLowerCase().includes('kid');
+
+    const shouldDisableAddon =
+      (isAll10DayPassSelected || isFamilyPassSelected || isGarbaWorkshopSelected) &&
+      isAdultOrKidAddon &&
+      !isDayPassSelected;
+
+    return (
+      <div
+        key={ticket.id}
+        className={`flex items-center justify-between p-2 transition-all duration-200 ${
+          shouldDisableAddon
+            ? 'cursor-not-allowed bg-white/3 border border-white/5 opacity-50'
+            : selectedQuantity > 0
+              ? 'bg-primary/10 border-l-2 border-primary'
+              : 'hover:bg-white/5'
+        }`}
+        onClick={() => !shouldDisableAddon && handleTicketTypeChange(ticket.id)}
+      >
+        <div className="flex items-center gap-3">
+          <div className="relative">
+            <input
+              type="checkbox"
+              id={`ticket-${ticket.id}`}
+              name="ticketType"
+              checked={selectedQuantity > 0}
+              onChange={() => handleTicketTypeChange(ticket.id)}
+              className="hidden"
+            />
             <div
-              key={ticket.id}
-              className={`relative transition-all duration-300 p-3 rounded-lg ${
+              className={`w-4 h-4 rounded border-2 transition-all duration-200 ${
                 shouldDisableAddon
-                  ? 'cursor-not-allowed bg-white/3 border border-white/5 opacity-50'
+                  ? 'border-white/20 bg-white/5'
                   : selectedQuantity > 0
-                    ? 'cursor-pointer bg-white/10 border border-primary/30'
-                    : 'cursor-pointer bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/8'
+                    ? 'bg-primary border-primary'
+                    : 'border-white/30 hover:border-white/50'
               }`}
-              onClick={() => !shouldDisableAddon && handleTicketTypeChange(ticket.id)}
             >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className="relative">
-                    <input
-                      type="checkbox"
-                      id={`ticket-${ticket.id}`}
-                      name="ticketType"
-                      checked={selectedQuantity > 0}
-                      onChange={() => handleTicketTypeChange(ticket.id)}
-                      className="hidden"
-                    />
-                    <div
-                      className={`flex items-center justify-center w-4 h-4 rounded border transition-all duration-300 ${
-                        shouldDisableAddon
-                          ? 'border-white/20 bg-white/5'
-                          : selectedQuantity > 0
-                            ? 'bg-primary border-primary text-black'
-                            : 'border-white/40'
-                      }`}
-                    >
-                      {selectedQuantity > 0 && (
-                        <svg className="w-2.5 h-2.5 text-black" fill="currentColor" viewBox="0 0 20 20">
-                          <path
-                            fillRule="evenodd"
-                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                      )}
-                    </div>
-                  </div>
+              {selectedQuantity > 0 && (
+                <svg className="w-3 h-3 text-black mt-0.5 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path
+                    fillRule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+              )}
+            </div>
+          </div>
 
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <h4 className={`text-base font-medium ${shouldDisableAddon ? 'text-white/50' : 'text-white'}`}>
-                        {ticket.title}
-                      </h4>
-                      {shouldDisableAddon && (
-                        <span className="bg-gray-500/20 text-gray-400 text-xs px-2 py-1 rounded-full border border-gray-500/40">
-                          Disabled
-                        </span>
-                      )}
-                      {(ticket.title.toLowerCase().includes('garba workshop') ||
-                        ticket.title.toLowerCase().includes('workshop')) &&
-                        !shouldDisableAddon && (
-                          <span className="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded-full border border-blue-500/40">
-                            1 Adult
-                          </span>
-                        )}
-                    </div>
-                    <p className={`text-sm ${shouldDisableAddon ? 'text-white/40' : 'text-white/70'}`}>
-                      ${ticket.usdPrice} per ticket
-                    </p>
-                    {ticket.description && (
-                      <p className={`text-xs mt-1 italic ${shouldDisableAddon ? 'text-white/30' : 'text-white/60'}`}>
-                        {ticket.description}
-                      </p>
-                    )}
-                  </div>
-                </div>
+          <div>
+            <h4
+              className={`text-sm font-semibold ${shouldDisableAddon ? 'text-white/50' : selectedQuantity > 0 ? 'text-white' : 'text-white/80'}`}
+            >
+              {ticket.title}
+            </h4>
+            <p
+              className={`text-xs font-normal ${shouldDisableAddon ? 'text-white/40' : selectedQuantity > 0 ? 'text-white/70' : 'text-white/50'}`}
+            >
+              ${ticket.usdPrice} per ticket
+            </p>
+          </div>
+        </div>
 
-                <div className="flex items-center space-x-2">
-                  <div className="text-right">
-                    <p className={`text-xl font-bold ${shouldDisableAddon ? 'text-white/50' : 'text-white'}`}>
-                      ${ticket.usdPrice}
-                    </p>
-                  </div>
+        <div className="flex items-center gap-2">
+          <span
+            className={`text-sm font-semibold ${shouldDisableAddon ? 'text-white/50' : selectedQuantity > 0 ? 'text-white' : 'text-white/60'}`}
+          >
+            ${ticket.usdPrice}
+          </span>
 
-                  {selectedQuantity > 0 && !shouldDisableAddon && (
-                    <div className="flex items-center space-x-2 bg-white/10 rounded px-2 py-1">
-                      {ticket.title !== 'Family Pass' && (
-                        <>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              if (selectedQuantity > (isMainTicketType ? 1 : 0)) {
-                                onTicketChange(ticket.id, selectedQuantity - 1);
-                              }
-                            }}
-                            disabled={selectedQuantity <= (isMainTicketType ? 1 : 0)}
-                            className="w-5 h-5 rounded bg-white/20 hover:bg-white/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center text-white font-bold transition-colors text-sm"
-                          >
-                            -
-                          </button>
-                          <span className="w-6 text-center text-white font-semibold text-sm">{selectedQuantity}</span>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onTicketChange(ticket.id, selectedQuantity + 1);
-                            }}
-                            disabled={selectedQuantity >= 10}
-                            className="w-5 h-5 rounded bg-white/20 hover:bg-white/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center text-white font-bold transition-colors text-sm"
-                          >
-                            +
-                          </button>
-                        </>
-                      )}
-                      {ticket.title === 'Family Pass' && (
-                        <span className="text-white/70 text-sm">Family Pass Selected</span>
-                      )}
-                    </div>
-                  )}
-                </div>
+          {selectedQuantity > 0 && !shouldDisableAddon && (
+            <div className="flex items-center gap-1 bg-white/10 rounded px-2 py-1">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (selectedQuantity > 0) {
+                    onTicketChange(ticket.id, selectedQuantity - 1);
+                  }
+                }}
+                className="w-4 h-4 rounded bg-white/20 hover:bg-white/30 flex items-center justify-center text-white text-xs font-semibold"
+              >
+                -
+              </button>
+              <span className="w-4 text-center text-white text-xs font-semibold">{selectedQuantity}</span>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onTicketChange(ticket.id, selectedQuantity + 1);
+                }}
+                disabled={selectedQuantity >= 10}
+                className="w-4 h-4 rounded bg-white/20 hover:bg-white/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center text-white text-xs font-semibold"
+              >
+                +
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="space-y-3 mt-4">
+      {/* Day Pass Group */}
+      {adultKidTickets.length > 0 && (
+        <div className="bg-white/5 rounded-lg border border-white/10 overflow-hidden">
+          <div className="flex items-center gap-3 p-3 border-b border-white/10">
+            <div className="relative">
+              <input
+                type="radio"
+                id="day-pass-radio"
+                name="baseTicketType"
+                checked={isDayPassSelected}
+                onChange={() => {
+                  // When Day Pass radio is clicked, select the first available Adult ticket
+                  if (!isDayPassSelected) {
+                    const adultTicket = adultKidTickets.find((t) => t.title.toLowerCase().includes('adult'));
+                    if (adultTicket) {
+                      onTicketChange(adultTicket.id, 1);
+                    }
+                  }
+
+                  // Day Pass addon selection will be handled by the parent component
+                }}
+                className="hidden"
+              />
+              <div
+                className={`w-4 h-4 rounded-full border-2 transition-all duration-200 ${
+                  isDayPassSelected ? 'bg-primary border-primary' : 'border-white/40'
+                }`}
+              >
+                {isDayPassSelected && <div className="w-1.5 h-1.5 bg-black rounded-full mt-0.5 ml-0.5"></div>}
               </div>
             </div>
-          );
-        })}
+            <label htmlFor="day-pass-radio" className="text-base font-medium text-white cursor-pointer">
+              Day Pass
+            </label>
+          </div>
+
+          {/* Adult and Kid checkboxes */}
+          <div>{adultKidTickets.sort((a, b) => a.id - b.id).map((ticket) => renderTicket(ticket))}</div>
+        </div>
+      )}
+
+      {/* Garba Workshop Group */}
+      {garbaWorkshopTickets.length > 0 && (
+        <div className="bg-white/5 rounded-lg border border-white/10 overflow-hidden ">
+          <div className="flex items-center">
+            <div className="relative hidden">
+              <input
+                type="radio"
+                id="garba-workshop-radio"
+                name="baseTicketType"
+                checked={isGarbaWorkshopSelected}
+                onChange={() => {
+                  // When Garba Workshop radio is clicked, select the first available workshop ticket
+                  if (!isGarbaWorkshopSelected) {
+                    const workshopTicket = garbaWorkshopTickets.find((t) =>
+                      t.title.toLowerCase().includes('garba workshop'),
+                    );
+                    if (workshopTicket) {
+                      onTicketChange(workshopTicket.id, 1);
+                    }
+                  }
+                }}
+                className="hidden"
+              />
+              <div
+                className={`w-4 h-4 rounded-full border-2 transition-all duration-200 ${
+                  isGarbaWorkshopSelected ? 'bg-primary border-primary' : 'border-white/40'
+                }`}
+              >
+                {isGarbaWorkshopSelected && <div className="w-1.5 h-1.5 bg-black rounded-full mt-0.5 ml-0.5"></div>}
+              </div>
+            </div>
+          </div>
+
+          {/* Garba Workshop tickets */}
+          <div>{garbaWorkshopTickets.sort((a, b) => a.id - b.id).map((ticket) => renderTicket(ticket))}</div>
+        </div>
+      )}
+
+      {/* Other tickets */}
+      {otherTickets.length > 0 && (
+        <div className="bg-white/5 rounded-lg border border-white/10 overflow-hidden">
+          {otherTickets.sort((a, b) => a.id - b.id).map((ticket) => renderTicket(ticket))}
+        </div>
+      )}
     </div>
   );
 };

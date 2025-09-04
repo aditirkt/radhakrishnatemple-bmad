@@ -9,7 +9,7 @@ export const PASS_TICKET_END_DATE = '2025-10-01';
 
 // Date range for 10-Day Pass tickets
 export const TEN_DAY_START_DATE = '2025-09-21';
-export const TEN_DAY_END_DATE = '2025-10-01';
+export const TEN_DAY_END_DATE = '2025-09-21';
 
 // Function to determine ticket type from ticket name
 export const getTicketType = (ticketName: string): TicketType => {
@@ -202,7 +202,7 @@ export const getDateRangeDescription = (ticketType: TicketType): string => {
 
     case 'all-10-day-adult':
     case 'all-10-day-kids':
-      return 'Fixed dates: September 21 – October 1, 2025 (10-day pass)';
+      return 'Fixed dates: September 21, 2025 (10-day pass)';
 
     default:
       return '';

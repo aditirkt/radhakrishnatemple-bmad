@@ -5,12 +5,11 @@ import { KidsForm, ValidationErrors } from '../types';
 interface KidsFormProps {
   data: KidsForm;
   onChange: (id: string, field: string, value: string | number) => void;
-  onRemove?: (id: string) => void;
   kidsIndex?: number;
   errors?: ValidationErrors;
 }
 
-const KidsFormComponent: React.FC<KidsFormProps> = ({ data, onChange, onRemove, kidsIndex = 0, errors }) => {
+const KidsFormComponent: React.FC<KidsFormProps> = ({ data, onChange, kidsIndex = 0, errors }) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type } = e.target;
     const finalValue = type === 'number' ? parseInt(value) || 0 : value;
@@ -29,19 +28,8 @@ const KidsFormComponent: React.FC<KidsFormProps> = ({ data, onChange, onRemove, 
 
   return (
     <div className="bg-white/5 p-4 rounded-lg border border-white/20">
-      <div className="flex items-center justify-between mb-4">
+      <div className="mb-4">
         <h3 className="text-lg font-semibold text-white">Kids Form {kidsIndex + 1}</h3>
-        {onRemove && (
-          <button
-            type="button"
-            onClick={() => onRemove(data.id)}
-            className="text-red-400 hover:text-red-300 transition-colors"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

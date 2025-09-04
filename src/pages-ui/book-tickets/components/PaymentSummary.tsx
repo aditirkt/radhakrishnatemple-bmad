@@ -77,7 +77,10 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
             </div>
             <div>
               <span className="text-gray-600">Phone</span>
-              <p className="font-medium text-black">{primaryRegistrant.phone}</p>
+              <p className="font-medium text-black">
+                {primaryRegistrant.countryCode}
+                {primaryRegistrant.phone}
+              </p>
             </div>
             <div>
               <span className="text-gray-600">City</span>
@@ -145,105 +148,59 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
           </div>
 
           <div className="space-y-3">
-            {/* Combined Ticket Quantities */}
-            {(() => {
-              const ticketSummary = new Map<
-                string,
-                { quantity: number; price: number; name: string; isMain: boolean }
-              >();
+            {/* Base Ticket */}
+            {/*selectedBaseTicket && (
+              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-primaryDark/10 rounded-full flex items-center justify-center">
+                    <svg className="w-5 h-5 text-primaryDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900 text-base">{selectedBaseTicket.ticketName}</h4>
+                    <p className="text-gray-500 text-sm">Base Ticket</p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <p className="text-lg font-bold text-primaryDark">${selectedBaseTicket.price}</p>
+                  <p className="text-gray-500 text-sm">Fixed Price</p>
+                </div>
+              </div>
+            )*/}
 
-              // Add main ticket
-              if (selectedBaseTicket) {
-                const key: string = selectedBaseTicket.ticketName.toLowerCase();
-                const addonData = addons.find((a) => a.title.toLowerCase() === key);
-                if (addonData) {
-                  // For main tickets, always use quantity 1 (the base ticket itself)
-                  // The addon quantity is handled separately below
-                  ticketSummary.set(key, {
-                    quantity: 1,
-                    price: selectedBaseTicket.price,
-                    name: selectedBaseTicket.ticketName,
-                    isMain: true,
-                  });
-                }
-              }
+            {/* Addon Tickets */}
+            {selectedAddons.map((addon) => {
+              const addonData = addons.find((a) => a.id === addon.addonId);
+              if (!addonData) return null;
 
-              // Add other addons (not the main ticket type)
-              selectedAddons.forEach((addon) => {
-                const addonData = addons.find((a) => a.id === addon.addonId);
-                if (!addonData) return;
+              const price = parseFloat(addonData.usdPrice);
+              const totalPrice = addon.quantity * price;
 
-                const key: string = addon.addonTitle.toLowerCase();
-                const price = parseFloat(addonData.usdPrice);
+              // Check if this is a day-based ticket (Day Pass addons)
+              const isDayBasedTicket =
+                addonData.title.toLowerCase().includes('adult') ||
+                addonData.title.toLowerCase().includes('kids') ||
+                addonData.title.toLowerCase().includes('child') ||
+                addonData.title.toLowerCase().trim() === 'kid' ||
+                addonData.title.toLowerCase().includes('family');
 
-                // Skip if this is the main ticket type (already added above)
-                if (selectedBaseTicket && key === selectedBaseTicket.ticketName.toLowerCase()) {
-                  return;
-                }
+              // Check if this is a fixed-price ticket
+              const isFixedPriceTicket =
+                addonData.title.toLowerCase().includes('all 10 day pass') ||
+                addonData.title.toLowerCase().includes('garba workshop') ||
+                addonData.title.toLowerCase().includes('workshop') ||
+                addonData.title.toLowerCase().includes('dandiya');
 
-                // Skip addons that match the main ticket type (to avoid double counting)
-                const isAdultMainTicket =
-                  selectedBaseTicket &&
-                  selectedBaseTicket.ticketName.toLowerCase().includes('adult') &&
-                  !selectedBaseTicket.ticketName.toLowerCase().includes('all 10 day pass');
-
-                const isKidsMainTicket =
-                  selectedBaseTicket &&
-                  (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
-                    selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
-                    selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid');
-
-                const isGarbaWorkshopMainTicket =
-                  selectedBaseTicket &&
-                  (selectedBaseTicket.ticketName.toLowerCase().includes('garba workshop') ||
-                    selectedBaseTicket.ticketName.toLowerCase().includes('workshop'));
-
-                // Skip adult addons when the main ticket is already an adult ticket
-                if (isAdultMainTicket && addon.addonTitle.toLowerCase().includes('adult')) {
-                  return; // Skip this addon
-                }
-
-                // Skip kids addons when the main ticket is already a kids ticket
-                if (
-                  isKidsMainTicket &&
-                  (addon.addonTitle.toLowerCase().includes('kids') ||
-                    addon.addonTitle.toLowerCase().includes('child') ||
-                    addon.addonTitle.toLowerCase().trim() === 'kid')
-                ) {
-                  return; // Skip this addon
-                }
-
-                // Skip garba workshop addons when the main ticket is already a garba workshop ticket
-                if (
-                  isGarbaWorkshopMainTicket &&
-                  (addon.addonTitle.toLowerCase().includes('garba workshop') ||
-                    addon.addonTitle.toLowerCase().includes('workshop'))
-                ) {
-                  return; // Skip this addon
-                }
-
-                if (ticketSummary.has(key)) {
-                  // Combine with existing ticket type
-                  const existing = ticketSummary.get(key);
-                  if (existing) {
-                    existing.quantity += addon.quantity;
-                  }
-                } else {
-                  // Add new ticket type
-                  ticketSummary.set(key, {
-                    quantity: addon.quantity,
-                    price: price,
-                    name: addon.addonTitle,
-                    isMain: false,
-                  });
-                }
-              });
-
-              // Display combined quantities
-              return Array.from(ticketSummary.values()).map((ticket) => (
+              return (
                 <div
-                  key={ticket.name}
-                  className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-gray-300 transition-all duration-200"
+                  key={addon.addonId}
+                  className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200"
                 >
                   <div className="flex items-center space-x-3">
                     <div className="w-10 h-10 bg-primaryDark/10 rounded-full flex items-center justify-center">
@@ -257,53 +214,40 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
                       </svg>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-gray-900 text-base">{ticket.name}</h4>
-                      <p className="text-gray-500 text-sm">Quantity: {ticket.quantity}</p>
+                      <h4 className="font-semibold text-gray-900 text-base">{addon.addonTitle}</h4>
+                      <p className="text-gray-500 text-sm">Quantity: {addon.quantity}</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    {(() => {
-                      // Check if this is a fixed-price ticket (All 10 Day Pass, Garba Workshop, etc.)
-                      const isFixedPriceTicket =
-                        ticket.name.toLowerCase().includes('all 10 day pass') ||
-                        ticket.name.toLowerCase().includes('garba workshop') ||
-                        ticket.name.toLowerCase().includes('workshop');
-
-                      // Check if this is a day-based ticket (adult, kids, or family)
-                      // But exclude fixed-price tickets that might contain these words
-                      const isDayBasedTicket =
-                        !isFixedPriceTicket &&
-                        (ticket.name.toLowerCase().includes('adult') ||
-                          ticket.name.toLowerCase().includes('kids') ||
-                          ticket.name.toLowerCase().includes('child') ||
-                          ticket.name.toLowerCase().trim() === 'kid' ||
-                          ticket.name.toLowerCase().includes('family'));
-
-                      if (isDayBasedTicket) {
-                        // Multiply day-based tickets by days
-                        const totalPrice = ticket.quantity * ticket.price * days;
-                        return (
-                          <>
-                            <p className="text-lg font-bold text-primaryDark">${totalPrice}</p>
-                            <p className="text-gray-500 text-sm">
-                              ${ticket.price} × {ticket.quantity} × {days} days
-                            </p>
-                          </>
-                        );
-                      } else {
-                        // For fixed-price tickets (All 10 Day Pass, workshops, etc.), use price as-is
-                        return (
-                          <>
-                            <p className="text-lg font-bold text-primaryDark">${ticket.quantity * ticket.price}</p>
-                            <p className="text-gray-500 text-sm">${ticket.price} each</p>
-                          </>
-                        );
-                      }
-                    })()}
+                    {isDayBasedTicket ? (
+                      <>
+                        <p className="text-lg font-bold text-primaryDark">${totalPrice * days}</p>
+                        <p className="text-gray-500 text-sm">
+                          ${price} × {addon.quantity} × {days} days
+                        </p>
+                      </>
+                    ) : isFixedPriceTicket ? (
+                      <>
+                        <p className="text-lg font-bold text-primaryDark">${totalPrice}</p>
+                        <p className="text-gray-500 text-sm">${price} each</p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-lg font-bold text-primaryDark">${totalPrice}</p>
+                        <p className="text-gray-500 text-sm">${price} each</p>
+                      </>
+                    )}
                   </div>
                 </div>
-              ));
-            })()}
+              );
+            })}
+
+            {/* Show message if no tickets selected */}
+            {!selectedBaseTicket && selectedAddons.length === 0 && (
+              <div className="text-center py-8 text-gray-500">
+                <p>No tickets selected</p>
+              </div>
+            )}
           </div>
         </div>
 

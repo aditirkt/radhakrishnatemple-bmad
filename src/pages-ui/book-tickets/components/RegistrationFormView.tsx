@@ -98,14 +98,28 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="space-y-4">
-                {/* Ticket Selection */}
-                <div className="bg-white/5 rounded-lg p-4">
-                  <h3 className="text-lg font-semibold text-white mb-3">Select Tickets</h3>
-                  <div className="space-y-3">
-                    {baseTickets
-                      .sort((a, b) => a.id - b.id)
-                      .map((ticket) => (
+              <div className="bg-white/5 rounded-lg p-4">
+                <h3 className="text-lg font-semibold text-white mb-4">Select Tickets</h3>
+                <div className="space-y-3">
+                  {baseTickets
+                    .sort((a, b) => a.id - b.id)
+                    .map((ticket) => {
+                      // Hide only exact Adult and Kid main tickets - they will be shown in addons section
+                      // Don't hide All 10 Day Pass tickets
+                      const isExactAdultOrKidMainTicket =
+                        (ticket.name.toLowerCase() === 'adult' || ticket.name.toLowerCase() === 'kid') &&
+                        !ticket.name.toLowerCase().includes('all 10 day pass');
+
+                      // Hide Garba Workshop base tickets - they will be shown in the grouped addons section
+                      const isGarbaWorkshopBaseTicket =
+                        ticket.name.toLowerCase().includes('garba workshop') ||
+                        ticket.name.toLowerCase().includes('workshop');
+
+                      if (isExactAdultOrKidMainTicket || isGarbaWorkshopBaseTicket) {
+                        return null;
+                      }
+
+                      return (
                         <div
                           key={ticket.id}
                           className={`relative transition-all duration-300 p-3 rounded-lg border cursor-pointer ${
@@ -160,20 +174,18 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                             </div>
                           </div>
                         </div>
-                      ))}
-                  </div>
+                      );
+                    })}
                 </div>
 
                 {/* Addon Selection */}
-                <div className="bg-white/5 rounded-lg p-4">
-                  <h3 className="text-lg font-semibold text-white mb-3">Add More</h3>
-                  <TicketSelection
-                    tickets={addons}
-                    selectedTickets={selectedAddons}
-                    onTicketChange={onTicketChange}
-                    selectedBaseTicket={selectedBaseTicket}
-                  />
-                </div>
+                <TicketSelection
+                  tickets={addons}
+                  selectedTickets={selectedAddons}
+                  onTicketChange={onTicketChange}
+                  selectedBaseTicket={selectedBaseTicket}
+                  onBaseTicketSelection={onBaseTicketSelection}
+                />
               </div>
             )}
           </div>
@@ -207,16 +219,6 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
             {selectedAddons.length > 0 && (
               <div className="mb-0 md:mb-6">
                 <div className="space-y-3">
-                  <div className="text-center">
-                    <p className="text-white/80 text-sm">
-                      Additional Members: {familyMembers.length} / {getRequiredFamilyMemberCount()}
-                      {selectedAddons.some((addon) => {
-                        const addonData = addons.find((a) => a.id === addon.addonId);
-                        return addonData && addonData.title.toLowerCase().includes('family');
-                      }) && ' (Family Pass - 4 people total)'}
-                    </p>
-                  </div>
-
                   {/* Special button for family pass users */}
                   {selectedAddons.some((addon) => {
                     const addonData = addons.find((a) => a.id === addon.addonId);
@@ -242,28 +244,23 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                       </div>
                     )}
 
-                  <button
-                    type="button"
-                    onClick={onAddFamilyMember}
-                    disabled={familyMembers.length >= getRequiredFamilyMemberCount()}
-                    className={`inline-flex items-center gap-2 backdrop-blur-sm border border-white/20 text-white px-6 py-3 rounded-full font-medium transition-all duration-200 ${
-                      familyMembers.length >= getRequiredFamilyMemberCount()
-                        ? 'bg-gray-500/50 cursor-not-allowed opacity-50'
-                        : 'bg-gradient-to-r from-white/20 to-white/10 hover:from-white/30 hover:to-white/20 hover:scale-105 hover:shadow-lg'
-                    }`}
-                  >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                      />
-                    </svg>
-                    {familyMembers.length >= getRequiredFamilyMemberCount()
-                      ? 'Maximum Members Added'
-                      : 'Add Your Family Member'}
-                  </button>
+                  {familyMembers.length < getRequiredFamilyMemberCount() && (
+                    <button
+                      type="button"
+                      onClick={onAddFamilyMember}
+                      className="inline-flex items-center gap-2 backdrop-blur-sm border border-white/20 text-white px-6 py-3 rounded-full font-medium transition-all duration-200 bg-gradient-to-r from-white/20 to-white/10 hover:from-white/30 hover:to-white/20 hover:scale-105 hover:shadow-lg"
+                    >
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                        />
+                      </svg>
+                      Add Your Family Member
+                    </button>
+                  )}
                 </div>
               </div>
             )}
@@ -335,7 +332,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                       Submitting...
                     </div>
                   ) : (
-                    `Submit Registration${familyMembers.length > 0 ? `s (${1 + familyMembers.length} total)` : ''}${selectedBaseTicket || selectedAddons.length > 0 ? ` - $${getTotalPrice()}` : ''}`
+                    `Submit Registration${familyMembers.length > 0 ? `s (${1 + familyMembers.length} total)` : ''} - $${getTotalPrice()}`
                   )}
                 </button>
               </div>
@@ -347,10 +344,10 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
         <div className="w-full md:w-1/2">
           <div className="flex flex-col space-y-6 h-full">
             {/* Date Selection Section - Only show when tickets are selected */}
-            {selectedBaseTicket && (
+            {(selectedBaseTicket || selectedAddons.length > 0) && (
               <div className="bg-white/5 rounded-lg p-4">
                 <DateSelectionSection
-                  ticketType={selectedBaseTicket.ticketType}
+                  ticketType={selectedBaseTicket?.ticketType || 'adult-pass'}
                   startDate={primaryRegistrant.startDate}
                   endDate={primaryRegistrant.endDate}
                   selectedDates={primaryRegistrant.selectedDates}
@@ -363,10 +360,11 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                         addonData.title.toLowerCase().includes('garba') &&
                         addonData.title.toLowerCase().includes('workshop')
                       );
-                    }) || selectedBaseTicket.ticketType === 'garba-workshop'
+                    }) || selectedBaseTicket?.ticketType === 'garba-workshop'
                   }
                   hasMainEventTicket={
-                    selectedBaseTicket.ticketType !== 'garba-workshop' ||
+                    !selectedBaseTicket || // If no base ticket but addons exist, treat as main event
+                    selectedBaseTicket?.ticketType !== 'garba-workshop' ||
                     selectedAddons.some((addon) => {
                       const addonData = addons.find((a) => a.id === addon.addonId);
                       return (
@@ -470,7 +468,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
             )}
 
             {/* Kids Forms Section */}
-            {kidsForms.length > 0 ? (
+            {kidsForms.length > 0 && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="text-lg font-semibold text-white">Kids Forms</h2>
@@ -506,41 +504,6 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                   ))}
                 </div>
               </div>
-            ) : (
-              // Show message when kids tickets are selected but no kids forms
-              (selectedAddons.some((addon) => {
-                const addonData = addons.find((a) => a.id === addon.addonId);
-                return (
-                  addonData &&
-                  (addonData.title.toLowerCase().includes('kids') ||
-                    addonData.title.toLowerCase().includes('child') ||
-                    addonData.title.toLowerCase().trim() === 'kid')
-                );
-              }) ||
-                (selectedBaseTicket &&
-                  (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
-                    selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
-                    selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid'))) && (
-                <div className="bg-blue-500/20 border border-blue-500/40 rounded-lg p-4">
-                  <div className="flex items-center gap-3">
-                    <svg className="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                      />
-                    </svg>
-                    <div className="flex-1">
-                      <h3 className="text-blue-400 font-medium">Kids Tickets Selected</h3>
-                      <p className="text-blue-300 text-sm mt-1">
-                        You&apos;ve selected kids tickets but the kids forms haven&apos;t appeared yet. The forms will
-                        be created automatically when you select tickets.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )
             )}
           </div>
         </div>
@@ -624,7 +587,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                 Submitting...
               </div>
             ) : (
-              `Submit Registration${familyMembers.length > 0 ? `s (${1 + familyMembers.length} total)` : ''}${selectedAddons.length > 0 ? ` - $${getTotalPrice()}` : ''}`
+              `Submit Registration${familyMembers.length > 0 ? `s (${1 + familyMembers.length} total)` : ''} - $${getTotalPrice()}`
             )}
           </button>
         </div>
