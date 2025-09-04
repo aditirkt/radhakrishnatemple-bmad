@@ -34,10 +34,7 @@ interface RegistrationFormViewProps {
   onDateChange: (field: string, value: string | string[]) => void;
   onFamilyMemberChange: (id: string, field: string, value: string | boolean) => void;
   onAddFamilyMember: () => void;
-  onRemoveFamilyMember: (id: string) => void;
   onKidsFormChange: (id: string, field: string, value: string | number) => void;
-
-  onRemoveKidsForm: (id: string) => void;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   getTotalPrice: () => number;
   getRequiredFamilyMemberCount: () => number;
@@ -62,10 +59,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   onDateChange,
   onFamilyMemberChange,
   onAddFamilyMember,
-  onRemoveFamilyMember,
   onKidsFormChange,
-
-  onRemoveKidsForm,
   onSubmit,
   getTotalPrice,
   getRequiredFamilyMemberCount,
@@ -419,7 +413,6 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                       <RegistrantForm
                         data={member}
                         onChange={onFamilyMemberChange}
-                        onRemove={onRemoveFamilyMember}
                         isFamily={true}
                         familyIndex={index}
                         errors={validationErrors}
@@ -485,18 +478,6 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                       <KidsFormComponent
                         data={form}
                         onChange={onKidsFormChange}
-                        onRemove={
-                          // Only allow removing kids forms if it's not a family pass
-                          !(
-                            selectedAddons.some((addon) => {
-                              const addonData = addons.find((a) => a.id === addon.addonId);
-                              return addonData && addonData.title.toLowerCase().includes('family');
-                            }) ||
-                            (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family'))
-                          )
-                            ? onRemoveKidsForm
-                            : undefined
-                        }
                         kidsIndex={index}
                         errors={validationErrors}
                       />
