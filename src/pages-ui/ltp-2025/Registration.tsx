@@ -683,7 +683,7 @@ const RegistrationForm = () => {
   const submitRegistration = async () => {
     // Validate form before submission
     if (!validateForm()) {
-      setFeedback('Please fix the validation errors before submitting.');
+      //setFeedback('Please fix the validation errors before submitting.');
       return;
     }
 
@@ -845,25 +845,6 @@ const RegistrationForm = () => {
                       isFamily={false}
                       errors={validationErrors}
                     />
-                  </div>
-
-                  {/* Add Family Member Button */}
-                  <div className="mb-0 md:mb-6">
-                    <button
-                      type="button"
-                      onClick={addFamilyMember}
-                      className="inline-flex items-center gap-2 bg-gradient-to-r from-white/20 to-white/10 hover:from-white/30 hover:to-white/20 backdrop-blur-sm border border-white/20 text-white px-6 py-3 rounded-full font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg"
-                    >
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                        />
-                      </svg>
-                      Add Your Family Member
-                    </button>
                   </div>
 
                   {/* Desktop-only: Join WhatsApp, Terms, and Submit */}
