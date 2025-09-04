@@ -67,8 +67,18 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
       !ticket.title.toLowerCase().includes('workshop'),
   );
 
-  // Check if Day Pass is selected (either Adult or Kid is selected)
-  const isDayPassSelected = adultKidTickets.some((ticket) => getSelectedQuantity(ticket.id) > 0);
+  // Check if Day Pass is selected (either Adult or Kid is selected, or if we're in Day Pass mode)
+  const isDayPassSelected =
+    adultKidTickets.some((ticket) => getSelectedQuantity(ticket.id) > 0) ||
+    (selectedBaseTicket !== null &&
+      !selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass') &&
+      !selectedBaseTicket.ticketName.toLowerCase().includes('family') &&
+      !selectedBaseTicket.ticketName.toLowerCase().includes('garba workshop') &&
+      !selectedBaseTicket.ticketName.toLowerCase().includes('workshop') &&
+      (selectedBaseTicket.ticketName.toLowerCase().includes('adult') ||
+        selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+        selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+        selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid'));
 
   // Check if Garba Workshop is selected
   const isGarbaWorkshopSelected = garbaWorkshopTickets.some((ticket) => getSelectedQuantity(ticket.id) > 0);
@@ -212,6 +222,18 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
                     const adultTicket = adultKidTickets.find((t) => t.title.toLowerCase().includes('adult'));
                     if (adultTicket) {
                       onTicketChange(adultTicket.id, 1);
+                    }
+                  } else {
+                    // If Day Pass is already selected but we're clicking the radio again,
+                    // ensure we have at least one adult ticket selected
+                    const hasAdultTicket = adultKidTickets.some(
+                      (t) => t.title.toLowerCase().includes('adult') && getSelectedQuantity(t.id) > 0,
+                    );
+                    if (!hasAdultTicket) {
+                      const adultTicket = adultKidTickets.find((t) => t.title.toLowerCase().includes('adult'));
+                      if (adultTicket) {
+                        onTicketChange(adultTicket.id, 1);
+                      }
                     }
                   }
 

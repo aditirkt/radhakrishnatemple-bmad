@@ -131,6 +131,39 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
           </div>
         )}
 
+        {/* Garba Workshop Dates */}
+        {primaryRegistrant.selectedDates && primaryRegistrant.selectedDates.length > 0 && (
+          <div className="p-4 border-b border-gray-300">
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-6 h-6 bg-primaryDark/10 rounded-full flex items-center justify-center">
+                <svg className="w-3 h-3 text-primaryDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
+                </svg>
+              </div>
+              <h3 className="text-base font-medium text-black">Garba Workshop Dates</h3>
+            </div>
+            <div className="text-sm text-gray-600">
+              <p>
+                <span className="font-medium">Selected Dates:</span>{' '}
+                {primaryRegistrant.selectedDates
+                  .map((date) =>
+                    new Date(date + 'T00:00:00').toLocaleDateString('en-US', {
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric',
+                    }),
+                  )
+                  .join(', ')}
+              </p>
+            </div>
+          </div>
+        )}
+
         {/* Selected Events */}
         <div className="p-4 border-b border-gray-300">
           <div className="flex items-center gap-2 mb-3">
