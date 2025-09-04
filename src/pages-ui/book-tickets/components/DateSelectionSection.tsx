@@ -121,7 +121,7 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
 
   const renderFixedDates = () => (
     <div className="space-y-3">
-      <p className="text-white/80 text-sm">Your 10-day pass covers the following dates:</p>
+      <p className="text-white/80 text-sm">Your 11-day pass covers the following dates:</p>
       <div className="bg-primary/10 border border-primary/30 rounded-lg p-4">
         <div className="flex items-center justify-between">
           <div>

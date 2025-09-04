@@ -50,7 +50,7 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
   const adultKidTickets = tickets.filter(
     (ticket) =>
       (ticket.title.toLowerCase().includes('adult') || ticket.title.toLowerCase().includes('kid')) &&
-      !ticket.title.toLowerCase().includes('all 10 day pass'),
+      !ticket.title.toLowerCase().includes('all 11 day pass'),
   );
 
   // Separate Garba Workshop tickets
@@ -79,8 +79,8 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
     // Check if Adult or Kid addons should be disabled
     const isAll10DayPassSelected =
       selectedBaseTicket &&
-      (selectedBaseTicket.ticketName.toLowerCase().includes('all 10 day pass - adult') ||
-        selectedBaseTicket.ticketName.toLowerCase().includes('all 10 day pass - kids'));
+      (selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass - adult') ||
+        selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass - kids'));
 
     const isFamilyPassSelected = selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family');
 

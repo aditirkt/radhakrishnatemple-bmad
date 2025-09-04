@@ -17,7 +17,7 @@ export const getTicketType = (ticketName: string): TicketType => {
 
   if (name.includes('garba') && name.includes('workshop')) {
     return 'garba-workshop';
-  } else if (name.includes('10-day') || name.includes('10 day') || name.includes('all 10 day')) {
+  } else if (name.includes('11-day') || name.includes('11 day') || name.includes('all 11 day')) {
     if (name.includes('adult')) {
       return 'all-10-day-adult';
     } else if (name.includes('kids') || name.includes('kid')) {
@@ -202,7 +202,7 @@ export const getDateRangeDescription = (ticketType: TicketType): string => {
 
     case 'all-10-day-adult':
     case 'all-10-day-kids':
-      return 'Fixed dates: September 21, 2025 (10-day pass)';
+      return 'Fixed dates: September 21, 2025 (11-day pass)';
 
     default:
       return '';

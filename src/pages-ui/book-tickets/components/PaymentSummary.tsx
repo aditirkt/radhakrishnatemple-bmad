@@ -149,7 +149,7 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
 
           <div className="space-y-3">
             {/* Base Ticket */}
-            {/*selectedBaseTicket && (
+            {selectedBaseTicket && selectedBaseTicket.ticketName !== 'Adult' && (
               <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-primaryDark/10 rounded-full flex items-center justify-center">
@@ -164,15 +164,29 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900 text-base">{selectedBaseTicket.ticketName}</h4>
-                    <p className="text-gray-500 text-sm">Base Ticket</p>
+                    <p className="text-gray-500 text-sm">
+                      {selectedBaseTicket.ticketType === 'family-pass'
+                        ? 'Family Pass'
+                        : selectedBaseTicket.ticketType === 'all-10-day-adult' ||
+                            selectedBaseTicket.ticketType === 'all-10-day-kids'
+                          ? 'All 11 Day Pass'
+                          : 'Base Ticket'}
+                    </p>
                   </div>
                 </div>
                 <div className="text-right">
                   <p className="text-lg font-bold text-primaryDark">${selectedBaseTicket.price}</p>
-                  <p className="text-gray-500 text-sm">Fixed Price</p>
+                  <p className="text-gray-500 text-sm">
+                    {selectedBaseTicket.ticketType === 'family-pass'
+                      ? 'Family Pass Price'
+                      : selectedBaseTicket.ticketType === 'all-10-day-adult' ||
+                          selectedBaseTicket.ticketType === 'all-10-day-kids'
+                        ? '11 Day Pass Price'
+                        : 'Fixed Price'}
+                  </p>
                 </div>
               </div>
-            )*/}
+            )}
 
             {/* Addon Tickets */}
             {selectedAddons.map((addon) => {
@@ -184,15 +198,18 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
 
               // Check if this is a day-based ticket (Day Pass addons)
               const isDayBasedTicket =
-                addonData.title.toLowerCase().includes('adult') ||
-                addonData.title.toLowerCase().includes('kids') ||
-                addonData.title.toLowerCase().includes('child') ||
-                addonData.title.toLowerCase().trim() === 'kid' ||
-                addonData.title.toLowerCase().includes('family');
+                (addonData.title.toLowerCase().includes('adult') ||
+                  addonData.title.toLowerCase().includes('kids') ||
+                  addonData.title.toLowerCase().includes('child') ||
+                  addonData.title.toLowerCase().trim() === 'kid') &&
+                !addonData.title.toLowerCase().includes('family');
+
+              // Check if this is a family pass addon
+              const isFamilyPassAddon = addonData.title.toLowerCase().includes('family');
 
               // Check if this is a fixed-price ticket
               const isFixedPriceTicket =
-                addonData.title.toLowerCase().includes('all 10 day pass') ||
+                addonData.title.toLowerCase().includes('all 11 day pass') ||
                 addonData.title.toLowerCase().includes('garba workshop') ||
                 addonData.title.toLowerCase().includes('workshop') ||
                 addonData.title.toLowerCase().includes('dandiya');
@@ -215,7 +232,9 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
                     </div>
                     <div>
                       <h4 className="font-semibold text-gray-900 text-base">{addon.addonTitle}</h4>
-                      <p className="text-gray-500 text-sm">Quantity: {addon.quantity}</p>
+                      <p className="text-gray-500 text-sm">
+                        {isFamilyPassAddon ? 'Family Pass Addon' : `Quantity: ${addon.quantity}`}
+                      </p>
                     </div>
                   </div>
                   <div className="text-right">
@@ -225,6 +244,11 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
                         <p className="text-gray-500 text-sm">
                           ${price} × {addon.quantity} × {days} days
                         </p>
+                      </>
+                    ) : isFamilyPassAddon ? (
+                      <>
+                        <p className="text-lg font-bold text-primaryDark">${totalPrice}</p>
+                        <p className="text-gray-500 text-sm">${price} each (Family)</p>
                       </>
                     ) : isFixedPriceTicket ? (
                       <>
@@ -272,7 +296,7 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
               disabled={isSubmitting}
               className="flex-1 px-4 py-2 bg-primaryDark text-white font-medium rounded-lg hover:bg-primaryDark/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isSubmitting ? 'Processing...' : `Pay $${totalAmount !== null ? totalAmount : getTotalPrice()}`}
+              {`Pay $${totalAmount !== null ? totalAmount : getTotalPrice()}`}
             </button>
           </div>
         </div>

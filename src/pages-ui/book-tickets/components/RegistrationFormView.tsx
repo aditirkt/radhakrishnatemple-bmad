@@ -104,7 +104,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                       // Don't hide All 10 Day Pass tickets
                       const isExactAdultOrKidMainTicket =
                         (ticket.name.toLowerCase() === 'adult' || ticket.name.toLowerCase() === 'kid') &&
-                        !ticket.name.toLowerCase().includes('all 10 day pass');
+                        !ticket.name.toLowerCase().includes('all 11 day pass');
 
                       // Hide Garba Workshop base tickets - they will be shown in the grouped addons section
                       const isGarbaWorkshopBaseTicket =
@@ -216,8 +216,8 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                         (addonData.title.toLowerCase().includes('adult') ||
                           addonData.title.toLowerCase().includes('kids') ||
                           addonData.title.toLowerCase().includes('family') ||
-                          addonData.title.toLowerCase().includes('10-day') ||
-                          addonData.title.toLowerCase().includes('all 10 day'))
+                          addonData.title.toLowerCase().includes('11-day') ||
+                          addonData.title.toLowerCase().includes('all 11 day'))
                       );
                     })
                   }
