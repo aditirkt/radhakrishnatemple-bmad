@@ -17,7 +17,7 @@ const RegistrantForm: React.FC<RegistrantFormProps> = ({
   isFamily = false,
   familyIndex = 0,
   errors,
-  isFamilyTicket: _isFamilyTicket = false,
+  isFamilyTicket: _isFamilyTicket = false, // eslint-disable-line @typescript-eslint/no-unused-vars
 }) => {
   const countryCodes = [
     { code: '+1', label: 'United States' },
