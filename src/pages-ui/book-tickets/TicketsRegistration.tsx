@@ -968,42 +968,6 @@ const RegistrationForm = () => {
     }
   };
 
-  const addFamilyMember = () => {
-    if (familyMembers.length >= 10) {
-      alert('Maximum 10 family members allowed');
-      return;
-    }
-
-    // Special check for family tickets - limit to 1 member (plus 2 kids forms)
-    if (hasFamilyTicket() && familyMembers.length >= 1) {
-      alert('Family pass allows maximum 1 family member form (plus 2 kids forms).');
-      return;
-    }
-
-    // Check if adding another member would exceed the ticket count
-    const currentTicketCount = getRequiredFamilyMemberCount();
-    if (familyMembers.length >= currentTicketCount) {
-      alert(
-        `Cannot add more family members. You have ${currentTicketCount} tickets selected, which requires ${currentTicketCount} family member forms.`,
-      );
-      return;
-    }
-
-    const twoAdultsSelected = hasTwoAdultsSelected();
-    const isFirstMember = familyMembers.length === 0;
-
-    const newMember: FamilyMember = {
-      id: `family-${Date.now()}`,
-      firstName: twoAdultsSelected && isFirstMember ? primaryRegistrant.firstName : '',
-      lastName: twoAdultsSelected && isFirstMember ? primaryRegistrant.lastName : '',
-      email: twoAdultsSelected && isFirstMember ? primaryRegistrant.email : '',
-      phone: twoAdultsSelected && isFirstMember ? primaryRegistrant.phone : '',
-      countryCode: twoAdultsSelected && isFirstMember ? primaryRegistrant.countryCode : '+1',
-    };
-
-    setFamilyMembers((prev) => [...prev, newMember]);
-  };
-
   // Helper function to check if a family pass is selected
   const hasFamilyTicket = React.useCallback(() => {
     // Check if base ticket is a family pass
