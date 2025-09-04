@@ -15,7 +15,7 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
   selectedTickets,
   onTicketChange,
   selectedBaseTicket,
-  onBaseTicketSelection,
+  onBaseTicketSelection: _onBaseTicketSelection, // eslint-disable-line @typescript-eslint/no-unused-vars
 }) => {
   const getSelectedQuantity = (ticketId: number) => {
     const selectedTicket = selectedTickets.find((t) => t.addonId === ticketId);
@@ -73,7 +73,7 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
   // Check if Garba Workshop is selected
   const isGarbaWorkshopSelected = garbaWorkshopTickets.some((ticket) => getSelectedQuantity(ticket.id) > 0);
 
-  const renderTicket = (ticket: any) => {
+  const renderTicket = (ticket: EventAddon) => {
     const selectedQuantity = getSelectedQuantity(ticket.id);
 
     // Check if Adult or Kid addons should be disabled
@@ -102,9 +102,9 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
         key={ticket.id}
         className={`flex items-center justify-between p-2 transition-all duration-200 ${
           shouldDisableAddon
-            ? 'cursor-not-allowed bg-white/3 border border-white/5 opacity-50'
+            ? 'cursor-not-allowed border border-white/5 bg-white/3 opacity-50'
             : selectedQuantity > 0
-              ? 'bg-primary/10 border-l-2 border-primary'
+              ? 'border-l-2 border-primary bg-primary/10'
               : 'hover:bg-white/5'
         }`}
         onClick={() => !shouldDisableAddon && handleTicketTypeChange(ticket.id)}
@@ -171,7 +171,7 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
                     onTicketChange(ticket.id, selectedQuantity - 1);
                   }
                 }}
-                className="w-4 h-4 rounded bg-white/20 hover:bg-white/30 flex items-center justify-center text-white text-xs font-semibold"
+                className="flex size-4 items-center justify-center rounded bg-white/20 text-xs font-semibold text-white hover:bg-white/30"
               >
                 -
               </button>
@@ -183,7 +183,7 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
                   onTicketChange(ticket.id, selectedQuantity + 1);
                 }}
                 disabled={selectedQuantity >= 10}
-                className="w-4 h-4 rounded bg-white/20 hover:bg-white/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center text-white text-xs font-semibold"
+                className="flex size-4 items-center justify-center rounded bg-white/20 text-xs font-semibold text-white hover:bg-white/30 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 +
               </button>

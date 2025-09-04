@@ -17,7 +17,7 @@ const RegistrantForm: React.FC<RegistrantFormProps> = ({
   isFamily = false,
   familyIndex = 0,
   errors,
-  isFamilyTicket = false,
+  isFamilyTicket: _isFamilyTicket = false,
 }) => {
   const countryCodes = [
     { code: '+1', label: 'United States' },

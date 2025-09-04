@@ -61,9 +61,9 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   onDateChange,
   onFamilyMemberChange,
   onAddFamilyMember,
-  onRemoveFamilyMember: _onRemoveFamilyMember,
+  onRemoveFamilyMember: _onRemoveFamilyMember, // eslint-disable-line @typescript-eslint/no-unused-vars
   onKidsFormChange,
-  onRemoveKidsForm: _onRemoveKidsForm,
+  onRemoveKidsForm: _onRemoveKidsForm, // eslint-disable-line @typescript-eslint/no-unused-vars
   onSubmit,
   getTotalPrice,
   getRequiredFamilyMemberCount,
