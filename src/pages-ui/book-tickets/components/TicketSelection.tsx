@@ -214,7 +214,32 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
       {/* Day Pass Group */}
       {adultKidTickets.length > 0 && (
         <div className="bg-white/5 rounded-lg border border-white/10 overflow-hidden">
-          <div className="flex items-center gap-3 p-3 border-b border-white/10">
+          <div
+            className="flex items-center gap-3 p-3 border-b border-white/10 cursor-pointer"
+            onClick={() => {
+              // When Day Pass radio is clicked, select the first available Adult ticket
+              if (!isDayPassSelected) {
+                const adultTicket = adultKidTickets.find((t) => t.title.toLowerCase().includes('adult'));
+                if (adultTicket) {
+                  onTicketChange(adultTicket.id, 1);
+                }
+              } else {
+                // If Day Pass is already selected but we're clicking the radio again,
+                // ensure we have at least one adult ticket selected
+                const hasAdultTicket = adultKidTickets.some(
+                  (t) => t.title.toLowerCase().includes('adult') && getSelectedQuantity(t.id) > 0,
+                );
+                if (!hasAdultTicket) {
+                  const adultTicket = adultKidTickets.find((t) => t.title.toLowerCase().includes('adult'));
+                  if (adultTicket) {
+                    onTicketChange(adultTicket.id, 1);
+                  }
+                }
+              }
+
+              // Day Pass addon selection will be handled by the parent component
+            }}
+          >
             <div className="relative">
               <input
                 type="radio"

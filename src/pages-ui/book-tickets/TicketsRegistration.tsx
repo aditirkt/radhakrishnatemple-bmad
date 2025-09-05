@@ -2151,7 +2151,7 @@ const RegistrationForm = () => {
             if (hasAdultsInDayPass && hasKidsInDayPass) {
               return 'Adult'; // When both are selected, use Adult as main ticket type
             } else if (hasKidsInDayPass) {
-              return 'Kid';
+              return 'Kid Pass';
             } else if (hasAdultsInDayPass) {
               return 'Adult';
             }
@@ -2209,7 +2209,7 @@ const RegistrationForm = () => {
               selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
               selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid')
           ) {
-            return 'Kid';
+            return 'Kid Pass';
           }
 
           return selectedBaseTicket ? selectedBaseTicket.ticketName : '';
@@ -2281,8 +2281,30 @@ const RegistrationForm = () => {
               selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid') &&
             !selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
 
-          const adultCount = 1 + familyMembers.length; // Primary registrant + family members are adults
-          const kidsCount = kidsForms.length; // Kids forms are kids
+          // Calculate adult and kids count based on main ticket type
+          let adultCount = 0;
+          let kidsCount = 0;
+
+          if (selectedBaseTicket) {
+            const isKidsMainTicket =
+              selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+              selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+              selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid';
+
+            if (isKidsMainTicket) {
+              // For kids main ticket, primary registrant is a kid, not an adult
+              kidsCount = 1 + kidsForms.length; // Primary registrant + kids forms
+              adultCount = familyMembers.length; // Only adult family members
+            } else {
+              // For adult main ticket, primary registrant is an adult
+              adultCount = 1 + familyMembers.length; // Primary registrant + family members are adults
+              kidsCount = kidsForms.length; // Kids forms are kids
+            }
+          } else {
+            // Default behavior when no main ticket is selected
+            adultCount = 1 + familyMembers.length; // Primary registrant + family members are adults
+            kidsCount = kidsForms.length; // Kids forms are kids
+          }
 
           // Check if both adults and kids are selected (regardless of main ticket type)
           const hasBothAdultsAndKids = adultCount > 0 && kidsCount > 0;
@@ -2446,17 +2468,18 @@ const RegistrationForm = () => {
                     a.title.toLowerCase().trim() === 'kid',
                 );
                 if (kidsAddon) {
-                  const kidsAddonQuantity = kidsCount * totalDays;
+                  // For kids main ticket, exclude primary registrant from addon quantity
+                  const kidsAddonQuantity = kidsForms.length * totalDays;
                   addonItems.push({
                     eventAddonId: kidsAddon.id,
                     quantity: kidsAddonQuantity,
                     usdPrice: parseFloat(kidsAddon.usdPrice),
-                    note: `${kidsCount} kids × ${totalDays} full days = ${kidsAddonQuantity}`,
+                    note: `${kidsForms.length} kids × ${totalDays} full days = ${kidsAddonQuantity}`,
                   });
                 }
               }
 
-              // Add dandiya addons for kids main tickets (exclude workshops)
+              // Add dandiya addons for kids main tickets (exclude workshops and adult addons)
               selectedAddons.forEach((selectedTicket) => {
                 const ticket = addons.find((t) => t.id === selectedTicket.addonId);
                 if (ticket) {
@@ -2464,7 +2487,19 @@ const RegistrationForm = () => {
                     (ticket.title.toLowerCase().includes('dandiya') || ticket.title.toLowerCase().includes('garba')) &&
                     !ticket.title.toLowerCase().includes('workshop');
 
-                  if (isDandiyaOnly) {
+                  // Skip adult addons when kids main ticket is selected and no adults
+                  const isAdultAddon = ticket.title.toLowerCase().includes('adult');
+                  const shouldSkipAdultAddon = isAdultAddon && adultCount === 0;
+
+                  // Skip kids addons as they are already handled above
+                  const isKidsAddon =
+                    ticket.title.toLowerCase().includes('kids') ||
+                    ticket.title.toLowerCase().includes('child') ||
+                    ticket.title.toLowerCase().trim() === 'kid';
+
+                  // Only add dandiya addons, skip all other addons (including adult/kids addons)
+                  // since kids addons are already handled above
+                  if (isDandiyaOnly && !shouldSkipAdultAddon && !isKidsAddon) {
                     addonItems.push({
                       eventAddonId: selectedTicket.addonId,
                       quantity: selectedTicket.quantity,

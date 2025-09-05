@@ -184,7 +184,7 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
             {/* Base Ticket */}
             {selectedBaseTicket &&
               selectedBaseTicket.ticketName !== 'Adult' &&
-              selectedBaseTicket.ticketName !== 'Kids' &&
+              selectedBaseTicket.ticketName !== 'Kid' &&
               selectedBaseTicket.ticketName !== 'Garba Workshop' && (
                 <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
                   <div className="flex items-center space-x-3">
