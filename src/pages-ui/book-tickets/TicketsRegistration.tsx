@@ -916,7 +916,7 @@ const RegistrationForm = () => {
     }
   };
 
-  const handleKidsFormChange = (id: string, field: string, value: string | number) => {
+  const handleKidsFormChange = (id: string, field: string, value: string | number | boolean) => {
     setKidsForms((prev) => prev.map((form) => (form.id === id ? { ...form, [field]: value } : form)));
 
     // Clear feedback when user starts typing
@@ -1900,8 +1900,15 @@ const RegistrationForm = () => {
             selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
 
           if (hasFamilyPass) {
-            // Family Pass: 4 people (2 adults + 2 kids)
-            return 4;
+            // Family Pass: Check if second kid is not applicable
+            const secondKidNotApplicable = kidsForms.length >= 2 && kidsForms[1]?.isNotApplicable;
+            if (secondKidNotApplicable) {
+              // Family Pass with second kid not applicable: 3 people (2 adults + 1 kid)
+              return 3;
+            } else {
+              // Family Pass: 4 people (2 adults + 2 kids)
+              return 4;
+            }
           } else if (isAll11DayPass) {
             // All 11 Day Pass: 1 person
             return 1;

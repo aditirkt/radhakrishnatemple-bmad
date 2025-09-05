@@ -77,6 +77,7 @@ export interface KidsForm {
   firstName: string;
   lastName: string;
   age: number;
+  isNotApplicable?: boolean;
 }
 
 export interface PrimaryRegistrant {

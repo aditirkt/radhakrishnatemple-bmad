@@ -34,7 +34,7 @@ interface RegistrationFormViewProps {
   onDateChange: (field: string, value: string | string[]) => void;
   onFamilyMemberChange: (id: string, field: string, value: string | boolean) => void;
   onRemoveFamilyMember: (id: string) => void;
-  onKidsFormChange: (id: string, field: string, value: string | number) => void;
+  onKidsFormChange: (id: string, field: string, value: string | number | boolean) => void;
   onRemoveKidsForm: (id: string) => void;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   getTotalPrice: () => number;
@@ -374,16 +374,24 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                 </div>
 
                 <div className="space-y-4">
-                  {kidsForms.map((form, index) => (
-                    <div key={form.id}>
-                      <KidsFormComponent
-                        data={form}
-                        onChange={onKidsFormChange}
-                        kidsIndex={index}
-                        errors={validationErrors}
-                      />
-                    </div>
-                  ))}
+                  {kidsForms.map((form, index) => {
+                    // Check if this is a family pass
+                    const isFamilyPass = !!(
+                      selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family')
+                    );
+
+                    return (
+                      <div key={form.id}>
+                        <KidsFormComponent
+                          data={form}
+                          onChange={onKidsFormChange}
+                          kidsIndex={index}
+                          errors={validationErrors}
+                          isFamilyPass={isFamilyPass}
+                        />
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             )}
