@@ -54,6 +54,12 @@ const RegistrationForm = () => {
 
   // Handle base ticket selection
   const handleBaseTicketSelection = (ticketId: number) => {
+    // Handle deselection
+    if (ticketId === 0) {
+      setSelectedBaseTicket(null);
+      return;
+    }
+
     const ticket = baseTickets.find((t) => t.id === ticketId);
     if (ticket) {
       // If clicking on already selected ticket, deselect it
@@ -180,6 +186,12 @@ const RegistrationForm = () => {
         ticketType: ticketType,
       });
 
+      // If Garba Workshop is selected as base ticket, clear all addons
+      if (ticketType === 'garba-workshop') {
+        setSelectedAddons([]);
+        return;
+      }
+
       // Uncheck Day Pass addons when conflicting base tickets are selected
       const ticketTitle = ticket.name.toLowerCase();
       if (ticketTitle.includes('all 11 day pass') || ticketTitle.includes('family pass')) {
@@ -197,13 +209,21 @@ const RegistrationForm = () => {
         });
       }
 
-      // Auto-set dates for 11-day passes, family pass, and day pass
+      // Auto-set dates for 11-day passes, family pass, day pass, and garba workshop
       if (ticketType === 'all-10-day-adult' || ticketType === 'all-10-day-kids') {
         handleDateChange('startDate', TEN_DAY_START_DATE);
         handleDateChange('endDate', TEN_DAY_END_DATE);
       } else if (ticketType === 'family-pass' || ticketType === 'adult-pass' || ticketType === 'kids-pass') {
         handleDateChange('startDate', PASS_TICKET_START_DATE);
         handleDateChange('endDate', PASS_TICKET_END_DATE);
+      } else if (ticketType === 'garba-workshop') {
+        // Garba Workshop doesn't need specific dates, but clear any existing dates
+        handleDateChange('startDate', '');
+        handleDateChange('endDate', '');
+        setPrimaryRegistrant((prev) => ({
+          ...prev,
+          selectedDates: [],
+        }));
 
         // Clear any existing Adult or Kid addons when All 10 Day Pass is selected
         setSelectedAddons((prev) =>
@@ -217,6 +237,9 @@ const RegistrationForm = () => {
             return !isAdultOrKidAddon; // Keep addons that are NOT adult or kid
           }),
         );
+      } else if (ticketType === 'garba-workshop') {
+        // Clear all addons when Garba Workshop is selected as base ticket
+        setSelectedAddons([]);
       }
 
       // Check if this is a family pass and immediately create family members
@@ -317,7 +340,18 @@ const RegistrationForm = () => {
 
         if (isFixedPriceTicket) {
           // For fixed-price tickets, use price as-is (no day multiplication) but multiply by quantity
-          const price = selectedBaseTicket.price * selectedBaseTicket.quantity;
+          let price = selectedBaseTicket.price * selectedBaseTicket.quantity;
+
+          // For Garba Workshop, multiply by the number of selected dates
+          if (
+            selectedBaseTicket.ticketName.toLowerCase().includes('garba workshop') ||
+            selectedBaseTicket.ticketName.toLowerCase().includes('workshop')
+          ) {
+            if (primaryRegistrant.selectedDates && primaryRegistrant.selectedDates.length > 0) {
+              price = price * primaryRegistrant.selectedDates.length;
+            }
+          }
+
           total += price;
         } else {
           // Check if this is a day-based ticket (adult, kids, or family)
@@ -408,7 +442,14 @@ const RegistrationForm = () => {
 
         if (isFixedPriceTicket) {
           // For fixed-price tickets, use price as-is (no day multiplication)
-          const price = parseFloat(addon.usdPrice) * selectedAddon.quantity;
+          let price = parseFloat(addon.usdPrice) * selectedAddon.quantity;
+
+          // For Garba Workshop addons, multiply by the number of selected dates
+          if (addon.title.toLowerCase().includes('garba workshop') || addon.title.toLowerCase().includes('workshop')) {
+            if (primaryRegistrant.selectedDates && primaryRegistrant.selectedDates.length > 0) {
+              price = price * primaryRegistrant.selectedDates.length;
+            }
+          }
 
           return addonTotal + price;
         } else if (isAdultOrKidsTicket || isFamilyTicket) {
@@ -547,9 +588,61 @@ const RegistrationForm = () => {
 
       if (!ticket) return prev;
 
+      // Prevent other addons from being selected when Garba Workshop is the base ticket
+      if (
+        selectedBaseTicket &&
+        selectedBaseTicket.ticketType === 'garba-workshop' &&
+        !(ticket.title.toLowerCase().includes('garba workshop') || ticket.title.toLowerCase().includes('workshop'))
+      ) {
+        return prev; // Don't allow other addons when workshop is base ticket
+      }
+
+      // Handle Garba Workshop selection - automatically set as base ticket and clear all others
+      if (
+        quantity > 0 &&
+        (ticket.title.toLowerCase().includes('garba workshop') || ticket.title.toLowerCase().includes('workshop'))
+      ) {
+        // Find the corresponding base ticket for Garba Workshop
+        const workshopBaseTicket = baseTickets.find(
+          (bt) => bt.name.toLowerCase().includes('garba workshop') || bt.name.toLowerCase().includes('workshop'),
+        );
+
+        if (workshopBaseTicket) {
+          // Set Garba Workshop as base ticket (this will clear any existing base ticket)
+          setSelectedBaseTicket({
+            ticketId: workshopBaseTicket.id,
+            ticketName: workshopBaseTicket.name.trim(),
+            price: workshopBaseTicket.price,
+            quantity: quantity,
+            totalPrice: workshopBaseTicket.price * quantity,
+            ticketType: getTicketType(workshopBaseTicket.name),
+          });
+
+          // Clear all other addons and return only the Garba Workshop addon
+          return [
+            {
+              addonId: ticket.id,
+              addonTitle: ticket.title,
+              price: parseFloat(ticket.usdPrice),
+              quantity: quantity,
+              totalPrice: parseFloat(ticket.usdPrice) * quantity,
+            },
+          ];
+        }
+      }
+
       if (quantity === 0) {
+        // If this was a Garba Workshop addon and we're removing it, also deselect the base ticket
+        if (
+          selectedBaseTicket &&
+          selectedBaseTicket.ticketType === 'garba-workshop' &&
+          (ticket.title.toLowerCase().includes('garba workshop') || ticket.title.toLowerCase().includes('workshop'))
+        ) {
+          setSelectedBaseTicket(null);
+          setFamilyMembers([]); // Clear family members when Garba Workshop is deselected
+        }
         // If this was a main ticket type and we're removing it, also deselect the base ticket
-        if (selectedBaseTicket && ticket.title.toLowerCase() === selectedBaseTicket.ticketName.toLowerCase()) {
+        else if (selectedBaseTicket && ticket.title.toLowerCase() === selectedBaseTicket.ticketName.toLowerCase()) {
           setSelectedBaseTicket(null);
         } else {
           // Also check for partial matches (kids/adult tickets)
@@ -721,6 +814,23 @@ const RegistrationForm = () => {
             );
           }
 
+          // Update Garba Workshop base ticket quantity when addon quantity changes
+          if (
+            selectedBaseTicket &&
+            selectedBaseTicket.ticketType === 'garba-workshop' &&
+            (ticket.title.toLowerCase().includes('garba workshop') || ticket.title.toLowerCase().includes('workshop'))
+          ) {
+            setSelectedBaseTicket((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    quantity: quantity,
+                    totalPrice: prev.price * quantity,
+                  }
+                : null,
+            );
+          }
+
           // Set default dates for Day Pass addons if no dates are currently set
           if (
             (ticket.title.toLowerCase().includes('adult') || ticket.title.toLowerCase().includes('kid')) &&
@@ -751,6 +861,30 @@ const RegistrationForm = () => {
         });
       }
       setFamilyMembers(newMembers);
+    } else if (
+      ticket &&
+      (ticket.title.toLowerCase().includes('garba workshop') || ticket.title.toLowerCase().includes('workshop'))
+    ) {
+      if (quantity > 1) {
+        // Create family members for Garba Workshop based on quantity
+        // Pattern: quantity - 1 = number of member forms needed
+        const memberCount = Math.max(0, quantity - 1);
+        const newMembers: FamilyMember[] = [];
+        for (let i = 0; i < memberCount; i++) {
+          newMembers.push({
+            id: `garba-workshop-${Date.now()}-${i}`,
+            firstName: '',
+            lastName: '',
+            email: '',
+            phone: '',
+            countryCode: '+1',
+          });
+        }
+        setFamilyMembers(newMembers);
+      } else {
+        // Clear family members if quantity is 1 or 0
+        setFamilyMembers([]);
+      }
     } else {
       // Auto-manage family members based on ticket quantities for other ticket types
       // This is now handled by the useEffect hook
@@ -1414,6 +1548,44 @@ const RegistrationForm = () => {
     }
   }, [selectedAddons]);
 
+  // Handle Garba Workshop member form creation when addon quantity changes
+  useEffect(() => {
+    if (selectedBaseTicket && selectedBaseTicket.ticketType === 'garba-workshop') {
+      // Find the Garba Workshop addon to get its quantity
+      const garbaAddon = selectedAddons.find((addon) => {
+        const addonData = addons.find((a) => a.id === addon.addonId);
+        return (
+          addonData &&
+          (addonData.title.toLowerCase().includes('garba workshop') ||
+            addonData.title.toLowerCase().includes('workshop'))
+        );
+      });
+
+      const quantity = garbaAddon ? garbaAddon.quantity : 0;
+
+      if (quantity > 1) {
+        // Create family members for Garba Workshop based on quantity
+        // Pattern: quantity - 1 = number of member forms needed
+        const memberCount = Math.max(0, quantity - 1);
+        const newMembers: FamilyMember[] = [];
+        for (let i = 0; i < memberCount; i++) {
+          newMembers.push({
+            id: `garba-workshop-${Date.now()}-${i}`,
+            firstName: '',
+            lastName: '',
+            email: '',
+            phone: '',
+            countryCode: '+1',
+          });
+        }
+        setFamilyMembers(newMembers);
+      } else {
+        // Clear family members if quantity is 1 or 0
+        setFamilyMembers([]);
+      }
+    }
+  }, [selectedAddons, selectedBaseTicket?.ticketType, addons]);
+
   // Scroll to field and highlight it
   const scrollToField = (fieldId: string) => {
     const element = document.getElementById(fieldId);
@@ -1706,12 +1878,12 @@ const RegistrationForm = () => {
 
       // Validate workshop dates if workshop is selected
       if (hasGarbaWorkshop || selectedBaseTicket.ticketType === 'garba-workshop') {
-        const workshopValidation = validateDatesForTicket(
-          'garba-workshop',
-          '', // No start/end date for workshop
-          '', // No start/end date for workshop
-          primaryRegistrant.selectedDates,
-        );
+        // Simple validation: check if at least one workshop date is selected
+        const numberOfSelectedDates = primaryRegistrant.selectedDates?.length || 0;
+        const workshopValidation = {
+          isValid: numberOfSelectedDates > 0,
+          message: numberOfSelectedDates === 0 ? 'Please select at least one date for Garba Workshop' : '',
+        };
 
         if (!workshopValidation.isValid) {
           // Scroll to the Garba Workshop date selection section
@@ -1854,6 +2026,7 @@ const RegistrationForm = () => {
     } else {
       // Ticket registration payload when tickets are selected
       payload = {
+        // Selected workshop dates: ${primaryRegistrant.selectedDates?.join(', ') || 'None'}
         eventUuid: '44ec9e22-7ea5-4ba7-a7da-9203c6e33fc6',
         registrationFormat: 'in_person',
         currency: 'usd',
@@ -2008,7 +2181,7 @@ const RegistrationForm = () => {
 
           // Check if the main ticket is Garba Workshop (only if no Day Pass is selected)
           if (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('garba workshop')) {
-            return 'Garba Workshop Pass';
+            return 'Garba Workshop';
           }
 
           // Check if the main ticket is a kid ticket and return "Kid"
@@ -2033,15 +2206,21 @@ const RegistrationForm = () => {
             ticketType: string;
           }> = [];
 
-          // Add family members (adult tickets)
+          // Add family members (adult tickets or Garba Workshop tickets)
           familyMembers.forEach((member) => {
+            // Check if this is for Garba Workshop
+            const isGarbaWorkshop =
+              selectedBaseTicket &&
+              (selectedBaseTicket.ticketName.toLowerCase().includes('garba workshop') ||
+                selectedBaseTicket.ticketName.toLowerCase().includes('workshop'));
+
             allMembers.push({
               firstName: member.firstName,
               lastName: member.lastName,
               email: member.email.toLowerCase(),
               age: 30,
               gender: 'male',
-              ticketType: 'Adult',
+              ticketType: isGarbaWorkshop ? 'Garba Workshop' : 'Adult',
             });
           });
 
@@ -2095,10 +2274,10 @@ const RegistrationForm = () => {
             const isAdultMainTicket = selectedBaseTicket.ticketName.toLowerCase().includes('adult') && !isAll10DayPass;
 
             if (isAll10DayPass) {
-              // For All 10 Day Pass tickets, don't add any Adult or Kid addons
-              // Only add workshop or dandiya addons if they are selected
+              // For All 11 Day Pass tickets, don't add any Adult or Kid addons
+              // Only add dandiya addons if they are selected (exclude workshops)
             } else if (selectedBaseTicket.ticketName.toLowerCase().includes('family')) {
-              // Family pass logic - only add adult addons and workshop/dandiya addons
+              // Family pass logic - only add adult addons and dandiya addons (exclude workshops)
 
               // Adults: Get addons for additional days only (base day is covered by family pass)
               if (additionalDays > 0 && adultCount > 0) {
@@ -2114,16 +2293,15 @@ const RegistrationForm = () => {
                 }
               }
 
-              // Add workshop and dandiya addons for family pass
+              // Add dandiya addons for family pass (exclude workshops)
               selectedAddons.forEach((selectedTicket) => {
                 const ticket = addons.find((t) => t.id === selectedTicket.addonId);
                 if (ticket) {
-                  const isWorkshopOrDandiya =
-                    ticket.title.toLowerCase().includes('workshop') ||
-                    ticket.title.toLowerCase().includes('dandiya') ||
-                    ticket.title.toLowerCase().includes('garba');
+                  const isDandiyaOnly =
+                    (ticket.title.toLowerCase().includes('dandiya') || ticket.title.toLowerCase().includes('garba')) &&
+                    !ticket.title.toLowerCase().includes('workshop');
 
-                  if (isWorkshopOrDandiya) {
+                  if (isDandiyaOnly) {
                     addonItems.push({
                       eventAddonId: selectedTicket.addonId,
                       quantity: selectedTicket.quantity,
@@ -2168,16 +2346,15 @@ const RegistrationForm = () => {
                 }
               }
 
-              // Add workshop and dandiya addons when both adults and kids are selected
+              // Add dandiya addons when both adults and kids are selected (exclude workshops)
               selectedAddons.forEach((selectedTicket) => {
                 const ticket = addons.find((t) => t.id === selectedTicket.addonId);
                 if (ticket) {
-                  const isWorkshopOrDandiya =
-                    ticket.title.toLowerCase().includes('workshop') ||
-                    ticket.title.toLowerCase().includes('dandiya') ||
-                    ticket.title.toLowerCase().includes('garba');
+                  const isDandiyaOnly =
+                    (ticket.title.toLowerCase().includes('dandiya') || ticket.title.toLowerCase().includes('garba')) &&
+                    !ticket.title.toLowerCase().includes('workshop');
 
-                  if (isWorkshopOrDandiya) {
+                  if (isDandiyaOnly) {
                     addonItems.push({
                       eventAddonId: selectedTicket.addonId,
                       quantity: selectedTicket.quantity,
@@ -2222,16 +2399,15 @@ const RegistrationForm = () => {
                 }
               }
 
-              // Add workshop and dandiya addons for adult main tickets
+              // Add dandiya addons for adult main tickets (exclude workshops)
               selectedAddons.forEach((selectedTicket) => {
                 const ticket = addons.find((t) => t.id === selectedTicket.addonId);
                 if (ticket) {
-                  const isWorkshopOrDandiya =
-                    ticket.title.toLowerCase().includes('workshop') ||
-                    ticket.title.toLowerCase().includes('dandiya') ||
-                    ticket.title.toLowerCase().includes('garba');
+                  const isDandiyaOnly =
+                    (ticket.title.toLowerCase().includes('dandiya') || ticket.title.toLowerCase().includes('garba')) &&
+                    !ticket.title.toLowerCase().includes('workshop');
 
-                  if (isWorkshopOrDandiya) {
+                  if (isDandiyaOnly) {
                     addonItems.push({
                       eventAddonId: selectedTicket.addonId,
                       quantity: selectedTicket.quantity,
@@ -2262,16 +2438,15 @@ const RegistrationForm = () => {
                 }
               }
 
-              // Add workshop and dandiya addons for kids main tickets
+              // Add dandiya addons for kids main tickets (exclude workshops)
               selectedAddons.forEach((selectedTicket) => {
                 const ticket = addons.find((t) => t.id === selectedTicket.addonId);
                 if (ticket) {
-                  const isWorkshopOrDandiya =
-                    ticket.title.toLowerCase().includes('workshop') ||
-                    ticket.title.toLowerCase().includes('dandiya') ||
-                    ticket.title.toLowerCase().includes('garba');
+                  const isDandiyaOnly =
+                    (ticket.title.toLowerCase().includes('dandiya') || ticket.title.toLowerCase().includes('garba')) &&
+                    !ticket.title.toLowerCase().includes('workshop');
 
-                  if (isWorkshopOrDandiya) {
+                  if (isDandiyaOnly) {
                     addonItems.push({
                       eventAddonId: selectedTicket.addonId,
                       quantity: selectedTicket.quantity,
@@ -2326,6 +2501,11 @@ const RegistrationForm = () => {
                   matchingAddon.title.toLowerCase().includes('child') ||
                   matchingAddon.title.toLowerCase().trim() === 'kid';
 
+                // Check if this is a Garba Workshop ticket
+                const isGarbaWorkshopTicket =
+                  matchingAddon.title.toLowerCase().includes('garba workshop') ||
+                  matchingAddon.title.toLowerCase().includes('workshop');
+
                 // Check if the main ticket is a kids ticket
                 const isKidsMainTicket =
                   selectedBaseTicket &&
@@ -2333,9 +2513,26 @@ const RegistrationForm = () => {
                     selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
                     selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid');
 
-                // Calculate quantity: people × days for adult tickets, but not for kids main tickets
+                // Calculate quantity based on ticket type
                 let finalQuantity = baseQuantity;
-                if (isAdultTicket || (isKidsTicket && !isKidsMainTicket)) {
+                if (isGarbaWorkshopTicket) {
+                  // For Garba Workshop base ticket: only add if more than 1 date is checked
+                  const numberOfCheckedDates = primaryRegistrant.selectedDates?.length || 0;
+
+                  // Only add base ticket if more than 1 date is checked
+                  if (numberOfCheckedDates > 1) {
+                    // For Garba Workshop base ticket: use same logic as Kids main tickets
+                    // Don't multiply by days (similar to how Kids main tickets work)
+                    finalQuantity = baseQuantity;
+                    addonItems.push({
+                      eventAddonId: matchingAddon.id,
+                      quantity: finalQuantity,
+                      usdPrice: parseFloat(matchingAddon.usdPrice),
+                    });
+                  } else {
+                    return; // Skip base ticket if not more than 1 date is checked
+                  }
+                } else if (isAdultTicket || (isKidsTicket && !isKidsMainTicket)) {
                   finalQuantity = baseQuantity * totalDays;
                 } else if (isKidsTicket && isKidsMainTicket) {
                   // For kids main tickets, don't multiply by days
@@ -2352,7 +2549,7 @@ const RegistrationForm = () => {
           }
 
           // Handle any additional selected addons that aren't base tickets
-          // For All 10 Day Pass tickets, only allow workshop/dandiya addons
+          // For All 11 Day Pass tickets, only allow dandiya addons (exclude workshops)
           // For other tickets, use the existing logic
           const isAll10DayPass =
             selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
@@ -2386,27 +2583,25 @@ const RegistrationForm = () => {
               }
 
               if (ticket) {
-                // For All 10 Day Pass tickets, only allow workshop/dandiya addons
+                // For All 11 Day Pass tickets, only allow dandiya addons (exclude workshops)
                 if (isAll10DayPass) {
-                  const isWorkshopOrDandiya =
-                    ticket.title.toLowerCase().includes('workshop') ||
-                    ticket.title.toLowerCase().includes('dandiya') ||
-                    ticket.title.toLowerCase().includes('garba');
+                  const isDandiyaOnly =
+                    (ticket.title.toLowerCase().includes('dandiya') || ticket.title.toLowerCase().includes('garba')) &&
+                    !ticket.title.toLowerCase().includes('workshop');
 
-                  if (!isWorkshopOrDandiya) {
-                    return; // Skip Adult/Kid addons for All 10 Day Pass
+                  if (!isDandiyaOnly) {
+                    return; // Skip Adult/Kid/Workshop addons for All 11 Day Pass
                   }
                 }
 
-                // For kids main tickets, only allow workshop/dandiya addons (skip adult/kid addons)
+                // For kids main tickets, only allow dandiya addons (exclude workshops and adult/kid addons)
                 if (isKidsMainTicket) {
-                  const isWorkshopOrDandiya =
-                    ticket.title.toLowerCase().includes('workshop') ||
-                    ticket.title.toLowerCase().includes('dandiya') ||
-                    ticket.title.toLowerCase().includes('garba');
+                  const isDandiyaOnly =
+                    (ticket.title.toLowerCase().includes('dandiya') || ticket.title.toLowerCase().includes('garba')) &&
+                    !ticket.title.toLowerCase().includes('workshop');
 
-                  if (!isWorkshopOrDandiya) {
-                    return; // Skip Adult/Kid addons for kids main tickets
+                  if (!isDandiyaOnly) {
+                    return; // Skip Adult/Kid/Workshop addons for kids main tickets
                   }
                 }
                 // Check if this is an adult or kids ticket
@@ -2416,17 +2611,32 @@ const RegistrationForm = () => {
                   ticket.title.toLowerCase().includes('child') ||
                   ticket.title.toLowerCase().trim() === 'kid';
 
-                // Calculate quantity: people × days for adult/kids tickets
+                // Check if this is a Garba Workshop addon
+                const isGarbaWorkshopAddon =
+                  ticket.title.toLowerCase().includes('garba workshop') ||
+                  ticket.title.toLowerCase().includes('workshop');
+
+                // Calculate quantity based on ticket type
                 let finalQuantity = selectedTicket.quantity;
                 if (isAdultTicket || isKidsTicket) {
                   finalQuantity = selectedTicket.quantity * totalDays;
-                }
+                } else if (isGarbaWorkshopAddon) {
+                  // For Garba Workshop addons: only add if more than 1 date is checked
+                  const numberOfCheckedDates = primaryRegistrant.selectedDates?.length || 0;
 
-                addonItems.push({
-                  eventAddonId: selectedTicket.addonId,
-                  quantity: finalQuantity,
-                  usdPrice: parseFloat(ticket.usdPrice),
-                });
+                  // Only add addon if more than 1 date is checked
+                  if (numberOfCheckedDates > 1) {
+                    // Use same logic as Kids: quantity * numberOfCheckedDates
+                    finalQuantity = selectedTicket.quantity * numberOfCheckedDates;
+                    addonItems.push({
+                      eventAddonId: selectedTicket.addonId,
+                      quantity: finalQuantity,
+                      usdPrice: parseFloat(ticket.usdPrice),
+                    });
+                  } else {
+                    return; // Skip addon if not more than 1 date is checked
+                  }
+                }
               }
             });
           }
@@ -2575,13 +2785,13 @@ const RegistrationForm = () => {
           }
 
           // Add other addons as subevents - group by ticket type to avoid duplicates
-          // For All 10 Day Pass tickets, only allow workshop/dandiya addons
+          // For All 11 Day Pass tickets, only allow dandiya addons (exclude workshops)
           // For other tickets, use the existing logic
           const isAll10DayPassForSubevents =
             selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
           const shouldProcessSubevents =
             !selectedBaseTicket || // No base ticket selected
-            isAll10DayPassForSubevents || // All 10 Day Pass selected (allow workshop/dandiya)
+            isAll10DayPassForSubevents || // All 11 Day Pass selected (allow dandiya only, exclude workshops)
             (!(adultCount > 0 && kidsCount > 0) && // Don't process if both adults and kids are selected (already handled above)
               !selectedBaseTicket.ticketName.toLowerCase().includes('adult') &&
               !selectedBaseTicket.ticketName.toLowerCase().includes('kids') &&
@@ -2600,15 +2810,14 @@ const RegistrationForm = () => {
               }
 
               if (ticket) {
-                // For All 10 Day Pass tickets, only allow workshop/dandiya addons
+                // For All 11 Day Pass tickets, only allow dandiya addons (exclude workshops)
                 if (isAll10DayPassForSubevents) {
-                  const isWorkshopOrDandiya =
-                    ticket.title.toLowerCase().includes('workshop') ||
-                    ticket.title.toLowerCase().includes('dandiya') ||
-                    ticket.title.toLowerCase().includes('garba');
+                  const isDandiyaOnly =
+                    (ticket.title.toLowerCase().includes('dandiya') || ticket.title.toLowerCase().includes('garba')) &&
+                    !ticket.title.toLowerCase().includes('workshop');
 
-                  if (!isWorkshopOrDandiya) {
-                    return; // Skip Adult/Kid subevents for All 10 Day Pass
+                  if (!isDandiyaOnly) {
+                    return; // Skip Adult/Kid/Workshop subevents for All 11 Day Pass
                   }
                 }
 

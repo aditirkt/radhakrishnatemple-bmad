@@ -15,7 +15,7 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
   selectedTickets,
   onTicketChange,
   selectedBaseTicket,
-  onBaseTicketSelection: _onBaseTicketSelection, // eslint-disable-line @typescript-eslint/no-unused-vars
+  onBaseTicketSelection,
 }) => {
   const getSelectedQuantity = (ticketId: number) => {
     const selectedTicket = selectedTickets.find((t) => t.addonId === ticketId);
@@ -53,11 +53,8 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
       !ticket.title.toLowerCase().includes('all 11 day pass'),
   );
 
-  // Separate Garba Workshop tickets
-  const garbaWorkshopTickets = tickets.filter(
-    (ticket) =>
-      ticket.title.toLowerCase().includes('garba workshop') || ticket.title.toLowerCase().includes('workshop'),
-  );
+  // Separate Garba Workshop tickets (these will be handled in the separate Garba Workshop section)
+  const garbaWorkshopTickets: EventAddon[] = []; // Empty array since workshops are handled separately
 
   const otherTickets = tickets.filter(
     (ticket) =>
@@ -80,8 +77,12 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
         selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
         selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid'));
 
-  // Check if Garba Workshop is selected
-  const isGarbaWorkshopSelected = garbaWorkshopTickets.some((ticket) => getSelectedQuantity(ticket.id) > 0);
+  // Check if Garba Workshop is selected as addon or base ticket
+  const isGarbaWorkshopSelected =
+    garbaWorkshopTickets.some((ticket) => getSelectedQuantity(ticket.id) > 0) ||
+    (selectedBaseTicket &&
+      (selectedBaseTicket.ticketName.toLowerCase().includes('garba workshop') ||
+        selectedBaseTicket.ticketName.toLowerCase().includes('workshop')));
 
   const renderTicket = (ticket: EventAddon) => {
     const selectedQuantity = getSelectedQuantity(ticket.id);
@@ -102,22 +103,26 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
     const isAdultOrKidAddon =
       ticket.title.toLowerCase().includes('adult') || ticket.title.toLowerCase().includes('kid');
 
+    const isWorkshopAddon =
+      ticket.title.toLowerCase().includes('garba workshop') || ticket.title.toLowerCase().includes('workshop');
+
     const shouldDisableAddon =
-      (isAll10DayPassSelected || isFamilyPassSelected || isGarbaWorkshopSelected) &&
-      isAdultOrKidAddon &&
-      !isDayPassSelected;
+      (isAll10DayPassSelected || isFamilyPassSelected || isGarbaWorkshopSelected) && isAdultOrKidAddon;
+
+    // Disable all addons except workshop when Garba Workshop is selected as base ticket
+    const shouldDisableForWorkshop = isGarbaWorkshopSelected && !isWorkshopAddon;
 
     return (
       <div
         key={ticket.id}
         className={`flex items-center justify-between p-2 transition-all duration-200 ${
-          shouldDisableAddon
+          shouldDisableAddon || shouldDisableForWorkshop
             ? 'cursor-not-allowed border border-white/5 bg-white/3 opacity-50'
             : selectedQuantity > 0
               ? 'border-l-2 border-primary bg-primary/10'
               : 'hover:bg-white/5'
         }`}
-        onClick={() => !shouldDisableAddon && handleTicketTypeChange(ticket.id)}
+        onClick={() => !(shouldDisableAddon || shouldDisableForWorkshop) && handleTicketTypeChange(ticket.id)}
       >
         <div className="flex items-center gap-3">
           <div className="relative">
@@ -131,7 +136,7 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
             />
             <div
               className={`w-4 h-4 rounded border-2 transition-all duration-200 ${
-                shouldDisableAddon
+                shouldDisableAddon || shouldDisableForWorkshop
                   ? 'border-white/20 bg-white/5'
                   : selectedQuantity > 0
                     ? 'bg-primary border-primary'
@@ -152,12 +157,12 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
 
           <div>
             <h4
-              className={`text-sm font-semibold ${shouldDisableAddon ? 'text-white/50' : selectedQuantity > 0 ? 'text-white' : 'text-white/80'}`}
+              className={`text-sm font-semibold ${shouldDisableAddon || shouldDisableForWorkshop ? 'text-white/50' : selectedQuantity > 0 ? 'text-white' : 'text-white/80'}`}
             >
               {ticket.title}
             </h4>
             <p
-              className={`text-xs font-normal ${shouldDisableAddon ? 'text-white/40' : selectedQuantity > 0 ? 'text-white/70' : 'text-white/50'}`}
+              className={`text-xs font-normal ${shouldDisableAddon || shouldDisableForWorkshop ? 'text-white/40' : selectedQuantity > 0 ? 'text-white/70' : 'text-white/50'}`}
             >
               ${ticket.usdPrice} per ticket
             </p>
@@ -166,12 +171,12 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
 
         <div className="flex items-center gap-2">
           <span
-            className={`text-sm font-semibold ${shouldDisableAddon ? 'text-white/50' : selectedQuantity > 0 ? 'text-white' : 'text-white/60'}`}
+            className={`text-sm font-semibold ${shouldDisableAddon || shouldDisableForWorkshop ? 'text-white/50' : selectedQuantity > 0 ? 'text-white' : 'text-white/60'}`}
           >
             ${ticket.usdPrice}
           </span>
 
-          {selectedQuantity > 0 && !shouldDisableAddon && (
+          {selectedQuantity > 0 && !(shouldDisableAddon || shouldDisableForWorkshop) && (
             <div className="flex items-center gap-1 bg-white/10 rounded px-2 py-1">
               <button
                 type="button"
@@ -261,17 +266,34 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
 
       {/* Garba Workshop Group */}
       {garbaWorkshopTickets.length > 0 && (
-        <div className="bg-white/5 rounded-lg border border-white/10 overflow-hidden hidden">
+        <div className="bg-white/5 rounded-lg border border-white/10 overflow-hidden">
           <div className="flex items-center gap-3 p-3 border-b border-white/10">
             <div className="relative">
               <input
                 type="radio"
                 id="garba-workshop-radio"
                 name="baseTicketType"
-                checked={isGarbaWorkshopSelected}
+                checked={!!isGarbaWorkshopSelected}
                 onChange={() => {
-                  // When Garba Workshop radio is clicked, select the first available workshop ticket
-                  if (!isGarbaWorkshopSelected) {
+                  // When Garba Workshop radio is clicked, toggle workshop selection
+                  if (isGarbaWorkshopSelected) {
+                    // If already selected, deselect it
+                    if (
+                      selectedBaseTicket &&
+                      (selectedBaseTicket.ticketName.toLowerCase().includes('garba workshop') ||
+                        selectedBaseTicket.ticketName.toLowerCase().includes('workshop'))
+                    ) {
+                      // If it's selected as base ticket, deselect the base ticket
+                      onBaseTicketSelection(0);
+                    } else {
+                      // If it's selected as addon, deselect the addon
+                      const workshopTicket = garbaWorkshopTickets.find((t) => getSelectedQuantity(t.id) > 0);
+                      if (workshopTicket) {
+                        onTicketChange(workshopTicket.id, 0);
+                      }
+                    }
+                  } else {
+                    // If not selected, select the first available workshop ticket as addon
                     const workshopTicket = garbaWorkshopTickets.find((t) =>
                       t.title.toLowerCase().includes('garba workshop'),
                     );

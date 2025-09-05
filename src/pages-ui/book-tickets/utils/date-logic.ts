@@ -5,7 +5,7 @@ export const GARBA_WORKSHOP_DATES = ['2025-09-13', '2025-09-20'];
 
 // Date range for Adult, Kids, and Family Pass tickets
 export const PASS_TICKET_START_DATE = '2025-09-21';
-export const PASS_TICKET_END_DATE = '2025-09-21';
+export const PASS_TICKET_END_DATE = '2025-10-01';
 
 // Date range for 10-Day Pass tickets
 export const TEN_DAY_START_DATE = '2025-09-21';
@@ -193,12 +193,12 @@ export const getAvailableDatesForPicker = (ticketType: TicketType) => {
 export const getDateRangeDescription = (ticketType: TicketType): string => {
   switch (ticketType) {
     case 'garba-workshop':
-      return 'Available dates: September 13 and September 20, 2025 only';
+      return '';
 
     case 'adult-pass':
     case 'kids-pass':
     case 'family-pass':
-      return 'Available dates: September 21, 2025';
+      return 'Available dates: September 21 - October 1, 2025';
 
     case 'all-10-day-adult':
     case 'all-10-day-kids':
