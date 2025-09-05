@@ -261,9 +261,9 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
 
       {/* Garba Workshop Group */}
       {garbaWorkshopTickets.length > 0 && (
-        <div className="bg-white/5 rounded-lg border border-white/10 overflow-hidden ">
-          <div className="flex items-center">
-            <div className="relative hidden">
+        <div className="bg-white/5 rounded-lg border border-white/10 overflow-hidden hidden">
+          <div className="flex items-center gap-3 p-3 border-b border-white/10">
+            <div className="relative">
               <input
                 type="radio"
                 id="garba-workshop-radio"
@@ -282,6 +282,7 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
                 }}
                 className="hidden"
               />
+
               <div
                 className={`w-4 h-4 rounded-full border-2 transition-all duration-200 ${
                   isGarbaWorkshopSelected ? 'bg-primary border-primary' : 'border-white/40'
@@ -290,6 +291,9 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
                 {isGarbaWorkshopSelected && <div className="w-1.5 h-1.5 bg-black rounded-full mt-0.5 ml-0.5"></div>}
               </div>
             </div>
+            <label htmlFor="garba-workshop-radio" className="text-base font-medium text-white cursor-pointer">
+              Garba Workshop
+            </label>
           </div>
 
           {/* Garba Workshop tickets */}
