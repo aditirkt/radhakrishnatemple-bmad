@@ -5,8 +5,6 @@ import {
   getDateSelectionRules,
   getAvailableDatesForPicker,
   getDateRangeDescription,
-  PASS_TICKET_START_DATE,
-  PASS_TICKET_END_DATE,
   TEN_DAY_START_DATE,
   TEN_DAY_END_DATE,
 } from '../utils/date-logic';
@@ -17,7 +15,6 @@ interface DateSelectionSectionProps {
   ticketType: TicketType | null;
   startDate: string;
   endDate: string;
-  selectedDates: string[];
   onDateChange: (field: string, value: string | string[]) => void;
   errors?: {
     startDate?: string;
@@ -32,7 +29,6 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
   ticketType,
   startDate,
   endDate,
-  selectedDates,
   onDateChange,
   errors,
   hasMainEventTicket = false,

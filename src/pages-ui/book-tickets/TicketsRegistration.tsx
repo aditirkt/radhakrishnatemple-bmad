@@ -225,19 +225,6 @@ const RegistrationForm = () => {
           selectedDates: [],
         }));
 
-        // Clear any existing Adult or Kid addons when All 10 Day Pass is selected
-        setSelectedAddons((prev) =>
-          prev.filter((addon) => {
-            const addonData = addons.find((a) => a.id === addon.addonId);
-            if (!addonData) return true;
-
-            const isAdultOrKidAddon =
-              addonData.title.toLowerCase().includes('adult') || addonData.title.toLowerCase().includes('kid');
-
-            return !isAdultOrKidAddon; // Keep addons that are NOT adult or kid
-          }),
-        );
-      } else if (ticketType === 'garba-workshop') {
         // Clear all addons when Garba Workshop is selected as base ticket
         setSelectedAddons([]);
       }
@@ -2099,7 +2086,38 @@ const RegistrationForm = () => {
           departureDate: primaryRegistrant.endDate || new Date().toISOString().split('T')[0],
           departureTime: '00:00:00',
         },
-        comment: '',
+        comment: (() => {
+          const commentParts = [];
+
+          // Check if dandiya tickets are selected and count them
+          const dandiyaAddons = selectedAddons.filter((addon) => {
+            const addonData = addons.find((a) => a.id === addon.addonId);
+            return addonData && addonData.title.toLowerCase().includes('dandiya');
+          });
+
+          if (dandiyaAddons.length > 0) {
+            const totalDandiyaCount = dandiyaAddons.reduce((sum, addon) => sum + addon.quantity, 0);
+            commentParts.push(`Dandiya count: ${totalDandiyaCount}`);
+          }
+
+          // Check if garba workshop dates are selected
+          if (primaryRegistrant.selectedDates && primaryRegistrant.selectedDates.length > 0) {
+            const formattedDates = primaryRegistrant.selectedDates
+              .map((date) => {
+                // Ensure correct date parsing by adding timezone info
+                const dateObj = new Date(date + 'T00:00:00');
+                return dateObj.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                });
+              })
+              .join(', ');
+            commentParts.push(`Garba Workshop dates: ${formattedDates}`);
+          }
+
+          return commentParts.join(' | ');
+        })(),
         ticketType: (() => {
           // Check if Day Pass is selected (from addons) - this takes precedence over base tickets
           const hasDayPass = selectedAddons.some((addon) => {
@@ -2530,8 +2548,9 @@ const RegistrationForm = () => {
                       usdPrice: parseFloat(matchingAddon.usdPrice),
                     });
                   } else {
-                    return; // Skip base ticket if not more than 1 date is checked
+                    return;
                   }
+                  // Don't add the base ticket again below for garba workshop
                 } else if (isAdultTicket || (isKidsTicket && !isKidsMainTicket)) {
                   finalQuantity = baseQuantity * totalDays;
                 } else if (isKidsTicket && isKidsMainTicket) {
@@ -2633,9 +2652,18 @@ const RegistrationForm = () => {
                       quantity: finalQuantity,
                       usdPrice: parseFloat(ticket.usdPrice),
                     });
-                  } else {
-                    return; // Skip addon if not more than 1 date is checked
                   }
+                  // Skip adding the addon again below for garba workshop
+                  return;
+                }
+
+                // Add non-garba workshop addons
+                if (!isGarbaWorkshopAddon) {
+                  addonItems.push({
+                    eventAddonId: selectedTicket.addonId,
+                    quantity: finalQuantity,
+                    usdPrice: parseFloat(ticket.usdPrice),
+                  });
                 }
               }
             });
@@ -2838,17 +2866,44 @@ const RegistrationForm = () => {
 
             // Create subevents from grouped addons
             addonGroups.forEach((group) => {
-              subeventItems.push({
-                id: group.addonId,
-                name: group.addonTitle,
-                startDate: primaryRegistrant.startDate
-                  ? new Date(primaryRegistrant.startDate).toISOString()
-                  : new Date().toISOString(),
-                endDate: primaryRegistrant.endDate
-                  ? new Date(primaryRegistrant.endDate).toISOString()
-                  : new Date().toISOString(),
-                description: `Registration for ${group.addonTitle} - Quantity: ${group.totalQuantity}`,
-              });
+              // Check if this is a garba workshop addon
+              const isGarbaWorkshop =
+                group.addonTitle.toLowerCase().includes('garba workshop') ||
+                group.addonTitle.toLowerCase().includes('workshop');
+
+              if (isGarbaWorkshop && primaryRegistrant.selectedDates && primaryRegistrant.selectedDates.length > 0) {
+                // Create a subevent for each selected garba workshop date
+                primaryRegistrant.selectedDates.forEach((date, index) => {
+                  subeventItems.push({
+                    id: group.addonId + index, // Make each date subevent unique
+                    name: `${group.addonTitle} - ${new Date(date + 'T00:00:00').toLocaleDateString('en-US', {
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric',
+                    })}`,
+                    startDate: new Date(date + 'T00:00:00').toISOString(),
+                    endDate: new Date(date + 'T00:00:00').toISOString(),
+                    description: `Garba Workshop on ${new Date(date + 'T00:00:00').toLocaleDateString('en-US', {
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric',
+                    })} - Quantity: ${group.totalQuantity}`,
+                  });
+                });
+              } else {
+                // Regular addon subevent
+                subeventItems.push({
+                  id: group.addonId,
+                  name: group.addonTitle,
+                  startDate: primaryRegistrant.startDate
+                    ? new Date(primaryRegistrant.startDate).toISOString()
+                    : new Date().toISOString(),
+                  endDate: primaryRegistrant.endDate
+                    ? new Date(primaryRegistrant.endDate).toISOString()
+                    : new Date().toISOString(),
+                  description: `Registration for ${group.addonTitle} - Quantity: ${group.totalQuantity}`,
+                });
+              }
             });
           }
 
@@ -2968,7 +3023,39 @@ const RegistrationForm = () => {
           phoneNumber: `${primaryRegistrant.countryCode}${primaryRegistrant.phone}`,
           email: primaryRegistrant.email,
         },
-        comment: `Addon Registration - ${selectedAddons.map((ticket) => `${ticket.addonTitle} x${ticket.quantity}`).join(', ')}`,
+        comment: (() => {
+          const addonDetails = selectedAddons.map((ticket) => `${ticket.addonTitle} x${ticket.quantity}`).join(', ');
+          const commentParts = [`Addon Registration - ${addonDetails}`];
+
+          // Check if dandiya tickets are selected and count them
+          const dandiyaAddons = selectedAddons.filter((addon) => {
+            const addonData = addons.find((a) => a.id === addon.addonId);
+            return addonData && addonData.title.toLowerCase().includes('dandiya');
+          });
+
+          if (dandiyaAddons.length > 0) {
+            const totalDandiyaCount = dandiyaAddons.reduce((sum, addon) => sum + addon.quantity, 0);
+            commentParts.push(`Dandiya count: ${totalDandiyaCount}`);
+          }
+
+          // Check if garba workshop dates are selected
+          if (primaryRegistrant.selectedDates && primaryRegistrant.selectedDates.length > 0) {
+            const formattedDates = primaryRegistrant.selectedDates
+              .map((date) => {
+                // Ensure correct date parsing by adding timezone info
+                const dateObj = new Date(date + 'T00:00:00');
+                return dateObj.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                });
+              })
+              .join(', ');
+            commentParts.push(`Garba Workshop dates: ${formattedDates}`);
+          }
+
+          return commentParts.join(' | ');
+        })(),
         selectedSignupsOpportunities: selectedAddons.map((ticket) => ({
           id: ticket.addonId,
           title: ticket.addonTitle,

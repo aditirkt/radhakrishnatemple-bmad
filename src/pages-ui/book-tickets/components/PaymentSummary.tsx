@@ -182,44 +182,47 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
 
           <div className="space-y-3">
             {/* Base Ticket */}
-            {selectedBaseTicket && selectedBaseTicket.ticketName !== 'Adult' && (
-              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
-                <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-primaryDark/10 rounded-full flex items-center justify-center">
-                    <svg className="w-5 h-5 text-primaryDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"
-                      />
-                    </svg>
+            {selectedBaseTicket &&
+              selectedBaseTicket.ticketName !== 'Adult' &&
+              selectedBaseTicket.ticketName !== 'Kids' &&
+              selectedBaseTicket.ticketName !== 'Garba Workshop' && (
+                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-primaryDark/10 rounded-full flex items-center justify-center">
+                      <svg className="w-5 h-5 text-primaryDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"
+                        />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-gray-900 text-base">{selectedBaseTicket.ticketName}</h4>
+                      <p className="text-gray-500 text-sm">
+                        {selectedBaseTicket.ticketType === 'family-pass'
+                          ? 'Family Pass'
+                          : selectedBaseTicket.ticketType === 'all-10-day-adult' ||
+                              selectedBaseTicket.ticketType === 'all-10-day-kids'
+                            ? 'All 11 Day Pass'
+                            : 'Base Ticket'}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 text-base">{selectedBaseTicket.ticketName}</h4>
+                  <div className="text-right">
+                    <p className="text-lg font-bold text-primaryDark">${selectedBaseTicket.price}</p>
                     <p className="text-gray-500 text-sm">
                       {selectedBaseTicket.ticketType === 'family-pass'
-                        ? 'Family Pass'
+                        ? 'Family Pass Price'
                         : selectedBaseTicket.ticketType === 'all-10-day-adult' ||
                             selectedBaseTicket.ticketType === 'all-10-day-kids'
-                          ? 'All 11 Day Pass'
-                          : 'Base Ticket'}
+                          ? '11 Day Pass Price'
+                          : 'Fixed Price'}
                     </p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <p className="text-lg font-bold text-primaryDark">${selectedBaseTicket.price}</p>
-                  <p className="text-gray-500 text-sm">
-                    {selectedBaseTicket.ticketType === 'family-pass'
-                      ? 'Family Pass Price'
-                      : selectedBaseTicket.ticketType === 'all-10-day-adult' ||
-                          selectedBaseTicket.ticketType === 'all-10-day-kids'
-                        ? '11 Day Pass Price'
-                        : 'Fixed Price'}
-                  </p>
-                </div>
-              </div>
-            )}
+              )}
 
             {/* Addon Tickets */}
             {selectedAddons.map((addon) => {
@@ -243,10 +246,12 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
               // Check if this is a fixed-price ticket
               const isFixedPriceTicket =
                 addonData.title.toLowerCase().includes('all 11 day pass') ||
-                addonData.title.toLowerCase().includes('garba workshop') ||
                 addonData.title.toLowerCase().includes('workshop') ||
                 addonData.title.toLowerCase().includes('dandiya');
 
+              const isGarbaWorkshopAddon =
+                addonData.title.toLowerCase().includes('garba workshop') ||
+                addonData.title.toLowerCase().includes('workshop');
               return (
                 <div
                   key={addon.addonId}
@@ -282,6 +287,13 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
                       <>
                         <p className="text-lg font-bold text-primaryDark">${totalPrice}</p>
                         <p className="text-gray-500 text-sm">${price} each (Family)</p>
+                      </>
+                    ) : isGarbaWorkshopAddon ? (
+                      <>
+                        <p className="text-lg font-bold text-primaryDark">${totalPrice}</p>
+                        <p className="text-gray-500 text-sm">
+                          ${price} each x {addon.quantity} (Adult) × {primaryRegistrant.selectedDates.length} days
+                        </p>
                       </>
                     ) : isFixedPriceTicket ? (
                       <>

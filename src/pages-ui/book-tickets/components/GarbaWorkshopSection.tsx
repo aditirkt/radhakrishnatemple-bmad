@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { EventTicket, EventAddon, SelectedBaseTicket, SelectedAddon } from '../types';
 import { GARBA_WORKSHOP_DATES } from '../utils/date-logic';
 
@@ -56,7 +57,7 @@ const GarbaWorkshopSection: React.FC<GarbaWorkshopSectionProps> = ({
   // Workshop dates from the date logic utility
   const workshopDates = GARBA_WORKSHOP_DATES.map((date, index) => ({
     date,
-    time: '10:00 AM - 12:00 PM',
+    time: '6:30 PM onwards',
     title: `Garba Workshop - Day ${index + 1}`,
   }));
 
@@ -240,7 +241,7 @@ const GarbaWorkshopSection: React.FC<GarbaWorkshopSectionProps> = ({
           <div id="garba-workshop-dates" className="p-4">
             <h3 className="text-lg font-semibold text-white mb-3">Workshop Schedule</h3>
             <div className="space-y-3">
-              <p className="text-white/80 text-sm">Select the workshop dates you'd like to attend:</p>
+              <p className="text-white/80 text-sm">Select the workshop dates you&apos;d like to attend:</p>
               <div className="grid grid-cols-1 gap-2">
                 {workshopDates.map((workshop) => {
                   const isSelected = selectedDates.includes(workshop.date);
@@ -276,7 +277,7 @@ const GarbaWorkshopSection: React.FC<GarbaWorkshopSectionProps> = ({
                           </div>
                           <div className="text-right">
                             <p className="text-sm font-medium text-primary">{workshop.time}</p>
-                            <p className="text-xs text-white/60">Duration: 2 hours</p>
+                            <p className="text-xs text-white/60">Evening session</p>
                           </div>
                         </div>
                       </div>
