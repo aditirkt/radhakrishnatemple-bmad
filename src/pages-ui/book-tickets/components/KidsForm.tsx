@@ -31,7 +31,7 @@ const KidsFormComponent: React.FC<KidsFormProps> = ({
 
     onChange(data.id, name, finalValue);
   };
-
+  //add comment
   const handleNotApplicableChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const isChecked = e.target.checked;
     onChange(data.id, 'isNotApplicable', isChecked);
