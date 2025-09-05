@@ -138,7 +138,7 @@ const GarbaWorkshopSection: React.FC<GarbaWorkshopSectionProps> = ({
                       <div className="flex items-center gap-2">
                         <h4 className="text-base font-medium text-white">{ticket.name}</h4>
                         <span className="bg-primary/20 text-primary text-xs px-2 py-1 rounded-full border border-primary/40">
-                          Workshop
+                          ticket per adult
                         </span>
                       </div>
                       <p className="text-white/80 text-sm mt-1">Learn traditional Garba dance</p>

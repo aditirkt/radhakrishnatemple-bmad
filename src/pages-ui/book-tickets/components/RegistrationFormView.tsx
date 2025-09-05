@@ -237,7 +237,6 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                       ticketType={selectedBaseTicket?.ticketType || 'adult-pass'}
                       startDate={primaryRegistrant.startDate}
                       endDate={primaryRegistrant.endDate}
-                      selectedDates={primaryRegistrant.selectedDates}
                       onDateChange={onDateChange}
                       hasMainEventTicket={
                         !selectedBaseTicket || // If no base ticket but addons exist, treat as main event
