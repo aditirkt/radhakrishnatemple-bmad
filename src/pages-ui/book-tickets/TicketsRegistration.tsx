@@ -2748,7 +2748,7 @@ const RegistrationForm = () => {
             description: string;
           }> = [];
 
-          // Count adults and kids from family members and kids forms
+          // Count adults and kids from family members and kids  forms
           // Primary registrant is always an adult, plus family members are adults
           const adultCount = 1 + familyMembers.length; // Primary registrant + family members are adults
           const kidsCount = kidsForms.length; // Kids forms are kids
