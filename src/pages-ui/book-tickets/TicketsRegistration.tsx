@@ -2282,29 +2282,10 @@ const RegistrationForm = () => {
             !selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
 
           // Calculate adult and kids count based on main ticket type
-          let adultCount = 0;
-          let kidsCount = 0;
-
-          if (selectedBaseTicket) {
-            const isKidsMainTicket =
-              selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
-              selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
-              selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid';
-
-            if (isKidsMainTicket) {
-              // For kids main ticket, primary registrant is a kid, not an adult
-              kidsCount = 1 + kidsForms.length; // Primary registrant + kids forms
-              adultCount = familyMembers.length; // Only adult family members
-            } else {
-              // For adult main ticket, primary registrant is an adult
-              adultCount = 1 + familyMembers.length; // Primary registrant + family members are adults
-              kidsCount = kidsForms.length; // Kids forms are kids
-            }
-          } else {
-            // Default behavior when no main ticket is selected
-            adultCount = 1 + familyMembers.length; // Primary registrant + family members are adults
-            kidsCount = kidsForms.length; // Kids forms are kids
-          }
+          // For Kid Pass, primary registrant is a kid, not an adult
+          const isKidPass = selectedBaseTicket?.ticketName.toLowerCase().includes('kid');
+          const adultCount = isKidPass ? familyMembers.length : 1 + familyMembers.length; // Primary registrant + family members are adults
+          const kidsCount = kidsForms.length; // Kids forms are kids
 
           // Check if both adults and kids are selected (regardless of main ticket type)
           const hasBothAdultsAndKids = adultCount > 0 && kidsCount > 0;
@@ -2354,15 +2335,15 @@ const RegistrationForm = () => {
               // When both adults and kids are selected, prioritize Adult as main ticket type
 
               // Adults: Get addons for additional days only (base day is covered by base ticket)
-              if (additionalDays > 0 && adultCount > 0) {
+              if (totalDays > 1 && adultCount > 0) {
                 const adultAddon = addons.find((a) => a.title.toLowerCase().includes('adult'));
                 if (adultAddon) {
-                  const adultAddonQuantity = adultCount * additionalDays;
+                  const adultAddonQuantity = adultCount * (totalDays - 1);
                   addonItems.push({
                     eventAddonId: adultAddon.id,
                     quantity: adultAddonQuantity,
                     usdPrice: parseFloat(adultAddon.usdPrice),
-                    note: `${adultCount} adults × ${additionalDays} additional days = ${adultAddonQuantity}`,
+                    note: `${adultCount} adults × ${totalDays - 1} additional days = ${adultAddonQuantity}`,
                   });
                 }
               }

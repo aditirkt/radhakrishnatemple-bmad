@@ -220,6 +220,9 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
                           ? '11 Day Pass Price'
                           : 'Fixed Price'}
                     </p>
+                    {selectedBaseTicket.ticketType === 'family-pass' && (
+                      <span className="text-gray-500 text-sm"> x {days} days</span>
+                    )}
                   </div>
                 </div>
               )}
