@@ -2367,7 +2367,7 @@ const RegistrationForm = () => {
           // Calculate adult and kids count based on main ticket type
           // For Kid Pass, primary registrant is a kid, not an adult
 
-          const isKidPass = selectedBaseTicket?.ticketName.toLowerCase().includes('kid');
+          //const isKidPass = selectedBaseTicket?.ticketName.toLowerCase().includes('kid');
           const adultCount = familyMembers.length; // Primary registrant + family members are adults
           const kidsCount = kidsForms.length; // Kids forms are kids
 
