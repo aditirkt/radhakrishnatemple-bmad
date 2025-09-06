@@ -5,9 +5,6 @@ import {
   getDateSelectionRules,
   getAvailableDatesForPicker,
   getDateRangeDescription,
-  GARBA_WORKSHOP_DATES,
-  PASS_TICKET_START_DATE,
-  PASS_TICKET_END_DATE,
   TEN_DAY_START_DATE,
   TEN_DAY_END_DATE,
 } from '../utils/date-logic';
@@ -18,7 +15,6 @@ interface DateSelectionSectionProps {
   ticketType: TicketType | null;
   startDate: string;
   endDate: string;
-  selectedDates: string[];
   onDateChange: (field: string, value: string | string[]) => void;
   errors?: {
     startDate?: string;
@@ -26,7 +22,6 @@ interface DateSelectionSectionProps {
     selectedDates?: string;
   };
   // Add support for multiple ticket types
-  hasGarbaWorkshop?: boolean;
   hasMainEventTicket?: boolean;
 }
 
@@ -34,10 +29,8 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
   ticketType,
   startDate,
   endDate,
-  selectedDates,
   onDateChange,
   errors,
-  hasGarbaWorkshop = false,
   hasMainEventTicket = false,
 }) => {
   const [dateRules, setDateRules] = useState<DateSelectionType | null>(null);
@@ -72,13 +65,6 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
     } else if (field === 'endDate') {
       onDateChange('endDate', value);
     }
-  };
-
-  const handleGarbaDateToggle = (date: string) => {
-    const newSelectedDates = selectedDates.includes(date)
-      ? selectedDates.filter((d) => d !== date)
-      : [...selectedDates, date];
-    onDateChange('selectedDates', newSelectedDates);
   };
 
   const renderDateRangePicker = () => (
@@ -180,103 +166,7 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
 
           {/* Show fixed dates for 10-Day Pass tickets */}
           {(ticketType === 'all-10-day-adult' || ticketType === 'all-10-day-kids') && renderFixedDates()}
-
-          {/* Show date range picker when base ticket is workshop but main event tickets are in addons */}
-          {ticketType === 'garba-workshop' && hasMainEventTicket && (
-            <div className="mt-6 pt-4 border-t border-white/20">
-              <h4 className="text-md font-semibold text-white mb-3">Main Event Dates</h4>
-              <div className="space-y-4">
-                <p className="text-white/80 text-sm">Select your preferred date range for the main event:</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-white mb-2">
-                      Start Date <span className="text-red-400">*</span>
-                    </label>
-                    <DatePicker
-                      value={startDate}
-                      onChange={(value) => onDateChange('startDate', value)}
-                      error={errors?.startDate}
-                      min={PASS_TICKET_START_DATE}
-                      max={PASS_TICKET_END_DATE}
-                      required={true}
-                      colorScheme="dark"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-white mb-2">
-                      End Date <span className="text-red-400">*</span>
-                    </label>
-                    <DatePicker
-                      value={endDate}
-                      onChange={(value) => onDateChange('endDate', value)}
-                      error={errors?.endDate}
-                      min={startDate || PASS_TICKET_START_DATE}
-                      max={PASS_TICKET_END_DATE}
-                      required={true}
-                      colorScheme="dark"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
         </>
-      )}
-
-      {/* Garba Workshop Date Selection */}
-      {hasGarbaWorkshop && (
-        <div id="garba-workshop-dates" className="mt-6 pt-4 border-t border-white/20">
-          <h4 className="text-md font-semibold text-white mb-3">Garba Workshop Dates</h4>
-          <div className="space-y-3">
-            <p className="text-white/80 text-sm">Select the workshop dates you&apos;d like to attend:</p>
-            <div className="grid grid-cols-1 gap-2">
-              {GARBA_WORKSHOP_DATES.map((date) => {
-                const isSelected = selectedDates.includes(date);
-                // Parse the date string manually to avoid timezone issues
-                const [year, month, day] = date.split('-').map(Number);
-                const displayDate = new Date(year, month - 1, day).toLocaleDateString('en-US', {
-                  weekday: 'long',
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                });
-
-                return (
-                  <label
-                    key={date}
-                    className={`flex items-center space-x-3 p-3 rounded-lg border cursor-pointer transition-all duration-200 ${
-                      isSelected
-                        ? 'bg-primary/20 border-primary/50'
-                        : 'bg-white/5 border-white/20 hover:border-white/30'
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={isSelected}
-                      onChange={() => handleGarbaDateToggle(date)}
-                      className="w-4 h-4 text-primary bg-white border-gray-300 rounded focus:ring-primary focus:ring-2"
-                    />
-                    <span className={`font-medium ${isSelected ? 'text-primary' : 'text-white'}`}>{displayDate}</span>
-                  </label>
-                );
-              })}
-            </div>
-            <p className="text-white/60 text-xs">You can select one or both workshop dates.</p>
-            {errors?.selectedDates && (
-              <p className="text-red-400 text-sm mt-1 flex items-center gap-1">
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                  <path
-                    fillRule="evenodd"
-                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                {errors.selectedDates}
-              </p>
-            )}
-          </div>
-        </div>
       )}
     </div>
   );

@@ -15,6 +15,7 @@ import RegistrantForm from './RegistrantForm';
 import KidsFormComponent from './KidsForm';
 import TicketSelection from './TicketSelection';
 import DateSelectionSection from './DateSelectionSection';
+import GarbaWorkshopSection from './GarbaWorkshopSection';
 
 interface RegistrationFormViewProps {
   isLoadingTickets: boolean;
@@ -184,52 +185,19 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                 />
               </div>
             )}
-          </div>
 
-          {/* Date Selection Section - Only show when tickets are selected */}
-          {(selectedBaseTicket || selectedAddons.length > 0) && (
-            <div className="mb-8">
-              <div className="bg-white/5 rounded-lg p-4">
-                <DateSelectionSection
-                  ticketType={selectedBaseTicket?.ticketType || 'adult-pass'}
-                  startDate={primaryRegistrant.startDate}
-                  endDate={primaryRegistrant.endDate}
-                  selectedDates={primaryRegistrant.selectedDates}
-                  onDateChange={onDateChange}
-                  hasGarbaWorkshop={
-                    selectedAddons.some((addon) => {
-                      const addonData = addons.find((a) => a.id === addon.addonId);
-                      return (
-                        addonData &&
-                        addonData.title.toLowerCase().includes('garba') &&
-                        addonData.title.toLowerCase().includes('workshop')
-                      );
-                    }) || selectedBaseTicket?.ticketType === 'garba-workshop'
-                  }
-                  hasMainEventTicket={
-                    !selectedBaseTicket || // If no base ticket but addons exist, treat as main event
-                    selectedBaseTicket?.ticketType !== 'garba-workshop' ||
-                    selectedAddons.some((addon) => {
-                      const addonData = addons.find((a) => a.id === addon.addonId);
-                      return (
-                        addonData &&
-                        (addonData.title.toLowerCase().includes('adult') ||
-                          addonData.title.toLowerCase().includes('kids') ||
-                          addonData.title.toLowerCase().includes('family') ||
-                          addonData.title.toLowerCase().includes('11-day') ||
-                          addonData.title.toLowerCase().includes('all 11 day'))
-                      );
-                    })
-                  }
-                  errors={{
-                    startDate: validationErrors.primary?.startDate,
-                    endDate: validationErrors.primary?.endDate,
-                    selectedDates: validationErrors.primary?.selectedDates,
-                  }}
-                />
-              </div>
-            </div>
-          )}
+            {/* Garba Workshop Section */}
+            <GarbaWorkshopSection
+              baseTickets={baseTickets}
+              addons={addons}
+              selectedBaseTicket={selectedBaseTicket}
+              selectedAddons={selectedAddons}
+              selectedDates={primaryRegistrant.selectedDates}
+              onBaseTicketSelection={onBaseTicketSelection}
+              onTicketChange={onTicketChange}
+              onDateChange={onDateChange}
+            />
+          </div>
         </div>
 
         {/* Right Column - Primary Registrant Form and Family Members */}
@@ -248,6 +216,52 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                 Fields marked with <span className="text-red-400 font-semibold">*</span> are required
               </p>
             </div>
+
+            {/* Date Selection Section - Only show when tickets are selected and not only Garba Workshop */}
+            {(selectedBaseTicket || selectedAddons.length > 0) &&
+              !(
+                selectedBaseTicket?.ticketType === 'garba-workshop' &&
+                !selectedAddons.some((addon) => {
+                  const addonData = addons.find((a) => a.id === addon.addonId);
+                  return (
+                    addonData &&
+                    (addonData.title.toLowerCase().includes('adult') ||
+                      addonData.title.toLowerCase().includes('kids') ||
+                      addonData.title.toLowerCase().includes('family'))
+                  );
+                })
+              ) && (
+                <div className="mb-6">
+                  <div className="bg-white/5 rounded-lg p-4 border border-white/20">
+                    <DateSelectionSection
+                      ticketType={selectedBaseTicket?.ticketType || 'adult-pass'}
+                      startDate={primaryRegistrant.startDate}
+                      endDate={primaryRegistrant.endDate}
+                      onDateChange={onDateChange}
+                      hasMainEventTicket={
+                        !selectedBaseTicket || // If no base ticket but addons exist, treat as main event
+                        selectedBaseTicket?.ticketType !== 'garba-workshop' ||
+                        selectedAddons.some((addon) => {
+                          const addonData = addons.find((a) => a.id === addon.addonId);
+                          return (
+                            addonData &&
+                            (addonData.title.toLowerCase().includes('adult') ||
+                              addonData.title.toLowerCase().includes('kids') ||
+                              addonData.title.toLowerCase().includes('family') ||
+                              addonData.title.toLowerCase().includes('11-day') ||
+                              addonData.title.toLowerCase().includes('all 11 day'))
+                          );
+                        })
+                      }
+                      errors={{
+                        startDate: validationErrors.primary?.startDate,
+                        endDate: validationErrors.primary?.endDate,
+                        selectedDates: validationErrors.primary?.selectedDates,
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
 
             <form className="space-y-0" onSubmit={onSubmit}>
               {/* Primary Registrant */}
