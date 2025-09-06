@@ -2087,36 +2087,119 @@ const RegistrationForm = () => {
           departureTime: '00:00:00',
         },
         comment: (() => {
-          const commentParts = [];
+          const paymentSummaryParts = [];
 
-          // Check if dandiya tickets are selected and count them
-          const dandiyaAddons = selectedAddons.filter((addon) => {
-            const addonData = addons.find((a) => a.id === addon.addonId);
-            return addonData && addonData.title.toLowerCase().includes('dandiya');
-          });
+          // Helper function to format dates
+          const formatDates = (startDate: string, endDate: string) => {
+            if (!startDate || !endDate) return '';
 
-          if (dandiyaAddons.length > 0) {
-            const totalDandiyaCount = dandiyaAddons.reduce((sum, addon) => sum + addon.quantity, 0);
-            commentParts.push(`Dandiya count: ${totalDandiyaCount}`);
+            const start = new Date(startDate + 'T00:00:00');
+            const end = new Date(endDate + 'T00:00:00');
+
+            if (startDate === endDate) {
+              return start.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+              });
+            } else {
+              const startFormatted = start.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+              });
+              const endFormatted = end.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+              });
+              return `${startFormatted}, ${endFormatted}`;
+            }
+          };
+
+          // Helper function to calculate days
+          const calculateDays = (startDate: string, endDate: string) => {
+            if (!startDate || !endDate) return 1;
+            const start = new Date(startDate + 'T00:00:00');
+            const end = new Date(endDate + 'T00:00:00');
+            return Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+          };
+
+          // Check if this is All 11 Day Pass
+          const isAll11DayPass =
+            selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
+
+          if (isAll11DayPass) {
+            // All 11 Day Pass summary
+            paymentSummaryParts.push(selectedBaseTicket.ticketName);
+
+            // Add dandiya sticks if any
+            const dandiyaAddons = selectedAddons.filter((addon) => {
+              const addonData = addons.find((a) => a.id === addon.addonId);
+              return addonData && addonData.title.toLowerCase().includes('dandiya');
+            });
+
+            if (dandiyaAddons.length > 0) {
+              const totalDandiyaCount = dandiyaAddons.reduce((sum, addon) => sum + addon.quantity, 0);
+              paymentSummaryParts.push(`${totalDandiyaCount} dandiya stick${totalDandiyaCount > 1 ? 's' : ''}`);
+            }
+          } else {
+            // Regular ticket summary
+
+            // Count adults and kids
+            const adultCount = 1 + familyMembers.length; // Primary registrant + family members
+            const kidsCount = kidsForms.length;
+
+            const totalDays = calculateDays(primaryRegistrant.startDate, primaryRegistrant.endDate);
+            const formattedDates = formatDates(primaryRegistrant.startDate, primaryRegistrant.endDate);
+
+            // Add adult tickets if any
+            if (adultCount > 0) {
+              paymentSummaryParts.push(
+                `${adultCount} adult ticket${adultCount > 1 ? 's' : ''} x ${totalDays} day${totalDays > 1 ? 's' : ''} on ${formattedDates}`,
+              );
+            }
+
+            // Add kids tickets if any
+            if (kidsCount > 0) {
+              paymentSummaryParts.push(
+                `${kidsCount} kids ticket${kidsCount > 1 ? 's' : ''} x ${totalDays} day${totalDays > 1 ? 's' : ''} on ${formattedDates}`,
+              );
+            }
+
+            // Add other addons (dandiya sticks, etc.)
+            selectedAddons.forEach((addon) => {
+              const addonData = addons.find((a) => a.id === addon.addonId);
+              if (addonData) {
+                const addonName = addonData.title.toLowerCase();
+
+                // Skip adult/kids addons as they're already covered above
+                if (addonName.includes('adult') || addonName.includes('kid')) {
+                  return;
+                }
+
+                // Add other addons
+                if (addonName.includes('dandiya')) {
+                  paymentSummaryParts.push(`${addon.quantity} dandiya stick${addon.quantity > 1 ? 's' : ''}`);
+                } else {
+                  paymentSummaryParts.push(`${addon.quantity} ${addonData.title.toLowerCase()}`);
+                }
+              }
+            });
           }
 
-          // Check if garba workshop dates are selected
+          // Add Garba Workshop dates if selected
           if (primaryRegistrant.selectedDates && primaryRegistrant.selectedDates.length > 0) {
-            const formattedDates = primaryRegistrant.selectedDates
+            const formattedWorkshopDates = primaryRegistrant.selectedDates
               .map((date) => {
-                // Ensure correct date parsing by adding timezone info
                 const dateObj = new Date(date + 'T00:00:00');
                 return dateObj.toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
+                  month: 'short',
                   day: 'numeric',
                 });
               })
               .join(', ');
-            commentParts.push(`Garba Workshop dates: ${formattedDates}`);
+            paymentSummaryParts.push(`Garba Workshop on ${formattedWorkshopDates}`);
           }
 
-          return commentParts.join(' | ');
+          return paymentSummaryParts.join('\n');
         })(),
         ticketType: (() => {
           // Check if Day Pass is selected (from addons) - this takes precedence over base tickets
@@ -2282,29 +2365,11 @@ const RegistrationForm = () => {
             !selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
 
           // Calculate adult and kids count based on main ticket type
-          let adultCount = 0;
-          let kidsCount = 0;
+          // For Kid Pass, primary registrant is a kid, not an adult
 
-          if (selectedBaseTicket) {
-            const isKidsMainTicket =
-              selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
-              selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
-              selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid';
-
-            if (isKidsMainTicket) {
-              // For kids main ticket, primary registrant is a kid, not an adult
-              kidsCount = 1 + kidsForms.length; // Primary registrant + kids forms
-              adultCount = familyMembers.length; // Only adult family members
-            } else {
-              // For adult main ticket, primary registrant is an adult
-              adultCount = 1 + familyMembers.length; // Primary registrant + family members are adults
-              kidsCount = kidsForms.length; // Kids forms are kids
-            }
-          } else {
-            // Default behavior when no main ticket is selected
-            adultCount = 1 + familyMembers.length; // Primary registrant + family members are adults
-            kidsCount = kidsForms.length; // Kids forms are kids
-          }
+          //const isKidPass = selectedBaseTicket?.ticketName.toLowerCase().includes('kid');
+          const adultCount = familyMembers.length; // Primary registrant + family members are adults
+          const kidsCount = kidsForms.length; // Kids forms are kids
 
           // Check if both adults and kids are selected (regardless of main ticket type)
           const hasBothAdultsAndKids = adultCount > 0 && kidsCount > 0;
@@ -2323,7 +2388,7 @@ const RegistrationForm = () => {
               if (additionalDays > 0 && adultCount > 0) {
                 const adultAddon = addons.find((a) => a.title.toLowerCase().includes('adult'));
                 if (adultAddon) {
-                  const adultAddonQuantity = adultCount * additionalDays;
+                  const adultAddonQuantity = (1 + adultCount) * additionalDays;
                   addonItems.push({
                     eventAddonId: adultAddon.id,
                     quantity: adultAddonQuantity,
@@ -2333,36 +2398,21 @@ const RegistrationForm = () => {
                 }
               }
 
-              // Add dandiya addons for family pass (exclude workshops)
-              selectedAddons.forEach((selectedTicket) => {
-                const ticket = addons.find((t) => t.id === selectedTicket.addonId);
-                if (ticket) {
-                  const isDandiyaOnly =
-                    (ticket.title.toLowerCase().includes('dandiya') || ticket.title.toLowerCase().includes('garba')) &&
-                    !ticket.title.toLowerCase().includes('workshop');
-
-                  if (isDandiyaOnly) {
-                    addonItems.push({
-                      eventAddonId: selectedTicket.addonId,
-                      quantity: selectedTicket.quantity,
-                      usdPrice: parseFloat(ticket.usdPrice),
-                    });
-                  }
-                }
-              });
+              // Note: Dandiya addons are handled in the main addon processing loop below
+              // to avoid duplication
             } else if (hasBothAdultsAndKids) {
               // When both adults and kids are selected, prioritize Adult as main ticket type
 
               // Adults: Get addons for additional days only (base day is covered by base ticket)
-              if (additionalDays > 0 && adultCount > 0) {
+              if (totalDays > 1 && adultCount > 0) {
                 const adultAddon = addons.find((a) => a.title.toLowerCase().includes('adult'));
                 if (adultAddon) {
-                  const adultAddonQuantity = adultCount * additionalDays;
+                  const adultAddonQuantity = (1 + adultCount) * (totalDays - 1);
                   addonItems.push({
                     eventAddonId: adultAddon.id,
                     quantity: adultAddonQuantity,
                     usdPrice: parseFloat(adultAddon.usdPrice),
-                    note: `${adultCount} adults × ${additionalDays} additional days = ${adultAddonQuantity}`,
+                    note: `${adultCount} adults × ${totalDays - 1} additional days = ${adultAddonQuantity}`,
                   });
                 }
               }
@@ -2386,31 +2436,16 @@ const RegistrationForm = () => {
                 }
               }
 
-              // Add dandiya addons when both adults and kids are selected (exclude workshops)
-              selectedAddons.forEach((selectedTicket) => {
-                const ticket = addons.find((t) => t.id === selectedTicket.addonId);
-                if (ticket) {
-                  const isDandiyaOnly =
-                    (ticket.title.toLowerCase().includes('dandiya') || ticket.title.toLowerCase().includes('garba')) &&
-                    !ticket.title.toLowerCase().includes('workshop');
-
-                  if (isDandiyaOnly) {
-                    addonItems.push({
-                      eventAddonId: selectedTicket.addonId,
-                      quantity: selectedTicket.quantity,
-                      usdPrice: parseFloat(ticket.usdPrice),
-                    });
-                  }
-                }
-              });
+              // Note: Dandiya addons are handled in the main addon processing loop below
+              // to avoid duplication
             } else if (isAdultMainTicket) {
               // Adult main ticket logic
 
               // Adults: Get addons for additional days only (base day is covered by base ticket)
-              if (additionalDays > 0 && adultCount > 0) {
+              if (additionalDays > 0 && adultCount >= 0) {
                 const adultAddon = addons.find((a) => a.title.toLowerCase().includes('adult'));
                 if (adultAddon) {
-                  const adultAddonQuantity = adultCount * additionalDays;
+                  const adultAddonQuantity = (1 + adultCount) * additionalDays;
                   addonItems.push({
                     eventAddonId: adultAddon.id,
                     quantity: adultAddonQuantity,
@@ -2439,23 +2474,8 @@ const RegistrationForm = () => {
                 }
               }
 
-              // Add dandiya addons for adult main tickets (exclude workshops)
-              selectedAddons.forEach((selectedTicket) => {
-                const ticket = addons.find((t) => t.id === selectedTicket.addonId);
-                if (ticket) {
-                  const isDandiyaOnly =
-                    (ticket.title.toLowerCase().includes('dandiya') || ticket.title.toLowerCase().includes('garba')) &&
-                    !ticket.title.toLowerCase().includes('workshop');
-
-                  if (isDandiyaOnly) {
-                    addonItems.push({
-                      eventAddonId: selectedTicket.addonId,
-                      quantity: selectedTicket.quantity,
-                      usdPrice: parseFloat(ticket.usdPrice),
-                    });
-                  }
-                }
-              });
+              // Note: Dandiya addons are handled in the main addon processing loop below
+              // to avoid duplication
             } else if (isKidsMainTicket) {
               // Kids main ticket logic - only add kids addons for full days
 
@@ -2479,35 +2499,8 @@ const RegistrationForm = () => {
                 }
               }
 
-              // Add dandiya addons for kids main tickets (exclude workshops and adult addons)
-              selectedAddons.forEach((selectedTicket) => {
-                const ticket = addons.find((t) => t.id === selectedTicket.addonId);
-                if (ticket) {
-                  const isDandiyaOnly =
-                    (ticket.title.toLowerCase().includes('dandiya') || ticket.title.toLowerCase().includes('garba')) &&
-                    !ticket.title.toLowerCase().includes('workshop');
-
-                  // Skip adult addons when kids main ticket is selected and no adults
-                  const isAdultAddon = ticket.title.toLowerCase().includes('adult');
-                  const shouldSkipAdultAddon = isAdultAddon && adultCount === 0;
-
-                  // Skip kids addons as they are already handled above
-                  const isKidsAddon =
-                    ticket.title.toLowerCase().includes('kids') ||
-                    ticket.title.toLowerCase().includes('child') ||
-                    ticket.title.toLowerCase().trim() === 'kid';
-
-                  // Only add dandiya addons, skip all other addons (including adult/kids addons)
-                  // since kids addons are already handled above
-                  if (isDandiyaOnly && !shouldSkipAdultAddon && !isKidsAddon) {
-                    addonItems.push({
-                      eventAddonId: selectedTicket.addonId,
-                      quantity: selectedTicket.quantity,
-                      usdPrice: parseFloat(ticket.usdPrice),
-                    });
-                  }
-                }
-              });
+              // Note: Dandiya addons are handled in the main addon processing loop below
+              // to avoid duplication
 
               // Auto-create kids forms when Kids is main ticket
               if (kidsCount === 0) {
