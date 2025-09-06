@@ -2266,7 +2266,7 @@ const RegistrationForm = () => {
             usdPrice: number;
             note?: string;
           }> = [];
-          debugger;
+
           // Calculate number of days for quantity
           const totalDays = calculateDays(primaryRegistrant.startDate, primaryRegistrant.endDate);
           const baseDays = 1;
