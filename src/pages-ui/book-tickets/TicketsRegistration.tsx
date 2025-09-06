@@ -2364,11 +2364,51 @@ const RegistrationForm = () => {
               selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid') &&
             !selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
 
-          // Calculate adult and kids count based on main ticket type
-          // For Kid Pass, primary registrant is a kid, not an adult
+          // Calculate adult and kids count based on selected addons (same logic as ticketType)
+          const isKidPass = selectedBaseTicket?.ticketName.toLowerCase().includes('kid');
 
-          //const isKidPass = selectedBaseTicket?.ticketName.toLowerCase().includes('kid');
-          const adultCount = familyMembers.length; // Primary registrant + family members are adults
+          // Check if Day Pass is selected (from addons) - same logic as ticketType
+          const hasDayPass = selectedAddons.some((addon) => {
+            const addonData = addons.find((a) => a.id === addon.addonId);
+            return (
+              addonData &&
+              (addonData.title.toLowerCase().includes('adult') || addonData.title.toLowerCase().includes('kid')) &&
+              !addonData.title.toLowerCase().includes('all 11 day pass')
+            );
+          });
+
+          let adultCount;
+          if (hasDayPass) {
+            // Check if both adults and kids are selected for Day Pass
+            const hasAdultsInDayPass = selectedAddons.some((addon) => {
+              const addonData = addons.find((a) => a.id === addon.addonId);
+              return (
+                addonData &&
+                addonData.title.toLowerCase().includes('adult') &&
+                !addonData.title.toLowerCase().includes('all 11 day pass')
+              );
+            });
+            const hasKidsInDayPass = selectedAddons.some((addon) => {
+              const addonData = addons.find((a) => a.id === addon.addonId);
+              return (
+                addonData &&
+                (addonData.title.toLowerCase().includes('kid') || addonData.title.toLowerCase().includes('kids')) &&
+                !addonData.title.toLowerCase().includes('all 11 day pass')
+              );
+            });
+
+            if (hasAdultsInDayPass && hasKidsInDayPass) {
+              adultCount = 1 + familyMembers.length; // When both are selected, primary + family members are adults
+            } else if (hasKidsInDayPass) {
+              adultCount = familyMembers.length; // Only kids selected, primary is kid
+            } else if (hasAdultsInDayPass) {
+              adultCount = 1 + familyMembers.length; // Only adults selected
+            } else {
+              adultCount = isKidPass ? familyMembers.length : 1 + familyMembers.length;
+            }
+          } else {
+            adultCount = isKidPass ? familyMembers.length : 1 + familyMembers.length;
+          }
           const kidsCount = kidsForms.length; // Kids forms are kids
 
           // Check if both adults and kids are selected (regardless of main ticket type)
@@ -2388,7 +2428,7 @@ const RegistrationForm = () => {
               if (additionalDays > 0 && adultCount > 0) {
                 const adultAddon = addons.find((a) => a.title.toLowerCase().includes('adult'));
                 if (adultAddon) {
-                  const adultAddonQuantity = (1 + adultCount) * additionalDays;
+                  const adultAddonQuantity = adultCount * additionalDays;
                   addonItems.push({
                     eventAddonId: adultAddon.id,
                     quantity: adultAddonQuantity,
@@ -2407,7 +2447,7 @@ const RegistrationForm = () => {
               if (totalDays > 1 && adultCount > 0) {
                 const adultAddon = addons.find((a) => a.title.toLowerCase().includes('adult'));
                 if (adultAddon) {
-                  const adultAddonQuantity = (1 + adultCount) * (totalDays - 1);
+                  const adultAddonQuantity = adultCount * (totalDays - 1);
                   addonItems.push({
                     eventAddonId: adultAddon.id,
                     quantity: adultAddonQuantity,
@@ -2445,7 +2485,7 @@ const RegistrationForm = () => {
               if (additionalDays > 0 && adultCount >= 0) {
                 const adultAddon = addons.find((a) => a.title.toLowerCase().includes('adult'));
                 if (adultAddon) {
-                  const adultAddonQuantity = (1 + adultCount) * additionalDays;
+                  const adultAddonQuantity = adultCount * additionalDays;
                   addonItems.push({
                     eventAddonId: adultAddon.id,
                     quantity: adultAddonQuantity,
