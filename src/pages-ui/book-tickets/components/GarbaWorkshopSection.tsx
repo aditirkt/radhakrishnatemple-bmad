@@ -57,7 +57,7 @@ const GarbaWorkshopSection: React.FC<GarbaWorkshopSectionProps> = ({
   // Workshop dates from the date logic utility
   const workshopDates = GARBA_WORKSHOP_DATES.map((date, index) => ({
     date,
-    time: '6:30 PM onwards',
+    time: '6:00 PM onwards',
     title: `Garba Workshop - Day ${index + 1}`,
   }));
 

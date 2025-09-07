@@ -213,9 +213,12 @@ const RegistrationForm = () => {
       if (ticketType === 'all-10-day-adult' || ticketType === 'all-10-day-kids') {
         handleDateChange('startDate', TEN_DAY_START_DATE);
         handleDateChange('endDate', TEN_DAY_END_DATE);
-      } else if (ticketType === 'family-pass' || ticketType === 'adult-pass' || ticketType === 'kids-pass') {
+      } else if (ticketType === 'family-pass') {
         handleDateChange('startDate', PASS_TICKET_START_DATE);
-        handleDateChange('endDate', PASS_TICKET_END_DATE);
+        handleDateChange('endDate', PASS_TICKET_START_DATE);
+      } else if (ticketType === 'adult-pass' || ticketType === 'kids-pass') {
+        handleDateChange('startDate', PASS_TICKET_START_DATE);
+        handleDateChange('endDate', PASS_TICKET_START_DATE);
       } else if (ticketType === 'garba-workshop') {
         // Garba Workshop doesn't need specific dates, but clear any existing dates
         handleDateChange('startDate', '');
@@ -2644,10 +2647,17 @@ const RegistrationForm = () => {
             selectedBaseTicket &&
             selectedBaseTicket.ticketName.toLowerCase().includes('adult') &&
             !selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
+          const isFamilyMainTicket =
+            selectedBaseTicket &&
+            selectedBaseTicket.ticketName.toLowerCase().includes('family') &&
+            !selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
 
           const shouldProcessAddons =
             !selectedBaseTicket || // No base ticket selected
             isAll10DayPass || // All 10 Day Pass selected (allow workshop/dandiya)
+            isFamilyMainTicket || // Family pass selected (allow dandiya addons)
+            isAdultMainTicket || // Adult pass selected (allow dandiya addons)
+            isKidsMainTicket || // Kids pass selected (allow dandiya addons)
             (!hasBothAdultsAndKids && !isAdultMainTicket && !isKidsMainTicket) || // Only process addons for non-adult/kids main tickets and not when both are selected
             (isKidsMainTicket &&
               selectedAddons.some((addon) => {
@@ -2689,6 +2699,28 @@ const RegistrationForm = () => {
 
                   if (!isDandiyaOnly) {
                     return; // Skip Adult/Kid/Workshop addons for kids main tickets
+                  }
+                }
+
+                // For family main tickets, only allow dandiya addons (exclude workshops and adult/kid addons)
+                if (isFamilyMainTicket) {
+                  const isDandiyaOnly =
+                    (ticket.title.toLowerCase().includes('dandiya') || ticket.title.toLowerCase().includes('garba')) &&
+                    !ticket.title.toLowerCase().includes('workshop');
+
+                  if (!isDandiyaOnly) {
+                    return; // Skip Adult/Kid/Workshop addons for family main tickets
+                  }
+                }
+
+                // For adult main tickets, only allow dandiya addons (exclude workshops and adult/kid addons)
+                if (isAdultMainTicket) {
+                  const isDandiyaOnly =
+                    (ticket.title.toLowerCase().includes('dandiya') || ticket.title.toLowerCase().includes('garba')) &&
+                    !ticket.title.toLowerCase().includes('workshop');
+
+                  if (!isDandiyaOnly) {
+                    return; // Skip Adult/Kid/Workshop addons for adult main tickets
                   }
                 }
                 // Check if this is an adult or kids ticket
