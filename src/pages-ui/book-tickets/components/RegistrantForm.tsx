@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { FamilyMember, PrimaryRegistrant, ValidationErrors } from '../types';
-import { validateAge } from '../utils/validation';
 
 interface RegistrantFormProps {
   data: FamilyMember | PrimaryRegistrant;
