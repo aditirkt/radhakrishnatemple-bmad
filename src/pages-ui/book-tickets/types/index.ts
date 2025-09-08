@@ -70,6 +70,7 @@ export interface FamilyMember {
   email: string;
   phone: string;
   countryCode: string;
+  age: number;
 }
 
 export interface KidsForm {
@@ -88,10 +89,12 @@ export interface PrimaryRegistrant {
   phone: string;
   city: string;
   countryCode: string;
-  joinWhatsApp: boolean;
   startDate: string;
   endDate: string;
   selectedDates: string[];
+  age: number;
+  kidsGarba: boolean;
+  youthGarba: boolean;
 }
 
 export interface ValidationErrors {
@@ -104,6 +107,7 @@ export interface ValidationErrors {
     startDate?: string;
     endDate?: string;
     selectedDates?: string;
+    age?: string;
   };
   family?: {
     [key: string]:
@@ -112,6 +116,7 @@ export interface ValidationErrors {
           lastName?: string;
           email?: string;
           phone?: string;
+          age?: string;
         }
       | undefined;
   };

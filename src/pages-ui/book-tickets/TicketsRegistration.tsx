@@ -9,7 +9,7 @@ import { CheckoutForm } from '../payment-summary/checkout-form';
 
 import { useUserStore } from './../../zustand/user-store';
 
-import { validateName, validateEmail, validatePhone, validateCity } from './utils/validation';
+import { validateName, validateEmail, validatePhone, validateCity, validateAge } from './utils/validation';
 import {
   EventTicket,
   EventAddon,
@@ -26,7 +26,7 @@ import {
   TEN_DAY_START_DATE,
   TEN_DAY_END_DATE,
   PASS_TICKET_START_DATE,
-  PASS_TICKET_END_DATE,
+  DAY_PASS_END_DATE,
 } from './utils/date-logic';
 
 import PaymentSummary from './components/PaymentSummary';
@@ -259,6 +259,7 @@ const RegistrationForm = () => {
             email: '',
             phone: '',
             countryCode: '+1',
+            age: 18,
           });
         }
         setFamilyMembers(newMembers);
@@ -479,10 +480,12 @@ const RegistrationForm = () => {
     phone: store_phone_number || '',
     city: accountDetails.city || '',
     countryCode: '+1',
-    joinWhatsApp: true,
     startDate: '',
     endDate: '',
     selectedDates: [],
+    age: 18,
+    kidsGarba: false,
+    youthGarba: false,
   });
 
   // Family members state
@@ -521,10 +524,12 @@ const RegistrationForm = () => {
         phone: phoneWithoutCountryCode,
         city: accountDetails.city || '',
         countryCode: '+1',
-        joinWhatsApp: true,
         startDate: '',
         endDate: '',
         selectedDates: [],
+        age: 18,
+        kidsGarba: false,
+        youthGarba: false,
       });
     }
   }, [accountDetails]);
@@ -827,7 +832,7 @@ const RegistrationForm = () => {
             (!primaryRegistrant.startDate || !primaryRegistrant.endDate)
           ) {
             handleDateChange('startDate', PASS_TICKET_START_DATE);
-            handleDateChange('endDate', PASS_TICKET_END_DATE);
+            handleDateChange('endDate', DAY_PASS_END_DATE);
           }
 
           return newAddons;
@@ -848,6 +853,7 @@ const RegistrationForm = () => {
           email: '',
           phone: '',
           countryCode: '+1',
+          age: 18,
         });
       }
       setFamilyMembers(newMembers);
@@ -868,6 +874,7 @@ const RegistrationForm = () => {
             email: '',
             phone: '',
             countryCode: '+1',
+            age: 18,
           });
         }
         setFamilyMembers(newMembers);
@@ -912,6 +919,9 @@ const RegistrationForm = () => {
           break;
         case 'city':
           validationResult = validateCity(value);
+          break;
+        case 'age':
+          validationResult = validateAge(value);
           break;
         case 'startDate':
           // Start date is optional, but if provided, validate it's before end date
@@ -1011,6 +1021,9 @@ const RegistrationForm = () => {
           if (value.trim()) {
             validationResult = validatePhone(value, member.countryCode);
           }
+          break;
+        case 'age':
+          validationResult = validateAge(value);
           break;
       }
 
@@ -1139,6 +1152,7 @@ const RegistrationForm = () => {
         email: '',
         phone: '',
         countryCode: '+1',
+        age: 18,
       });
 
       // Create 2 kids forms
@@ -1339,6 +1353,7 @@ const RegistrationForm = () => {
             email: '',
             phone: '',
             countryCode: '+1',
+            age: 18,
           });
 
           // Create 2 kids forms
@@ -1395,6 +1410,7 @@ const RegistrationForm = () => {
                 email: twoAdultsSelected && isFirstMember ? primaryRegistrant.email : '',
                 phone: twoAdultsSelected && isFirstMember ? primaryRegistrant.phone : '',
                 countryCode: twoAdultsSelected && isFirstMember ? primaryRegistrant.countryCode : '+1',
+                age: twoAdultsSelected && isFirstMember ? primaryRegistrant.age : 18,
               });
             }
             setFamilyMembers(newMembers);
@@ -1462,6 +1478,7 @@ const RegistrationForm = () => {
               email: twoAdultsSelected && isFirstMember ? primaryRegistrant.email : '',
               phone: twoAdultsSelected && isFirstMember ? primaryRegistrant.phone : '',
               countryCode: twoAdultsSelected && isFirstMember ? primaryRegistrant.countryCode : '+1',
+              age: twoAdultsSelected && isFirstMember ? primaryRegistrant.age : 18,
             });
           }
           setFamilyMembers(newMembers);
@@ -1521,6 +1538,7 @@ const RegistrationForm = () => {
         email: '',
         phone: '',
         countryCode: '+1',
+        age: 18,
       });
 
       // Create 2 kids forms
@@ -1566,6 +1584,7 @@ const RegistrationForm = () => {
             email: '',
             phone: '',
             countryCode: '+1',
+            age: 18,
           });
         }
         setFamilyMembers(newMembers);
@@ -1647,6 +1666,12 @@ const RegistrationForm = () => {
       return { isValid: false, message: cityValidation.message };
     }
 
+    const ageValidation = validateAge(primaryRegistrant.age);
+    if (!ageValidation.isValid) {
+      scrollToField('primary-age');
+      return { isValid: false, message: ageValidation.message };
+    }
+
     return { isValid: true, message: '' };
   };
 
@@ -1695,6 +1720,12 @@ const RegistrationForm = () => {
           scrollToField(`${memberPrefix}-phone`);
           return { isValid: false, message: phoneValidation.message };
         }
+      }
+
+      const ageValidation = validateAge(member.age);
+      if (!ageValidation.isValid) {
+        scrollToField(`${memberPrefix}-age`);
+        return { isValid: false, message: `Family Member ${i + 1} - ${ageValidation.message}` };
       }
     }
 
@@ -1933,10 +1964,6 @@ const RegistrationForm = () => {
     setFeedback('Submitting...');
     setShowWhatsAppLink(false);
 
-    if (primaryRegistrant.joinWhatsApp) {
-      window.open('https://rktdallas.live/JoinWhatsApp/RKTInspirations', '_blank');
-    }
-
     try {
       await createTicketRegistration(false);
 
@@ -1955,10 +1982,12 @@ const RegistrationForm = () => {
         phone: '',
         city: '',
         countryCode: '+1',
-        joinWhatsApp: true,
         startDate: '',
         endDate: '',
         selectedDates: [],
+        age: 18,
+        kidsGarba: false,
+        youthGarba: false,
       });
 
       setFamilyMembers([]);
@@ -1999,6 +2028,7 @@ const RegistrationForm = () => {
           email: primaryRegistrant.email.toLowerCase(),
           phoneNumber: formattedPhone,
           city: primaryRegistrant.city,
+          age: parseInt(primaryRegistrant.age.toString()),
         },
         personalInformation: {
           city: primaryRegistrant.city,
@@ -2011,6 +2041,7 @@ const RegistrationForm = () => {
           email: member.email.toLowerCase(),
           phoneNumber: member.phone ? `${member.countryCode}${member.phone}` : '',
           city: primaryRegistrant.city,
+          age: parseInt(member.age.toString()),
         })),
       };
     } else {
@@ -2037,13 +2068,14 @@ const RegistrationForm = () => {
           email: primaryRegistrant.email.toLowerCase(),
           phoneNumber: formattedPhone,
           consentToContact: true,
+          age: parseInt(primaryRegistrant.age.toString()),
         },
         personalInformation: {
           country: 'United States',
           state: 'Texas',
           city: primaryRegistrant.city,
           zipCode: '75002',
-          age: 29,
+          age: parseInt(primaryRegistrant.age.toString()),
           gender: 'female',
         },
         saveForFutureUse: true,
@@ -2202,6 +2234,18 @@ const RegistrationForm = () => {
             paymentSummaryParts.push(`Garba Workshop on ${formattedWorkshopDates}`);
           }
 
+          // Add Garba Attendance info
+          const garbaAttendance = [];
+          if (primaryRegistrant.kidsGarba) {
+            garbaAttendance.push('Kids Garba: Yes');
+          }
+          if (primaryRegistrant.youthGarba) {
+            garbaAttendance.push('Youth Garba: Yes');
+          }
+          if (garbaAttendance.length > 0) {
+            paymentSummaryParts.push(garbaAttendance.join(', '));
+          }
+
           return paymentSummaryParts.join('\n');
         })(),
         ticketType: (() => {
@@ -2322,7 +2366,7 @@ const RegistrationForm = () => {
               firstName: member.firstName,
               lastName: member.lastName,
               email: member.email.toLowerCase(),
-              age: 30,
+              age: parseInt(member.age.toString()),
               gender: 'male',
               ticketType: isGarbaWorkshop ? 'Garba Workshop' : 'Adult',
             });
@@ -3102,10 +3146,12 @@ const RegistrationForm = () => {
       phone: '',
       city: '',
       countryCode: '+1',
-      joinWhatsApp: true,
       startDate: '',
       endDate: '',
       selectedDates: [],
+      age: 18,
+      kidsGarba: false,
+      youthGarba: false,
     });
     setFamilyMembers([]);
     setKidsForms([]);
@@ -3154,6 +3200,18 @@ const RegistrationForm = () => {
             commentParts.push(`Garba Workshop dates: ${formattedDates}`);
           }
 
+          // Add Garba Attendance info
+          const garbaAttendance = [];
+          if (primaryRegistrant.kidsGarba) {
+            garbaAttendance.push('Kids Garba: Yes');
+          }
+          if (primaryRegistrant.youthGarba) {
+            garbaAttendance.push('Youth Garba: Yes');
+          }
+          if (garbaAttendance.length > 0) {
+            commentParts.push(garbaAttendance.join(', '));
+          }
+
           return commentParts.join(' | ');
         })(),
         selectedSignupsOpportunities: selectedAddons.map((ticket) => ({
@@ -3190,7 +3248,13 @@ const RegistrationForm = () => {
   return (
     <section className="rounded-b-3xl bg-primaryDark py-12 shadow-xl" id="register">
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center px-6 py-8">
-        <h1 className="mb-10 text-center text-5xl font-bold font-marcellus text-white md:text-6xl">Register Now</h1>
+        <h1 className="mb-4 text-center text-5xl font-bold font-marcellus text-white md:text-6xl">
+          Join the Celebration!
+        </h1>
+        <p className="mb-10 text-center text-xl text-white/90 max-w-3xl mx-auto">
+          Experience the magic of Navratri Garba with family and friends. Secure your tickets now for an unforgettable
+          celebration of dance, music, and joy!
+        </p>
 
         {/* Error/Feedback Display */}
         {feedback && !isSubmitted && (

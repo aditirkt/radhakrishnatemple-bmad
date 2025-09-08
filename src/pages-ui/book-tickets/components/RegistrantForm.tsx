@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { FamilyMember, PrimaryRegistrant, ValidationErrors } from '../types';
+import { validateAge } from '../utils/validation';
 
 interface RegistrantFormProps {
   data: FamilyMember | PrimaryRegistrant;
@@ -210,26 +211,28 @@ const RegistrantForm: React.FC<RegistrantFormProps> = ({
         )}
       </div>
 
-      {/* City - only for primary registrant */}
-      {!isFamily && (
+      {/* Age and City - side by side on desktop */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Age */}
         <div className="flex flex-col space-y-2">
-          <label htmlFor={`${fieldPrefix}-city`} className="font-semibold text-white">
-            City <span className="text-red-400">*</span>
+          <label htmlFor={`${fieldPrefix}-age`} className="font-semibold text-white">
+            Age <span className="text-red-400">*</span>
           </label>
           <input
-            id={`${fieldPrefix}-city`}
-            name="city"
-            value={(data as PrimaryRegistrant).city}
+            id={`${fieldPrefix}-age`}
+            name="age"
+            type="text"
+            value={data.age}
             onChange={handleChange}
             className={`w-full rounded-lg border-2 px-4 py-3 text-black focus:outline-none focus:ring-2 transition-all duration-200 ${
-              hasError('city')
+              hasError('age')
                 ? 'border-red-500 bg-red-50 focus:ring-red-500 focus:border-red-500'
                 : 'border-gray-300 bg-white focus:ring-blue-500 focus:border-blue-500'
             }`}
-            placeholder="Enter City"
+            placeholder="Enter Age"
             required
           />
-          {hasError('city') && (
+          {hasError('age') && (
             <p className="text-red-400 text-sm mt-1 flex items-center gap-1">
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                 <path
@@ -238,11 +241,45 @@ const RegistrantForm: React.FC<RegistrantFormProps> = ({
                   clipRule="evenodd"
                 />
               </svg>
-              {getFieldError('city')}
+              {getFieldError('age')}
             </p>
           )}
         </div>
-      )}
+
+        {/* City - only for primary registrant */}
+        {!isFamily && (
+          <div className="flex flex-col space-y-2">
+            <label htmlFor={`${fieldPrefix}-city`} className="font-semibold text-white">
+              City <span className="text-red-400">*</span>
+            </label>
+            <input
+              id={`${fieldPrefix}-city`}
+              name="city"
+              value={(data as PrimaryRegistrant).city}
+              onChange={handleChange}
+              className={`w-full rounded-lg border-2 px-4 py-3 text-black focus:outline-none focus:ring-2 transition-all duration-200 ${
+                hasError('city')
+                  ? 'border-red-500 bg-red-50 focus:ring-red-500 focus:border-red-500'
+                  : 'border-gray-300 bg-white focus:ring-blue-500 focus:border-blue-500'
+              }`}
+              placeholder="Enter City"
+              required
+            />
+            {hasError('city') && (
+              <p className="text-red-400 text-sm mt-1 flex items-center gap-1">
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path
+                    fillRule="evenodd"
+                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+                {getFieldError('city')}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 };

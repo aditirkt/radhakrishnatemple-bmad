@@ -45,3 +45,32 @@ export const validateCity = (city: string): { isValid: boolean; message: string 
   }
   return { isValid: true, message: '' };
 };
+
+export const validateAge = (age: string | number): { isValid: boolean; message: string } => {
+  const ageStr = age.toString().trim();
+
+  if (!ageStr) {
+    return { isValid: false, message: 'Age is required' };
+  }
+
+  // Check if it's a valid number
+  if (!/^\d+$/.test(ageStr)) {
+    return { isValid: false, message: 'Age must be a valid number' };
+  }
+
+  const ageNum = parseInt(ageStr, 10);
+
+  if (isNaN(ageNum)) {
+    return { isValid: false, message: 'Age must be a valid number' };
+  }
+
+  if (ageNum < 1) {
+    return { isValid: false, message: 'Age must be at least 1' };
+  }
+
+  if (ageNum > 120) {
+    return { isValid: false, message: 'Age must be 120 or less' };
+  }
+
+  return { isValid: true, message: '' };
+};
