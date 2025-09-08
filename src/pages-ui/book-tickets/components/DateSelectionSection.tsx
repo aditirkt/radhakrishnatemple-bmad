@@ -112,7 +112,7 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
               {(() => {
                 const start = new Date(startDate);
                 const end = new Date(endDate);
-                const diffTime = Math.abs(end - start);
+                const diffTime = Math.abs(end.getTime() - start.getTime());
                 const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
                 return `${diffDays} ${diffDays === 1 ? 'Day' : 'Days'}`;
               })()}
