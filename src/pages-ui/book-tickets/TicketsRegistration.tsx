@@ -213,6 +213,30 @@ const RegistrationForm = () => {
         return;
       }
 
+      // Clear workshop dates and addons when non-Garba Workshop tickets are selected
+      if (!ticket.name.toLowerCase().includes('garba workshop') && !ticket.name.toLowerCase().includes('workshop')) {
+        setPrimaryRegistrant((prev) => ({
+          ...prev,
+          selectedDates: [],
+        }));
+
+        // Clear Garba Workshop addons
+        setSelectedAddons((prev) => {
+          return prev.filter((addon) => {
+            const addonData = addons.find((a) => a.id === addon.addonId);
+            if (!addonData) return true;
+
+            // Remove Garba Workshop addons
+            const isGarbaWorkshopAddon =
+              addonData.title.toLowerCase().includes('garba workshop') ||
+              addonData.title.toLowerCase().includes('workshop') ||
+              addonData.title.toLowerCase().includes('garba');
+
+            return !isGarbaWorkshopAddon;
+          });
+        });
+      }
+
       // Uncheck Day Pass addons when conflicting base tickets are selected
       const ticketTitle = ticket.name.toLowerCase();
       if (ticketTitle.includes('all 11 day pass') || ticketTitle.includes('family pass')) {
