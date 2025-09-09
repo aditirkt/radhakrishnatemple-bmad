@@ -155,7 +155,7 @@ const GarbaWorkshopSection: React.FC<GarbaWorkshopSectionProps> = ({
         )}
 
         {/* Addon Selection */}
-        {garbaWorkshopAddons.length > 0 && (
+        {garbaWorkshopAddons.length > 0 && isGarbaWorkshopSelected && (
           <div className="p-4 border-b border-white/10">
             <div className="space-y-2">
               {garbaWorkshopAddons.map((addon) => {
