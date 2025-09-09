@@ -1278,9 +1278,6 @@ const RegistrationForm = () => {
             id: `all11daypass-kids-${Date.now()}-${i}`,
             firstName: '',
             lastName: '',
-            email: '',
-            phone: '',
-            countryCode: '+1',
             age: 5,
           });
         }
