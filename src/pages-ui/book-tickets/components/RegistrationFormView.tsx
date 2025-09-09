@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 import {
   EventTicket,
@@ -41,6 +41,9 @@ interface RegistrationFormViewProps {
   getTotalPrice: () => number;
   getRequiredFamilyMemberCount: () => number;
   onEnsureFamilyMembers: () => void;
+  onAll11DayPassCounterChange: (ticketType: 'adult' | 'kids', quantity: number) => void;
+  onAll11DayPassCountersChange: (adultCounter: number, kidsCounter: number) => void;
+  all11DayPassCounters?: { adult: number; kids: number };
 }
 
 const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
@@ -67,7 +70,32 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   getTotalPrice,
   getRequiredFamilyMemberCount,
   onEnsureFamilyMembers,
+  onAll11DayPassCounterChange,
+  onAll11DayPassCountersChange,
+  all11DayPassCounters = { adult: 1, kids: 1 },
 }) => {
+  // State for All 11 Day Pass counters - separate for Adult and Kids
+  const [all11DayPassAdultCounter, setAll11DayPassAdultCounter] = useState(1);
+  const [all11DayPassKidsCounter, setAll11DayPassKidsCounter] = useState(1);
+
+  // Reset counters when a different ticket is selected
+  useEffect(() => {
+    if (selectedBaseTicket && !selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass')) {
+      setAll11DayPassAdultCounter(1);
+      setAll11DayPassKidsCounter(1);
+    }
+  }, [selectedBaseTicket]);
+
+  // Notify parent component when counter values change
+  useEffect(() => {
+    onAll11DayPassCountersChange(all11DayPassAdultCounter, all11DayPassKidsCounter);
+  }, [all11DayPassAdultCounter, all11DayPassKidsCounter, onAll11DayPassCountersChange]);
+
+  // Sync local counter state with parent state when it changes
+  useEffect(() => {
+    setAll11DayPassAdultCounter(all11DayPassCounters.adult);
+    setAll11DayPassKidsCounter(all11DayPassCounters.kids);
+  }, [all11DayPassCounters]);
   return (
     <>
       {/* Compact Event Information */}
@@ -221,7 +249,12 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                               ? 'bg-gradient-to-r from-purple-500/20 to-purple-600/20 border-purple-400/40 shadow-lg'
                               : 'bg-purple-500/5 border-purple-400/20 hover:border-purple-400/30 hover:bg-purple-500/10'
                           }`}
-                          onClick={() => onBaseTicketSelection(ticket.id)}
+                          onClick={() => {
+                            // Only select if not already selected (prevent deselection)
+                            if (selectedBaseTicket?.ticketId !== ticket.id) {
+                              onBaseTicketSelection(ticket.id);
+                            }
+                          }}
                         >
                           <div className="flex items-center space-x-3">
                             <div className="relative mt-0.5">
@@ -230,7 +263,12 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                                 id={`base-ticket-${ticket.id}`}
                                 name="baseTicketType"
                                 checked={selectedBaseTicket?.ticketId === ticket.id}
-                                onChange={() => onBaseTicketSelection(ticket.id)}
+                                onChange={() => {
+                                  // Only select if not already selected (prevent deselection)
+                                  if (selectedBaseTicket?.ticketId !== ticket.id) {
+                                    onBaseTicketSelection(ticket.id);
+                                  }
+                                }}
                                 className="hidden"
                               />
                               <div
@@ -246,8 +284,78 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                               </div>
                             </div>
                             <div className="flex-1">
-                              <div className="flex items-center gap-2">
+                              <div className="flex items-center justify-between">
                                 <h3 className="text-base font-medium text-white">{ticket.name}</h3>
+
+                                {/* Counter for All 11 Day Pass tickets */}
+                                {ticket.name.toLowerCase().includes('all 11 day pass') && (
+                                  <div className="flex items-center gap-1">
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        const isAdult = ticket.name.toLowerCase().includes('adult');
+                                        const currentCounter = isAdult
+                                          ? all11DayPassAdultCounter
+                                          : all11DayPassKidsCounter;
+                                        const setCounter = isAdult
+                                          ? setAll11DayPassAdultCounter
+                                          : setAll11DayPassKidsCounter;
+
+                                        if (currentCounter > 1) {
+                                          const newCounter = currentCounter - 1;
+                                          setCounter(newCounter);
+                                          onAll11DayPassCounterChange(isAdult ? 'adult' : 'kids', newCounter);
+                                        }
+                                      }}
+                                      disabled={
+                                        !selectedBaseTicket ||
+                                        selectedBaseTicket.ticketId !== ticket.id ||
+                                        (ticket.name.toLowerCase().includes('adult')
+                                          ? all11DayPassAdultCounter <= 1
+                                          : all11DayPassKidsCounter <= 1)
+                                      }
+                                      className="flex size-5 items-center justify-center rounded bg-white/20 text-xs font-semibold text-white hover:bg-white/30 disabled:cursor-not-allowed disabled:opacity-50"
+                                    >
+                                      -
+                                    </button>
+                                    <span className="w-6 text-center text-white text-xs font-semibold">
+                                      {ticket.name.toLowerCase().includes('adult')
+                                        ? all11DayPassAdultCounter
+                                        : all11DayPassKidsCounter}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        const isAdult = ticket.name.toLowerCase().includes('adult');
+                                        const currentCounter = isAdult
+                                          ? all11DayPassAdultCounter
+                                          : all11DayPassKidsCounter;
+                                        const setCounter = isAdult
+                                          ? setAll11DayPassAdultCounter
+                                          : setAll11DayPassKidsCounter;
+
+                                        if (currentCounter < 10) {
+                                          const newCounter = currentCounter + 1;
+                                          setCounter(newCounter);
+                                          onAll11DayPassCounterChange(isAdult ? 'adult' : 'kids', newCounter);
+                                        }
+                                      }}
+                                      disabled={
+                                        !selectedBaseTicket ||
+                                        selectedBaseTicket.ticketId !== ticket.id ||
+                                        (ticket.name.toLowerCase().includes('adult')
+                                          ? all11DayPassAdultCounter >= 10
+                                          : all11DayPassKidsCounter >= 10)
+                                      }
+                                      className="flex size-5 items-center justify-center rounded bg-white/20 text-xs font-semibold text-white hover:bg-white/30 disabled:cursor-not-allowed disabled:opacity-50"
+                                    >
+                                      +
+                                    </button>
+                                  </div>
+                                )}
+
                                 {ticket.name.toLowerCase().includes('family') && (
                                   <span className="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded-full border border-green-500/40">
                                     2 Adults + 2 Kids
@@ -260,6 +368,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                                   </span>
                                 )}
                               </div>
+
                               <p className="text-white/80 text-sm mt-1">Ticket price</p>
                             </div>
                             <div className="text-right">
@@ -395,7 +504,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
             {familyMembers.length > 0 ? (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-semibold text-white">Family Members</h2>
+                  <h2 className="text-lg font-semibold text-white">Members</h2>
                   <div className="bg-white/10 rounded-full px-3 py-1 border border-white/10">
                     <span className="text-white/80 text-sm font-medium">
                       {familyMembers.length} of {getRequiredFamilyMemberCount()} added
