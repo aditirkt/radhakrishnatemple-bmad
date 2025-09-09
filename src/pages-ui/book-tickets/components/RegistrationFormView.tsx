@@ -86,11 +86,6 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
     }
   }, [selectedBaseTicket]);
 
-  // Notify parent component when counter values change
-  useEffect(() => {
-    onAll11DayPassCountersChange(all11DayPassAdultCounter, all11DayPassKidsCounter);
-  }, [all11DayPassAdultCounter, all11DayPassKidsCounter, onAll11DayPassCountersChange]);
-
   // Sync local counter state with parent state when it changes
   useEffect(() => {
     setAll11DayPassAdultCounter(all11DayPassCounters.adult);
