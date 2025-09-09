@@ -1230,7 +1230,7 @@ const RegistrationForm = () => {
     }
   }, [hasFamilyTicket, selectedAddons]);
 
-  // Handler for All 11 Day Pass counter changes
+  // Handler for All 11 Day Pass counter  changes
   const handleAll11DayPassCounterChange = React.useCallback((ticketType: 'adult' | 'kids', quantity: number) => {
     // Reset the other counter to 1 when one is changed
     if (ticketType === 'adult') {
