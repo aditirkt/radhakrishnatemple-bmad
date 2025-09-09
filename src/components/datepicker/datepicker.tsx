@@ -68,8 +68,8 @@ export const DatePicker = ({
       icon: 'text-green-600',
     },
     dark: {
-      focus: 'border-gray-800 text-gray-800',
-      icon: 'text-gray-800',
+      focus: 'border-blue-500 text-blue-600',
+      icon: 'text-blue-500',
     },
   };
 
@@ -111,10 +111,10 @@ export const DatePicker = ({
     <div className="flex flex-col gap-2">
       <div
         className={cn(
-          'relative w-full cursor-pointer rounded-[56px] border bg-white py-3.5 px-5 transition-all duration-200 ease-in-out flex items-center',
-          error ? 'border-red-500' : 'border-dark-beige hover:border-gray-400',
+          'relative w-full cursor-pointer rounded-xl border bg-white py-4 px-5 transition-all duration-200 ease-in-out flex items-center min-h-[56px]',
+          error ? 'border-red-500' : 'border-gray-300 hover:border-gray-400',
           isFocused && !error && colorClasses[colorScheme].focus,
-          isFocused && 'shadow-sm',
+          isFocused && 'shadow-lg ring-2 ring-blue-500/20',
         )}
         onClick={handleClick}
       >
@@ -137,11 +137,11 @@ export const DatePicker = ({
         {/* Display formatted date */}
         <div className={cn('mr-2', value ? 'text-gray-800' : 'text-gray-400')}>{displayDate || 'Select a date'}</div>
 
-        {/* Actual date input (hidden but functional) */}
+        {/* Actual date input - Safari compatible */}
         <input
           ref={inputRef}
           type="date"
-          className="sr-only" // Hide visually but keep accessible
+          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
           value={value}
           onChange={handleChange}
           min={min}
@@ -149,6 +149,10 @@ export const DatePicker = ({
           required={required}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
+          style={{
+            WebkitAppearance: 'none',
+            MozAppearance: 'textfield',
+          }}
         />
 
         {/* Down arrow icon */}

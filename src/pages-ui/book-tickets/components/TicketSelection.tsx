@@ -272,11 +272,13 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
                 className="hidden"
               />
               <div
-                className={`w-4 h-4 rounded-full border-2 transition-all duration-200 ${
-                  isDayPassSelected ? 'bg-primary border-primary' : 'border-white/40'
+                className={`flex items-center justify-center w-4 h-4 rounded-full border transition-all duration-300 ${
+                  isDayPassSelected
+                    ? 'bg-gradient-to-r from-purple-500 to-purple-600 border-purple-500 text-white'
+                    : 'border-purple-400/40 hover:border-purple-400/60'
                 }`}
               >
-                {isDayPassSelected && <div className="w-1.5 h-1.5 bg-black rounded-full mt-0.5 ml-0.5"></div>}
+                {isDayPassSelected && <div className="w-1.5 h-1.5 bg-white rounded-full"></div>}
               </div>
             </div>
             <label htmlFor="day-pass-radio" className="text-base font-medium text-white cursor-pointer">
@@ -331,11 +333,13 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
               />
 
               <div
-                className={`w-4 h-4 rounded-full border-2 transition-all duration-200 ${
-                  isGarbaWorkshopSelected ? 'bg-primary border-primary' : 'border-white/40'
+                className={`flex items-center justify-center w-4 h-4 rounded-full border transition-all duration-300 ${
+                  isGarbaWorkshopSelected
+                    ? 'bg-gradient-to-r from-primary to-primaryLight border-primary text-black'
+                    : 'border-white/40'
                 }`}
               >
-                {isGarbaWorkshopSelected && <div className="w-1.5 h-1.5 bg-black rounded-full mt-0.5 ml-0.5"></div>}
+                {isGarbaWorkshopSelected && <div className="w-1.5 h-1.5 bg-black rounded-full"></div>}
               </div>
             </div>
             <label htmlFor="garba-workshop-radio" className="text-base font-medium text-white cursor-pointer">

@@ -69,7 +69,7 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
 
   const renderDateRangePicker = () => (
     <div id="main-event-dates" className="space-y-4">
-      <p className="text-white/80 text-sm">Select your preferred date range:</p>
+      <p className="text-white/80 text-sm text-center">Select your preferred date range</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
@@ -102,46 +102,72 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
           />
         </div>
       </div>
+
+      {/* Duration display */}
+      {startDate && endDate && (
+        <div className="mt-4 p-3 bg-white/10 rounded-lg">
+          <div className="flex items-center justify-center gap-2 text-sm">
+            <span className="text-white/80">Total Duration:</span>
+            <span className="px-3 py-1 bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-white font-semibold rounded border border-blue-400/30">
+              {(() => {
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+                const diffTime = Math.abs(end.getTime() - start.getTime());
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+                return `${diffDays} ${diffDays === 1 ? 'Day' : 'Days'}`;
+              })()}
+            </span>
+          </div>
+        </div>
+      )}
     </div>
   );
 
   const renderFixedDates = () => (
-    <div className="space-y-3">
-      <p className="text-white/80 text-sm">Your 11-day pass covers the following dates:</p>
-      <div className="bg-primary/10 border border-primary/30 rounded-lg p-4">
-        <div className="flex items-center justify-between">
-          <div>
+    <div className="space-y-4">
+      <p className="text-white/80 text-sm text-center">Your 11-day pass covers the following dates</p>
+
+      <div className="bg-purple-500/15 border border-purple-400/25 rounded-lg p-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-center sm:text-left">
             <p className="text-white font-medium">
               {(() => {
                 const [year, month, day] = TEN_DAY_START_DATE.split('-').map(Number);
                 return new Date(year, month - 1, day).toLocaleDateString('en-US', {
-                  weekday: 'long',
-                  year: 'numeric',
-                  month: 'long',
+                  weekday: 'short',
+                  month: 'short',
                   day: 'numeric',
                 });
               })()}
             </p>
-            <p className="text-white/70 text-sm">Start Date</p>
+            <p className="text-white/70 text-xs">Start</p>
           </div>
-          <div className="text-center">
-            <svg className="w-6 h-6 text-primary mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
+
+          <div className="flex items-center gap-2">
+            <div className="w-1 h-1 bg-purple-400 rounded-full"></div>
+            <div className="w-1 h-1 bg-purple-400 rounded-full"></div>
+            <div className="w-1 h-1 bg-purple-400 rounded-full"></div>
           </div>
-          <div className="text-right">
+
+          <div className="text-center sm:text-right">
             <p className="text-white font-medium">
               {(() => {
                 const [year, month, day] = TEN_DAY_END_DATE.split('-').map(Number);
                 return new Date(year, month - 1, day).toLocaleDateString('en-US', {
-                  weekday: 'long',
-                  year: 'numeric',
-                  month: 'long',
+                  weekday: 'short',
+                  month: 'short',
                   day: 'numeric',
                 });
               })()}
             </p>
-            <p className="text-white/70 text-sm">End Date</p>
+            <p className="text-white/70 text-xs">End</p>
+          </div>
+        </div>
+
+        <div className="mt-3 pt-3 border-t border-white/10">
+          <div className="flex items-center justify-center gap-2 text-sm">
+            <span className="text-white/80">Duration:</span>
+            <span className="text-white font-semibold">11 Days</span>
           </div>
         </div>
       </div>
@@ -149,12 +175,15 @@ const DateSelectionSection: React.FC<DateSelectionSectionProps> = ({
   );
 
   return (
-    <div className="bg-white/5 rounded-lg p-4 border border-white/20">
-      <h3 className="text-lg font-semibold text-white mb-3">Date Selection</h3>
+    <div className="bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-xl p-5 border border-blue-400/20">
+      <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+        <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+        Date Selection
+      </h3>
 
       {/* Date range description */}
-      <div className="mb-4 p-3 bg-blue-500/10 border border-blue-500/20 rounded">
-        <p className="text-blue-300 text-sm">{getDateRangeDescription(ticketType)}</p>
+      <div className="mb-4 p-3 bg-blue-500/15 rounded-lg border border-blue-400/25">
+        <p className="text-blue-200 text-sm">{getDateRangeDescription(ticketType)}</p>
       </div>
 
       {/* Main Event Date Selection */}

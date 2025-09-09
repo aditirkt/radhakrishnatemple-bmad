@@ -12,6 +12,7 @@ interface PaymentSummaryProps {
   isSubmitting: boolean;
   onBack: () => void;
   onProceedToPayment: () => void;
+  all11DayPassCounters?: { adult: number; kids: number };
 }
 
 const PaymentSummary: React.FC<PaymentSummaryProps> = ({
@@ -24,6 +25,7 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
   isSubmitting,
   onBack,
   onProceedToPayment,
+  all11DayPassCounters = { adult: 1, kids: 1 },
 }) => {
   // Calculate number of days between start and end date
   const calculateDays = (startDate: string, endDate: string): number => {
@@ -200,29 +202,37 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
                     </div>
                     <div>
                       <h4 className="font-semibold text-gray-900 text-base">{selectedBaseTicket.ticketName}</h4>
-                      <p className="text-gray-500 text-sm">
-                        {selectedBaseTicket.ticketType === 'family-pass'
-                          ? 'Family Pass'
-                          : selectedBaseTicket.ticketType === 'all-10-day-adult' ||
-                              selectedBaseTicket.ticketType === 'all-10-day-kids'
-                            ? 'All 11 Day Pass'
-                            : 'Base Ticket'}
-                      </p>
+                      {selectedBaseTicket.ticketType === 'family-pass' && (
+                        <p className="text-gray-500 text-sm">Family Pass • {days} days</p>
+                      )}
+                      {selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass') && (
+                        <p className="text-gray-500 text-sm">
+                          {selectedBaseTicket.ticketName.toLowerCase().includes('adult') && (
+                            <span>Quantity: {all11DayPassCounters.adult}</span>
+                          )}
+                          {selectedBaseTicket.ticketName.toLowerCase().includes('kids') && (
+                            <span>Quantity: {all11DayPassCounters.kids}</span>
+                          )}
+                        </p>
+                      )}
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-lg font-bold text-primaryDark">${selectedBaseTicket.price}</p>
+                    <p className="text-lg font-bold text-primaryDark">
+                      $
+                      {selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass')
+                        ? selectedBaseTicket.ticketName.toLowerCase().includes('adult')
+                          ? selectedBaseTicket.price * all11DayPassCounters.adult
+                          : selectedBaseTicket.price * all11DayPassCounters.kids
+                        : selectedBaseTicket.price}
+                    </p>
                     <p className="text-gray-500 text-sm">
-                      {selectedBaseTicket.ticketType === 'family-pass'
-                        ? 'Family Pass Price'
-                        : selectedBaseTicket.ticketType === 'all-10-day-adult' ||
-                            selectedBaseTicket.ticketType === 'all-10-day-kids'
-                          ? '11 Day Pass Price'
+                      {selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass')
+                        ? `$${selectedBaseTicket.price} each`
+                        : selectedBaseTicket.ticketType === 'family-pass'
+                          ? 'Family Pass'
                           : 'Fixed Price'}
                     </p>
-                    {selectedBaseTicket.ticketType === 'family-pass' && (
-                      <span className="text-gray-500 text-sm"> x {days} days</span>
-                    )}
                   </div>
                 </div>
               )}

@@ -7,6 +7,9 @@ export const GARBA_WORKSHOP_DATES = ['2025-09-13', '2025-09-20'];
 export const PASS_TICKET_START_DATE = '2025-09-21';
 export const PASS_TICKET_END_DATE = '2025-10-01';
 
+// Date range for Day Pass addons (Adult/Kid tickets as addons)
+export const DAY_PASS_END_DATE = '2025-09-21';
+
 // Date range for 10-Day Pass tickets
 export const TEN_DAY_START_DATE = '2025-09-21';
 export const TEN_DAY_END_DATE = '2025-10-01';
