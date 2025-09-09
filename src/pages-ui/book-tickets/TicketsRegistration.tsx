@@ -1288,11 +1288,6 @@ const RegistrationForm = () => {
     }
   }, []);
 
-  // Handler for All 11 Day Pass counter values change
-  const handleAll11DayPassCountersChange = React.useCallback((adultCounter: number, kidsCounter: number) => {
-    setAll11DayPassCounters({ adult: adultCounter, kids: kidsCounter });
-  }, []);
-
   // Helper function to calculate required family member count
   const getRequiredFamilyMemberCount = () => {
     // Check if base ticket is a family pass
@@ -3573,7 +3568,6 @@ const RegistrationForm = () => {
             getRequiredFamilyMemberCount={getRequiredFamilyMemberCount}
             onEnsureFamilyMembers={ensureFamilyMembersForFamilyPass}
             onAll11DayPassCounterChange={handleAll11DayPassCounterChange}
-            onAll11DayPassCountersChange={handleAll11DayPassCountersChange}
             all11DayPassCounters={all11DayPassCounters}
           />
         )}

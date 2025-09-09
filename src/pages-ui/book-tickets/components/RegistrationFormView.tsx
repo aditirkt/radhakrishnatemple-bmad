@@ -42,7 +42,6 @@ interface RegistrationFormViewProps {
   getRequiredFamilyMemberCount: () => number;
   onEnsureFamilyMembers: () => void;
   onAll11DayPassCounterChange: (ticketType: 'adult' | 'kids', quantity: number) => void;
-  onAll11DayPassCountersChange: (adultCounter: number, kidsCounter: number) => void;
   all11DayPassCounters?: { adult: number; kids: number };
 }
 
@@ -71,7 +70,6 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   getRequiredFamilyMemberCount,
   onEnsureFamilyMembers,
   onAll11DayPassCounterChange,
-  onAll11DayPassCountersChange,
   all11DayPassCounters = { adult: 1, kids: 1 },
 }) => {
   // State for All 11 Day Pass counters - separate for Adult and Kids
