@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from 'react';
 
 // Environment-based UUID configuration
+console.log('process.env.NODE_ENV', process.env.NODE_ENV);
+console.log('process.env.VERCEL_ENV', process.env.VERCEL_ENV);
 const getEventUuid = () => {
   const isProduction = process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production';
   return isProduction
