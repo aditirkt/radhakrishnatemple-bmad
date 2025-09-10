@@ -2345,9 +2345,54 @@ const RegistrationForm = () => {
             // All 11 Day Pass: 1 person
             return 1;
           } else {
-            // Regular tickets: count adults and kids
-            const adultCount = 1 + familyMembers.length; // Primary registrant + family members are adults
+            // Regular tickets: count adults and kids based on actual ticket selection
+            // Use the same logic as addon processing
+            const isKidPass = selectedBaseTicket?.ticketName.toLowerCase().includes('kid');
+
+            // Check if Day Pass is selected (from addons) - same logic as addon processing
+            const hasDayPass = selectedAddons.some((addon) => {
+              const addonData = addons.find((a) => a.id === addon.addonId);
+              return (
+                addonData &&
+                (addonData.title.toLowerCase().includes('adult') || addonData.title.toLowerCase().includes('kid')) &&
+                !addonData.title.toLowerCase().includes('all 11 day pass')
+              );
+            });
+
+            let adultCount;
+            if (hasDayPass) {
+              // Check if both adults and kids are selected for Day Pass
+              const hasAdultsInDayPass = selectedAddons.some((addon) => {
+                const addonData = addons.find((a) => a.id === addon.addonId);
+                return (
+                  addonData &&
+                  addonData.title.toLowerCase().includes('adult') &&
+                  !addonData.title.toLowerCase().includes('all 11 day pass')
+                );
+              });
+              const hasKidsInDayPass = selectedAddons.some((addon) => {
+                const addonData = addons.find((a) => a.id === addon.addonId);
+                return (
+                  addonData &&
+                  (addonData.title.toLowerCase().includes('kid') || addonData.title.toLowerCase().includes('kids')) &&
+                  !addonData.title.toLowerCase().includes('all 11 day pass')
+                );
+              });
+
+              if (hasAdultsInDayPass && hasKidsInDayPass) {
+                adultCount = 1 + familyMembers.length; // When both are selected, primary + family members are adults
+              } else if (hasKidsInDayPass) {
+                adultCount = familyMembers.length; // Only kids selected, primary is kid
+              } else if (hasAdultsInDayPass) {
+                adultCount = 1 + familyMembers.length; // Only adults selected
+              } else {
+                adultCount = isKidPass ? familyMembers.length : 1 + familyMembers.length;
+              }
+            } else {
+              adultCount = isKidPass ? familyMembers.length : 1 + familyMembers.length;
+            }
             const kidsCount = kidsForms.length; // Kids forms are kids
+
             return adultCount + kidsCount;
           }
         })(),
@@ -2415,9 +2460,53 @@ const RegistrationForm = () => {
           } else {
             // Regular ticket summary
 
-            // Count adults and kids
-            const adultCount = 1 + familyMembers.length; // Primary registrant + family members
-            const kidsCount = kidsForms.length;
+            // Count adults and kids based on actual ticket selection
+            // Use the same logic as addon processing
+            const isKidPass = selectedBaseTicket?.ticketName.toLowerCase().includes('kid');
+
+            // Check if Day Pass is selected (from addons) - same logic as addon processing
+            const hasDayPass = selectedAddons.some((addon) => {
+              const addonData = addons.find((a) => a.id === addon.addonId);
+              return (
+                addonData &&
+                (addonData.title.toLowerCase().includes('adult') || addonData.title.toLowerCase().includes('kid')) &&
+                !addonData.title.toLowerCase().includes('all 11 day pass')
+              );
+            });
+
+            let adultCount;
+            if (hasDayPass) {
+              // Check if both adults and kids are selected for Day Pass
+              const hasAdultsInDayPass = selectedAddons.some((addon) => {
+                const addonData = addons.find((a) => a.id === addon.addonId);
+                return (
+                  addonData &&
+                  addonData.title.toLowerCase().includes('adult') &&
+                  !addonData.title.toLowerCase().includes('all 11 day pass')
+                );
+              });
+              const hasKidsInDayPass = selectedAddons.some((addon) => {
+                const addonData = addons.find((a) => a.id === addon.addonId);
+                return (
+                  addonData &&
+                  (addonData.title.toLowerCase().includes('kid') || addonData.title.toLowerCase().includes('kids')) &&
+                  !addonData.title.toLowerCase().includes('all 11 day pass')
+                );
+              });
+
+              if (hasAdultsInDayPass && hasKidsInDayPass) {
+                adultCount = 1 + familyMembers.length; // When both are selected, primary + family members are adults
+              } else if (hasKidsInDayPass) {
+                adultCount = familyMembers.length; // Only kids selected, primary is kid
+              } else if (hasAdultsInDayPass) {
+                adultCount = 1 + familyMembers.length; // Only adults selected
+              } else {
+                adultCount = isKidPass ? familyMembers.length : 1 + familyMembers.length;
+              }
+            } else {
+              adultCount = isKidPass ? familyMembers.length : 1 + familyMembers.length;
+            }
+            const kidsCount = kidsForms.length; // Kids forms are kids
 
             const totalDays = calculateDays(primaryRegistrant.startDate, primaryRegistrant.endDate);
             const formattedDates = formatDates(primaryRegistrant.startDate, primaryRegistrant.endDate);
@@ -2429,7 +2518,7 @@ const RegistrationForm = () => {
               );
             }
 
-            // Add kids tickets if any
+            // Add kids tickets if any - use same logic as addon processing
             if (kidsCount > 0) {
               paymentSummaryParts.push(
                 `${kidsCount} kids ticket${kidsCount > 1 ? 's' : ''} x ${totalDays} day${totalDays > 1 ? 's' : ''} on ${formattedDates}`,
@@ -2483,7 +2572,7 @@ const RegistrationForm = () => {
             paymentSummaryParts.push(garbaAttendance.join(', '));
           }
 
-          return paymentSummaryParts.join('|');
+          return paymentSummaryParts.join(' | ');
         })(),
         ticketType: (() => {
           // Check if Day Pass is selected (from addons) - this takes precedence over base tickets
@@ -3091,10 +3180,43 @@ const RegistrationForm = () => {
             description: string;
           }> = [];
 
-          // Count adults and kids from family members and kids  forms
-          // Primary registrant is always an adult, plus family members are adults
-          const adultCount = 1 + familyMembers.length; // Primary registrant + family members are adults
-          const kidsCount = kidsForms.length; // Kids forms are kids
+          // Count adults and kids based on actual ticket selection
+          let adultCount = 0;
+          let kidsCount = 0;
+
+          // Check if kids tickets are selected as addons
+          const kidsAddons = selectedAddons.filter((addon) => {
+            const addonData = addons.find((a) => a.id === addon.addonId);
+            return (
+              addonData &&
+              (addonData.title.toLowerCase().includes('kids') ||
+                addonData.title.toLowerCase().includes('child') ||
+                addonData.title.toLowerCase().trim() === 'kid')
+            );
+          });
+
+          // Check if primary registrant is counted as adult or kid based on ticket selection
+          const isKidsMainTicket =
+            selectedBaseTicket &&
+            (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+              selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+              selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid') &&
+            !selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
+
+          // Count based on actual ticket selection
+          if (isKidsMainTicket) {
+            // Kids main ticket: primary registrant is a kid, family members are adults
+            kidsCount = 1 + kidsForms.length; // Primary registrant + kids forms
+            adultCount = familyMembers.length; // Only family members are adults
+          } else if (kidsAddons.length > 0 && familyMembers.length === 0) {
+            // Kids addons selected and no family members: primary registrant is a kid
+            kidsCount = kidsForms.length; // Only kids forms (primary registrant is already included)
+            adultCount = 0; // No adults
+          } else {
+            // Adult main ticket or other: primary registrant is an adult
+            adultCount = 1 + familyMembers.length; // Primary registrant + family members
+            kidsCount = kidsForms.length; // Only kids forms are kids
+          }
 
           // Add base ticket as a subevent
           if (selectedBaseTicket) {
@@ -3234,7 +3356,8 @@ const RegistrationForm = () => {
             (!(adultCount > 0 && kidsCount > 0) && // Don't process if both adults and kids are selected (already handled above)
               !selectedBaseTicket.ticketName.toLowerCase().includes('adult') &&
               !selectedBaseTicket.ticketName.toLowerCase().includes('kids') &&
-              !selectedBaseTicket.ticketName.toLowerCase().includes('child')); // Other non-adult/kids tickets
+              !selectedBaseTicket.ticketName.toLowerCase().includes('child') && // Other non-adult/kids tickets
+              !(kidsAddons.length > 0 && familyMembers.length === 0)); // Don't process kids addons when only kids are selected (already handled above)
 
           if (shouldProcessSubevents) {
             // Group addons by type to avoid duplicate subevents

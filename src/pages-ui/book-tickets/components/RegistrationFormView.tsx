@@ -99,6 +99,46 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
     setAll11DayPassAdultCounter(all11DayPassCounters.adult);
     setAll11DayPassKidsCounter(all11DayPassCounters.kids);
   }, [all11DayPassCounters]);
+
+  // Unselect Garba checkboxes when they are hidden
+  useEffect(() => {
+    // Check if dates fall within Garba range
+    const isWithinGarbaRange =
+      isWithinGarbaDateRange?.(primaryRegistrant.startDate, primaryRegistrant.endDate) ?? false;
+
+    // Check if specific Garba dates are selected
+    const hasKidsDates = hasKidsGarbaDates?.(primaryRegistrant.startDate, primaryRegistrant.endDate) ?? false;
+    const hasYouthDates = hasYouthGarbaDates?.(primaryRegistrant.startDate, primaryRegistrant.endDate) ?? false;
+
+    // Check if there are people in the right age ranges
+    const hasKids = hasKidsInAgeRange?.() ?? false;
+    const hasYouth = hasYouthInAgeRange?.() ?? false;
+
+    // Determine if checkboxes should be shown and enabled
+    const showKidsGarba = isWithinGarbaRange && hasKidsDates && hasKids;
+    const showYouthGarba = isWithinGarbaRange && hasYouthDates && hasYouth;
+
+    // Unselect checkboxes when they are hidden
+    if (!showKidsGarba && primaryRegistrant.kidsGarba) {
+      onPrimaryChange('primary', 'kidsGarba', false);
+    }
+    if (!showYouthGarba && primaryRegistrant.youthGarba) {
+      onPrimaryChange('primary', 'youthGarba', false);
+    }
+  }, [
+    primaryRegistrant.startDate,
+    primaryRegistrant.endDate,
+    primaryRegistrant.kidsGarba,
+    primaryRegistrant.youthGarba,
+    familyMembers,
+    kidsForms,
+    isWithinGarbaDateRange,
+    hasKidsGarbaDates,
+    hasYouthGarbaDates,
+    hasKidsInAgeRange,
+    hasYouthInAgeRange,
+    onPrimaryChange,
+  ]);
   return (
     <>
       {/* Compact Event Information */}
