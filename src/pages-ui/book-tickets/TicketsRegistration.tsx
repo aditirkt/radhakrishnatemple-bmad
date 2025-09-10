@@ -1224,7 +1224,6 @@ const RegistrationForm = () => {
 
     // Check if any date in the range falls on 22nd, 23rd, 24th, or 25th
     const garbaDates = [22, 23, 24, 25]; // September dates
-    const currentYear = new Date().getFullYear();
 
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
       const day = d.getDate();

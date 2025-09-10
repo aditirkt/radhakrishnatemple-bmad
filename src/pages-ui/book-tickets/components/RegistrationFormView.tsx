@@ -665,14 +665,6 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                       const isWithinGarbaRange =
                         isWithinGarbaDateRange?.(primaryRegistrant.startDate, primaryRegistrant.endDate) ?? false;
 
-                      // Check if Family Pass is selected
-                      const hasFamilyPass =
-                        selectedAddons.some((addon) => {
-                          const addonData = addons.find((a) => a.id === addon.addonId);
-                          return addonData && addonData.title.toLowerCase().includes('family');
-                        }) ||
-                        (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family'));
-
                       // Check if specific Garba dates are selected
                       const hasKidsDates =
                         hasKidsGarbaDates?.(primaryRegistrant.startDate, primaryRegistrant.endDate) ?? false;
