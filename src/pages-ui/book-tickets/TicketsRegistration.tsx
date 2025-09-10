@@ -2206,17 +2206,7 @@ const RegistrationForm = () => {
         eventUuid: getEventUuid(),
         registrationFormat: 'in_person',
         currency: 'usd',
-        promocode: (() => {
-          // Check if family pass is selected
-          const hasFamilyPass =
-            selectedAddons.some((addon) => {
-              const addonData = addons.find((a) => a.id === addon.addonId);
-              return addonData && addonData.title.toLowerCase().includes('family');
-            }) ||
-            (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family'));
-
-          return hasFamilyPass ? 'FAMILYPASS' : '';
-        })(),
+        promocode: 'aditi_test',
         contactInformation: {
           firstName: primaryRegistrant.firstName,
           lastName: primaryRegistrant.lastName,
@@ -2402,7 +2392,6 @@ const RegistrationForm = () => {
           }
 
           return paymentSummaryParts.join('|');
-
         })(),
         ticketType: (() => {
           // Check if Day Pass is selected (from addons) - this takes precedence over base tickets
