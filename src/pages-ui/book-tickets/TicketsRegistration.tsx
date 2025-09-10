@@ -3,12 +3,10 @@
 import React, { useState, useEffect } from 'react';
 
 // Environment-based UUID configuration
-console.log('process.env.NODE_ENV', process.env.NODE_ENV);
-console.log('process.env.VERCEL_ENV', process.env.VERCEL_ENV);
 const getEventUuid = () => {
   const isProduction = process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production';
   return isProduction
-    ? '1030f8a7-e87a-4887-b7fd-e5ad97179096' // Production UUID
+    ? '44ec9e22-7ea5-4ba7-a7da-9203c6e33fc' // Production UUID
     : '44ec9e22-7ea5-4ba7-a7da-9203c6e33fc6'; // Development/Staging UUID
 };
 
@@ -2208,7 +2206,17 @@ const RegistrationForm = () => {
         eventUuid: getEventUuid(),
         registrationFormat: 'in_person',
         currency: 'usd',
-        promocode: 'aditi_test',
+        promocode: (() => {
+          // Check if family pass is selected
+          const hasFamilyPass =
+            selectedAddons.some((addon) => {
+              const addonData = addons.find((a) => a.id === addon.addonId);
+              return addonData && addonData.title.toLowerCase().includes('family');
+            }) ||
+            (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family'));
+
+          return hasFamilyPass ? 'FAMILYPASS' : '';
+        })(),
         contactInformation: {
           firstName: primaryRegistrant.firstName,
           lastName: primaryRegistrant.lastName,
