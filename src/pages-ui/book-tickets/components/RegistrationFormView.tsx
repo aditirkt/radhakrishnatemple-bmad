@@ -43,6 +43,11 @@ interface RegistrationFormViewProps {
   onEnsureFamilyMembers: () => void;
   onAll11DayPassCounterChange: (ticketType: 'adult' | 'kids', quantity: number) => void;
   all11DayPassCounters?: { adult: number; kids: number };
+  isWithinGarbaDateRange?: (startDate: string, endDate: string) => boolean;
+  hasKidsGarbaDates?: (startDate: string, endDate: string) => boolean;
+  hasYouthGarbaDates?: (startDate: string, endDate: string) => boolean;
+  hasKidsInAgeRange?: () => boolean;
+  hasYouthInAgeRange?: () => boolean;
 }
 
 const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
@@ -71,6 +76,11 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   onEnsureFamilyMembers,
   onAll11DayPassCounterChange,
   all11DayPassCounters = { adult: 1, kids: 1 },
+  isWithinGarbaDateRange,
+  hasKidsGarbaDates,
+  hasYouthGarbaDates,
+  hasKidsInAgeRange,
+  hasYouthInAgeRange,
 }) => {
   // State for All 11 Day Pass counters - separate for Adult and Kids
   const [all11DayPassAdultCounter, setAll11DayPassAdultCounter] = useState(1);
@@ -89,6 +99,46 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
     setAll11DayPassAdultCounter(all11DayPassCounters.adult);
     setAll11DayPassKidsCounter(all11DayPassCounters.kids);
   }, [all11DayPassCounters]);
+
+  // Unselect Garba checkboxes when they are hidden
+  useEffect(() => {
+    // Check if dates fall within Garba range
+    const isWithinGarbaRange =
+      isWithinGarbaDateRange?.(primaryRegistrant.startDate, primaryRegistrant.endDate) ?? false;
+
+    // Check if specific Garba dates are selected
+    const hasKidsDates = hasKidsGarbaDates?.(primaryRegistrant.startDate, primaryRegistrant.endDate) ?? false;
+    const hasYouthDates = hasYouthGarbaDates?.(primaryRegistrant.startDate, primaryRegistrant.endDate) ?? false;
+
+    // Check if there are people in the right age ranges
+    const hasKids = hasKidsInAgeRange?.() ?? false;
+    const hasYouth = hasYouthInAgeRange?.() ?? false;
+
+    // Determine if checkboxes should be shown and enabled
+    const showKidsGarba = isWithinGarbaRange && hasKidsDates && hasKids;
+    const showYouthGarba = isWithinGarbaRange && hasYouthDates && hasYouth;
+
+    // Unselect checkboxes when they are hidden
+    if (!showKidsGarba && primaryRegistrant.kidsGarba) {
+      onPrimaryChange('primary', 'kidsGarba', false);
+    }
+    if (!showYouthGarba && primaryRegistrant.youthGarba) {
+      onPrimaryChange('primary', 'youthGarba', false);
+    }
+  }, [
+    primaryRegistrant.startDate,
+    primaryRegistrant.endDate,
+    primaryRegistrant.kidsGarba,
+    primaryRegistrant.youthGarba,
+    familyMembers,
+    kidsForms,
+    isWithinGarbaDateRange,
+    hasKidsGarbaDates,
+    hasYouthGarbaDates,
+    hasKidsInAgeRange,
+    hasYouthInAgeRange,
+    onPrimaryChange,
+  ]);
   return (
     <>
       {/* Compact Event Information */}
@@ -103,11 +153,11 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
             <div className="space-y-3 text-sm">
               <div className="flex items-center justify-between py-2 px-3 bg-gradient-to-r from-amber-500/20 to-yellow-500/20 rounded-lg">
                 <span className="text-white font-medium">Youth</span>
-                <span className="text-amber-200 font-bold">12-18 years</span>
+                <span className="text-amber-200 font-bold">11-20 years</span>
               </div>
               <div className="flex items-center justify-between py-2 px-3 bg-gradient-to-r from-orange-500/20 to-red-500/20 rounded-lg">
                 <span className="text-white font-medium">Kids</span>
-                <span className="text-orange-200 font-bold">3-12 years</span>
+                <span className="text-orange-200 font-bold">3-10 years</span>
               </div>
               <div className="flex items-center justify-between py-2 px-3 bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-lg">
                 <span className="text-white font-medium">Under 3</span>
@@ -154,6 +204,9 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                 </p>
                 <p className="text-white text-xs flex items-center gap-2 mt-1">
                   <span className="text-cyan-300">•</span> Regular Garba starts at 7:30pm
+                </p>
+                <p className="text-white text-xs flex items-center gap-2 mt-1 font-semibold bg-yellow-500/20 px-2 py-1 rounded border border-yellow-400/40">
+                  <span className="text-yellow-300">⚠</span> Valid ticket required for Garba Hall entry
                 </p>
               </div>
               <div className="bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-lg p-3 border border-purple-400/30">
@@ -607,89 +660,100 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                     Garba Attendance
                   </h3>
                   <div className="space-y-3">
-                    {/* Check if Family Pass is selected */}
                     {(() => {
-                      const hasFamilyPass =
-                        selectedAddons.some((addon) => {
-                          const addonData = addons.find((a) => a.id === addon.addonId);
-                          return addonData && addonData.title.toLowerCase().includes('family');
-                        }) ||
-                        (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family'));
+                      // Check if dates fall within Garba range
+                      const isWithinGarbaRange =
+                        isWithinGarbaDateRange?.(primaryRegistrant.startDate, primaryRegistrant.endDate) ?? false;
 
-                      // Simple logic: enable for Kids/Adult tickets, disable for Family Pass
-                      const isDisabled = !!hasFamilyPass;
+                      // Check if specific Garba dates are selected
+                      const hasKidsDates =
+                        hasKidsGarbaDates?.(primaryRegistrant.startDate, primaryRegistrant.endDate) ?? false;
+                      const hasYouthDates =
+                        hasYouthGarbaDates?.(primaryRegistrant.startDate, primaryRegistrant.endDate) ?? false;
+
+                      // Check if there are people in the right age ranges
+                      const hasKids = hasKidsInAgeRange?.() ?? false;
+                      const hasYouth = hasYouthInAgeRange?.() ?? false;
+
+                      // Determine if checkboxes should be shown and enabled
+                      // Family Pass can attend both Kids and Youth Garba if they have eligible participants
+                      const showKidsGarba = isWithinGarbaRange && hasKidsDates && hasKids;
+                      const showYouthGarba = isWithinGarbaRange && hasYouthDates && hasYouth;
+
+                      // If no Garba dates are selected, show a message
+                      if (!isWithinGarbaRange) {
+                        return (
+                          <div className="text-center py-4">
+                            <p className="text-white/70 text-sm">
+                              Garba attendance options will be available when you select dates between September
+                              22nd-25th.
+                            </p>
+                          </div>
+                        );
+                      }
 
                       return (
                         <>
                           {/* Kids Garba Checkbox */}
-                          <div className="flex items-center space-x-3 p-3 bg-orange-500/15 rounded-lg border border-orange-400/25">
-                            <input
-                              type="checkbox"
-                              id="kidsGarba"
-                              name="kidsGarba"
-                              checked={primaryRegistrant.kidsGarba}
-                              onChange={(e) => onPrimaryChange('primary', 'kidsGarba', e.target.checked)}
-                              disabled={isDisabled}
-                              className={`w-4 h-4 text-orange-600 bg-white border-2 border-orange-300 rounded focus:ring-orange-500 focus:ring-1 ${
-                                isDisabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
-                              }`}
-                            />
-                            <label
-                              htmlFor="kidsGarba"
-                              className={`text-white flex-1 ${isDisabled ? 'opacity-50' : 'cursor-pointer'}`}
-                            >
-                              <div className="flex items-center gap-2 mb-1">
-                                <div className="w-2 h-2 bg-orange-400 rounded-full"></div>
-                                <strong className="text-sm">Are you attending Kids Garba?</strong>
-                              </div>
-                              <span className="block text-xs text-white/70 mb-1">
-                                22nd (Mon) & 24th (Wed) • 6:30-7:30pm
-                              </span>
-                              <span className="block text-xs text-orange-200 font-semibold">
-                                Kids (ages 3-12) are encouraged to attend!
-                              </span>
-                              {isDisabled && (
-                                <span className="block text-xs text-yellow-300 mt-1">
-                                  Not available for Family Pass
+                          {showKidsGarba && (
+                            <div className="flex items-center space-x-3 p-3 bg-orange-500/15 rounded-lg border border-orange-400/25">
+                              <input
+                                type="checkbox"
+                                id="kidsGarba"
+                                name="kidsGarba"
+                                checked={primaryRegistrant.kidsGarba}
+                                onChange={(e) => onPrimaryChange('primary', 'kidsGarba', e.target.checked)}
+                                className="w-4 h-4 text-orange-600 bg-white border-2 border-orange-300 rounded focus:ring-orange-500 focus:ring-1 cursor-pointer"
+                              />
+                              <label htmlFor="kidsGarba" className="text-white flex-1 cursor-pointer">
+                                <div className="flex items-center gap-2 mb-1">
+                                  <div className="w-2 h-2 bg-orange-400 rounded-full"></div>
+                                  <strong className="text-sm">Are you attending Kids Garba?</strong>
+                                </div>
+                                <span className="block text-xs text-white/70 mb-1">
+                                  22nd (Mon) & 24th (Wed) • 6:30-7:30pm
                                 </span>
-                              )}
-                            </label>
-                          </div>
+                                <span className="block text-xs text-orange-200 font-semibold">
+                                  Kids (ages 3-10) are encouraged to attend!
+                                </span>
+                              </label>
+                            </div>
+                          )}
 
                           {/* Youth Garba Checkbox */}
-                          <div className="flex items-center space-x-3 p-3 bg-amber-500/15 rounded-lg border border-amber-400/25">
-                            <input
-                              type="checkbox"
-                              id="youthGarba"
-                              name="youthGarba"
-                              checked={primaryRegistrant.youthGarba}
-                              onChange={(e) => onPrimaryChange('primary', 'youthGarba', e.target.checked)}
-                              disabled={isDisabled}
-                              className={`w-4 h-4 text-amber-600 bg-white border-2 border-amber-300 rounded focus:ring-amber-500 focus:ring-1 ${
-                                isDisabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
-                              }`}
-                            />
-                            <label
-                              htmlFor="youthGarba"
-                              className={`text-white flex-1 ${isDisabled ? 'opacity-50' : 'cursor-pointer'}`}
-                            >
-                              <div className="flex items-center gap-2 mb-1">
-                                <div className="w-2 h-2 bg-amber-400 rounded-full"></div>
-                                <strong className="text-sm">Are you attending Youth Garba?</strong>
-                              </div>
-                              <span className="block text-xs text-white/70 mb-1">
-                                23rd (Tue) & 25th (Thu) • 6:30-7:30pm
-                              </span>
-                              <span className="block text-xs text-amber-200 font-semibold">
-                                Youth (ages 12-18) are encouraged to attend!
-                              </span>
-                              {isDisabled && (
-                                <span className="block text-xs text-yellow-300 mt-1">
-                                  Not available for Family Pass
+                          {showYouthGarba && (
+                            <div className="flex items-center space-x-3 p-3 bg-amber-500/15 rounded-lg border border-amber-400/25">
+                              <input
+                                type="checkbox"
+                                id="youthGarba"
+                                name="youthGarba"
+                                checked={primaryRegistrant.youthGarba}
+                                onChange={(e) => onPrimaryChange('primary', 'youthGarba', e.target.checked)}
+                                className="w-4 h-4 text-amber-600 bg-white border-2 border-amber-300 rounded focus:ring-amber-500 focus:ring-1 cursor-pointer"
+                              />
+                              <label htmlFor="youthGarba" className="text-white flex-1 cursor-pointer">
+                                <div className="flex items-center gap-2 mb-1">
+                                  <div className="w-2 h-2 bg-amber-400 rounded-full"></div>
+                                  <strong className="text-sm">Are you attending Youth Garba?</strong>
+                                </div>
+                                <span className="block text-xs text-white/70 mb-1">
+                                  23rd (Tue) & 25th (Thu) • 6:30-7:30pm
                                 </span>
-                              )}
-                            </label>
-                          </div>
+                                <span className="block text-xs text-amber-200 font-semibold">
+                                  Youth (ages 11-20) are encouraged to attend!
+                                </span>
+                              </label>
+                            </div>
+                          )}
+
+                          {/* Show message if dates are selected but no eligible participants */}
+                          {isWithinGarbaRange && !showKidsGarba && !showYouthGarba && (
+                            <div className="text-center py-4">
+                              <p className="text-white/70 text-sm">
+                                No eligible participants found for Garba attendance based on selected dates and ages.
+                              </p>
+                            </div>
+                          )}
                         </>
                       );
                     })()}

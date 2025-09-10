@@ -74,3 +74,66 @@ export const validateAge = (age: string | number): { isValid: boolean; message: 
 
   return { isValid: true, message: '' };
 };
+
+// Validation for adult age (primary registrant and family members) - must be 11 or older
+export const validateAdultAge = (age: string | number): { isValid: boolean; message: string } => {
+  const ageStr = age.toString().trim();
+
+  if (!ageStr) {
+    return { isValid: false, message: 'Age is required' };
+  }
+
+  // Check if it's a valid number
+  if (!/^\d+$/.test(ageStr)) {
+    return { isValid: false, message: 'Age must be a valid number' };
+  }
+
+  const ageNum = parseInt(ageStr, 10);
+
+  if (isNaN(ageNum)) {
+    return { isValid: false, message: 'Age must be a valid number' };
+  }
+
+  if (ageNum < 11) {
+    return { isValid: false, message: 'Age must be 11 or older for primary registrant and family members' };
+  }
+
+  if (ageNum > 120) {
+    return { isValid: false, message: 'Age must be 120 or less' };
+  }
+
+  return { isValid: true, message: '' };
+};
+
+// Validation for kids age - must be between 3 and 10 (excluding under 3)
+export const validateKidsAge = (age: string | number): { isValid: boolean; message: string } => {
+  const ageStr = age.toString().trim();
+
+  if (!ageStr) {
+    return { isValid: false, message: 'Age is required' };
+  }
+
+  // Check if it's a valid number
+  if (!/^\d+$/.test(ageStr)) {
+    return { isValid: false, message: 'Age must be a valid number' };
+  }
+
+  const ageNum = parseInt(ageStr, 10);
+
+  if (isNaN(ageNum)) {
+    return { isValid: false, message: 'Age must be a valid number' };
+  }
+
+  if (ageNum < 3) {
+    return {
+      isValid: false,
+      message: 'Kids age must be 3 or older (under 3 is free and does not require registration)',
+    };
+  }
+
+  if (ageNum > 10) {
+    return { isValid: false, message: 'Kids age must be 10 or younger (ages 11+ should register as youth/adult)' };
+  }
+
+  return { isValid: true, message: '' };
+};

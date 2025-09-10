@@ -92,7 +92,7 @@ export const DatePicker = ({
 
       const formattedDate = new Intl.DateTimeFormat('en-US', {
         year: 'numeric',
-        month: 'long',
+        month: 'short',
         day: 'numeric',
       }).format(localDate);
 

@@ -113,14 +113,14 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
                   <span className="font-medium">From:</span>{' '}
                   {new Date(primaryRegistrant.startDate + 'T00:00:00').toLocaleDateString('en-US', {
                     year: 'numeric',
-                    month: 'long',
+                    month: 'short',
                     day: 'numeric',
                   })}{' '}
                   <br />
                   <span className="font-medium">To:</span>{' '}
                   {new Date(primaryRegistrant.endDate + 'T00:00:00').toLocaleDateString('en-US', {
                     year: 'numeric',
-                    month: 'long',
+                    month: 'short',
                     day: 'numeric',
                   })}{' '}
                   <br />
@@ -156,7 +156,7 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
                   .map((date) =>
                     new Date(date + 'T00:00:00').toLocaleDateString('en-US', {
                       year: 'numeric',
-                      month: 'long',
+                      month: 'short',
                       day: 'numeric',
                     }),
                   )

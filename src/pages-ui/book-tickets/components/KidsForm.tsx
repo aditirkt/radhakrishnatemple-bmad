@@ -141,8 +141,8 @@ const KidsFormComponent: React.FC<KidsFormProps> = ({
             name="age"
             value={data.age}
             onChange={handleChange}
-            min="1"
-            max="17"
+            min="3"
+            max="10"
             disabled={data.isNotApplicable}
             className={`w-full px-4 py-3 rounded-lg border transition-colors ${
               data.isNotApplicable
@@ -151,7 +151,7 @@ const KidsFormComponent: React.FC<KidsFormProps> = ({
                   ? 'border-red-400 bg-red-50/10 focus:border-red-400 focus:ring-red-400/20'
                   : 'border-white/20 bg-white/10 focus:border-white/40 focus:ring-white/20'
             } text-white placeholder-white/50 focus:outline-none focus:ring-2`}
-            placeholder="Enter child's age"
+            placeholder="Enter child's age (3-10)"
             required
           />
           {hasError('age') && <p className="text-red-400 text-sm">{getFieldError('age')}</p>}
