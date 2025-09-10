@@ -2,6 +2,14 @@
 
 import React, { useState, useEffect } from 'react';
 
+// Environment-based UUID configuration
+const getEventUuid = () => {
+  const isProduction = process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production';
+  return isProduction
+    ? '1030f8a7-e87a-4887-b7fd-e5ad97179096' // Production UUID
+    : '44ec9e22-7ea5-4ba7-a7da-9203c6e33fc6'; // Development/Staging UUID
+};
+
 import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 
@@ -600,7 +608,7 @@ const RegistrationForm = () => {
 
         // Fetch base tickets
         const baseTicketsResponse = await fetch(
-          'https://api.jkyog.org/api/event-ticket/get-event-tickets/44ec9e22-7ea5-4ba7-a7da-9203c6e33fc6?currency=usd',
+          `https://api.jkyog.org/api/event-ticket/get-event-tickets/${getEventUuid()}?currency=usd`,
         );
 
         if (!baseTicketsResponse.ok) {
@@ -611,9 +619,7 @@ const RegistrationForm = () => {
         setBaseTickets(baseTicketsData);
 
         // Fetch addons
-        const addonsResponse = await fetch(
-          'https://api.jkyog.org/api/event-addon/get-event-addons/44ec9e22-7ea5-4ba7-a7da-9203c6e33fc6',
-        );
+        const addonsResponse = await fetch(`https://api.jkyog.org/api/event-addon/get-event-addons/${getEventUuid()}`);
 
         if (!addonsResponse.ok) {
           throw new Error(`Failed to fetch addons: ${addonsResponse.status}`);
@@ -2170,7 +2176,7 @@ const RegistrationForm = () => {
     if (noTicketsSelected) {
       // Normal registration payload when no tickets are selected
       payload = {
-        eventUuid: '44ec9e22-7ea5-4ba7-a7da-9203c6e33fc6',
+        eventUuid: getEventUuid(),
         contactInformation: {
           firstName: primaryRegistrant.firstName,
           lastName: primaryRegistrant.lastName,
@@ -2197,7 +2203,7 @@ const RegistrationForm = () => {
       // Ticket registration payload when tickets are selected
       payload = {
         // Selected workshop dates: ${primaryRegistrant.selectedDates?.join(', ') || 'None'}
-        eventUuid: '44ec9e22-7ea5-4ba7-a7da-9203c6e33fc6',
+        eventUuid: getEventUuid(),
         registrationFormat: 'in_person',
         currency: 'usd',
         promocode: (() => {
