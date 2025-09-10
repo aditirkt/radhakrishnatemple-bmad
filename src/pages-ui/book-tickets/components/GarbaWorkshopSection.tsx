@@ -270,7 +270,7 @@ const GarbaWorkshopSection: React.FC<GarbaWorkshopSectionProps> = ({
                               {new Date(workshop.date + 'T00:00:00').toLocaleDateString('en-US', {
                                 weekday: 'long',
                                 year: 'numeric',
-                                month: 'long',
+                                month: 'short',
                                 day: 'numeric',
                               })}
                             </p>

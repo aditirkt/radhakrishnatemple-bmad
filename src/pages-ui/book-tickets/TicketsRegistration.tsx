@@ -17,7 +17,14 @@ import { CheckoutForm } from '../payment-summary/checkout-form';
 
 import { useUserStore } from './../../zustand/user-store';
 
-import { validateName, validateEmail, validatePhone, validateCity, validateAge } from './utils/validation';
+import {
+  validateName,
+  validateEmail,
+  validatePhone,
+  validateCity,
+  validateAdultAge,
+  validateKidsAge,
+} from './utils/validation';
 import {
   EventTicket,
   EventAddon,
@@ -363,6 +370,16 @@ const RegistrationForm = () => {
 
     let total = 0;
 
+    // Check if this is a Day Pass scenario (both adult and kid addons can be selected)
+    const isDayPassScenario = selectedAddons.some((addon) => {
+      const addonData = addons.find((a) => a.id === addon.addonId);
+      return (
+        addonData &&
+        (addonData.title.toLowerCase().includes('adult') || addonData.title.toLowerCase().includes('kid')) &&
+        !addonData.title.toLowerCase().includes('all 11 day pass')
+      );
+    });
+
     // Add base ticket price if selected
     if (selectedBaseTicket) {
       // Check if this is a kids main ticket - if so, skip main ticket price calculation
@@ -374,7 +391,8 @@ const RegistrationForm = () => {
           selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
           selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid');
 
-      if (!isKidsMainTicket) {
+      // Skip base ticket price calculation for Day Pass scenarios to avoid double counting
+      if (!isKidsMainTicket && !isDayPassScenario) {
         // Check if this is a fixed-price ticket (All 10 Day Pass, Garba Workshop, etc.)
         // This check must come FIRST to avoid conflicts with day-based ticket detection
         const isFixedPriceTicket =
@@ -460,17 +478,20 @@ const RegistrationForm = () => {
             selectedBaseTicket.ticketName.toLowerCase().includes('workshop'));
 
         // Skip adult addons when the main ticket is already an adult ticket (to avoid double counting)
-        if (isAdultMainTicket && addon.title.toLowerCase().includes('adult')) {
+        // BUT NOT in Day Pass scenarios where both adult and kid addons are allowed
+        if (isAdultMainTicket && addon.title.toLowerCase().includes('adult') && !isDayPassScenario) {
           return addonTotal;
         }
 
         // For kids main tickets, skip the main ticket price calculation and only use add-on price
         // This prevents double counting since the add-on represents the total quantity
+        // BUT NOT in Day Pass scenarios where both adult and kid addons are allowed
         if (
           isKidsMainTicket &&
           (addon.title.toLowerCase().includes('kids') ||
             addon.title.toLowerCase().includes('child') ||
-            addon.title.toLowerCase().trim() === 'kid')
+            addon.title.toLowerCase().trim() === 'kid') &&
+          !isDayPassScenario
         ) {
           // Don't skip the add-on - it represents the total kids quantity
           // The main ticket price will be skipped in the main ticket calculation
@@ -1011,7 +1032,7 @@ const RegistrationForm = () => {
           validationResult = validateCity(value);
           break;
         case 'age':
-          validationResult = validateAge(value);
+          validationResult = validateAdultAge(value);
           break;
         case 'startDate':
           // Start date is optional, but if provided, validate it's before end date
@@ -1113,7 +1134,7 @@ const RegistrationForm = () => {
           }
           break;
         case 'age':
-          validationResult = validateAge(value);
+          validationResult = validateAdultAge(value);
           break;
       }
 
@@ -1152,66 +1173,126 @@ const RegistrationForm = () => {
     }
 
     // Real-time validation for kids forms
-    if (typeof value === 'string') {
-      let validationResult: { isValid: boolean; message: string } | null = null;
+    let validationResult: { isValid: boolean; message: string } | null = null;
 
+    if (typeof value === 'string') {
       switch (field) {
         case 'firstName':
         case 'lastName':
           validationResult = validateName(value);
           break;
       }
-
-      if (validationResult && !validationResult.isValid) {
-        setValidationErrors((prev) => ({
-          ...prev,
-          kids: {
-            ...prev.kids,
-            [id]: {
-              ...prev.kids?.[id],
-              [field]: validationResult!.message,
-            },
-          },
-        }));
-      } else {
-        setValidationErrors((prev) => ({
-          ...prev,
-          kids: {
-            ...prev.kids,
-            [id]: {
-              ...prev.kids?.[id],
-              [field]: undefined,
-            },
-          },
-        }));
-      }
     } else if (typeof value === 'number') {
-      // Age validation
-      if (value < 1 || value > 17) {
-        setValidationErrors((prev) => ({
-          ...prev,
-          kids: {
-            ...prev.kids,
-            [id]: {
-              ...prev.kids?.[id],
-              age: 'Age must be between 1 and 17',
-            },
-          },
-        }));
-      } else {
-        setValidationErrors((prev) => ({
-          ...prev,
-          kids: {
-            ...prev.kids,
-            [id]: {
-              ...prev.kids?.[id],
-              age: undefined,
-            },
-          },
-        }));
+      switch (field) {
+        case 'age':
+          validationResult = validateKidsAge(value);
+          break;
       }
     }
+
+    if (validationResult && !validationResult.isValid) {
+      setValidationErrors((prev) => ({
+        ...prev,
+        kids: {
+          ...prev.kids,
+          [id]: {
+            ...prev.kids?.[id],
+            [field]: validationResult!.message,
+          },
+        },
+      }));
+    } else {
+      setValidationErrors((prev) => ({
+        ...prev,
+        kids: {
+          ...prev.kids,
+          [id]: {
+            ...prev.kids?.[id],
+            [field]: undefined,
+          },
+        },
+      }));
+    }
   };
+
+  // Helper function to check if dates fall within Garba range (22nd-25th)
+  const isWithinGarbaDateRange = React.useCallback((startDate: string, endDate: string) => {
+    if (!startDate || !endDate) return false;
+
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+
+    // Check if any date in the range falls on 22nd, 23rd, 24th, or 25th
+    const garbaDates = [22, 23, 24, 25]; // September dates
+    const currentYear = new Date().getFullYear();
+
+    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      const day = d.getDate();
+      const month = d.getMonth() + 1; // getMonth() returns 0-11
+
+      // Check if it's September and the day is one of the Garba dates
+      if (month === 9 && garbaDates.includes(day)) {
+        return true;
+      }
+    }
+
+    return false;
+  }, []);
+
+  // Helper function to check if specific Garba dates are selected
+  const hasKidsGarbaDates = React.useCallback((startDate: string, endDate: string) => {
+    if (!startDate || !endDate) return false;
+
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    const kidsGarbaDates = [22, 24]; // 22nd and 24th
+
+    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      const day = d.getDate();
+      const month = d.getMonth() + 1;
+
+      if (month === 9 && kidsGarbaDates.includes(day)) {
+        return true;
+      }
+    }
+
+    return false;
+  }, []);
+
+  const hasYouthGarbaDates = React.useCallback((startDate: string, endDate: string) => {
+    if (!startDate || !endDate) return false;
+
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    const youthGarbaDates = [23, 25]; // 23rd and 25th
+
+    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      const day = d.getDate();
+      const month = d.getMonth() + 1;
+
+      if (month === 9 && youthGarbaDates.includes(day)) {
+        return true;
+      }
+    }
+
+    return false;
+  }, []);
+
+  // Helper function to check if there are kids forms with age 3-10
+  const hasKidsInAgeRange = React.useCallback(() => {
+    return kidsForms.some((form) => form.age >= 3 && form.age <= 10);
+  }, [kidsForms]);
+
+  // Helper function to check if there are adults/youth with age 11-20
+  const hasYouthInAgeRange = React.useCallback(() => {
+    // Check primary registrant
+    if (primaryRegistrant.age >= 11 && primaryRegistrant.age <= 20) {
+      return true;
+    }
+
+    // Check family members
+    return familyMembers.some((member) => member.age >= 11 && member.age <= 20);
+  }, [primaryRegistrant.age, familyMembers]);
 
   // Helper function to check if a family pass is selected
   const hasFamilyTicket = React.useCallback(() => {
@@ -1821,7 +1902,7 @@ const RegistrationForm = () => {
       return { isValid: false, message: cityValidation.message };
     }
 
-    const ageValidation = validateAge(primaryRegistrant.age);
+    const ageValidation = validateAdultAge(primaryRegistrant.age);
     if (!ageValidation.isValid) {
       scrollToField('primary-age');
       return { isValid: false, message: ageValidation.message };
@@ -1877,7 +1958,7 @@ const RegistrationForm = () => {
         }
       }
 
-      const ageValidation = validateAge(member.age);
+      const ageValidation = validateAdultAge(member.age);
       if (!ageValidation.isValid) {
         scrollToField(`${memberPrefix}-age`);
         return { isValid: false, message: `Family Member ${i + 1} - ${ageValidation.message}` };
@@ -1918,10 +1999,11 @@ const RegistrationForm = () => {
         return { isValid: false, message: lastNameValidation.message };
       }
 
-      // Validate age
-      if (form.age < 1 || form.age > 17) {
+      // Validate age using the new kids age validation
+      const ageValidation = validateKidsAge(form.age);
+      if (!ageValidation.isValid) {
         scrollToField(`${formPrefix}-age`);
-        return { isValid: false, message: 'Age must be between 1 and 17' };
+        return { isValid: false, message: `Kids Form ${i + 1} - ${ageValidation.message}` };
       }
     }
 
@@ -3207,14 +3289,14 @@ const RegistrationForm = () => {
                     id: group.addonId + index, // Make each date subevent unique
                     name: `${group.addonTitle} - ${new Date(date + 'T00:00:00').toLocaleDateString('en-US', {
                       year: 'numeric',
-                      month: 'long',
+                      month: 'short',
                       day: 'numeric',
                     })}`,
                     startDate: new Date(date + 'T00:00:00').toISOString(),
                     endDate: new Date(date + 'T00:00:00').toISOString(),
                     description: `Garba Workshop on ${new Date(date + 'T00:00:00').toLocaleDateString('en-US', {
                       year: 'numeric',
-                      month: 'long',
+                      month: 'short',
                       day: 'numeric',
                     })} - Quantity: ${group.totalQuantity}`,
                   });
@@ -3377,7 +3459,7 @@ const RegistrationForm = () => {
                 const dateObj = new Date(date + 'T00:00:00');
                 return dateObj.toLocaleDateString('en-US', {
                   year: 'numeric',
-                  month: 'long',
+                  month: 'short',
                   day: 'numeric',
                 });
               })
@@ -3599,6 +3681,11 @@ const RegistrationForm = () => {
             onEnsureFamilyMembers={ensureFamilyMembersForFamilyPass}
             onAll11DayPassCounterChange={handleAll11DayPassCounterChange}
             all11DayPassCounters={all11DayPassCounters}
+            isWithinGarbaDateRange={isWithinGarbaDateRange}
+            hasKidsGarbaDates={hasKidsGarbaDates}
+            hasYouthGarbaDates={hasYouthGarbaDates}
+            hasKidsInAgeRange={hasKidsInAgeRange}
+            hasYouthInAgeRange={hasYouthInAgeRange}
           />
         )}
       </div>
