@@ -2402,6 +2402,7 @@ const RegistrationForm = () => {
           }
 
           return paymentSummaryParts.join('|');
+
         })(),
         ticketType: (() => {
           // Check if Day Pass is selected (from addons) - this takes precedence over base tickets
