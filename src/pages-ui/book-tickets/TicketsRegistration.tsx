@@ -226,12 +226,6 @@ const RegistrationForm = () => {
         const addonData = addons.find((a) => a.id === addon.addonId);
         return addonData && addonData.title.toLowerCase().includes('adult');
       });
-      const hasKidAddons = selectedAddons.some((addon) => {
-        const addonData = addons.find((a) => a.id === addon.addonId);
-        return (
-          addonData && (addonData.title.toLowerCase().includes('kids') || addonData.title.toLowerCase().includes('kid'))
-        );
-      });
 
       if (hasAdultAddons || ticketType === 'adult-pass' || ticketType === 'all-10-day-adult') {
         setPrimaryRegistrant((prev) => ({
@@ -733,7 +727,7 @@ const RegistrationForm = () => {
 
         const addonsData: EventAddon[] = await addonsResponse.json();
         setAddons(addonsData);
-      } catch (error) {
+      } catch {
         setTicketError('Failed to load tickets. Please try again later.');
       } finally {
         setIsLoadingTickets(false);
@@ -903,13 +897,6 @@ const RegistrationForm = () => {
             const hasAdultAddons = selectedAddons.some((addon) => {
               const addonData = addons.find((a) => a.id === addon.addonId);
               return addonData && addonData.title.toLowerCase().includes('adult');
-            });
-            const hasKidAddons = selectedAddons.some((addon) => {
-              const addonData = addons.find((a) => a.id === addon.addonId);
-              return (
-                addonData &&
-                (addonData.title.toLowerCase().includes('kids') || addonData.title.toLowerCase().includes('kid'))
-              );
             });
 
             if (hasAdultAddons || ticketType === 'adult-pass' || ticketType === 'all-10-day-adult') {
@@ -1184,7 +1171,7 @@ const RegistrationForm = () => {
         case 'city':
           validationResult = validateCity(value);
           break;
-        case 'age':
+        case 'age': {
           // Check if this is a kid-only selection
           const isKidsMainTicket =
             selectedBaseTicket &&
@@ -1200,6 +1187,7 @@ const RegistrationForm = () => {
           const isKidOnly = isKidsMainTicket && !hasAdultAddons;
           validationResult = isKidOnly ? validateKidsAge(value) : validateAdultAge(value);
           break;
+        }
         case 'startDate':
           // Start date is optional, but if provided, validate it's before end date
           if (value && primaryRegistrant.endDate && value >= primaryRegistrant.endDate) {
@@ -3836,7 +3824,9 @@ const RegistrationForm = () => {
       try {
         const errorData = (await response.json()) as { message?: string; error?: string };
         errorMessage = errorData.message || errorData.error || errorMessage;
-      } catch (parseError) {}
+      } catch {
+        // Ignore parsing errors and use default error message
+      }
 
       throw new Error(errorMessage);
     }
@@ -3859,7 +3849,7 @@ const RegistrationForm = () => {
       };
 
       return parsedResponse;
-    } catch (parseError) {
+    } catch {
       if (!isForPayment) {
         return { success: true };
       }
@@ -3996,7 +3986,7 @@ const RegistrationForm = () => {
       if (!response.ok) {
         console.warn('Signups API call failed:', response.status, response.statusText);
       }
-    } catch (error) {
+    } catch {
       // Silently handle error
     }
   };
