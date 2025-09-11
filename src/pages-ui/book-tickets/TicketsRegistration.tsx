@@ -86,7 +86,7 @@ const RegistrationForm = () => {
         setAll11DayPassCounters({ adult: 1, kids: 1 });
 
         // Clear forms when switching to All 11 Day Pass from any other ticket type
-        if (!isCurrentAll11DayPass || selectedBaseTicket?.ticketId !== ticketId) {
+        if (!isCurrentAll11DayPass) {
           setFamilyMembers([]);
           setKidsForms([]);
         }
@@ -658,11 +658,6 @@ const RegistrationForm = () => {
 
   // All 11 Day Pass counter values
   const [all11DayPassCounters, setAll11DayPassCounters] = useState({ adult: 1, kids: 1 });
-
-  // Debug wrapper for setKidsForms
-  const setKidsFormsWithLogging = (newKidsForms: KidsForm[] | ((prev: KidsForm[]) => KidsForm[])) => {
-    setKidsForms(newKidsForms);
-  };
 
   const [feedback, setFeedback] = useState('');
   const [showWhatsAppLink, setShowWhatsAppLink] = useState(false);
@@ -1539,7 +1534,7 @@ const RegistrationForm = () => {
       }
       // Clear kids forms when adult counter is changed
       setKidsForms([]);
-    } else {
+    } else if (ticketType === 'kids') {
       // For Kids counter, create kids forms
       if (formCount === 0) {
         // Clear kids forms if quantity is 1
@@ -1861,7 +1856,7 @@ const RegistrationForm = () => {
               age: 10,
             });
           }
-          setKidsFormsWithLogging(newKidsForms);
+          setKidsForms(newKidsForms);
         }
       } else {
         // For other ticket types (but not kids main ticket), use quantity - 1 logic for adults
@@ -1935,7 +1930,7 @@ const RegistrationForm = () => {
               age: 10,
             });
           }
-          setKidsFormsWithLogging(newKidsForms);
+          setKidsForms(newKidsForms);
         }
       }
     }
@@ -1948,6 +1943,13 @@ const RegistrationForm = () => {
 
   // Effect to handle kids form management when dates change
   useEffect(() => {
+    // Skip this useEffect for All 11 Day Pass tickets (they use counter-based management)
+    const isAll11DayPass =
+      selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
+    if (isAll11DayPass) {
+      return; // Skip this useEffect for All 11 Day Pass tickets
+    }
+
     // Check if main ticket is kids ticket
     const isMainTicketKids =
       selectedBaseTicket &&
@@ -1992,7 +1994,7 @@ const RegistrationForm = () => {
             age: 10,
           });
         }
-        setKidsFormsWithLogging(newKidsForms);
+        setKidsForms(newKidsForms);
       }
     }
   }, [
@@ -2572,120 +2574,7 @@ const RegistrationForm = () => {
           gender: 'female',
         },
         saveForFutureUse: true,
-        qrCodeCheckinQuantity: (() => {
-          // Calculate total number of people based on ticket types
-
-          // Check if this is a family pass
-          const hasFamilyPass =
-            selectedAddons.some((addon) => {
-              const addonData = addons.find((a) => a.id === addon.addonId);
-              return addonData && addonData.title.toLowerCase().includes('family');
-            }) ||
-            (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family'));
-
-          // Check if this is All 11 Day Pass
-          const isAll11DayPass =
-            selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
-
-          if (hasFamilyPass) {
-            // Family Pass: Check if second kid is not applicable
-            const secondKidNotApplicable = kidsForms.length >= 2 && kidsForms[1]?.isNotApplicable;
-            if (secondKidNotApplicable) {
-              // Family Pass with second kid not applicable: 3 people (2 adults + 1 kid)
-              return 3;
-            } else {
-              // Family Pass: 4 people (2 adults + 2 kids)
-              return 4;
-            }
-          } else if (isAll11DayPass) {
-            // All 11 Day Pass: 1 person
-            return 1;
-          } else {
-            // Regular tickets: count adults and kids based on actual ticket selection
-            // Use the same logic as addon processing
-            const isKidPass = selectedBaseTicket?.ticketName.toLowerCase().includes('kid');
-
-            // Check if Day Pass is selected (from addons) - same logic as addon processing
-            const hasDayPass = selectedAddons.some((addon) => {
-              const addonData = addons.find((a) => a.id === addon.addonId);
-              return (
-                addonData &&
-                (addonData.title.toLowerCase().includes('adult') || addonData.title.toLowerCase().includes('kid')) &&
-                !addonData.title.toLowerCase().includes('all 11 day pass')
-              );
-            });
-
-            let adultCount;
-            if (hasDayPass) {
-              // Check if both adults and kids are selected for Day Pass
-              const hasAdultsInDayPass = selectedAddons.some((addon) => {
-                const addonData = addons.find((a) => a.id === addon.addonId);
-                return (
-                  addonData &&
-                  addonData.title.toLowerCase().includes('adult') &&
-                  !addonData.title.toLowerCase().includes('all 11 day pass')
-                );
-              });
-              const hasKidsInDayPass = selectedAddons.some((addon) => {
-                const addonData = addons.find((a) => a.id === addon.addonId);
-                return (
-                  addonData &&
-                  (addonData.title.toLowerCase().includes('kid') || addonData.title.toLowerCase().includes('kids')) &&
-                  !addonData.title.toLowerCase().includes('all 11 day pass')
-                );
-              });
-
-              if (hasAdultsInDayPass && hasKidsInDayPass) {
-                adultCount = 1 + familyMembers.length; // When both are selected, primary + family members are adults
-              } else if (hasKidsInDayPass) {
-                adultCount = familyMembers.length; // Only kids selected, primary is kid
-              } else if (hasAdultsInDayPass) {
-                adultCount = 1 + familyMembers.length; // Only adults selected
-              } else {
-                adultCount = isKidPass ? familyMembers.length : 1 + familyMembers.length;
-              }
-            } else {
-              adultCount = isKidPass ? familyMembers.length : 1 + familyMembers.length;
-            }
-            const kidsCount = kidsForms.length; // Kids forms are kids
-
-            // Check if this is a kid-only selection (kid main ticket with no adult addons)
-            const isKidsMainTicket =
-              selectedBaseTicket &&
-              (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
-                selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
-                selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid');
-
-            const hasAdultAddons = selectedAddons.some((addon) => {
-              const addonData = addons.find((a) => a.id === addon.addonId);
-              return addonData && addonData.title.toLowerCase().includes('adult');
-            });
-
-            const isKidOnly = isKidsMainTicket && !hasAdultAddons;
-
-            if (isKidOnly) {
-              // For kid-only selections, use the actual quantity from addons
-              const kidsAddons = selectedAddons.filter((addon) => {
-                const addonData = addons.find((a) => a.id === addon.addonId);
-                return (
-                  addonData &&
-                  (addonData.title.toLowerCase().includes('kids') ||
-                    addonData.title.toLowerCase().includes('child') ||
-                    addonData.title.toLowerCase().trim() === 'kid')
-                );
-              });
-
-              let totalKidsQuantity = 0;
-              kidsAddons.forEach((addon) => {
-                totalKidsQuantity += addon.quantity;
-              });
-
-              return totalKidsQuantity;
-            } else {
-              return adultCount + kidsCount;
-            }
-          }
-        })(),
+        qrCodeCheckinQuantity: calculateDays(primaryRegistrant.startDate, primaryRegistrant.endDate),
         discoveryMethod: '',
         additionalInformation: {
           arrivalDate: primaryRegistrant.startDate || new Date().toISOString().split('T')[0],
