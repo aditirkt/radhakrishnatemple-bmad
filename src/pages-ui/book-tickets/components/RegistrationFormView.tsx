@@ -504,15 +504,54 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
               )}
 
             <form className="space-y-0" onSubmit={onSubmit}>
-              {/* Primary Registrant */}
-              <div className="mb-6">
-                <RegistrantForm
-                  data={primaryRegistrant}
-                  onChange={onPrimaryChange}
-                  isFamily={false}
-                  errors={validationErrors}
-                />
-              </div>
+              {/* Primary Registrant - Only show when kid is selected (not when both adult and kid are selected) */}
+              {(() => {
+                // Check if adult addons are selected
+                const hasAdultAddons = selectedAddons.some((addon) => {
+                  const addonData = addons.find((a) => a.id === addon.addonId);
+                  return addonData && addonData.title.toLowerCase().includes('adult');
+                });
+
+                // Check if kid addons are selected
+                const hasKidAddons = selectedAddons.some((addon) => {
+                  const addonData = addons.find((a) => a.id === addon.addonId);
+                  return (
+                    addonData &&
+                    (addonData.title.toLowerCase().includes('kids') ||
+                      addonData.title.toLowerCase().includes('child') ||
+                      addonData.title.toLowerCase().trim() === 'kid')
+                  );
+                });
+
+                // Show main form when:
+                // 1. Any base ticket is selected (main form should always be visible)
+                // 2. No base ticket but only kid addons are selected
+                // 3. No base ticket and no addons (default case)
+                const shouldShowMainForm =
+                  !!selectedBaseTicket ||
+                  (!selectedBaseTicket && hasKidAddons && !hasAdultAddons) ||
+                  (!selectedBaseTicket && !hasKidAddons && !hasAdultAddons);
+
+                return shouldShowMainForm ? (
+                  <div className="mb-6">
+                    <RegistrantForm
+                      data={primaryRegistrant}
+                      onChange={onPrimaryChange}
+                      isFamily={false}
+                      errors={validationErrors}
+                      isKidOnly={
+                        !!(
+                          selectedBaseTicket &&
+                          (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+                            selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+                            selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid') &&
+                          !hasAdultAddons
+                        )
+                      }
+                    />
+                  </div>
+                ) : null;
+              })()}
 
               {/* Add Family Member Button - Only show when tickets are selected */}
               {selectedAddons.length > 0 && (
@@ -616,39 +655,58 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
             )}
 
             {/* Kids Forms Section */}
-            {kidsForms.length > 0 && (
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-semibold text-white">Kids Forms</h2>
-                  <div className="bg-white/10 rounded-full px-3 py-1 border border-white/10">
-                    <span className="text-white/80 text-sm font-medium">
-                      {kidsForms.length} kids form{kidsForms.length !== 1 ? 's' : ''} added
-                    </span>
+            {(() => {
+              // Check if kid addons are selected
+              const hasKidAddons = selectedAddons.some((addon) => {
+                const addonData = addons.find((a) => a.id === addon.addonId);
+                return (
+                  addonData &&
+                  (addonData.title.toLowerCase().includes('kids') ||
+                    addonData.title.toLowerCase().includes('child') ||
+                    addonData.title.toLowerCase().trim() === 'kid')
+                );
+              });
+
+              // Show kids forms when there are kids forms and:
+              // 1. Any base ticket is selected (kids forms can be shown with any base ticket)
+              // 2. No base ticket but kid addons are selected
+              const shouldShowKidsForms =
+                kidsForms.length > 0 && (!!selectedBaseTicket || (!selectedBaseTicket && hasKidAddons));
+
+              return shouldShowKidsForms ? (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-lg font-semibold text-white">Kids Forms</h2>
+                    <div className="bg-white/10 rounded-full px-3 py-1 border border-white/10">
+                      <span className="text-white/80 text-sm font-medium">
+                        {kidsForms.length} kids form{kidsForms.length !== 1 ? 's' : ''} added
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    {kidsForms.map((form, index) => {
+                      // Check if this is a family pass
+                      const isFamilyPass = !!(
+                        selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family')
+                      );
+
+                      return (
+                        <div key={form.id}>
+                          <KidsFormComponent
+                            data={form}
+                            onChange={onKidsFormChange}
+                            kidsIndex={index}
+                            errors={validationErrors}
+                            isFamilyPass={isFamilyPass}
+                          />
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
-
-                <div className="space-y-4">
-                  {kidsForms.map((form, index) => {
-                    // Check if this is a family pass
-                    const isFamilyPass = !!(
-                      selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family')
-                    );
-
-                    return (
-                      <div key={form.id}>
-                        <KidsFormComponent
-                          data={form}
-                          onChange={onKidsFormChange}
-                          kidsIndex={index}
-                          errors={validationErrors}
-                          isFamilyPass={isFamilyPass}
-                        />
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+              ) : null;
+            })()}
 
             {/* Submit Button - appears after all forms */}
             <div className="mt-8">

@@ -9,6 +9,7 @@ interface RegistrantFormProps {
   familyIndex?: number;
   errors?: ValidationErrors;
   isFamilyTicket?: boolean; // New prop to identify family pass tickets
+  isKidOnly?: boolean; // New prop to determine if this is for kid-only selection
 }
 
 const RegistrantForm: React.FC<RegistrantFormProps> = ({
@@ -18,6 +19,7 @@ const RegistrantForm: React.FC<RegistrantFormProps> = ({
   familyIndex = 0,
   errors,
   isFamilyTicket: _isFamilyTicket = false, // eslint-disable-line @typescript-eslint/no-unused-vars
+  isKidOnly = false,
 }) => {
   const countryCodes = [
     { code: '+1', label: 'United States' },
@@ -221,16 +223,20 @@ const RegistrantForm: React.FC<RegistrantFormProps> = ({
             id={`${fieldPrefix}-age`}
             name="age"
             type="number"
-            value={data.age}
+
+            value={data.age || (isKidOnly ? 3 : '')}
             onChange={handleChange}
-            min="11"
-            max="120"
+            min={isKidOnly ? '3' : '11'}
+            max={isKidOnly ? '10' : '120'}
+
             className={`w-full rounded-lg border-2 px-4 py-3 text-black focus:outline-none focus:ring-2 transition-all duration-200 ${
               hasError('age')
                 ? 'border-red-500 bg-red-50 focus:ring-red-500 focus:border-red-500'
                 : 'border-gray-300 bg-white focus:ring-blue-500 focus:border-blue-500'
             }`}
-            placeholder="Enter Age (11+)"
+
+            placeholder={isKidOnly ? 'Enter Age (3-10)' : 'Enter Age (11+)'}
+
             required
           />
           {hasError('age') && (

@@ -55,7 +55,6 @@ const getStripe = () => {
   if (!stripePromise) {
     const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISH_KEY;
     if (!publishableKey) {
-      console.error('Stripe publishable key is missing');
       return null;
     }
     stripePromise = loadStripe(publishableKey);
@@ -222,9 +221,58 @@ const RegistrationForm = () => {
         ticketType: ticketType,
       });
 
-      // If Garba Workshop is selected as base ticket, clear all addons
+      // Reset age based on ticket type - prioritize adult when both are selected
+      const hasAdultAddons = selectedAddons.some((addon) => {
+        const addonData = addons.find((a) => a.id === addon.addonId);
+        return addonData && addonData.title.toLowerCase().includes('adult');
+      });
+
+      if (hasAdultAddons || ticketType === 'adult-pass' || ticketType === 'all-10-day-adult') {
+        setPrimaryRegistrant((prev) => ({
+          ...prev,
+          age: 18, // Set default age to 18 for adults
+        }));
+      } else if (ticketType === 'kids-pass' || ticketType === 'all-10-day-kids') {
+        setPrimaryRegistrant((prev) => ({
+          ...prev,
+          age: 3, // Set default age to 3 for kids
+        }));
+      }
+
+      // If Garba Workshop is selected as base ticket, clear non-workshop addons but keep workshop addons
       if (ticketType === 'garba-workshop') {
-        setSelectedAddons([]);
+        setSelectedAddons((prev) => {
+          const filteredAddons = prev.filter((addon) => {
+            const addonData = addons.find((a) => a.id === addon.addonId);
+            if (!addonData) return false;
+
+            // Keep only Garba Workshop addons
+            return (
+              addonData.title.toLowerCase().includes('garba workshop') ||
+              addonData.title.toLowerCase().includes('workshop')
+            );
+          });
+
+          // If no Garba Workshop addon exists, add one
+          if (filteredAddons.length === 0) {
+            const workshopAddon = addons.find(
+              (addon) =>
+                addon.title.toLowerCase().includes('garba workshop') || addon.title.toLowerCase().includes('workshop'),
+            );
+
+            if (workshopAddon) {
+              filteredAddons.push({
+                addonId: workshopAddon.id,
+                addonTitle: workshopAddon.title,
+                price: parseFloat(workshopAddon.usdPrice),
+                quantity: 1,
+                totalPrice: parseFloat(workshopAddon.usdPrice),
+              });
+            }
+          }
+
+          return filteredAddons;
+        });
         return;
       }
 
@@ -288,8 +336,39 @@ const RegistrationForm = () => {
           selectedDates: [],
         }));
 
-        // Clear all addons when Garba Workshop is selected as base ticket
-        setSelectedAddons([]);
+        // Clear non-workshop addons when Garba Workshop is selected as base ticket
+        setSelectedAddons((prev) => {
+          const filteredAddons = prev.filter((addon) => {
+            const addonData = addons.find((a) => a.id === addon.addonId);
+            if (!addonData) return false;
+
+            // Keep only Garba Workshop addons
+            return (
+              addonData.title.toLowerCase().includes('garba workshop') ||
+              addonData.title.toLowerCase().includes('workshop')
+            );
+          });
+
+          // If no Garba Workshop addon exists, add one
+          if (filteredAddons.length === 0) {
+            const workshopAddon = addons.find(
+              (addon) =>
+                addon.title.toLowerCase().includes('garba workshop') || addon.title.toLowerCase().includes('workshop'),
+            );
+
+            if (workshopAddon) {
+              filteredAddons.push({
+                addonId: workshopAddon.id,
+                addonTitle: workshopAddon.title,
+                price: parseFloat(workshopAddon.usdPrice),
+                quantity: 1,
+                totalPrice: parseFloat(workshopAddon.usdPrice),
+              });
+            }
+          }
+
+          return filteredAddons;
+        });
       }
 
       // Check if this is a family pass and immediately create family members
@@ -566,7 +645,7 @@ const RegistrationForm = () => {
     startDate: '',
     endDate: '',
     selectedDates: [],
-    age: 18,
+    age: 0, // Will be set based on ticket type
     kidsGarba: false,
     youthGarba: false,
   });
@@ -648,8 +727,7 @@ const RegistrationForm = () => {
 
         const addonsData: EventAddon[] = await addonsResponse.json();
         setAddons(addonsData);
-      } catch (error) {
-        console.error('Error fetching tickets and addons:', error);
+      } catch {
         setTicketError('Failed to load tickets. Please try again later.');
       } finally {
         setIsLoadingTickets(false);
@@ -724,21 +802,52 @@ const RegistrationForm = () => {
         else if (selectedBaseTicket && ticket.title.toLowerCase() === selectedBaseTicket.ticketName.toLowerCase()) {
           setSelectedBaseTicket(null);
         } else {
-          // Also check for partial matches (kids/adult tickets)
+          // Check if this is a kid ticket being removed and there are adult addons remaining
           const isKidsTicket =
             ticket.title.toLowerCase().includes('kids') ||
             ticket.title.toLowerCase().includes('child') ||
             ticket.title.toLowerCase().trim() === 'kid';
-          const isAdultTicket = ticket.title.toLowerCase().includes('adult');
           const isBaseTicketKids =
             selectedBaseTicket &&
             (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
               selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
               selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid');
-          const isBaseTicketAdult = selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('adult');
 
-          if ((isKidsTicket && isBaseTicketKids) || (isAdultTicket && isBaseTicketAdult)) {
-            setSelectedBaseTicket(null);
+          if (isKidsTicket && isBaseTicketKids) {
+            // Check if there are adult addons remaining
+            const remainingAddons = prev.filter((t) => t.addonId !== ticketId);
+            const hasAdultAddons = remainingAddons.some((addon) => {
+              const addonData = addons.find((a) => a.id === addon.addonId);
+              return addonData && addonData.title.toLowerCase().includes('adult');
+            });
+
+            if (hasAdultAddons) {
+              // Switch base ticket back to adult
+              const adultBaseTicket = baseTickets.find(
+                (bt) => bt.name.toLowerCase().includes('adult') && !bt.name.toLowerCase().includes('all 11 day pass'),
+              );
+              if (adultBaseTicket) {
+                setSelectedBaseTicket({
+                  ticketId: adultBaseTicket.id,
+                  ticketName: adultBaseTicket.name.trim(),
+                  price: adultBaseTicket.price,
+                  quantity: 1,
+                  totalPrice: adultBaseTicket.price,
+                  ticketType: getTicketType(adultBaseTicket.name),
+                });
+              }
+            } else {
+              // No adult addons remaining, deselect base ticket
+              setSelectedBaseTicket(null);
+            }
+          } else {
+            // Only deselect base ticket if it's an exact match with the addon being removed
+            const isExactMatch =
+              selectedBaseTicket && ticket.title.toLowerCase() === selectedBaseTicket.ticketName.toLowerCase();
+
+            if (isExactMatch) {
+              setSelectedBaseTicket(null);
+            }
           }
         }
         return prev.filter((t) => t.addonId !== ticketId);
@@ -773,14 +882,34 @@ const RegistrationForm = () => {
           }
 
           if (matchingBaseTicket) {
+            const ticketType = getTicketType(matchingBaseTicket.name);
+
             setSelectedBaseTicket({
               ticketId: matchingBaseTicket.id,
               ticketName: matchingBaseTicket.name.trim(),
               price: matchingBaseTicket.price,
               quantity: 1,
               totalPrice: matchingBaseTicket.price,
-              ticketType: getTicketType(matchingBaseTicket.name),
+              ticketType: ticketType,
             });
+
+            // Reset age based on ticket type - prioritize adult when both are selected
+            const hasAdultAddons = selectedAddons.some((addon) => {
+              const addonData = addons.find((a) => a.id === addon.addonId);
+              return addonData && addonData.title.toLowerCase().includes('adult');
+            });
+
+            if (hasAdultAddons || ticketType === 'adult-pass' || ticketType === 'all-10-day-adult') {
+              setPrimaryRegistrant((prev) => ({
+                ...prev,
+                age: 18, // Set default age to 18 for adults
+              }));
+            } else if (ticketType === 'kids-pass' || ticketType === 'all-10-day-kids') {
+              setPrimaryRegistrant((prev) => ({
+                ...prev,
+                age: 3, // Set default age to 3 for kids
+              }));
+            }
           }
         } else if (selectedBaseTicket && quantity > 0) {
           // If a base ticket is already selected, check if we need to switch to a different one
@@ -836,14 +965,34 @@ const RegistrationForm = () => {
               }
 
               if (matchingBaseTicket) {
+                const ticketType = getTicketType(matchingBaseTicket.name);
+
                 setSelectedBaseTicket({
                   ticketId: matchingBaseTicket.id,
                   ticketName: matchingBaseTicket.name.trim(),
                   price: matchingBaseTicket.price,
                   quantity: 1,
                   totalPrice: matchingBaseTicket.price,
-                  ticketType: getTicketType(matchingBaseTicket.name),
+                  ticketType: ticketType,
                 });
+
+                // Reset age based on ticket type - prioritize adult when both are selected
+                const hasAdultAddons = selectedAddons.some((addon) => {
+                  const addonData = addons.find((a) => a.id === addon.addonId);
+                  return addonData && addonData.title.toLowerCase().includes('adult');
+                });
+
+                if (hasAdultAddons || ticketType === 'adult-pass' || ticketType === 'all-10-day-adult') {
+                  setPrimaryRegistrant((prev) => ({
+                    ...prev,
+                    age: 18, // Set default age to 18 for adults
+                  }));
+                } else if (ticketType === 'kids-pass' || ticketType === 'all-10-day-kids') {
+                  setPrimaryRegistrant((prev) => ({
+                    ...prev,
+                    age: 3, // Set default age to 3 for kids
+                  }));
+                }
               }
             }
           }
@@ -863,15 +1012,6 @@ const RegistrationForm = () => {
               selectedBaseTicket.ticketName.toLowerCase().includes('adult')) ||
               (ticket.title.toLowerCase().includes('kid') &&
                 selectedBaseTicket.ticketName.toLowerCase().includes('kid')));
-
-          // Debug logging
-          if (selectedBaseTicket && ticket.title.toLowerCase().includes('adult')) {
-            console.log('Debug - Addon title:', ticket.title);
-            console.log('Debug - Base ticket name:', selectedBaseTicket.ticketName);
-            console.log('Debug - Exact match:', isExactMatch);
-            console.log('Debug - Partial match:', isPartialMatch);
-            console.log('Debug - Will update base ticket:', isExactMatch || isPartialMatch);
-          }
 
           if (isExactMatch || isPartialMatch) {
             setSelectedBaseTicket((prev) =>
@@ -1031,9 +1171,23 @@ const RegistrationForm = () => {
         case 'city':
           validationResult = validateCity(value);
           break;
-        case 'age':
-          validationResult = validateAdultAge(value);
+        case 'age': {
+          // Check if this is a kid-only selection
+          const isKidsMainTicket =
+            selectedBaseTicket &&
+            (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+              selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+              selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid');
+
+          const hasAdultAddons = selectedAddons.some((addon) => {
+            const addonData = addons.find((a) => a.id === addon.addonId);
+            return addonData && addonData.title.toLowerCase().includes('adult');
+          });
+
+          const isKidOnly = isKidsMainTicket && !hasAdultAddons;
+          validationResult = isKidOnly ? validateKidsAge(value) : validateAdultAge(value);
           break;
+        }
         case 'startDate':
           // Start date is optional, but if provided, validate it's before end date
           if (value && primaryRegistrant.endDate && value >= primaryRegistrant.endDate) {
@@ -1134,6 +1288,7 @@ const RegistrationForm = () => {
           }
           break;
         case 'age':
+          // For family members, always use adult age validation
           validationResult = validateAdultAge(value);
           break;
       }
@@ -1219,8 +1374,9 @@ const RegistrationForm = () => {
   const isWithinGarbaDateRange = React.useCallback((startDate: string, endDate: string) => {
     if (!startDate || !endDate) return false;
 
-    const start = new Date(startDate);
-    const end = new Date(endDate);
+    // Parse dates as local dates to avoid timezone issues
+    const start = new Date(startDate + 'T00:00:00');
+    const end = new Date(endDate + 'T00:00:00');
 
     // Check if any date in the range falls on 22nd, 23rd, 24th, or 25th
     const garbaDates = [22, 23, 24, 25]; // September dates
@@ -1242,8 +1398,9 @@ const RegistrationForm = () => {
   const hasKidsGarbaDates = React.useCallback((startDate: string, endDate: string) => {
     if (!startDate || !endDate) return false;
 
-    const start = new Date(startDate);
-    const end = new Date(endDate);
+    // Parse dates as local dates to avoid timezone issues
+    const start = new Date(startDate + 'T00:00:00');
+    const end = new Date(endDate + 'T00:00:00');
     const kidsGarbaDates = [22, 24]; // 22nd and 24th
 
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
@@ -1261,8 +1418,9 @@ const RegistrationForm = () => {
   const hasYouthGarbaDates = React.useCallback((startDate: string, endDate: string) => {
     if (!startDate || !endDate) return false;
 
-    const start = new Date(startDate);
-    const end = new Date(endDate);
+    // Parse dates as local dates to avoid timezone issues
+    const start = new Date(startDate + 'T00:00:00');
+    const end = new Date(endDate + 'T00:00:00');
     const youthGarbaDates = [23, 25]; // 23rd and 25th
 
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
@@ -1279,8 +1437,14 @@ const RegistrationForm = () => {
 
   // Helper function to check if there are kids forms with age 3-10
   const hasKidsInAgeRange = React.useCallback(() => {
-    return kidsForms.some((form) => form.age >= 3 && form.age <= 10);
-  }, [kidsForms]);
+    // Check kids forms
+    const hasKidsInForms = kidsForms.some((form) => form.age >= 3 && form.age <= 10);
+
+    // Check if primary registrant is a kid (age 3-10)
+    const isPrimaryRegistrantKid = primaryRegistrant.age >= 3 && primaryRegistrant.age <= 10;
+
+    return hasKidsInForms || isPrimaryRegistrantKid;
+  }, [kidsForms, primaryRegistrant.age]);
 
   // Helper function to check if there are adults/youth with age 11-20
   const hasYouthInAgeRange = React.useCallback(() => {
@@ -1652,8 +1816,7 @@ const RegistrationForm = () => {
           }
         }
 
-        // Create kids forms based on add-on quantity only
-        // The main ticket automatically adds a kids add-on with quantity 1
+        // Create kids forms based on add-on quantity
         const kidsAddons = selectedAddons.filter((addon) => {
           const addonData = addons.find((a) => a.id === addon.addonId);
           return (
@@ -1670,7 +1833,23 @@ const RegistrationForm = () => {
           totalKidsQuantity += addon.quantity;
         });
 
-        const formsToCreate = totalKidsQuantity;
+        // Check if both adult and kids are selected
+        const hasAdultAddonsInKidsMain = selectedAddons.some((addon) => {
+          const addonData = addons.find((a) => a.id === addon.addonId);
+          return addonData && addonData.title.toLowerCase().includes('adult');
+        });
+
+        // Check if main ticket is kids ticket
+        const isMainTicketKids =
+          selectedBaseTicket &&
+          (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+            selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+            selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid');
+
+        // If both adult and kids are selected, use original logic (quantity = forms)
+        // If only kids are selected (either main ticket or addons), use quantity - 1 logic
+        const formsToCreate =
+          hasAdultAddonsInKidsMain || isMainTicketKids ? totalKidsQuantity : Math.max(0, totalKidsQuantity - 1);
 
         if (kidsForms.length !== formsToCreate) {
           const newKidsForms: KidsForm[] = [];
@@ -1736,7 +1915,15 @@ const RegistrationForm = () => {
           totalKidsQuantity += addon.quantity;
         });
 
-        const formsToCreate = totalKidsQuantity;
+        // Check if both adult and kids are selected
+        const hasAdultAddons = selectedAddons.some((addon) => {
+          const addonData = addons.find((a) => a.id === addon.addonId);
+          return addonData && addonData.title.toLowerCase().includes('adult');
+        });
+
+        // If both adult and kids are selected, use original logic (quantity = forms)
+        // If only kids are selected, use quantity - 1 logic
+        const formsToCreate = hasAdultAddons ? totalKidsQuantity : Math.max(0, totalKidsQuantity - 1);
 
         if (kidsForms.length !== formsToCreate) {
           const newKidsForms: KidsForm[] = [];
@@ -1758,6 +1945,64 @@ const RegistrationForm = () => {
   useEffect(() => {
     ensureFamilyMembersForFamilyPass();
   }, [selectedAddons]); // Only depend on selectedAddons to avoid infinite loops
+
+  // Effect to handle kids form management when dates change
+  useEffect(() => {
+    // Check if main ticket is kids ticket
+    const isMainTicketKids =
+      selectedBaseTicket &&
+      (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+        selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+        selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid');
+
+    if (isMainTicketKids && primaryRegistrant.startDate && primaryRegistrant.endDate) {
+      // Get kids addons
+      const kidsAddons = selectedAddons.filter((addon) => {
+        const addonData = addons.find((a) => a.id === addon.addonId);
+        return (
+          addonData &&
+          (addonData.title.toLowerCase().includes('kids') ||
+            addonData.title.toLowerCase().includes('child') ||
+            addonData.title.toLowerCase().trim() === 'kid')
+        );
+      });
+
+      // Calculate total quantity from all kids add-ons
+      let totalKidsQuantity = 0;
+      kidsAddons.forEach((addon) => {
+        totalKidsQuantity += addon.quantity;
+      });
+
+      // Check if there are adult add-ons selected
+      const hasAdultAddons = selectedAddons.some((addon) => {
+        const addonData = addons.find((a) => a.id === addon.addonId);
+        return addonData && addonData.title.toLowerCase().includes('adult');
+      });
+
+      // If only kids are selected (no adult addons), use quantity - 1 logic
+      const formsToCreate = hasAdultAddons ? totalKidsQuantity : Math.max(0, totalKidsQuantity - 1);
+
+      if (kidsForms.length !== formsToCreate) {
+        const newKidsForms: KidsForm[] = [];
+        for (let i = 0; i < formsToCreate; i++) {
+          newKidsForms.push({
+            id: `kids-${Date.now()}-${i}`,
+            firstName: '',
+            lastName: '',
+            age: 10,
+          });
+        }
+        setKidsFormsWithLogging(newKidsForms);
+      }
+    }
+  }, [
+    primaryRegistrant.startDate,
+    primaryRegistrant.endDate,
+    selectedAddons,
+    selectedBaseTicket,
+    addons,
+    kidsForms.length,
+  ]);
 
   // Immediate effect to create family members and kids forms when family pass is detected
   useEffect(() => {
@@ -1901,7 +2146,20 @@ const RegistrationForm = () => {
       return { isValid: false, message: cityValidation.message };
     }
 
-    const ageValidation = validateAdultAge(primaryRegistrant.age);
+    // Check if this is a kid-only selection for primary registrant
+    const isKidsMainTicket =
+      selectedBaseTicket &&
+      (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+        selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+        selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid');
+
+    const hasAdultAddons = selectedAddons.some((addon) => {
+      const addonData = addons.find((a) => a.id === addon.addonId);
+      return addonData && addonData.title.toLowerCase().includes('adult');
+    });
+
+    const isKidOnly = isKidsMainTicket && !hasAdultAddons;
+    const ageValidation = isKidOnly ? validateKidsAge(primaryRegistrant.age) : validateAdultAge(primaryRegistrant.age);
     if (!ageValidation.isValid) {
       scrollToField('primary-age');
       return { isValid: false, message: ageValidation.message };
@@ -2231,7 +2489,6 @@ const RegistrationForm = () => {
       setValidationErrors({});
       setSelectedAddons([]);
     } catch (error) {
-      console.error('Registration error:', error);
       setFeedback(
         error instanceof Error ? error.message : 'Network error. Please check your connection and try again.',
       );
@@ -2296,7 +2553,7 @@ const RegistrationForm = () => {
             }) ||
             (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family'));
 
-          return hasFamilyPass ? 'FAMILYPASS' : '';
+          return hasFamilyPass ? 'family-pass' : '';
         })(),
         contactInformation: {
           firstName: primaryRegistrant.firstName,
@@ -2315,7 +2572,7 @@ const RegistrationForm = () => {
           gender: 'female',
         },
         saveForFutureUse: true,
-        QRCodeCheckinQuantity: (() => {
+        qrCodeCheckinQuantity: (() => {
           // Calculate total number of people based on ticket types
 
           // Check if this is a family pass
@@ -2392,7 +2649,41 @@ const RegistrationForm = () => {
             }
             const kidsCount = kidsForms.length; // Kids forms are kids
 
-            return adultCount + kidsCount;
+            // Check if this is a kid-only selection (kid main ticket with no adult addons)
+            const isKidsMainTicket =
+              selectedBaseTicket &&
+              (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+                selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+                selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid');
+
+            const hasAdultAddons = selectedAddons.some((addon) => {
+              const addonData = addons.find((a) => a.id === addon.addonId);
+              return addonData && addonData.title.toLowerCase().includes('adult');
+            });
+
+            const isKidOnly = isKidsMainTicket && !hasAdultAddons;
+
+            if (isKidOnly) {
+              // For kid-only selections, use the actual quantity from addons
+              const kidsAddons = selectedAddons.filter((addon) => {
+                const addonData = addons.find((a) => a.id === addon.addonId);
+                return (
+                  addonData &&
+                  (addonData.title.toLowerCase().includes('kids') ||
+                    addonData.title.toLowerCase().includes('child') ||
+                    addonData.title.toLowerCase().trim() === 'kid')
+                );
+              });
+
+              let totalKidsQuantity = 0;
+              kidsAddons.forEach((addon) => {
+                totalKidsQuantity += addon.quantity;
+              });
+
+              return totalKidsQuantity;
+            } else {
+              return adultCount + kidsCount;
+            }
           }
         })(),
         discoveryMethod: '',
@@ -2517,11 +2808,48 @@ const RegistrationForm = () => {
               );
             }
 
+            // Check if this is a kid-only selection (kid main ticket with no adult addons)
+            const isKidsMainTicket =
+              selectedBaseTicket &&
+              (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+                selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+                selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid');
+
+            const hasAdultAddons = selectedAddons.some((addon) => {
+              const addonData = addons.find((a) => a.id === addon.addonId);
+              return addonData && addonData.title.toLowerCase().includes('adult');
+            });
+
+            const isKidOnly = isKidsMainTicket && !hasAdultAddons;
+
             // Add kids tickets if any - use same logic as addon processing
-            if (kidsCount > 0) {
-              paymentSummaryParts.push(
-                `${kidsCount} kids ticket${kidsCount > 1 ? 's' : ''} x ${totalDays} day${totalDays > 1 ? 's' : ''} on ${formattedDates}`,
-              );
+            if (kidsCount > 0 || isKidOnly) {
+              if (isKidOnly) {
+                // For kid-only selections, use the actual quantity from addons
+                const kidsAddons = selectedAddons.filter((addon) => {
+                  const addonData = addons.find((a) => a.id === addon.addonId);
+                  return (
+                    addonData &&
+                    (addonData.title.toLowerCase().includes('kids') ||
+                      addonData.title.toLowerCase().includes('child') ||
+                      addonData.title.toLowerCase().trim() === 'kid')
+                  );
+                });
+
+                let totalKidsQuantity = 0;
+                kidsAddons.forEach((addon) => {
+                  totalKidsQuantity += addon.quantity;
+                });
+
+                paymentSummaryParts.push(
+                  `${totalKidsQuantity} kids ticket${totalKidsQuantity > 1 ? 's' : ''} x ${totalDays} day${totalDays > 1 ? 's' : ''} on ${formattedDates}`,
+                );
+              } else {
+                // For other cases, use the existing logic
+                paymentSummaryParts.push(
+                  `${kidsCount} kids ticket${kidsCount > 1 ? 's' : ''} x ${totalDays} day${totalDays > 1 ? 's' : ''} on ${formattedDates}`,
+                );
+              }
             }
 
             // Add other addons (dandiya sticks, etc.)
@@ -2572,7 +2900,6 @@ const RegistrationForm = () => {
           }
 
           return paymentSummaryParts.join(' | ');
-
         })(),
         ticketType: (() => {
           // Check if Day Pass is selected (from addons) - this takes precedence over base tickets
@@ -2607,7 +2934,7 @@ const RegistrationForm = () => {
             if (hasAdultsInDayPass && hasKidsInDayPass) {
               return 'Adult'; // When both are selected, use Adult as main ticket type
             } else if (hasKidsInDayPass) {
-              return 'Kid Pass';
+              return 'Kid';
             } else if (hasAdultsInDayPass) {
               return 'Adult';
             }
@@ -2665,7 +2992,7 @@ const RegistrationForm = () => {
               selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
               selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid')
           ) {
-            return 'Kid Pass';
+            return 'Kid';
           }
 
           return selectedBaseTicket ? selectedBaseTicket.ticketName : '';
@@ -2722,9 +3049,9 @@ const RegistrationForm = () => {
           // Add kids forms (kids tickets)
           kidsForms.forEach((form) => {
             // Determine ticketType for kids
-            let kidsTicketType = 'Kids'; // default
+            let kidsTicketType = 'Kid'; // default to Kid for kids pass tickets
             if (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family')) {
-              kidsTicketType = 'Kid Pass';
+              kidsTicketType = 'Kid';
             } else if (
               selectedBaseTicket &&
               selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass') &&
@@ -2860,8 +3187,8 @@ const RegistrationForm = () => {
                 }
               }
 
-              // Kids: Get addons for ALL days (no base ticket for kids)
-              if (kidsCount > 0) {
+              // Kids: Get addons for ALL days (no base ticket for kids) - only if more than 1 day
+              if (totalDays > 1 && kidsCount > 0) {
                 const kidsAddon = addons.find(
                   (a) =>
                     a.title.toLowerCase().includes('kids') ||
@@ -2869,12 +3196,12 @@ const RegistrationForm = () => {
                     a.title.toLowerCase().trim() === 'kid',
                 );
                 if (kidsAddon) {
-                  const kidsAddonQuantity = kidsCount * totalDays;
+                  const kidsAddonQuantity = kidsCount * (totalDays - 1);
                   addonItems.push({
                     eventAddonId: kidsAddon.id,
                     quantity: kidsAddonQuantity,
                     usdPrice: parseFloat(kidsAddon.usdPrice),
-                    note: `${kidsCount} kids × ${totalDays} full days = ${kidsAddonQuantity}`,
+                    note: `${kidsCount} kids × ${totalDays - 1} additional days = ${kidsAddonQuantity}`,
                   });
                 }
               }
@@ -2922,8 +3249,8 @@ const RegistrationForm = () => {
             } else if (isKidsMainTicket) {
               // Kids main ticket logic - only add kids addons for full days
 
-              // Kids: Get addons for ALL days (no base ticket for kids)
-              if (kidsCount > 0) {
+              // Kids: Get addons for additional days only (base day is covered by base ticket)
+              if (kidsCount > 0 || (isKidsMainTicket && selectedAddons.length > 0)) {
                 const kidsAddon = addons.find(
                   (a) =>
                     a.title.toLowerCase().includes('kids') ||
@@ -2931,14 +3258,52 @@ const RegistrationForm = () => {
                     a.title.toLowerCase().trim() === 'kid',
                 );
                 if (kidsAddon) {
-                  // For kids main ticket, exclude primary registrant from addon quantity
-                  const kidsAddonQuantity = kidsForms.length * totalDays;
-                  addonItems.push({
-                    eventAddonId: kidsAddon.id,
-                    quantity: kidsAddonQuantity,
-                    usdPrice: parseFloat(kidsAddon.usdPrice),
-                    note: `${kidsForms.length} kids × ${totalDays} full days = ${kidsAddonQuantity}`,
+                  // Check if this is a kid-only selection
+                  const hasAdultAddons = selectedAddons.some((addon) => {
+                    const addonData = addons.find((a) => a.id === addon.addonId);
+                    return addonData && addonData.title.toLowerCase().includes('adult');
                   });
+
+                  const isKidOnly = isKidsMainTicket && !hasAdultAddons;
+
+                  if (isKidOnly) {
+                    // For kid-only selections, use quantity * (days - 1)
+                    const kidsAddons = selectedAddons.filter((addon) => {
+                      const addonData = addons.find((a) => a.id === addon.addonId);
+                      return (
+                        addonData &&
+                        (addonData.title.toLowerCase().includes('kids') ||
+                          addonData.title.toLowerCase().includes('child') ||
+                          addonData.title.toLowerCase().trim() === 'kid')
+                      );
+                    });
+
+                    let totalKidsQuantity = 0;
+                    kidsAddons.forEach((addon) => {
+                      totalKidsQuantity += addon.quantity;
+                    });
+
+                    const kidsAddonQuantity = totalKidsQuantity * (totalDays - 1);
+
+                    // Only add addon if quantity is greater than 0
+                    if (kidsAddonQuantity > 0) {
+                      addonItems.push({
+                        eventAddonId: kidsAddon.id,
+                        quantity: kidsAddonQuantity,
+                        usdPrice: parseFloat(kidsAddon.usdPrice),
+                        note: `${totalKidsQuantity} kids × ${totalDays - 1} additional days = ${kidsAddonQuantity}`,
+                      });
+                    }
+                  } else {
+                    // For other cases, use existing logic
+                    const kidsAddonQuantity = kidsForms.length * totalDays;
+                    addonItems.push({
+                      eventAddonId: kidsAddon.id,
+                      quantity: kidsAddonQuantity,
+                      usdPrice: parseFloat(kidsAddon.usdPrice),
+                      note: `${kidsForms.length} kids × ${totalDays} full days = ${kidsAddonQuantity}`,
+                    });
+                  }
                 }
               }
 
@@ -3266,7 +3631,7 @@ const RegistrationForm = () => {
                     id: kidsAddon.id,
                     name:
                       selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family')
-                        ? 'Kid Pass'
+                        ? 'Kid'
                         : 'Kids',
                     startDate: primaryRegistrant.startDate
                       ? new Date(primaryRegistrant.startDate).toISOString()
@@ -3274,7 +3639,7 @@ const RegistrationForm = () => {
                     endDate: primaryRegistrant.endDate
                       ? new Date(primaryRegistrant.endDate).toISOString()
                       : new Date().toISOString(),
-                    description: `Registration for ${selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family') ? 'Kid Pass' : 'Kids'} - Quantity: ${kidsCount}`,
+                    description: `Registration for ${selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family') ? 'Kid' : 'Kids'} - Quantity: ${kidsCount}`,
                   });
                 }
               }
@@ -3311,7 +3676,7 @@ const RegistrationForm = () => {
                     id: kidsAddon.id,
                     name:
                       selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family')
-                        ? 'Kid Pass'
+                        ? 'Kid'
                         : 'Kids',
                     startDate: primaryRegistrant.startDate
                       ? new Date(primaryRegistrant.startDate).toISOString()
@@ -3319,7 +3684,7 @@ const RegistrationForm = () => {
                     endDate: primaryRegistrant.endDate
                       ? new Date(primaryRegistrant.endDate).toISOString()
                       : new Date().toISOString(),
-                    description: `Registration for ${selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family') ? 'Kid Pass' : 'Kids'} - Quantity: ${kidsCount}`,
+                    description: `Registration for ${selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family') ? 'Kid' : 'Kids'} - Quantity: ${kidsCount}`,
                   });
                 }
               }
@@ -3459,8 +3824,8 @@ const RegistrationForm = () => {
       try {
         const errorData = (await response.json()) as { message?: string; error?: string };
         errorMessage = errorData.message || errorData.error || errorMessage;
-      } catch (parseError) {
-        console.error('Failed to parse error response:', parseError);
+      } catch {
+        // Ignore parsing errors and use default error message
       }
 
       throw new Error(errorMessage);
@@ -3484,8 +3849,7 @@ const RegistrationForm = () => {
       };
 
       return parsedResponse;
-    } catch (parseError) {
-      console.error('Failed to parse JSON response:', parseError);
+    } catch {
       if (!isForPayment) {
         return { success: true };
       }
@@ -3507,7 +3871,6 @@ const RegistrationForm = () => {
 
       setIsSubmitting(false);
     } catch (error) {
-      console.error('Payment setup error:', error);
       setFeedback(error instanceof Error ? error.message : 'Technical error. Please try again later.');
       setIsSubmitting(false);
     }
@@ -3623,8 +3986,8 @@ const RegistrationForm = () => {
       if (!response.ok) {
         console.warn('Signups API call failed:', response.status, response.statusText);
       }
-    } catch (error) {
-      console.warn('Error calling signups API:', error);
+    } catch {
+      // Silently handle error
     }
   };
 
