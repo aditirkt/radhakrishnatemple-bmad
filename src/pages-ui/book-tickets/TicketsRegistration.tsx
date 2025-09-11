@@ -86,7 +86,7 @@ const RegistrationForm = () => {
         setAll11DayPassCounters({ adult: 1, kids: 1 });
 
         // Clear forms when switching to All 11 Day Pass from any other ticket type
-        if (!isCurrentAll11DayPass || selectedBaseTicket?.ticketId !== ticketId) {
+        if (!isCurrentAll11DayPass) {
           setFamilyMembers([]);
           setKidsForms([]);
         }
@@ -658,11 +658,6 @@ const RegistrationForm = () => {
 
   // All 11 Day Pass counter values
   const [all11DayPassCounters, setAll11DayPassCounters] = useState({ adult: 1, kids: 1 });
-
-  // Debug wrapper for setKidsForms
-  const setKidsFormsWithLogging = (newKidsForms: KidsForm[] | ((prev: KidsForm[]) => KidsForm[])) => {
-    setKidsForms(newKidsForms);
-  };
 
   const [feedback, setFeedback] = useState('');
   const [showWhatsAppLink, setShowWhatsAppLink] = useState(false);
@@ -1539,7 +1534,7 @@ const RegistrationForm = () => {
       }
       // Clear kids forms when adult counter is changed
       setKidsForms([]);
-    } else {
+    } else if (ticketType === 'kids') {
       // For Kids counter, create kids forms
       if (formCount === 0) {
         // Clear kids forms if quantity is 1
@@ -1861,7 +1856,7 @@ const RegistrationForm = () => {
               age: 10,
             });
           }
-          setKidsFormsWithLogging(newKidsForms);
+          setKidsForms(newKidsForms);
         }
       } else {
         // For other ticket types (but not kids main ticket), use quantity - 1 logic for adults
@@ -1935,7 +1930,7 @@ const RegistrationForm = () => {
               age: 10,
             });
           }
-          setKidsFormsWithLogging(newKidsForms);
+          setKidsForms(newKidsForms);
         }
       }
     }
@@ -1948,6 +1943,13 @@ const RegistrationForm = () => {
 
   // Effect to handle kids form management when dates change
   useEffect(() => {
+    // Skip this useEffect for All 11 Day Pass tickets (they use counter-based management)
+    const isAll11DayPass =
+      selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
+    if (isAll11DayPass) {
+      return; // Skip this useEffect for All 11 Day Pass tickets
+    }
+
     // Check if main ticket is kids ticket
     const isMainTicketKids =
       selectedBaseTicket &&
@@ -1992,7 +1994,7 @@ const RegistrationForm = () => {
             age: 10,
           });
         }
-        setKidsFormsWithLogging(newKidsForms);
+        setKidsForms(newKidsForms);
       }
     }
   }, [

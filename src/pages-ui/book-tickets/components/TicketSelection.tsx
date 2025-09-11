@@ -40,7 +40,6 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
           // For Day Pass tickets, we don't need to auto-select a base ticket
           // because Day Pass tickets are addons, not base tickets
           // The base ticket selection should be handled separately
-          console.log('Day Pass addon selected:', ticket.title);
         }
       }
     }
