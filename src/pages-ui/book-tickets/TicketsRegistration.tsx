@@ -2315,7 +2315,7 @@ const RegistrationForm = () => {
           gender: 'female',
         },
         saveForFutureUse: true,
-        QRCodeCheckinQuantity: (() => {
+        qrCodeCheckinQuantity: (() => {
           // Calculate total number of people based on ticket types
 
           // Check if this is a family pass
