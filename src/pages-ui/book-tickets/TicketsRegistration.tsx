@@ -1943,12 +1943,14 @@ const RegistrationForm = () => {
 
   // Effect to handle kids form management when dates change
   useEffect(() => {
+
     // Skip this useEffect for All 11 Day Pass tickets (they use counter-based management)
     const isAll11DayPass =
       selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
     if (isAll11DayPass) {
       return; // Skip this useEffect for All 11 Day Pass tickets
     }
+
 
     // Check if main ticket is kids ticket
     const isMainTicketKids =
@@ -1994,7 +1996,9 @@ const RegistrationForm = () => {
             age: 10,
           });
         }
+
         setKidsForms(newKidsForms);
+
       }
     }
   }, [
