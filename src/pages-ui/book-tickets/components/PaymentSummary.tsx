@@ -1,18 +1,20 @@
 import React from 'react';
 
-import { PrimaryRegistrant, SelectedBaseTicket, SelectedAddon, EventAddon } from '../types';
+import { PrimaryRegistrant, SelectedBaseTicket, SelectedAddon, EventAddon, EventTicket } from '../types';
 
 interface PaymentSummaryProps {
   primaryRegistrant: PrimaryRegistrant;
   selectedBaseTicket: SelectedBaseTicket | null;
   selectedAddons: SelectedAddon[];
   addons: EventAddon[];
+  baseTickets: EventTicket[];
   getTotalPrice: () => number;
   totalAmount: number | null;
   isSubmitting: boolean;
   onBack: () => void;
   onProceedToPayment: () => void;
   all11DayPassCounters?: { adult: number; kids: number };
+  all11DayPassCheckboxes?: { adult: boolean; kids: boolean };
 }
 
 const PaymentSummary: React.FC<PaymentSummaryProps> = ({
@@ -20,12 +22,14 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
   selectedBaseTicket,
   selectedAddons,
   addons,
+  baseTickets,
   getTotalPrice,
   totalAmount,
   isSubmitting,
   onBack,
   onProceedToPayment,
   all11DayPassCounters = { adult: 1, kids: 1 },
+  all11DayPassCheckboxes = { adult: false, kids: false },
 }) => {
   // Calculate number of days between start and end date
   const calculateDays = (startDate: string, endDate: string): number => {
@@ -188,52 +192,157 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
               selectedBaseTicket.ticketName !== 'Adult' &&
               selectedBaseTicket.ticketName !== 'Kid' &&
               selectedBaseTicket.ticketName !== 'Garba Workshop' && (
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-primaryDark/10 rounded-full flex items-center justify-center">
-                      <svg className="w-5 h-5 text-primaryDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"
-                        />
-                      </svg>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-gray-900 text-base">{selectedBaseTicket.ticketName}</h4>
-                      {selectedBaseTicket.ticketType === 'family-pass' && (
-                        <p className="text-gray-500 text-sm">Family Pass • {days} days</p>
-                      )}
-                      {selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass') && (
-                        <p className="text-gray-500 text-sm">
-                          {selectedBaseTicket.ticketName.toLowerCase().includes('adult') && (
-                            <span>Quantity: {all11DayPassCounters.adult}</span>
+                <div className="space-y-3">
+                  {/* Show both adult and kids tickets when both checkboxes are selected */}
+                  {selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass') &&
+                  all11DayPassCheckboxes.adult &&
+                  all11DayPassCheckboxes.kids ? (
+                    <>
+                      {/* Adult Ticket */}
+                      <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-10 h-10 bg-primaryDark/10 rounded-full flex items-center justify-center">
+                            <svg
+                              className="w-5 h-5 text-primaryDark"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"
+                              />
+                            </svg>
+                          </div>
+                          <div>
+                            <h4 className="font-semibold text-gray-900 text-base">All 11 Day Pass - Adult</h4>
+                            <p className="text-gray-500 text-sm">Quantity: {all11DayPassCounters.adult}</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          {(() => {
+                            const adultTicket = baseTickets.find(
+                              (t) =>
+                                t.name.toLowerCase().includes('all 11 day pass') &&
+                                t.name.toLowerCase().includes('adult'),
+                            );
+                            const adultPrice = adultTicket ? adultTicket.price : selectedBaseTicket.price;
+                            return (
+                              <>
+                                <p className="text-lg font-bold text-primaryDark">
+                                  ${adultPrice * all11DayPassCounters.adult}
+                                </p>
+                                <p className="text-gray-500 text-sm">${adultPrice} each</p>
+                              </>
+                            );
+                          })()}
+                        </div>
+                      </div>
+
+                      {/* Kids Ticket */}
+                      <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-10 h-10 bg-primaryDark/10 rounded-full flex items-center justify-center">
+                            <svg
+                              className="w-5 h-5 text-primaryDark"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"
+                              />
+                            </svg>
+                          </div>
+                          <div>
+                            <h4 className="font-semibold text-gray-900 text-base">All 11 Day Pass - Kids</h4>
+                            <p className="text-gray-500 text-sm">Quantity: {all11DayPassCounters.kids}</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          {(() => {
+                            const kidsTicket = baseTickets.find(
+                              (t) =>
+                                t.name.toLowerCase().includes('all 11 day pass') &&
+                                t.name.toLowerCase().includes('kids'),
+                            );
+                            const kidsPrice = kidsTicket ? kidsTicket.price : selectedBaseTicket.price;
+                            return (
+                              <>
+                                <p className="text-lg font-bold text-primaryDark">
+                                  ${kidsPrice * all11DayPassCounters.kids}
+                                </p>
+                                <p className="text-gray-500 text-sm">${kidsPrice} each</p>
+                              </>
+                            );
+                          })()}
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    /* Regular single ticket display */
+                    <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                      <div className="flex items-center space-x-3">
+                        <div className="w-10 h-10 bg-primaryDark/10 rounded-full flex items-center justify-center">
+                          <svg
+                            className="w-5 h-5 text-primaryDark"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"
+                            />
+                          </svg>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-gray-900 text-base">{selectedBaseTicket.ticketName}</h4>
+                          {selectedBaseTicket.ticketType === 'family-pass' && (
+                            <p className="text-gray-500 text-sm">Family Pass • {days} days</p>
                           )}
-                          {selectedBaseTicket.ticketName.toLowerCase().includes('kids') && (
-                            <span>Quantity: {all11DayPassCounters.kids}</span>
+                          {selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass') && (
+                            <p className="text-gray-500 text-sm">
+                              {selectedBaseTicket.ticketName.toLowerCase().includes('adult') && (
+                                <span>Quantity: {all11DayPassCounters.adult}</span>
+                              )}
+                              {selectedBaseTicket.ticketName.toLowerCase().includes('kids') && (
+                                <span>Quantity: {all11DayPassCounters.kids}</span>
+                              )}
+                            </p>
                           )}
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-lg font-bold text-primaryDark">
+                          $
+                          {selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass')
+                            ? (() => {
+                                if (selectedBaseTicket.ticketName.toLowerCase().includes('adult')) {
+                                  return selectedBaseTicket.price * all11DayPassCounters.adult;
+                                } else {
+                                  return selectedBaseTicket.price * all11DayPassCounters.kids;
+                                }
+                              })()
+                            : selectedBaseTicket.price}
                         </p>
-                      )}
+                        <p className="text-gray-500 text-sm">
+                          {selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass')
+                            ? `$${selectedBaseTicket.price} each`
+                            : selectedBaseTicket.ticketType === 'family-pass'
+                              ? 'Family Pass'
+                              : 'Fixed Price'}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-lg font-bold text-primaryDark">
-                      $
-                      {selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass')
-                        ? selectedBaseTicket.ticketName.toLowerCase().includes('adult')
-                          ? selectedBaseTicket.price * all11DayPassCounters.adult
-                          : selectedBaseTicket.price * all11DayPassCounters.kids
-                        : selectedBaseTicket.price}
-                    </p>
-                    <p className="text-gray-500 text-sm">
-                      {selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass')
-                        ? `$${selectedBaseTicket.price} each`
-                        : selectedBaseTicket.ticketType === 'family-pass'
-                          ? 'Family Pass'
-                          : 'Fixed Price'}
-                    </p>
-                  </div>
+                  )}
                 </div>
               )}
 

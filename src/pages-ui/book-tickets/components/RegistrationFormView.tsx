@@ -43,6 +43,8 @@ interface RegistrationFormViewProps {
   onEnsureFamilyMembers: () => void;
   onAll11DayPassCounterChange: (ticketType: 'adult' | 'kids', quantity: number) => void;
   all11DayPassCounters?: { adult: number; kids: number };
+  onAll11DayPassCheckboxChange: (ticketType: 'adult' | 'kids', checked: boolean) => void;
+  all11DayPassCheckboxes?: { adult: boolean; kids: boolean };
   isWithinGarbaDateRange?: (startDate: string, endDate: string) => boolean;
   hasKidsGarbaDates?: (startDate: string, endDate: string) => boolean;
   hasYouthGarbaDates?: (startDate: string, endDate: string) => boolean;
@@ -76,6 +78,8 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   onEnsureFamilyMembers,
   onAll11DayPassCounterChange,
   all11DayPassCounters = { adult: 1, kids: 1 },
+  onAll11DayPassCheckboxChange,
+  all11DayPassCheckboxes = { adult: false, kids: false },
   isWithinGarbaDateRange,
   hasKidsGarbaDates,
   hasYouthGarbaDates,
@@ -114,9 +118,16 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
     const hasKids = hasKidsInAgeRange?.() ?? false;
     const hasYouth = hasYouthInAgeRange?.() ?? false;
 
+    // Check if any All 11 Day Pass ticket is selected
+    const hasAll11DayPass =
+      selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
+
+    // Check if All 11 Day Pass - Adult is selected
+    const hasAll11DayPassAdult = hasAll11DayPass && selectedBaseTicket.ticketName.toLowerCase().includes('adult');
+
     // Determine if checkboxes should be shown and enabled
-    const showKidsGarba = isWithinGarbaRange && hasKidsDates && hasKids;
-    const showYouthGarba = isWithinGarbaRange && hasYouthDates && hasYouth;
+    const showKidsGarba = hasAll11DayPass || (isWithinGarbaRange && hasKidsDates && hasKids);
+    const showYouthGarba = hasAll11DayPassAdult || (isWithinGarbaRange && hasYouthDates && hasYouth);
 
     // Unselect checkboxes when they are hidden
     if (!showKidsGarba && primaryRegistrant.kidsGarba) {
@@ -132,6 +143,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
     primaryRegistrant.youthGarba,
     familyMembers,
     kidsForms,
+    selectedBaseTicket,
     isWithinGarbaDateRange,
     hasKidsGarbaDates,
     hasYouthGarbaDates,
@@ -287,120 +299,164 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                         return null;
                       }
 
+                      // Check if this is an All 11 Day Pass ticket
+                      const isAll11DayPass = ticket.name.toLowerCase().includes('all 11 day pass');
+                      const isAdultTicket = ticket.name.toLowerCase().includes('adult');
+                      const isKidsTicket = ticket.name.toLowerCase().includes('kids');
+
                       return (
                         <div
                           key={ticket.id}
-                          className={`relative transition-all duration-300 p-3 rounded-lg border cursor-pointer ${
-                            selectedBaseTicket?.ticketId === ticket.id
-                              ? 'bg-gradient-to-r from-purple-500/20 to-purple-600/20 border-purple-400/40 shadow-lg'
-                              : 'bg-purple-500/5 border-purple-400/20 hover:border-purple-400/30 hover:bg-purple-500/10'
+                          className={`relative transition-all duration-300 p-3 rounded-lg border ${
+                            isAll11DayPass
+                              ? `cursor-default ${
+                                  (isAdultTicket && all11DayPassCheckboxes.adult) ||
+                                  (isKidsTicket && all11DayPassCheckboxes.kids)
+                                    ? 'bg-gradient-to-r from-purple-500/20 to-purple-600/20 border-purple-400/40 shadow-lg'
+                                    : 'bg-purple-500/5 border-purple-400/20'
+                                }`
+                              : `cursor-pointer ${
+                                  selectedBaseTicket?.ticketId === ticket.id
+                                    ? 'bg-gradient-to-r from-purple-500/20 to-purple-600/20 border-purple-400/40 shadow-lg'
+                                    : 'bg-purple-500/5 border-purple-400/20 hover:border-purple-400/30 hover:bg-purple-500/10'
+                                }`
                           }`}
                           onClick={() => {
-                            // Only select if not already selected (prevent deselection)
-                            if (selectedBaseTicket?.ticketId !== ticket.id) {
+                            // Only handle click for non-All 11 Day Pass tickets
+                            if (!isAll11DayPass && selectedBaseTicket?.ticketId !== ticket.id) {
                               onBaseTicketSelection(ticket.id);
                             }
                           }}
                         >
                           <div className="flex items-center space-x-3">
                             <div className="relative mt-0.5">
-                              <input
-                                type="radio"
-                                id={`base-ticket-${ticket.id}`}
-                                name="baseTicketType"
-                                checked={selectedBaseTicket?.ticketId === ticket.id}
-                                onChange={() => {
-                                  // Only select if not already selected (prevent deselection)
-                                  if (selectedBaseTicket?.ticketId !== ticket.id) {
-                                    onBaseTicketSelection(ticket.id);
+                              {isAll11DayPass ? (
+                                // Checkbox for All 11 Day Pass tickets
+                                <input
+                                  type="checkbox"
+                                  id={`base-ticket-${ticket.id}`}
+                                  key={`checkbox-${ticket.id}-${all11DayPassCheckboxes.adult}-${all11DayPassCheckboxes.kids}`}
+                                  checked={
+                                    (isAdultTicket && all11DayPassCheckboxes.adult) ||
+                                    (isKidsTicket && all11DayPassCheckboxes.kids)
                                   }
-                                }}
-                                className="hidden"
-                              />
-                              <div
-                                className={`flex items-center justify-center w-4 h-4 rounded-full border transition-all duration-300 ${
-                                  selectedBaseTicket?.ticketId === ticket.id
-                                    ? 'bg-gradient-to-r from-purple-500 to-purple-600 border-purple-500 text-white'
-                                    : 'border-purple-400/40 hover:border-purple-400/60'
-                                }`}
-                              >
-                                {selectedBaseTicket?.ticketId === ticket.id && (
-                                  <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
-                                )}
-                              </div>
+                                  onChange={(e) => {
+                                    if (isAdultTicket) {
+                                      onAll11DayPassCheckboxChange('adult', e.target.checked);
+                                    } else if (isKidsTicket) {
+                                      onAll11DayPassCheckboxChange('kids', e.target.checked);
+                                    }
+                                  }}
+                                  className="w-4 h-4 text-purple-600 bg-white border-2 border-purple-400 rounded focus:ring-purple-500 focus:ring-2 cursor-pointer accent-purple-600"
+                                />
+                              ) : (
+                                // Radio button for other tickets
+                                <>
+                                  <input
+                                    type="radio"
+                                    id={`base-ticket-${ticket.id}`}
+                                    name="baseTicketType"
+                                    checked={selectedBaseTicket?.ticketId === ticket.id}
+                                    onChange={() => {
+                                      // Only select if not already selected (prevent deselection)
+                                      if (selectedBaseTicket?.ticketId !== ticket.id) {
+                                        onBaseTicketSelection(ticket.id);
+                                      }
+                                    }}
+                                    className="hidden"
+                                  />
+                                  <div
+                                    className={`flex items-center justify-center w-4 h-4 rounded-full border transition-all duration-300 ${
+                                      selectedBaseTicket?.ticketId === ticket.id
+                                        ? 'bg-gradient-to-r from-purple-500 to-purple-600 border-purple-500 text-white'
+                                        : 'border-purple-400/40 hover:border-purple-400/60'
+                                    }`}
+                                  >
+                                    {selectedBaseTicket?.ticketId === ticket.id && (
+                                      <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                    )}
+                                  </div>
+                                </>
+                              )}
                             </div>
                             <div className="flex-1">
                               <div className="flex items-center justify-between">
                                 <h3 className="text-base font-medium text-white">{ticket.name}</h3>
 
-                                {/* Counter for All 11 Day Pass tickets */}
-                                {ticket.name.toLowerCase().includes('all 11 day pass') && (
-                                  <div className="flex items-center gap-1">
-                                    <button
-                                      type="button"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        const isAdult = ticket.name.toLowerCase().includes('adult');
-                                        const currentCounter = isAdult
-                                          ? all11DayPassAdultCounter
-                                          : all11DayPassKidsCounter;
-                                        const setCounter = isAdult
-                                          ? setAll11DayPassAdultCounter
-                                          : setAll11DayPassKidsCounter;
+                                {/* Counter for All 11 Day Pass tickets - only show when checkbox is checked */}
+                                {ticket.name.toLowerCase().includes('all 11 day pass') &&
+                                  ((isAdultTicket && all11DayPassCheckboxes.adult) ||
+                                    (isKidsTicket && all11DayPassCheckboxes.kids)) && (
+                                    <div className="flex items-center gap-1">
+                                      <button
+                                        type="button"
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          const isAdult = ticket.name.toLowerCase().includes('adult');
+                                          const currentCounter = isAdult
+                                            ? all11DayPassAdultCounter
+                                            : all11DayPassKidsCounter;
+                                          const setCounter = isAdult
+                                            ? setAll11DayPassAdultCounter
+                                            : setAll11DayPassKidsCounter;
 
-                                        if (currentCounter > 1) {
-                                          const newCounter = currentCounter - 1;
-                                          setCounter(newCounter);
-                                          onAll11DayPassCounterChange(isAdult ? 'adult' : 'kids', newCounter);
+                                          if (currentCounter > 1) {
+                                            const newCounter = currentCounter - 1;
+                                            setCounter(newCounter);
+                                            onAll11DayPassCounterChange(isAdult ? 'adult' : 'kids', newCounter);
+                                          }
+                                        }}
+                                        disabled={
+                                          !(
+                                            (isAdultTicket && all11DayPassCheckboxes.adult) ||
+                                            (isKidsTicket && all11DayPassCheckboxes.kids)
+                                          ) ||
+                                          (ticket.name.toLowerCase().includes('adult')
+                                            ? all11DayPassAdultCounter <= 1
+                                            : all11DayPassKidsCounter <= 1)
                                         }
-                                      }}
-                                      disabled={
-                                        !selectedBaseTicket ||
-                                        selectedBaseTicket.ticketId !== ticket.id ||
-                                        (ticket.name.toLowerCase().includes('adult')
-                                          ? all11DayPassAdultCounter <= 1
-                                          : all11DayPassKidsCounter <= 1)
-                                      }
-                                      className="flex size-5 items-center justify-center rounded bg-white/20 text-xs font-semibold text-white hover:bg-white/30 disabled:cursor-not-allowed disabled:opacity-50"
-                                    >
-                                      -
-                                    </button>
-                                    <span className="w-6 text-center text-white text-xs font-semibold">
-                                      {ticket.name.toLowerCase().includes('adult')
-                                        ? all11DayPassAdultCounter
-                                        : all11DayPassKidsCounter}
-                                    </span>
-                                    <button
-                                      type="button"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        const isAdult = ticket.name.toLowerCase().includes('adult');
-                                        const currentCounter = isAdult
+                                        className="flex size-5 items-center justify-center rounded bg-white/20 text-xs font-semibold text-white hover:bg-white/30 disabled:cursor-not-allowed disabled:opacity-50"
+                                      >
+                                        -
+                                      </button>
+                                      <span className="w-6 text-center text-white text-xs font-semibold">
+                                        {ticket.name.toLowerCase().includes('adult')
                                           ? all11DayPassAdultCounter
-                                          : all11DayPassKidsCounter;
-                                        const setCounter = isAdult
-                                          ? setAll11DayPassAdultCounter
-                                          : setAll11DayPassKidsCounter;
+                                          : all11DayPassKidsCounter}
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          const isAdult = ticket.name.toLowerCase().includes('adult');
+                                          const currentCounter = isAdult
+                                            ? all11DayPassAdultCounter
+                                            : all11DayPassKidsCounter;
+                                          const setCounter = isAdult
+                                            ? setAll11DayPassAdultCounter
+                                            : setAll11DayPassKidsCounter;
 
-                                        if (currentCounter < 10) {
-                                          const newCounter = currentCounter + 1;
-                                          setCounter(newCounter);
-                                          onAll11DayPassCounterChange(isAdult ? 'adult' : 'kids', newCounter);
+                                          if (currentCounter < 10) {
+                                            const newCounter = currentCounter + 1;
+                                            setCounter(newCounter);
+                                            onAll11DayPassCounterChange(isAdult ? 'adult' : 'kids', newCounter);
+                                          }
+                                        }}
+                                        disabled={
+                                          !(
+                                            (isAdultTicket && all11DayPassCheckboxes.adult) ||
+                                            (isKidsTicket && all11DayPassCheckboxes.kids)
+                                          ) ||
+                                          (ticket.name.toLowerCase().includes('adult')
+                                            ? all11DayPassAdultCounter >= 10
+                                            : all11DayPassKidsCounter >= 10)
                                         }
-                                      }}
-                                      disabled={
-                                        !selectedBaseTicket ||
-                                        selectedBaseTicket.ticketId !== ticket.id ||
-                                        (ticket.name.toLowerCase().includes('adult')
-                                          ? all11DayPassAdultCounter >= 10
-                                          : all11DayPassKidsCounter >= 10)
-                                      }
-                                      className="flex size-5 items-center justify-center rounded bg-white/20 text-xs font-semibold text-white hover:bg-white/30 disabled:cursor-not-allowed disabled:opacity-50"
-                                    >
-                                      +
-                                    </button>
-                                  </div>
-                                )}
+                                        className="flex size-5 items-center justify-center rounded bg-white/20 text-xs font-semibold text-white hover:bg-white/30 disabled:cursor-not-allowed disabled:opacity-50"
+                                      >
+                                        +
+                                      </button>
+                                    </div>
+                                  )}
 
                                 {ticket.name.toLowerCase().includes('family') && (
                                   <span className="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded-full border border-green-500/40">
@@ -667,11 +723,16 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                 );
               });
 
+              // Check if both All 11 Day Pass checkboxes are selected
+              const bothAll11DayPassSelected = all11DayPassCheckboxes.adult && all11DayPassCheckboxes.kids;
+
               // Show kids forms when there are kids forms and:
               // 1. Any base ticket is selected (kids forms can be shown with any base ticket)
               // 2. No base ticket but kid addons are selected
+              // 3. Both All 11 Day Pass checkboxes are selected (regardless of quantity)
               const shouldShowKidsForms =
-                kidsForms.length > 0 && (!!selectedBaseTicket || (!selectedBaseTicket && hasKidAddons));
+                kidsForms.length > 0 &&
+                (!!selectedBaseTicket || (!selectedBaseTicket && hasKidAddons) || bothAll11DayPassSelected);
 
               return shouldShowKidsForms ? (
                 <div className="space-y-4">
@@ -733,13 +794,21 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                       const hasKids = hasKidsInAgeRange?.() ?? false;
                       const hasYouth = hasYouthInAgeRange?.() ?? false;
 
+                      // Check if any All 11 Day Pass ticket is selected
+                      const hasAll11DayPass =
+                        selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
+
+                      // Check if All 11 Day Pass - Adult is selected
+                      const hasAll11DayPassAdult =
+                        hasAll11DayPass && selectedBaseTicket.ticketName.toLowerCase().includes('adult');
+
                       // Determine if checkboxes should be shown and enabled
                       // Family Pass can attend both Kids and Youth Garba if they have eligible participants
-                      const showKidsGarba = isWithinGarbaRange && hasKidsDates && hasKids;
-                      const showYouthGarba = isWithinGarbaRange && hasYouthDates && hasYouth;
+                      const showKidsGarba = hasAll11DayPass || (isWithinGarbaRange && hasKidsDates && hasKids);
+                      const showYouthGarba = hasAll11DayPassAdult || (isWithinGarbaRange && hasYouthDates && hasYouth);
 
-                      // If no Garba dates are selected, show a message
-                      if (!isWithinGarbaRange) {
+                      // If no Garba dates are selected and no All 11 Day Pass, show a message
+                      if (!isWithinGarbaRange && !hasAll11DayPass) {
                         return (
                           <div className="text-center py-4">
                             <p className="text-white/70 text-sm">

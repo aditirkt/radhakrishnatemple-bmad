@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 // Environment-based UUID configuration
 const getEventUuid = () => {
@@ -76,6 +76,29 @@ const RegistrationForm = () => {
 
     const ticket = baseTickets.find((t) => t.id === ticketId);
     if (ticket) {
+      const ticketType = getTicketType(ticket.name);
+      const ticketTitle = ticket.name.toLowerCase();
+
+      // Uncheck All 11 Day Pass checkboxes when family pass or day pass is selected
+      const isDayPassTicket =
+        ticketTitle.includes('family') ||
+        ticketType === 'adult-pass' ||
+        ticketType === 'kids-pass' ||
+        ticketType === 'family-pass' ||
+        (ticketTitle.includes('adult') && !ticketTitle.includes('all 11 day pass')) ||
+        (ticketTitle.includes('kids') && !ticketTitle.includes('all 11 day pass')) ||
+        (ticketTitle.includes('kid') && !ticketTitle.includes('all 11 day pass'));
+
+      if (isDayPassTicket) {
+        // Use setTimeout to ensure this runs after any other synchronous operations
+        setTimeout(() => {
+          setAll11DayPassCheckboxes({ adult: false, kids: false });
+          setAll11DayPassCounters({ adult: 1, kids: 1 });
+          setFamilyMembers([]);
+          setKidsForms([]);
+        }, 0);
+      }
+
       // Reset All 11 Day Pass counter and forms when switching between Adult and Kids
       const isNewAll11DayPass = ticket.name.toLowerCase().includes('all 11 day pass');
       const isCurrentAll11DayPass =
@@ -90,6 +113,24 @@ const RegistrationForm = () => {
           setFamilyMembers([]);
           setKidsForms([]);
         }
+
+        // Clear any existing family pass or day pass addons when All 11 Day Pass is selected
+        setSelectedAddons((prev) => {
+          return prev.filter((addon) => {
+            const addonData = addons.find((a) => a.id === addon.addonId);
+            if (!addonData) return true;
+
+            // Keep only dandiya and garba addons, remove family pass and day pass addons
+            const isFamilyPassAddon = addonData.title.toLowerCase().includes('family');
+            const isDayPassAddon =
+              (addonData.title.toLowerCase().includes('adult') || addonData.title.toLowerCase().includes('kid')) &&
+              !addonData.title.toLowerCase().includes('all 11 day pass');
+            const isDandiyaAddon = addonData.title.toLowerCase().includes('dandiya');
+            const isGarbaAddon = addonData.title.toLowerCase().includes('garba');
+
+            return (!isFamilyPassAddon && !isDayPassAddon) || isDandiyaAddon || isGarbaAddon;
+          });
+        });
       }
 
       // If clicking on already selected ticket, deselect it
@@ -210,8 +251,6 @@ const RegistrationForm = () => {
         ]);
       }
 
-      const ticketType = getTicketType(ticket.name);
-
       setSelectedBaseTicket({
         ticketId: ticket.id,
         ticketName: ticket.name.trim(),
@@ -301,7 +340,6 @@ const RegistrationForm = () => {
       }
 
       // Uncheck Day Pass addons when conflicting base tickets are selected
-      const ticketTitle = ticket.name.toLowerCase();
       if (ticketTitle.includes('all 11 day pass') || ticketTitle.includes('family pass')) {
         setSelectedAddons((prev) => {
           return prev.filter((addon) => {
@@ -487,8 +525,28 @@ const RegistrationForm = () => {
           if (selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass')) {
             if (selectedBaseTicket.ticketName.toLowerCase().includes('adult')) {
               price = selectedBaseTicket.price * all11DayPassCounters.adult;
+
+              // If both checkboxes are selected, also add the kids price
+              if (all11DayPassCheckboxes.adult && all11DayPassCheckboxes.kids) {
+                const kidsTicket = baseTickets.find(
+                  (t) => t.name.toLowerCase().includes('all 11 day pass') && t.name.toLowerCase().includes('kids'),
+                );
+                if (kidsTicket) {
+                  price += kidsTicket.price * all11DayPassCounters.kids;
+                }
+              }
             } else if (selectedBaseTicket.ticketName.toLowerCase().includes('kids')) {
               price = selectedBaseTicket.price * all11DayPassCounters.kids;
+
+              // If both checkboxes are selected, also add the adult price
+              if (all11DayPassCheckboxes.adult && all11DayPassCheckboxes.kids) {
+                const adultTicket = baseTickets.find(
+                  (t) => t.name.toLowerCase().includes('all 11 day pass') && t.name.toLowerCase().includes('adult'),
+                );
+                if (adultTicket) {
+                  price += adultTicket.price * all11DayPassCounters.adult;
+                }
+              }
             }
           }
 
@@ -658,6 +716,48 @@ const RegistrationForm = () => {
 
   // All 11 Day Pass counter values
   const [all11DayPassCounters, setAll11DayPassCounters] = useState({ adult: 1, kids: 1 });
+
+  // All 11 Day Pass checkbox states
+  const [all11DayPassCheckboxes, setAll11DayPassCheckboxes] = useState({ adult: false, kids: false });
+
+  // Effect to uncheck All 11 Day Pass checkboxes when Day Pass tickets are selected
+  useEffect(() => {
+    if (selectedBaseTicket) {
+      const ticketName = selectedBaseTicket.ticketName.toLowerCase();
+      const ticketType = selectedBaseTicket.ticketType;
+
+      const isDayPassTicket =
+        ticketName.includes('family') ||
+        ticketType === 'adult-pass' ||
+        ticketType === 'kids-pass' ||
+        ticketType === 'family-pass' ||
+        (ticketName.includes('adult') && !ticketName.includes('all 11 day pass')) ||
+        (ticketName.includes('kids') && !ticketName.includes('all 11 day pass')) ||
+        (ticketName.includes('kid') && !ticketName.includes('all 11 day pass'));
+
+      if (isDayPassTicket && (all11DayPassCheckboxes.adult || all11DayPassCheckboxes.kids)) {
+        setAll11DayPassCheckboxes({ adult: false, kids: false });
+        setAll11DayPassCounters({ adult: 1, kids: 1 });
+        setFamilyMembers([]);
+        setKidsForms([]);
+      }
+    }
+  }, [selectedBaseTicket, all11DayPassCheckboxes]);
+
+  // Counter for generating unique IDs
+  const [idCounter, setIdCounter] = useState(0);
+  const idCounterRef = useRef(0);
+
+  // Track if component has mounted to avoid hydration issues
+  const [hasMounted, setHasMounted] = useState(false);
+
+  // Set mounted state to avoid hydration issues
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  // Form generation is now handled directly in the checkbox and counter handlers
+  // This prevents hydration issues by avoiding automatic form creation
 
   const [feedback, setFeedback] = useState('');
   const [showWhatsAppLink, setShowWhatsAppLink] = useState(false);
@@ -1499,63 +1599,417 @@ const RegistrationForm = () => {
     }
   }, [hasFamilyTicket, selectedAddons]);
 
-  // Handler for All 11 Day Pass counter  changes
-  const handleAll11DayPassCounterChange = React.useCallback((ticketType: 'adult' | 'kids', quantity: number) => {
-    // Reset the other counter to 1 when one is changed
-    if (ticketType === 'adult') {
-      setAll11DayPassCounters({ adult: quantity, kids: 1 });
-    } else {
-      setAll11DayPassCounters({ adult: 1, kids: quantity });
-    }
+  // Handler for All 11 Day Pass checkbox changes
+  const handleAll11DayPassCheckboxChange = React.useCallback(
+    (ticketType: 'adult' | 'kids', checked: boolean) => {
+      // If checking any All 11 Day Pass checkbox, clear Day Pass tickets and checkboxes
+      if (checked) {
+        // Clear any selected Day Pass base tickets
+        if (
+          selectedBaseTicket &&
+          (selectedBaseTicket.ticketType === 'adult-pass' ||
+            selectedBaseTicket.ticketType === 'kids-pass' ||
+            selectedBaseTicket.ticketType === 'family-pass')
+        ) {
+          setSelectedBaseTicket(null);
+        }
 
-    // Pattern: quantity - 1 = number of forms needed
-    const formCount = Math.max(0, quantity - 1);
+        // Clear Day Pass addons
+        setSelectedAddons((prev) => {
+          return prev.filter((addon) => {
+            const addonData = addons.find((a) => a.id === addon.addonId);
+            if (!addonData) return true;
 
-    if (ticketType === 'adult') {
-      // For Adult counter, create family members
-      if (formCount === 0) {
-        // Clear family members if quantity is 1
+            // Keep only dandiya and garba addons, remove Day Pass addons
+            const isDayPassAddon =
+              (addonData.title.toLowerCase().includes('adult') || addonData.title.toLowerCase().includes('kid')) &&
+              !addonData.title.toLowerCase().includes('all 11 day pass');
+            const isFamilyPassAddon = addonData.title.toLowerCase().includes('family');
+            const isDandiyaAddon = addonData.title.toLowerCase().includes('dandiya');
+            const isGarbaAddon = addonData.title.toLowerCase().includes('garba');
+
+            return (!isDayPassAddon && !isFamilyPassAddon) || isDandiyaAddon || isGarbaAddon;
+          });
+        });
+
+        // Clear family members and kids forms from Day Pass selections
         setFamilyMembers([]);
-      } else {
-        // Create family members based on counter value
-        const newMembers: FamilyMember[] = [];
-        for (let i = 0; i < formCount; i++) {
-          newMembers.push({
-            id: `all11daypass-adult-${Date.now()}-${i}`,
-            firstName: '',
-            lastName: '',
-            email: '',
-            phone: '',
-            countryCode: '+1',
-            age: 18,
-          });
-        }
-        setFamilyMembers(newMembers);
-      }
-      // Clear kids forms when adult counter is changed
-      setKidsForms([]);
-    } else if (ticketType === 'kids') {
-      // For Kids counter, create kids forms
-      if (formCount === 0) {
-        // Clear kids forms if quantity is 1
         setKidsForms([]);
-      } else {
-        // Create kids forms based on counter value
-        const newKidsForms: KidsForm[] = [];
-        for (let i = 0; i < formCount; i++) {
-          newKidsForms.push({
-            id: `all11daypass-kids-${Date.now()}-${i}`,
-            firstName: '',
-            lastName: '',
-            age: 5,
-          });
-        }
-        setKidsForms(newKidsForms);
       }
-      // Clear family members when kids counter is changed
-      setFamilyMembers([]);
-    }
-  }, []);
+
+      setAll11DayPassCheckboxes((prev) => {
+        const newCheckboxes = { ...prev, [ticketType]: checked };
+
+        // If both are selected, set the main ticket to Adult and age to adult
+        if (checked && newCheckboxes.adult && newCheckboxes.kids) {
+          // Both selected - set to Adult ticket type and adult age
+          const adultTicket = baseTickets.find(
+            (t) => t.name.toLowerCase().includes('all 11 day pass') && t.name.toLowerCase().includes('adult'),
+          );
+          if (adultTicket) {
+            setSelectedBaseTicket({
+              ticketId: adultTicket.id,
+              ticketName: adultTicket.name,
+              price: adultTicket.price,
+              quantity: 1,
+              totalPrice: adultTicket.price,
+              ticketType: 'all-10-day-adult',
+            });
+            setPrimaryRegistrant((prev) => ({
+              ...prev,
+              age: 18,
+            }));
+
+            // Create forms when both are selected
+            if (hasMounted) {
+              setTimeout(() => {
+                // Create kids forms based on kids counter
+                const kidsFormsToCreate = all11DayPassCounters.kids;
+                const newKidsForms: KidsForm[] = [];
+                for (let i = 0; i < kidsFormsToCreate; i++) {
+                  newKidsForms.push({
+                    id: `all11daypass-kids-${idCounterRef.current + i}`,
+                    firstName: '',
+                    lastName: '',
+                    age: 3,
+                  });
+                }
+                setKidsForms(newKidsForms);
+                idCounterRef.current += kidsFormsToCreate;
+                setIdCounter(idCounterRef.current);
+
+                // Create family member forms for adults only (kids are handled separately in kidsForms)
+                const adultFormsToCreate = all11DayPassCounters.adult - 1; // -1 because primary registrant is not a family member
+
+                if (adultFormsToCreate > 0) {
+                  const newMembers: FamilyMember[] = [];
+
+                  // Add adult family members (only if adult quantity > 1)
+                  for (let i = 0; i < adultFormsToCreate; i++) {
+                    newMembers.push({
+                      id: `all11daypass-adult-${idCounterRef.current + kidsFormsToCreate + i}`,
+                      firstName: '',
+                      lastName: '',
+                      email: '',
+                      phone: '',
+                      countryCode: '+1',
+                      age: 18,
+                      ticketType: 'All 11 Day Pass - Adult',
+                    });
+                  }
+
+                  setFamilyMembers(newMembers);
+                  idCounterRef.current += adultFormsToCreate;
+                  setIdCounter(idCounterRef.current);
+                } else {
+                  setFamilyMembers([]);
+                }
+              }, 0);
+            }
+          }
+        } else if (ticketType === 'adult' && checked) {
+          // Only adult selected
+          const adultTicket = baseTickets.find(
+            (t) => t.name.toLowerCase().includes('all 11 day pass') && t.name.toLowerCase().includes('adult'),
+          );
+          if (adultTicket) {
+            setSelectedBaseTicket({
+              ticketId: adultTicket.id,
+              ticketName: adultTicket.name,
+              price: adultTicket.price,
+              quantity: 1,
+              totalPrice: adultTicket.price,
+              ticketType: 'all-10-day-adult',
+            });
+            setPrimaryRegistrant((prev) => ({
+              ...prev,
+              age: 18,
+            }));
+
+            // Generate forms for adult selection
+            if (hasMounted) {
+              setTimeout(() => {
+                const formCount = Math.max(0, all11DayPassCounters.adult - 1);
+                if (formCount === 0) {
+                  setFamilyMembers([]);
+                } else {
+                  const newMembers: FamilyMember[] = [];
+                  for (let i = 0; i < formCount; i++) {
+                    newMembers.push({
+                      id: `all11daypass-adult-${idCounterRef.current + i}`,
+                      firstName: '',
+                      lastName: '',
+                      email: '',
+                      phone: '',
+                      countryCode: '+1',
+                      age: 18,
+                      ticketType: 'All 11 Day Pass - Adult',
+                    });
+                  }
+                  setFamilyMembers(newMembers);
+                  idCounterRef.current += formCount;
+                  setIdCounter(idCounterRef.current);
+                }
+                setKidsForms([]);
+              }, 0);
+            }
+          }
+        } else if (ticketType === 'kids' && checked) {
+          // Only kids selected
+          const kidsTicket = baseTickets.find(
+            (t) => t.name.toLowerCase().includes('all 11 day pass') && t.name.toLowerCase().includes('kids'),
+          );
+          if (kidsTicket) {
+            setSelectedBaseTicket({
+              ticketId: kidsTicket.id,
+              ticketName: kidsTicket.name,
+              price: kidsTicket.price,
+              quantity: 1,
+              totalPrice: kidsTicket.price,
+              ticketType: 'all-10-day-kids',
+            });
+            setPrimaryRegistrant((prev) => ({
+              ...prev,
+              age: 3,
+            }));
+
+            // Generate forms for kids selection
+            if (hasMounted) {
+              setTimeout(() => {
+                const formCount = Math.max(0, all11DayPassCounters.kids - 1);
+                if (formCount === 0) {
+                  setKidsForms([]);
+                } else {
+                  const newKidsForms: KidsForm[] = [];
+                  for (let i = 0; i < formCount; i++) {
+                    newKidsForms.push({
+                      id: `all11daypass-kids-${idCounterRef.current + i}`,
+                      firstName: '',
+                      lastName: '',
+                      age: 3,
+                    });
+                  }
+                  setKidsForms(newKidsForms);
+                  idCounterRef.current += formCount;
+                  setIdCounter(idCounterRef.current);
+                }
+                setFamilyMembers([]);
+              }, 0);
+            }
+          }
+        } else if (!checked) {
+          // Unchecked - handle different scenarios
+          if (!newCheckboxes.adult && !newCheckboxes.kids) {
+            // Both unchecked - clear everything
+            setSelectedBaseTicket(null);
+            setFamilyMembers([]);
+            setKidsForms([]);
+          } else if (newCheckboxes.adult && !newCheckboxes.kids) {
+            // Only adult remains selected - switch to adult ticket and clear kids forms
+            const adultTicket = baseTickets.find(
+              (t) => t.name.toLowerCase().includes('all 11 day pass') && t.name.toLowerCase().includes('adult'),
+            );
+            if (adultTicket) {
+              setSelectedBaseTicket({
+                ticketId: adultTicket.id,
+                ticketName: adultTicket.name,
+                price: adultTicket.price,
+                quantity: 1,
+                totalPrice: adultTicket.price,
+                ticketType: 'all-10-day-adult',
+              });
+              setPrimaryRegistrant((prev) => ({
+                ...prev,
+                age: 18,
+              }));
+            }
+            setKidsForms([]);
+
+            // Generate forms for adult selection
+            if (hasMounted) {
+              setTimeout(() => {
+                const formCount = Math.max(0, all11DayPassCounters.adult - 1);
+                if (formCount === 0) {
+                  setFamilyMembers([]);
+                } else {
+                  const newMembers: FamilyMember[] = [];
+                  for (let i = 0; i < formCount; i++) {
+                    newMembers.push({
+                      id: `all11daypass-adult-${idCounterRef.current + i}`,
+                      firstName: '',
+                      lastName: '',
+                      email: '',
+                      phone: '',
+                      countryCode: '+1',
+                      age: 18,
+                      ticketType: 'All 11 Day Pass - Adult',
+                    });
+                  }
+                  setFamilyMembers(newMembers);
+                  idCounterRef.current += formCount;
+                  setIdCounter(idCounterRef.current);
+                }
+              }, 0);
+            }
+          } else if (!newCheckboxes.adult && newCheckboxes.kids) {
+            // Only kids remains selected - switch to kids ticket and clear adult forms
+            const kidsTicket = baseTickets.find(
+              (t) => t.name.toLowerCase().includes('all 11 day pass') && t.name.toLowerCase().includes('kids'),
+            );
+            if (kidsTicket) {
+              setSelectedBaseTicket({
+                ticketId: kidsTicket.id,
+                ticketName: kidsTicket.name,
+                price: kidsTicket.price,
+                quantity: 1,
+                totalPrice: kidsTicket.price,
+                ticketType: 'all-10-day-kids',
+              });
+              setPrimaryRegistrant((prev) => ({
+                ...prev,
+                age: 3,
+              }));
+            }
+            setFamilyMembers([]);
+
+            // Generate forms for kids selection
+            if (hasMounted) {
+              setTimeout(() => {
+                const formCount = Math.max(0, all11DayPassCounters.kids - 1);
+                if (formCount === 0) {
+                  setKidsForms([]);
+                } else {
+                  const newKidsForms: KidsForm[] = [];
+                  for (let i = 0; i < formCount; i++) {
+                    newKidsForms.push({
+                      id: `all11daypass-kids-${idCounterRef.current + i}`,
+                      firstName: '',
+                      lastName: '',
+                      age: 3,
+                    });
+                  }
+                  setKidsForms(newKidsForms);
+                  idCounterRef.current += formCount;
+                  setIdCounter(idCounterRef.current);
+                }
+              }, 0);
+            }
+          }
+        }
+
+        return newCheckboxes;
+      });
+    },
+    [baseTickets, all11DayPassCounters, hasMounted, idCounter, selectedBaseTicket, addons],
+  );
+
+  // Handler for All 11 Day Pass counter  changes
+  const handleAll11DayPassCounterChange = React.useCallback(
+    (ticketType: 'adult' | 'kids', quantity: number) => {
+      // Update the counter for the changed type
+      if (ticketType === 'adult') {
+        setAll11DayPassCounters((prev) => ({ ...prev, adult: quantity }));
+      } else {
+        setAll11DayPassCounters((prev) => ({ ...prev, kids: quantity }));
+      }
+
+      // Handle form generation for both checkboxes selected
+      if (all11DayPassCheckboxes.adult && all11DayPassCheckboxes.kids) {
+        setTimeout(() => {
+          // Create kids forms based on kids counter
+          const kidsFormsToCreate = ticketType === 'kids' ? quantity : all11DayPassCounters.kids;
+          const newKidsForms: KidsForm[] = [];
+          for (let i = 0; i < kidsFormsToCreate; i++) {
+            newKidsForms.push({
+              id: `all11daypass-kids-${idCounterRef.current + i}`,
+              firstName: '',
+              lastName: '',
+              age: 3,
+            });
+          }
+          setKidsForms(newKidsForms);
+          idCounterRef.current += kidsFormsToCreate;
+          setIdCounter(idCounterRef.current);
+
+          // Create family member forms for adults only (kids are handled separately in kidsForms)
+          const currentAdultCount = ticketType === 'adult' ? quantity : all11DayPassCounters.adult;
+          const adultFormsToCreate = currentAdultCount - 1; // -1 because primary registrant is not a family member
+
+          if (adultFormsToCreate > 0) {
+            const newMembers: FamilyMember[] = [];
+
+            // Add adult family members (only if adult quantity > 1)
+            for (let i = 0; i < adultFormsToCreate; i++) {
+              newMembers.push({
+                id: `all11daypass-adult-${idCounterRef.current + kidsFormsToCreate + i}`,
+                firstName: '',
+                lastName: '',
+                email: '',
+                phone: '',
+                countryCode: '+1',
+                age: 18,
+                ticketType: 'All 11 Day Pass - Adult',
+              });
+            }
+
+            setFamilyMembers(newMembers);
+            idCounterRef.current += adultFormsToCreate;
+            setIdCounter(idCounterRef.current);
+          } else {
+            setFamilyMembers([]);
+          }
+        }, 0);
+        return; // Exit early to prevent the else block from executing
+      } else {
+        // Original logic for single checkbox selection
+        const formCount = Math.max(0, quantity - 1);
+
+        if (ticketType === 'adult') {
+          // For Adult counter, create family members
+          if (formCount === 0) {
+            setFamilyMembers([]);
+          } else {
+            const newMembers: FamilyMember[] = [];
+            for (let i = 0; i < formCount; i++) {
+              newMembers.push({
+                id: `all11daypass-adult-${idCounterRef.current + i}`,
+                firstName: '',
+                lastName: '',
+                email: '',
+                phone: '',
+                countryCode: '+1',
+                age: 18,
+                ticketType: 'All 11 Day Pass - Adult',
+              });
+            }
+            setFamilyMembers(newMembers);
+            idCounterRef.current += formCount;
+            setIdCounter(idCounterRef.current);
+          }
+          setKidsForms([]);
+        } else if (ticketType === 'kids') {
+          // For Kids counter, create kids forms
+          if (formCount === 0) {
+            setKidsForms([]);
+          } else {
+            const newKidsForms: KidsForm[] = [];
+            for (let i = 0; i < formCount; i++) {
+              newKidsForms.push({
+                id: `all11daypass-kids-${idCounterRef.current + i}`,
+                firstName: '',
+                lastName: '',
+                age: 3,
+              });
+            }
+            setKidsForms(newKidsForms);
+            idCounterRef.current += formCount;
+            setIdCounter(idCounterRef.current);
+          }
+        }
+      }
+    },
+    [all11DayPassCheckboxes, all11DayPassCounters],
+  );
 
   // Helper function to calculate required family member count
   const getRequiredFamilyMemberCount = () => {
@@ -1943,14 +2397,12 @@ const RegistrationForm = () => {
 
   // Effect to handle kids form management when dates change
   useEffect(() => {
-
     // Skip this useEffect for All 11 Day Pass tickets (they use counter-based management)
     const isAll11DayPass =
       selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
     if (isAll11DayPass) {
       return; // Skip this useEffect for All 11 Day Pass tickets
     }
-
 
     // Check if main ticket is kids ticket
     const isMainTicketKids =
@@ -1998,7 +2450,6 @@ const RegistrationForm = () => {
         }
 
         setKidsForms(newKidsForms);
-
       }
     }
   }, [
@@ -2838,6 +3289,16 @@ const RegistrationForm = () => {
             return 'Family Pass';
           }
 
+          // Check if both All 11 Day Pass Adult and Kids tickets are selected
+          if (
+            selectedBaseTicket &&
+            selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass') &&
+            all11DayPassCheckboxes.adult &&
+            all11DayPassCheckboxes.kids
+          ) {
+            return 'All 11 Day Pass - Adult'; // When both are selected, use Adult as main ticket type
+          }
+
           // Check if the main ticket is "All 11 Day Pass - Kids"
           if (
             selectedBaseTicket &&
@@ -2909,24 +3370,30 @@ const RegistrationForm = () => {
                 selectedBaseTicket.ticketName.toLowerCase().includes('workshop'));
 
             // Check if this is for All 11 Day Pass
-            const isAll11DayPassAdult =
-              selectedBaseTicket &&
-              selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass') &&
-              selectedBaseTicket.ticketName.toLowerCase().includes('adult');
-
-            const isAll11DayPassKids =
-              selectedBaseTicket &&
-              selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass') &&
-              selectedBaseTicket.ticketName.toLowerCase().includes('kids');
+            const isAll11DayPass =
+              selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
 
             // Determine ticketType
             let ticketType = 'Adult'; // default
             if (isGarbaWorkshop) {
               ticketType = 'Garba Workshop';
-            } else if (isAll11DayPassAdult) {
-              ticketType = 'All 11 Day Pass - Adult';
-            } else if (isAll11DayPassKids) {
-              ticketType = 'All 11 Day Pass - Kids';
+            } else if (isAll11DayPass) {
+              // For All 11 Day Pass, determine ticket type based on member ID
+              if (member.id.includes('all11daypass-adult')) {
+                ticketType = 'All 11 Day Pass - Adult';
+              } else if (member.id.includes('all11daypass-kids')) {
+                ticketType = 'All 11 Day Pass - Kids';
+              } else {
+                // Fallback: check if both adult and kids are selected
+                if (all11DayPassCheckboxes.adult && all11DayPassCheckboxes.kids) {
+                  // If both are selected, determine based on age (adult if 18+, kids if under 18)
+                  ticketType = member.age >= 18 ? 'All 11 Day Pass - Adult' : 'All 11 Day Pass - Kids';
+                } else if (all11DayPassCheckboxes.adult) {
+                  ticketType = 'All 11 Day Pass - Adult';
+                } else if (all11DayPassCheckboxes.kids) {
+                  ticketType = 'All 11 Day Pass - Kids';
+                }
+              }
             }
 
             allMembers.push({
@@ -2945,12 +3412,16 @@ const RegistrationForm = () => {
             let kidsTicketType = 'Kid'; // default to Kid for kids pass tickets
             if (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family')) {
               kidsTicketType = 'Kid';
-            } else if (
-              selectedBaseTicket &&
-              selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass') &&
-              selectedBaseTicket.ticketName.toLowerCase().includes('kids')
-            ) {
-              kidsTicketType = 'All 11 Day Pass - Kids';
+            } else if (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass')) {
+              // For All 11 Day Pass, determine ticket type based on form ID or checkbox state
+              if (form.id.includes('all11daypass-kids')) {
+                kidsTicketType = 'All 11 Day Pass - Kids';
+              } else if (all11DayPassCheckboxes.adult && all11DayPassCheckboxes.kids) {
+                // If both are selected, kids forms should be All 11 Day Pass - Kids
+                kidsTicketType = 'All 11 Day Pass - Kids';
+              } else if (all11DayPassCheckboxes.kids) {
+                kidsTicketType = 'All 11 Day Pass - Kids';
+              }
             }
 
             allMembers.push({
@@ -3981,12 +4452,14 @@ const RegistrationForm = () => {
             selectedBaseTicket={selectedBaseTicket}
             selectedAddons={selectedAddons}
             addons={addons}
+            baseTickets={baseTickets}
             getTotalPrice={getTotalPrice}
             totalAmount={totalAmount}
             isSubmitting={isSubmitting}
             onBack={() => setShowPaymentSummary(false)}
             onProceedToPayment={handleProceedToPayment}
             all11DayPassCounters={all11DayPassCounters}
+            all11DayPassCheckboxes={all11DayPassCheckboxes}
           />
         ) : showCheckout ? (
           // Checkout View
@@ -4060,6 +4533,8 @@ const RegistrationForm = () => {
             onEnsureFamilyMembers={ensureFamilyMembersForFamilyPass}
             onAll11DayPassCounterChange={handleAll11DayPassCounterChange}
             all11DayPassCounters={all11DayPassCounters}
+            onAll11DayPassCheckboxChange={handleAll11DayPassCheckboxChange}
+            all11DayPassCheckboxes={all11DayPassCheckboxes}
             isWithinGarbaDateRange={isWithinGarbaDateRange}
             hasKidsGarbaDates={hasKidsGarbaDates}
             hasYouthGarbaDates={hasYouthGarbaDates}
