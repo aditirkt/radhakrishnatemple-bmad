@@ -79,15 +79,15 @@ const RegistrationForm = () => {
       const ticketType = getTicketType(ticket.name);
       const ticketTitle = ticket.name.toLowerCase();
 
-      // Uncheck All 11 Day Pass checkboxes when family pass or day pass is selected
+      // Uncheck All 11 Day Pass checkboxes when day pass is selected (but NOT family pass)
       const isDayPassTicket =
-        ticketTitle.includes('family') ||
         ticketType === 'adult-pass' ||
         ticketType === 'kids-pass' ||
-        ticketType === 'family-pass' ||
-        (ticketTitle.includes('adult') && !ticketTitle.includes('all 11 day pass')) ||
-        (ticketTitle.includes('kids') && !ticketTitle.includes('all 11 day pass')) ||
-        (ticketTitle.includes('kid') && !ticketTitle.includes('all 11 day pass'));
+        (ticketTitle.includes('adult') &&
+          !ticketTitle.includes('all 11 day pass') &&
+          !ticketTitle.includes('family')) ||
+        (ticketTitle.includes('kids') && !ticketTitle.includes('all 11 day pass') && !ticketTitle.includes('family')) ||
+        (ticketTitle.includes('kid') && !ticketTitle.includes('all 11 day pass') && !ticketTitle.includes('family'));
 
       if (isDayPassTicket) {
         // Use setTimeout to ensure this runs after any other synchronous operations
@@ -1592,33 +1592,46 @@ const RegistrationForm = () => {
 
   // Function to ensure family members and kids forms are created for family passes
   const ensureFamilyMembersForFamilyPass = React.useCallback(() => {
-    if (hasFamilyTicket() && (familyMembers.length !== 1 || kidsForms.length !== 2)) {
-      const newMembers: FamilyMember[] = [];
-      const newKidsForms: KidsForm[] = [];
+    const isFamilyTicket = hasFamilyTicket();
 
-      // Create 1 family member form
-      newMembers.push({
-        id: `family-${Date.now()}-0`,
-        firstName: '',
-        lastName: '',
-        email: '',
-        phone: '',
-        countryCode: '+1',
-        age: 18,
-      });
+    if (isFamilyTicket) {
+      // For family pass, we need exactly 1 family member and 2 kids forms
+      const needsFamilyMember = familyMembers.length !== 1;
+      const needsKidsForms = kidsForms.length !== 2;
 
-      // Create 2 kids forms
-      for (let i = 0; i < 2; i++) {
-        newKidsForms.push({
-          id: `kids-${Date.now()}-${i}`,
+      if (needsFamilyMember || needsKidsForms) {
+        const newMembers: FamilyMember[] = [];
+        const newKidsForms: KidsForm[] = [];
+
+        // Create 1 family member form
+        newMembers.push({
+          id: `family-${Date.now()}-0`,
           firstName: '',
           lastName: '',
-          age: 10,
+          email: '',
+          phone: '',
+          countryCode: '+1',
+          age: 18,
         });
-      }
 
-      setFamilyMembers(newMembers);
-      setKidsForms(newKidsForms);
+        // Create 2 kids forms
+        for (let i = 0; i < 2; i++) {
+          newKidsForms.push({
+            id: `kids-${Date.now()}-${i}`,
+            firstName: '',
+            lastName: '',
+            age: 10,
+          });
+        }
+
+        // Only update if we need to create forms
+        if (needsFamilyMember) {
+          setFamilyMembers(newMembers);
+        }
+        if (needsKidsForms) {
+          setKidsForms(newKidsForms);
+        }
+      }
     }
   }, [hasFamilyTicket, selectedAddons]);
 
@@ -2424,7 +2437,7 @@ const RegistrationForm = () => {
   // Backup effect to ensure family members are created for family passes
   useEffect(() => {
     ensureFamilyMembersForFamilyPass();
-  }, [selectedAddons]); // Only depend on selectedAddons to avoid infinite loops
+  }, [selectedAddons, selectedBaseTicket, ensureFamilyMembersForFamilyPass]); // Include selectedBaseTicket and the function itself
 
   // Effect to handle kids form management when dates change
   useEffect(() => {
