@@ -118,7 +118,7 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
           shouldDisableAddon || shouldDisableForWorkshop
             ? 'cursor-not-allowed border border-white/5 bg-white/3 opacity-50'
             : selectedQuantity > 0
-              ? 'border-l-2 border-primary bg-primary/10'
+              ? 'border-l-2 border-purple-600 bg-purple-600/10'
               : 'hover:bg-white/5'
         }`}
         onClick={() => !(shouldDisableAddon || shouldDisableForWorkshop) && handleTicketTypeChange(ticket.id)}
@@ -134,16 +134,20 @@ const TicketSelection: React.FC<TicketSelectionProps> = ({
               className="hidden"
             />
             <div
-              className={`w-4 h-4 rounded border-2 transition-all duration-200 ${
+              className={`relative w-4 h-4 rounded border-2 transition-all duration-200 ${
                 shouldDisableAddon || shouldDisableForWorkshop
-                  ? 'border-white/20 bg-white/5'
+                  ? 'border-purple-200 bg-white/5'
                   : selectedQuantity > 0
-                    ? 'bg-primary border-primary'
-                    : 'border-white/30 hover:border-white/50'
+                    ? 'bg-purple-600 border-purple-600'
+                    : 'border-purple-400 hover:border-purple-500'
               }`}
             >
               {selectedQuantity > 0 && (
-                <svg className="w-3 h-3 text-black mt-0.5 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <svg
+                  className="w-3 h-3 text-white absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
                   <path
                     fillRule="evenodd"
                     d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
