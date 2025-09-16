@@ -125,9 +125,23 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
     // Check if All 11 Day Pass - Adult is selected
     const hasAll11DayPassAdult = hasAll11DayPass && selectedBaseTicket.ticketName.toLowerCase().includes('adult');
 
+    // Check if family pass is selected (either as base ticket or addon)
+    const hasFamilyPass =
+      (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family')) ||
+      selectedAddons.some((addon) => {
+        const addonData = addons.find((a) => a.id === addon.addonId);
+        return addonData && addonData.title.toLowerCase().includes('family');
+      });
+
     // Determine if checkboxes should be shown and enabled
-    const showKidsGarba = hasAll11DayPass || (isWithinGarbaRange && hasKidsDates && hasKids);
-    const showYouthGarba = hasAll11DayPassAdult || (isWithinGarbaRange && hasYouthDates && hasYouth);
+    const showKidsGarba =
+      hasAll11DayPass ||
+      (hasFamilyPass && isWithinGarbaRange && hasKidsDates) ||
+      (isWithinGarbaRange && hasKidsDates && hasKids);
+    const showYouthGarba =
+      hasAll11DayPassAdult ||
+      (hasFamilyPass && isWithinGarbaRange && hasYouthDates) ||
+      (isWithinGarbaRange && hasYouthDates && hasYouth);
 
     // Unselect checkboxes when they are hidden
     if (!showKidsGarba && primaryRegistrant.kidsGarba) {
@@ -144,6 +158,8 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
     familyMembers,
     kidsForms,
     selectedBaseTicket,
+    selectedAddons,
+    addons,
     isWithinGarbaDateRange,
     hasKidsGarbaDates,
     hasYouthGarbaDates,
@@ -802,13 +818,27 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                       const hasAll11DayPassAdult =
                         hasAll11DayPass && selectedBaseTicket.ticketName.toLowerCase().includes('adult');
 
-                      // Determine if checkboxes should be shown and enabled
-                      // Family Pass can attend both Kids and Youth Garba if they have eligible participants
-                      const showKidsGarba = hasAll11DayPass || (isWithinGarbaRange && hasKidsDates && hasKids);
-                      const showYouthGarba = hasAll11DayPassAdult || (isWithinGarbaRange && hasYouthDates && hasYouth);
+                      // Check if family pass is selected (either as base ticket or addon)
+                      const hasFamilyPass =
+                        (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family')) ||
+                        selectedAddons.some((addon) => {
+                          const addonData = addons.find((a) => a.id === addon.addonId);
+                          return addonData && addonData.title.toLowerCase().includes('family');
+                        });
 
-                      // If no Garba dates are selected and no All 11 Day Pass, show a message
-                      if (!isWithinGarbaRange && !hasAll11DayPass) {
+                      // Determine if checkboxes should be shown and enabled
+                      // Family Pass can attend both Kids and Youth Garba if they have eligible participants and dates fall within Garba range
+                      const showKidsGarba =
+                        hasAll11DayPass ||
+                        (hasFamilyPass && isWithinGarbaRange && hasKidsDates) ||
+                        (isWithinGarbaRange && hasKidsDates && hasKids);
+                      const showYouthGarba =
+                        hasAll11DayPassAdult ||
+                        (hasFamilyPass && isWithinGarbaRange && hasYouthDates) ||
+                        (isWithinGarbaRange && hasYouthDates && hasYouth);
+
+                      // If no Garba dates are selected and no All 11 Day Pass and no Family Pass, show a message
+                      if (!isWithinGarbaRange && !hasAll11DayPass && !hasFamilyPass) {
                         return (
                           <div className="text-center py-4">
                             <p className="text-white/70 text-sm">

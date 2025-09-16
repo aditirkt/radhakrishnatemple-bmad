@@ -280,16 +280,19 @@ const RegistrationForm = () => {
 
       // If Garba Workshop is selected as base ticket, clear non-workshop addons but keep workshop addons
       if (ticketType === 'garba-workshop') {
+        console.log('Clearing addons for Garba Workshop selection');
         setSelectedAddons((prev) => {
+          console.log('Before clearing, selectedAddons:', prev);
           const filteredAddons = prev.filter((addon) => {
             const addonData = addons.find((a) => a.id === addon.addonId);
             if (!addonData) return false;
 
             // Keep only Garba Workshop addons
-            return (
+            const isWorkshopAddon =
               addonData.title.toLowerCase().includes('garba workshop') ||
-              addonData.title.toLowerCase().includes('workshop')
-            );
+              addonData.title.toLowerCase().includes('workshop');
+            console.log(`Addon ${addonData.title}: isWorkshopAddon=${isWorkshopAddon}`);
+            return isWorkshopAddon;
           });
 
           // If no Garba Workshop addon exists, add one
@@ -346,11 +349,16 @@ const RegistrationForm = () => {
             const addonData = addons.find((a) => a.id === addon.addonId);
             if (!addonData) return true;
 
-            // Remove Day Pass addons (Adult/Kid)
+            // Remove Day Pass addons (Adult/Kid) and Garba Workshop addons
             const isDayPassAddon =
               addonData.title.toLowerCase().includes('adult') || addonData.title.toLowerCase().includes('kid');
 
-            return !isDayPassAddon;
+            const isGarbaWorkshopAddon =
+              addonData.title.toLowerCase().includes('garba workshop') ||
+              addonData.title.toLowerCase().includes('workshop') ||
+              addonData.title.toLowerCase().includes('garba');
+
+            return !isDayPassAddon && !isGarbaWorkshopAddon;
           });
         });
       }
@@ -897,51 +905,66 @@ const RegistrationForm = () => {
         else if (selectedBaseTicket && ticket.title.toLowerCase() === selectedBaseTicket.ticketName.toLowerCase()) {
           setSelectedBaseTicket(null);
         } else {
+          // Check if this is a Day Pass addon (adult or kid addon, not All 11 Day Pass)
+          const isDayPassAddon =
+            (ticket.title.toLowerCase().includes('adult') || ticket.title.toLowerCase().includes('kid')) &&
+            !ticket.title.toLowerCase().includes('all 11 day pass');
+
+          // Check if this is an adult addon being removed
+          const isAdultAddon = ticket.title.toLowerCase().includes('adult');
+          const isBaseTicketAdult = selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('adult');
+
+          if (isDayPassAddon && isAdultAddon && isBaseTicketAdult) {
+            // If this is an adult addon being removed and the base ticket is adult, deselect the base ticket
+            setSelectedBaseTicket(null);
+          }
           // Check if this is a kid ticket being removed and there are adult addons remaining
-          const isKidsTicket =
-            ticket.title.toLowerCase().includes('kids') ||
-            ticket.title.toLowerCase().includes('child') ||
-            ticket.title.toLowerCase().trim() === 'kid';
-          const isBaseTicketKids =
-            selectedBaseTicket &&
-            (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
-              selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
-              selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid');
+          else {
+            const isKidsTicket =
+              ticket.title.toLowerCase().includes('kids') ||
+              ticket.title.toLowerCase().includes('child') ||
+              ticket.title.toLowerCase().trim() === 'kid';
+            const isBaseTicketKids =
+              selectedBaseTicket &&
+              (selectedBaseTicket.ticketName.toLowerCase().includes('kids') ||
+                selectedBaseTicket.ticketName.toLowerCase().includes('child') ||
+                selectedBaseTicket.ticketName.toLowerCase().trim() === 'kid');
 
-          if (isKidsTicket && isBaseTicketKids) {
-            // Check if there are adult addons remaining
-            const remainingAddons = prev.filter((t) => t.addonId !== ticketId);
-            const hasAdultAddons = remainingAddons.some((addon) => {
-              const addonData = addons.find((a) => a.id === addon.addonId);
-              return addonData && addonData.title.toLowerCase().includes('adult');
-            });
+            if (isKidsTicket && isBaseTicketKids) {
+              // Check if there are adult addons remaining
+              const remainingAddons = prev.filter((t) => t.addonId !== ticketId);
+              const hasAdultAddons = remainingAddons.some((addon) => {
+                const addonData = addons.find((a) => a.id === addon.addonId);
+                return addonData && addonData.title.toLowerCase().includes('adult');
+              });
 
-            if (hasAdultAddons) {
-              // Switch base ticket back to adult
-              const adultBaseTicket = baseTickets.find(
-                (bt) => bt.name.toLowerCase().includes('adult') && !bt.name.toLowerCase().includes('all 11 day pass'),
-              );
-              if (adultBaseTicket) {
-                setSelectedBaseTicket({
-                  ticketId: adultBaseTicket.id,
-                  ticketName: adultBaseTicket.name.trim(),
-                  price: adultBaseTicket.price,
-                  quantity: 1,
-                  totalPrice: adultBaseTicket.price,
-                  ticketType: getTicketType(adultBaseTicket.name),
-                });
+              if (hasAdultAddons) {
+                // Switch base ticket back to adult
+                const adultBaseTicket = baseTickets.find(
+                  (bt) => bt.name.toLowerCase().includes('adult') && !bt.name.toLowerCase().includes('all 11 day pass'),
+                );
+                if (adultBaseTicket) {
+                  setSelectedBaseTicket({
+                    ticketId: adultBaseTicket.id,
+                    ticketName: adultBaseTicket.name.trim(),
+                    price: adultBaseTicket.price,
+                    quantity: 1,
+                    totalPrice: adultBaseTicket.price,
+                    ticketType: getTicketType(adultBaseTicket.name),
+                  });
+                }
+              } else {
+                // No adult addons remaining, deselect base ticket
+                setSelectedBaseTicket(null);
               }
             } else {
-              // No adult addons remaining, deselect base ticket
-              setSelectedBaseTicket(null);
-            }
-          } else {
-            // Only deselect base ticket if it's an exact match with the addon being removed
-            const isExactMatch =
-              selectedBaseTicket && ticket.title.toLowerCase() === selectedBaseTicket.ticketName.toLowerCase();
+              // Only deselect base ticket if it's an exact match with the addon being removed
+              const isExactMatch =
+                selectedBaseTicket && ticket.title.toLowerCase() === selectedBaseTicket.ticketName.toLowerCase();
 
-            if (isExactMatch) {
-              setSelectedBaseTicket(null);
+              if (isExactMatch) {
+                setSelectedBaseTicket(null);
+              }
             }
           }
         }
@@ -1614,22 +1637,30 @@ const RegistrationForm = () => {
           setSelectedBaseTicket(null);
         }
 
-        // Clear Day Pass addons
+        // Clear Day Pass addons and Garba Workshop addons
         setSelectedAddons((prev) => {
-          return prev.filter((addon) => {
+          const filtered = prev.filter((addon) => {
             const addonData = addons.find((a) => a.id === addon.addonId);
             if (!addonData) return true;
 
-            // Keep only dandiya and garba addons, remove Day Pass addons
+            // Keep only dandiya and garba addons, remove Day Pass addons and Garba Workshop addons
             const isDayPassAddon =
               (addonData.title.toLowerCase().includes('adult') || addonData.title.toLowerCase().includes('kid')) &&
               !addonData.title.toLowerCase().includes('all 11 day pass');
             const isFamilyPassAddon = addonData.title.toLowerCase().includes('family');
             const isDandiyaAddon = addonData.title.toLowerCase().includes('dandiya');
             const isGarbaAddon = addonData.title.toLowerCase().includes('garba');
+            const isGarbaWorkshopAddon =
+              addonData.title.toLowerCase().includes('garba workshop') ||
+              addonData.title.toLowerCase().includes('workshop');
 
-            return (!isDayPassAddon && !isFamilyPassAddon) || isDandiyaAddon || isGarbaAddon;
+            // Priority: Remove Garba Workshop addons first, then keep only dandiya and non-workshop garba
+            const shouldKeep =
+              !isGarbaWorkshopAddon &&
+              ((!isDayPassAddon && !isFamilyPassAddon) || isDandiyaAddon || (isGarbaAddon && !isGarbaWorkshopAddon));
+            return shouldKeep;
           });
+          return filtered;
         });
 
         // Clear family members and kids forms from Day Pass selections
