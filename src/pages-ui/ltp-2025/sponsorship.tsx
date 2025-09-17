@@ -195,7 +195,13 @@ export default function Sponsorship() {
         <SevaOpportunities
           slug="dallas-ltp-with-swami-mukundananda"
           eventSevas={sevasData.sevas}
-          sevaOpportunitiesPaymentHistory={paymentHistory}
+          sevaOpportunitiesPaymentHistory={paymentHistory.filter((payment) => {
+            // Find the corresponding seva to check its price
+            const correspondingSeva = sevasData.sevas.find(
+              (seva) => seva.Title?.trim().toLowerCase() === payment.sevaOpportunity?.trim().toLowerCase(),
+            );
+            return correspondingSeva;
+          })}
         />
       ) : null}
     </div>
