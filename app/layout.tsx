@@ -23,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${marcellus.className}`}>
+    <html lang="en" className={`${marcellus.className}`} suppressHydrationWarning>
       <head>
         <script type="application/ld+json">
           {`

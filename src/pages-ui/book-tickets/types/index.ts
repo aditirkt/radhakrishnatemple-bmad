@@ -71,6 +71,7 @@ export interface FamilyMember {
   phone: string;
   countryCode: string;
   age: number;
+  ticketType?: string;
 }
 
 export interface KidsForm {
