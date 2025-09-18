@@ -72,7 +72,7 @@ function EventBanner({
         <p className="text-center font-cinzel text-sm uppercase text-gold">
           {description
             ? description
-            : "Your generous support helps us organize community events and maintain the temple's activities."}
+            : 'Your generous support helps us organize community events and maintain the temple&apos;s activities.'}
         </p>
       </div>
     </section>
