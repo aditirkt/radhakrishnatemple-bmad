@@ -95,7 +95,7 @@ function SponsorshipContent() {
         sevaIds: ids,
       });
       setPaymentHistory(response.data);
-    } catch (error) {
+    } catch {
       setPaymentHistory([]);
     }
   };
