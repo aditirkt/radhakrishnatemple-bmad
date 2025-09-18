@@ -96,7 +96,6 @@ function SponsorshipContent() {
       });
       setPaymentHistory(response.data);
     } catch (error) {
-      console.error('Error fetching payment history:', error);
       setPaymentHistory([]);
     }
   };
@@ -160,7 +159,6 @@ function SponsorshipContent() {
       });
       setIsLoading(false);
     } catch (error) {
-      console.error('Error fetching event:', error);
       setError(error instanceof Error ? error.message : 'An unknown error occurred');
       setIsLoading(false);
     }
