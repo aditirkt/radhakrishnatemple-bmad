@@ -86,6 +86,9 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   hasKidsInAgeRange,
   hasYouthInAgeRange,
 }) => {
+  // Check if any tickets are selected
+  const hasSelectedTickets = selectedBaseTicket || selectedAddons.length > 0;
+
   // State for All 11 Day Pass counters - separate for Adult and Kids
   const [all11DayPassAdultCounter, setAll11DayPassAdultCounter] = useState(1);
   const [all11DayPassKidsCounter, setAll11DayPassKidsCounter] = useState(1);
@@ -937,7 +940,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
               <div className="pt-4">
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || !hasSelectedTickets}
                   onClick={(e) => {
                     e.preventDefault();
                     // Call onSubmit with a minimal event object
@@ -957,7 +960,9 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                     onSubmit(minimalEvent);
                   }}
                   className={`w-full rounded-full py-4 text-lg font-semibold text-white transition ${
-                    isSubmitting ? 'bg-gray-500 cursor-not-allowed opacity-70' : 'bg-primary hover:opacity-90'
+                    isSubmitting || !hasSelectedTickets
+                      ? 'bg-gray-500 cursor-not-allowed opacity-70'
+                      : 'bg-primary hover:opacity-90'
                   }`}
                 >
                   {isSubmitting ? (
@@ -984,6 +989,8 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                       </svg>
                       Submitting...
                     </div>
+                  ) : !hasSelectedTickets ? (
+                    'Please select a ticket to continue'
                   ) : (
                     `Submit Registration - $${getTotalPrice()}`
                   )}

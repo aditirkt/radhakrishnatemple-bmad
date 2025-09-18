@@ -153,6 +153,9 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
 
+  // Check if any events are selected
+  const hasSelectedEvents = formData.selectedEvents.length > 0;
+
   // Fetch event tickets from API - Enhanced error handling
   useEffect(() => {
     const fetchEventTickets = async () => {
@@ -1631,9 +1634,9 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                   <div className="hidden lg:block w-full">
                     <button
                       type="submit"
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || !hasSelectedEvents}
                       className={`w-full rounded-2xl px-6 py-4 text-base font-bold shadow-lg transition-all duration-300 ${
-                        isSubmitting
+                        isSubmitting || !hasSelectedEvents
                           ? 'cursor-not-allowed bg-gray-500 shadow-none'
                           : 'bg-primaryDark text-white hover:scale-[1.02] hover:bg-primary hover:shadow-xl'
                       }`}
@@ -1643,6 +1646,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                           <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
                           <span>Submitting...</span>
                         </div>
+                      ) : !hasSelectedEvents ? (
+                        'Please select an event to continue'
                       ) : totalFees > 1 ? (
                         `Complete Registration - $${totalFees.toFixed(2)}`
                       ) : (
@@ -1773,9 +1778,9 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                     form.dispatchEvent(new Event('submit', { bubbles: true }));
                   }
                 }}
-                disabled={isSubmitting}
+                disabled={isSubmitting || !hasSelectedEvents}
                 className={`w-full rounded-2xl px-6 py-4 text-base font-bold shadow-lg transition-all duration-300 ${
-                  isSubmitting
+                  isSubmitting || !hasSelectedEvents
                     ? 'cursor-not-allowed bg-gray-500 shadow-none'
                     : 'bg-primary text-white hover:scale-[1.02] hover:bg-primary hover:shadow-xl'
                 }`}
@@ -1785,6 +1790,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid = 'e26b8a1e-1c
                     <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
                     <span>Submitting...</span>
                   </div>
+                ) : !hasSelectedEvents ? (
+                  'Please select an event to continue'
                 ) : totalFees > 1 ? (
                   `Complete Registration - $${totalFees.toFixed(2)}`
                 ) : (
