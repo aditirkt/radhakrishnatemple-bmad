@@ -123,73 +123,81 @@ export const SevaTable = ({
           </TableRow>
         </TableHead>
         <TableBody>
-          {eventSevas.map((eventSeva) => {
-            const isSelected = selectedItems.has(eventSeva.id);
-            const handleSelectItem = () => {
-              if (!isSelected) {
-                addItem(eventSeva.id);
-              } else {
-                removeItem(eventSeva.id);
+          {eventSevas
+            .filter((eventSeva) => {
+              // Filter based on selected currency
+              if (selectedCurrency === CurrencyCode.USD) {
+                return eventSeva.Price > 0;
+              } else if (selectedCurrency === CurrencyCode.INR) {
+                return eventSeva.InrPrice !== null && eventSeva.InrPrice > 0;
               }
-            };
-            return (
-              <TableRow key={eventSeva.id} className="grid grid-cols-[1.6fr_0.4fr]">
-                <TableCell component="td" className="border-0">
-                  <Radio
-                    className="border-gold"
-                    text={
-                      <div className="flex flex-col">
-                        <span className="font-cinzel !font-bold text-primaryDark">{eventSeva?.Title}</span>
-                        {/* Show date and schedule title for daily schedule sevas */}
-                        {(eventSeva as SevaWithDate).date && (
-                          <span className="text-xs text-blue-600 font-semibold">
-                            {(eventSeva as SevaWithDate).formattedDate} - {(eventSeva as SevaWithDate).scheduleTitle}
-                          </span>
-                        )}
-                      </div>
-                    }
-                    checked={isSelected}
-                    onClick={handleSelectItem}
-                    onChange={() => {}}
-                  />
-                </TableCell>
-                <TableCell component="td" className="border-0" align="end">
-                  {selectedCurrency === CurrencyCode.USD && (
-                    <span className="font-cinzel text-lg text-primaryDark">${eventSeva.Price}</span>
-                  )}
-                  {selectedCurrency === CurrencyCode.INR && (
-                    <span className="font-cinzel text-sm text-gray-600">₹{eventSeva.InrPrice}</span>
-                  )}
-                </TableCell>
-              </TableRow>
-            );
-          })}
+              return true;
+            })
+            .map((eventSeva) => {
+              const isSelected = selectedItems.has(eventSeva.id);
+              const handleSelectItem = () => {
+                if (!isSelected) {
+                  addItem(eventSeva.id);
+                } else {
+                  removeItem(eventSeva.id);
+                }
+              };
+              return (
+                <TableRow key={eventSeva.id} className="grid grid-cols-[1.6fr_0.4fr]">
+                  <TableCell component="td" className="border-0">
+                    <Radio
+                      className="border-gold"
+                      text={
+                        <div className="flex flex-col">
+                          <span className="font-cinzel !font-bold text-primaryDark">{eventSeva?.Title}</span>
+                          {/* Show date and schedule title for daily schedule sevas */}
+                          {(eventSeva as SevaWithDate).date && (
+                            <span className="text-xs text-blue-600 font-semibold">
+                              {(eventSeva as SevaWithDate).formattedDate} - {(eventSeva as SevaWithDate).scheduleTitle}
+                            </span>
+                          )}
+                        </div>
+                      }
+                      checked={isSelected}
+                      onClick={handleSelectItem}
+                      onChange={() => {}}
+                    />
+                  </TableCell>
+                  <TableCell component="td" className="border-0" align="end">
+                    {selectedCurrency === CurrencyCode.USD && (
+                      <span className="font-cinzel text-lg text-primaryDark">${eventSeva.Price}</span>
+                    )}
+                    {selectedCurrency === CurrencyCode.INR && (
+                      <span className="font-cinzel text-sm text-gray-600">₹{eventSeva.InrPrice}</span>
+                    )}
+                  </TableCell>
+                </TableRow>
+              );
+            })}
         </TableBody>
       </Table>
     );
   }
 
   // Calculate how to center fewer than 5 cards
-  const createCardLayout = () => {
-    const totalCards = eventSevas.length;
-
+  const createCardLayout = (filteredCardsCount: number) => {
     if (isTablet) {
       // For iPad/tablet view, use 3 columns
       return 'grid grid-cols-2 md:grid-cols-3 gap-4 mb-8';
-    } else if (totalCards >= 5) {
+    } else if (filteredCardsCount >= 5) {
       // Desktop with 5+ cards
       return 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8';
     } else {
-      // Desktop with fewer than 5 cards
+      // Desktop with fewer than 5 cards - center them
       return 'flex flex-wrap justify-center gap-4 mb-8';
     }
   };
 
   // Calculate card width for flex layout (when fewer than 5 cards)
-  const getCardWidth = () => {
+  const getCardWidth = (filteredCardsCount: number) => {
     if (isTablet) {
       return 'w-full'; // Full width within grid cell for tablet
-    } else if (eventSevas.length >= 5) {
+    } else if (filteredCardsCount >= 5) {
       return 'w-full'; // Full width within grid cell for desktop
     } else {
       // Fixed width for flex layout to match the 5-column grid appearance
@@ -254,77 +262,93 @@ export const SevaTable = ({
       )}
 
       {/* Card Selection Grid/Flex */}
-      <div ref={cardsRef} className={createCardLayout()}>
-        {eventSevas.map((eventSeva) => {
-          const isSelected = selectedItems.has(eventSeva.id);
-          const handleSelectItem = () => {
-            if (!isSelected) {
-              addItem(eventSeva.id);
-            } else {
-              removeItem(eventSeva.id);
-            }
-          };
+      {(() => {
+        const filteredSevas = eventSevas.filter((eventSeva) => {
+          // Filter based on selected currency
+          if (selectedCurrency === CurrencyCode.USD) {
+            return eventSeva.Price > 0;
+          } else if (selectedCurrency === CurrencyCode.INR) {
+            return eventSeva.InrPrice !== null && eventSeva.InrPrice > 0;
+          }
+          return true;
+        });
 
-          return (
-            <div
-              key={eventSeva.id}
-              className={`seva-card bg-white rounded-lg shadow-lg overflow-hidden ${
-                isTablet ? 'h-64' : 'h-auto md:h-64'
-              } ${getCardWidth()} transition-all duration-300 ${
-                isSelected ? 'ring-2 ring-gold transform selected' : 'hover:shadow-xl'
-              }`}
-              style={{
-                backgroundColor: isSelected ? '#edf3ed' : 'white',
-              }}
-            >
-              <div className="p-4 md:p-6 h-full flex flex-col">
-                {/* Title section with fixed height and text handling */}
-                <div className="flex justify-between items-start h-32 overflow-hidden">
-                  <div className="flex-1 flex items-start">
-                    <Radio
-                      className="border-gold mt-1"
-                      checked={isSelected}
-                      onClick={handleSelectItem}
-                      onChange={() => {}}
-                      text={''}
-                    />
-                    <div className="flex flex-col cursor-pointer" onClick={handleSelectItem}>
-                      <span className="text-sm lg:text-[16px] text-primaryDark font-bold ml-2 mr-2">
-                        {eventSeva?.Title}
-                      </span>
-                      {/* Show date and schedule title for daily schedule sevas */}
-                      {(eventSeva as SevaWithDate).date && (
-                        <span className="text-xs text-blue-600 font-semibold mx-2">
-                          {(eventSeva as SevaWithDate).formattedDate} - {(eventSeva as SevaWithDate).scheduleTitle}
-                        </span>
-                      )}
-                      <span className="text-xs text-gray-600 mx-2">{eventSeva?.Description}</span>
-                    </div>
-                  </div>
-                </div>
-                {/* Price section with consistent spacing - remove the onClick here */}
+        return (
+          <div ref={cardsRef} className={createCardLayout(filteredSevas.length)}>
+            {filteredSevas.map((eventSeva) => {
+              const isSelected = selectedItems.has(eventSeva.id);
+              const handleSelectItem = () => {
+                if (!isSelected) {
+                  addItem(eventSeva.id);
+                } else {
+                  removeItem(eventSeva.id);
+                }
+              };
+
+              return (
                 <div
-                  className="flex-1 flex flex-col items-center justify-center cursor-pointer"
-                  onClick={handleSelectItem}
+                  key={eventSeva.id}
+                  className={`seva-card bg-white rounded-lg shadow-lg overflow-hidden ${
+                    isTablet ? 'h-64' : 'h-auto md:h-64'
+                  } ${getCardWidth(filteredSevas.length)} transition-all duration-300 ${
+                    isSelected ? 'ring-2 ring-gold transform selected' : 'hover:shadow-xl'
+                  }`}
+                  style={{
+                    backgroundColor: isSelected ? '#edf3ed' : 'white',
+                  }}
                 >
-                  <div className="w-1/2 h-[5px] bg-gray-200 mb-3"></div>
-                  {selectedCurrency === CurrencyCode.USD && (
-                    <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">${eventSeva.Price}</p>
-                  )}
-                  {selectedCurrency === CurrencyCode.INR && (
-                    <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">₹{eventSeva.InrPrice}</p>
-                  )}
-                </div>
-                {isSelected && (
-                  <div className="mt-auto">
-                    <div className="w-full h-1 bg-gold rounded-full"></div>
+                  <div className="p-4 md:p-6 h-full flex flex-col">
+                    {/* Title section with fixed height and text handling */}
+                    <div className="flex justify-between items-start h-32 overflow-hidden">
+                      <div className="flex-1 flex items-start">
+                        <Radio
+                          className="border-gold mt-1"
+                          checked={isSelected}
+                          onClick={handleSelectItem}
+                          onChange={() => {}}
+                          text={''}
+                        />
+                        <div className="flex flex-col cursor-pointer" onClick={handleSelectItem}>
+                          <span className="text-sm lg:text-[16px] text-primaryDark font-bold ml-2 mr-2">
+                            {eventSeva?.Title}
+                          </span>
+                          {/* Show date and schedule title for daily schedule sevas */}
+                          {(eventSeva as SevaWithDate).date && (
+                            <span className="text-xs text-blue-600 font-semibold mx-2">
+                              {(eventSeva as SevaWithDate).formattedDate} - {(eventSeva as SevaWithDate).scheduleTitle}
+                            </span>
+                          )}
+                          <span className="text-xs text-gray-600 mx-2">{eventSeva?.Description}</span>
+                        </div>
+                      </div>
+                    </div>
+                    {/* Price section with consistent spacing - remove the onClick here */}
+                    <div
+                      className="flex-1 flex flex-col items-center justify-center cursor-pointer"
+                      onClick={handleSelectItem}
+                    >
+                      <div className="w-1/2 h-[5px] bg-gray-200 mb-3"></div>
+                      {selectedCurrency === CurrencyCode.USD && (
+                        <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">${eventSeva.Price}</p>
+                      )}
+                      {selectedCurrency === CurrencyCode.INR && (
+                        <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">
+                          ₹{eventSeva.InrPrice}
+                        </p>
+                      )}
+                    </div>
+                    {isSelected && (
+                      <div className="mt-auto">
+                        <div className="w-full h-1 bg-gold rounded-full"></div>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+                </div>
+              );
+            })}
+          </div>
+        );
+      })()}
 
       {/* Total and Pay Now button */}
       <div className="flex justify-between items-center mt-6">

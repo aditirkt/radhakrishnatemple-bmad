@@ -178,8 +178,13 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
                   'mata ka shringaar for a day',
                 ].includes(seva.Title?.trim().toLowerCase() ?? ''),
             )}
-            sevaOpportunitiesPaymentHistory={paymentHistory.filter(
-              (payment) =>
+            sevaOpportunitiesPaymentHistory={paymentHistory.filter((payment) => {
+              // Find the corresponding seva to check its price
+              const correspondingSeva = sevasData.sevas.find(
+                (seva) => seva.Title?.trim().toLowerCase() === payment.sevaOpportunity?.trim().toLowerCase(),
+              );
+
+              return (
                 ![
                   'navchandi havan participation',
                   'navchandi havan pramukh yajman',
@@ -188,8 +193,9 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
                   'poornahuti and aarti',
                   'durgashtami havan group participation',
                   'mata ka shringaar for a day',
-                ].includes(payment.sevaOpportunity?.trim().toLowerCase() ?? ''),
-            )}
+                ].includes(payment.sevaOpportunity?.trim().toLowerCase() ?? '') && correspondingSeva
+              );
+            })}
           />
 
           {eventSlug === 'akshaya-tritiya' && (
