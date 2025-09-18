@@ -63,7 +63,7 @@ function EventBanner({ title, description }: EventBannerProps) {
         <p className="text-center font-cinzel text-sm uppercase text-gold">
           {description
             ? description
-            : "Your generous support helps us organize community events and maintain the temple's activities."}
+            : 'Your generous support helps us organize community events and maintain the temple&apos;s activities.'}
         </p>
       </div>
     </section>
@@ -86,7 +86,6 @@ function SponsorshipContent() {
       });
       setPaymentHistory(response.data);
     } catch (error) {
-      console.error('Error fetching payment history:', error);
       setPaymentHistory([]);
     }
   };
@@ -144,7 +143,6 @@ function SponsorshipContent() {
       });
       setIsLoading(false);
     } catch (error) {
-      console.error('Error fetching event:', error);
       setError(error instanceof Error ? error.message : 'An unknown error occurred');
       setIsLoading(false);
     }
