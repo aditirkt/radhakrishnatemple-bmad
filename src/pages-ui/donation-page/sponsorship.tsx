@@ -218,7 +218,8 @@ function SponsorshipContent() {
                   <div className="text-center py-12">
                     <h3 className="text-2xl font-cinzel text-primaryDark mb-4">No Matching Sevas Found</h3>
                     <p className="text-gray-600 mb-4">
-                      No seva opportunities match "{sevaType}". Please try a different search term or remove the filter.
+                      No seva opportunities match &quot;{sevaType}&quot;. Please try a different search term or remove
+                      the filter.
                     </p>
                     <a
                       href={`/donation-page?slug=${slug}`}
