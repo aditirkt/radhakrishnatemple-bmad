@@ -111,71 +111,127 @@ export const SevaTable = ({
   // Mobile Table View
   if (isMobile) {
     return (
-      <Table>
-        <TableHead className="bg-white/50 text-center">
-          <TableRow className="grid grid-cols-[1.6fr_0.4fr]">
-            <TableCell component="th" className="border-0 text-start">
-              Sponsorship Option
-            </TableCell>
-            <TableCell component="th" className="border-0 text-start" align="end">
-              Amount
-            </TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {eventSevas
-            .filter((eventSeva) => {
-              // Filter based on selected currency
-              if (selectedCurrency === CurrencyCode.USD) {
-                return eventSeva.Price > 0;
-              } else if (selectedCurrency === CurrencyCode.INR) {
-                return eventSeva.InrPrice !== null && eventSeva.InrPrice > 0;
-              }
-              return true;
-            })
-            .map((eventSeva) => {
-              const isSelected = selectedItems.has(eventSeva.id);
-              const handleSelectItem = () => {
-                if (!isSelected) {
-                  addItem(eventSeva.id);
-                } else {
-                  removeItem(eventSeva.id);
+      <div className="p-4">
+        {/* Currency Selector - Only show if multiple currencies are available */}
+        {availableCurrencies.length > 1 && (
+          <div className="mb-6 flex flex-col items-center">
+            <div className="flex items-center gap-4">
+              <span className="font-cinzel text-lg text-primaryDark">Payment Currency:</span>
+              <div className="flex bg-[#f5f5f5] rounded-full p-1 shadow-inner border border-gold">
+                {availableCurrencies.map((currency) => (
+                  <button
+                    key={currency}
+                    type="button"
+                    onClick={() => onCurrencyChange(currency)}
+                    className={
+                      `px-4 py-2 rounded-full transition-all duration-200 font-semibold outline-none text-sm ` +
+                      (selectedCurrency === currency
+                        ? 'bg-primary text-white shadow'
+                        : 'bg-transparent text-primaryDark hover:bg-primary/10')
+                    }
+                    style={{ minWidth: 56 }}
+                    aria-pressed={selectedCurrency === currency}
+                  >
+                    {currency.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <span className="text-xs text-gray-500 mt-2">Select your preferred payment currency</span>
+          </div>
+        )}
+
+        {/* Important Note for India Payments */}
+        {selectedCurrency === CurrencyCode.INR && (
+          <div className="mb-6 p-4 bg-red-50 border-2 border-red-300 rounded-lg">
+            <div className="flex items-start gap-3">
+              <div className="flex-shrink-0 mt-1">
+                <svg className="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path
+                    fillRule="evenodd"
+                    d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h4 className="font-cinzel text-lg font-bold text-red-800 mb-1">IMPORTANT NOTICE</h4>
+                <p className="font-satoshi-medium text-red-700 text-sm leading-relaxed">
+                  <strong>Please Note:</strong> Donation receipt will not be provided for India payments. This is
+                  considered as a service provided.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <Table>
+          <TableHead className="bg-white/50 text-center">
+            <TableRow className="grid grid-cols-[1.6fr_0.4fr]">
+              <TableCell component="th" className="border-0 text-start">
+                Sponsorship Option
+              </TableCell>
+              <TableCell component="th" className="border-0 text-start" align="end">
+                Amount
+              </TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {eventSevas
+              .filter((eventSeva) => {
+                // Filter based on selected currency
+                if (selectedCurrency === CurrencyCode.USD) {
+                  return eventSeva.Price > 0;
+                } else if (selectedCurrency === CurrencyCode.INR) {
+                  return eventSeva.InrPrice !== null && eventSeva.InrPrice > 0;
                 }
-              };
-              return (
-                <TableRow key={eventSeva.id} className="grid grid-cols-[1.6fr_0.4fr]">
-                  <TableCell component="td" className="border-0">
-                    <Radio
-                      className="border-gold"
-                      text={
-                        <div className="flex flex-col">
-                          <span className="font-cinzel !font-bold text-primaryDark">{eventSeva?.Title}</span>
-                          {/* Show date and schedule title for daily schedule sevas */}
-                          {(eventSeva as SevaWithDate).date && (
-                            <span className="text-xs text-blue-600 font-semibold">
-                              {(eventSeva as SevaWithDate).formattedDate} - {(eventSeva as SevaWithDate).scheduleTitle}
-                            </span>
-                          )}
-                        </div>
-                      }
-                      checked={isSelected}
-                      onClick={handleSelectItem}
-                      onChange={() => {}}
-                    />
-                  </TableCell>
-                  <TableCell component="td" className="border-0" align="end">
-                    {selectedCurrency === CurrencyCode.USD && (
-                      <span className="font-cinzel text-lg text-primaryDark">${eventSeva.Price}</span>
-                    )}
-                    {selectedCurrency === CurrencyCode.INR && (
-                      <span className="font-cinzel text-sm text-gray-600">₹{eventSeva.InrPrice}</span>
-                    )}
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-        </TableBody>
-      </Table>
+                return true;
+              })
+              .map((eventSeva) => {
+                const isSelected = selectedItems.has(eventSeva.id);
+                const handleSelectItem = () => {
+                  if (!isSelected) {
+                    addItem(eventSeva.id);
+                  } else {
+                    removeItem(eventSeva.id);
+                  }
+                };
+                return (
+                  <TableRow key={eventSeva.id} className="grid grid-cols-[1.6fr_0.4fr]">
+                    <TableCell component="td" className="border-0">
+                      <Radio
+                        className="border-gold"
+                        text={
+                          <div className="flex flex-col">
+                            <span className="font-cinzel !font-bold text-primaryDark">{eventSeva?.Title}</span>
+                            {/* Show date and schedule title for daily schedule sevas */}
+                            {(eventSeva as SevaWithDate).date && (
+                              <span className="text-xs text-blue-600 font-semibold">
+                                {(eventSeva as SevaWithDate).formattedDate} -{' '}
+                                {(eventSeva as SevaWithDate).scheduleTitle}
+                              </span>
+                            )}
+                          </div>
+                        }
+                        checked={isSelected}
+                        onClick={handleSelectItem}
+                        onChange={() => {}}
+                      />
+                    </TableCell>
+                    <TableCell component="td" className="border-0" align="end">
+                      {selectedCurrency === CurrencyCode.USD && (
+                        <span className="font-cinzel text-lg text-primaryDark">${eventSeva.Price}</span>
+                      )}
+                      {selectedCurrency === CurrencyCode.INR && (
+                        <span className="font-cinzel text-sm text-gray-600">₹{eventSeva.InrPrice}</span>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+          </TableBody>
+        </Table>
+      </div>
     );
   }
 
