@@ -725,7 +725,6 @@ const RegistrationForm = () => {
   // All 11 Day Pass counter values
   const [all11DayPassCounters, setAll11DayPassCounters] = useState({ adult: 1, kids: 1 });
 
-
   // All 11 Day Pass checkbox states
   const [all11DayPassCheckboxes, setAll11DayPassCheckboxes] = useState({ adult: false, kids: false });
 
@@ -767,7 +766,6 @@ const RegistrationForm = () => {
 
   // Form generation is now handled directly in the checkbox and counter handlers
   // This prevents hydration issues by avoiding automatic form creation
-
 
   const [feedback, setFeedback] = useState('');
   const [showWhatsAppLink, setShowWhatsAppLink] = useState(false);
@@ -1959,7 +1957,6 @@ const RegistrationForm = () => {
         setAll11DayPassCounters((prev) => ({ ...prev, kids: quantity }));
       }
 
-
       // Handle form generation for both checkboxes selected
       if (all11DayPassCheckboxes.adult && all11DayPassCheckboxes.kids) {
         setTimeout(() => {
@@ -2007,7 +2004,6 @@ const RegistrationForm = () => {
           }
         }, 0);
         return; // Exit early to prevent the else block from executing
-
       } else {
         // Original logic for single checkbox selection
         const formCount = Math.max(0, quantity - 1);
@@ -2445,7 +2441,6 @@ const RegistrationForm = () => {
 
   // Effect to handle kids form management when dates change
   useEffect(() => {
-
     // Skip this useEffect for All 11 Day Pass tickets (they use counter-based management)
     const isAll11DayPass =
       selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
@@ -2499,7 +2494,6 @@ const RegistrationForm = () => {
         }
 
         setKidsForms(newKidsForms);
-
       }
     }
   }, [
@@ -3079,7 +3073,12 @@ const RegistrationForm = () => {
           gender: 'female',
         },
         saveForFutureUse: true,
-        qrCodeCheckinQuantity: calculateDays(primaryRegistrant.startDate, primaryRegistrant.endDate),
+        qrCodeCheckinQuantity: (() => {
+          // Check if this is All 11 Day Pass (Adult or Kids)
+          const isAll11DayPass =
+            selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass');
+          return isAll11DayPass ? 11 : calculateDays(primaryRegistrant.startDate, primaryRegistrant.endDate);
+        })(),
         discoveryMethod: '',
         additionalInformation: {
           arrivalDate: primaryRegistrant.startDate || new Date().toISOString().split('T')[0],
