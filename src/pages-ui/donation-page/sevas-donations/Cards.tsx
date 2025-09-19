@@ -111,6 +111,7 @@ export const SevaTable = ({
   // Mobile Table View
   if (isMobile) {
     return (
+
       <div className="p-4">
         {/* Currency Selector - Only show if multiple currencies are available */}
         {availableCurrencies.length > 1 && (
@@ -232,6 +233,7 @@ export const SevaTable = ({
           </TableBody>
         </Table>
       </div>
+
     );
   }
 
