@@ -725,6 +725,8 @@ const RegistrationForm = () => {
   // All 11 Day Pass counter values
   const [all11DayPassCounters, setAll11DayPassCounters] = useState({ adult: 1, kids: 1 });
 
+
+
   // All 11 Day Pass checkbox states
   const [all11DayPassCheckboxes, setAll11DayPassCheckboxes] = useState({ adult: false, kids: false });
 
@@ -766,6 +768,8 @@ const RegistrationForm = () => {
 
   // Form generation is now handled directly in the checkbox and counter handlers
   // This prevents hydration issues by avoiding automatic form creation
+
+
 
   const [feedback, setFeedback] = useState('');
   const [showWhatsAppLink, setShowWhatsAppLink] = useState(false);
@@ -1957,6 +1961,9 @@ const RegistrationForm = () => {
         setAll11DayPassCounters((prev) => ({ ...prev, kids: quantity }));
       }
 
+
+
+
       // Handle form generation for both checkboxes selected
       if (all11DayPassCheckboxes.adult && all11DayPassCheckboxes.kids) {
         setTimeout(() => {
@@ -2004,6 +2011,9 @@ const RegistrationForm = () => {
           }
         }, 0);
         return; // Exit early to prevent the else block from executing
+
+
+
       } else {
         // Original logic for single checkbox selection
         const formCount = Math.max(0, quantity - 1);
