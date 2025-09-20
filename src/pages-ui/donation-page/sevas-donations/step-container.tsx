@@ -175,7 +175,6 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
         setActiveStep(activeStep + 1);
       } catch (error) {
         toast.error((error as Error).message || 'Something went wrong!');
-        console.error(error);
       } finally {
         setLoading(false);
       }

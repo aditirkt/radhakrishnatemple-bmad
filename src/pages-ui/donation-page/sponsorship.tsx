@@ -36,7 +36,11 @@ function LoadingSpinner() {
 }
 
 // Event Banner Component
-function EventBanner({ title, description }: EventBannerProps) {
+function EventBanner({
+  title,
+  description,
+  filteredSevaType,
+}: EventBannerProps & { filteredSevaType?: string | null }) {
   return (
     <section
       className="relative h-[700px] flex items-center justify-center rounded-b-[50px] px-4 sm:px-12 mb-12"
@@ -55,6 +59,11 @@ function EventBanner({ title, description }: EventBannerProps) {
         <h2 className="mb-4 text-center font-[Marcellus] text-[28px] md:text-[36px] lg:text-[40px] leading-tight text-white">
           {title || ''} Seva Opportunities
         </h2>
+        {filteredSevaType && (
+          <div className="mb-4 px-4 py-2 bg-gold/20 rounded-lg border border-gold/30">
+            <p className="text-gold font-cinzel text-sm uppercase tracking-wider">Showing: {filteredSevaType}</p>
+          </div>
+        )}
         <div className="max-w-2xl mx-auto mb-2">
           <hr className="mb-2 border-white dark:border-white" />
           <hr className="mx-6 border-white dark:border-white" />
@@ -63,7 +72,7 @@ function EventBanner({ title, description }: EventBannerProps) {
         <p className="text-center font-cinzel text-sm uppercase text-gold">
           {description
             ? description
-            : "Your generous support helps us organize community events and maintain the temple's activities."}
+            : 'Your generous support helps us organize community events and maintain the temple&apos;s activities.'}
         </p>
       </div>
     </section>
@@ -78,6 +87,7 @@ function SponsorshipContent() {
   const [error, setError] = useState<string | null>(null);
   const searchParams = useSearchParams();
   const slug = searchParams.get('slug');
+  const sevaType = searchParams.get('seva');
 
   const fetchPaymentHistory = async (ids: number[]): Promise<void> => {
     try {
@@ -85,8 +95,7 @@ function SponsorshipContent() {
         sevaIds: ids,
       });
       setPaymentHistory(response.data);
-    } catch (error) {
-      console.error('Error fetching payment history:', error);
+    } catch {
       setPaymentHistory([]);
     }
   };
@@ -134,27 +143,33 @@ function SponsorshipContent() {
       const fetchedTitle = liveStream?.Title ?? '';
       const fetchedDesc = liveStream?.Description ?? '';
 
+      // Filter sevas based on seva type if provided
+      let filteredSevas = sevas;
+      if (sevaType) {
+        filteredSevas = sevas.filter((seva) => seva.Title.toLowerCase().includes(sevaType.toLowerCase()));
+      }
+
       // Fetch payment history and set sevas data
-      await fetchPaymentHistory(sevas.map(({ id }) => id));
+      await fetchPaymentHistory(filteredSevas.map(({ id }) => id));
       setSevasData({
         uuid,
-        sevas,
+        sevas: filteredSevas,
         title: fetchedTitle,
         description: fetchedDesc,
       });
       setIsLoading(false);
     } catch (error) {
-      console.error('Error fetching event:', error);
       setError(error instanceof Error ? error.message : 'An unknown error occurred');
       setIsLoading(false);
     }
   };
 
   useEffect(() => {
-    if (slug && !sevasData) {
+    if (slug) {
+      setSevasData(null); // Reset data when parameters change
       void fetchEvent(slug);
     }
-  }, [slug, sevasData]);
+  }, [slug, sevaType]);
 
   if (isLoading) {
     return <LoadingSpinner />;
@@ -183,17 +198,37 @@ function SponsorshipContent() {
 
   return (
     <div className="tracking-widest bg-white50">
-      <EventBanner title={sevasData?.title || ''} description={sevasData?.description || ''} />
+      <EventBanner
+        title={sevasData?.title || ''}
+        description={sevasData?.description || ''}
+        filteredSevaType={sevaType}
+      />
       <div className="flex items-center justify-center min-h-screen">
         <section className="pb-16 px-8 bg-white50 shadow-xl relative z-10 rounded-tl-3xl rounded-tr-3xl" id="support">
           <div className="text-center">
             <div className="flex flex-col items-center">
               {sevasData ? (
-                <SevaOpportunities
-                  slug={slug as string}
-                  eventSevas={sevasData.sevas}
-                  sevaOpportunitiesPaymentHistory={paymentHistory}
-                />
+                sevasData.sevas.length > 0 ? (
+                  <SevaOpportunities
+                    slug={slug as string}
+                    eventSevas={sevasData.sevas}
+                    sevaOpportunitiesPaymentHistory={paymentHistory}
+                  />
+                ) : (
+                  <div className="text-center py-12">
+                    <h3 className="text-2xl font-cinzel text-primaryDark mb-4">No Matching Sevas Found</h3>
+                    <p className="text-gray-600 mb-4">
+                      No seva opportunities match &quot;{sevaType}&quot;. Please try a different search term or remove
+                      the filter.
+                    </p>
+                    <a
+                      href={`/donation-page?slug=${slug}`}
+                      className="inline-block px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/80 transition-colors"
+                    >
+                      View All Seva Opportunities
+                    </a>
+                  </div>
+                )
               ) : (
                 <p>No seva opportunities available</p>
               )}
