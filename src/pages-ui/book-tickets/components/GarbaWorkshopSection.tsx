@@ -66,7 +66,7 @@ const GarbaWorkshopSection: React.FC<GarbaWorkshopSectionProps> = ({
   }
 
   return (
-    <div className="mb-8" id="garba-workshop-section">
+    <div className="mb-8 hidden" id="garba-workshop-section">
       <div className="bg-white/5 rounded-lg border border-white/20 overflow-hidden">
         {/* Header */}
         <div className="bg-primary/10 border-b border-primary/30 p-4">
