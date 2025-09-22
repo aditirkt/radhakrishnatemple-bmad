@@ -1,16 +1,10 @@
 'use client';
 
-import React from 'react';
-
-import { useEffect, useState } from 'react';
-
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-
 import { X, ChevronDown, ChevronRight } from 'lucide-react';
-
 import { HeaderAuth } from '../../components/layout/header/header-auth';
 
-// Define types for our navigation items
 interface NavSubItem {
   title: string;
   href: string;
@@ -32,8 +26,8 @@ const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredDropdown, setHoveredDropdown] = useState<number | null>(null);
   const [mobileAccordion, setMobileAccordion] = useState<MobileAccordionState>({});
+  const [activeAccordion, setActiveAccordion] = useState<number | null>(null);
 
-  // Navigation items with dropdowns
   const navItems: NavItem[] = [
     {
       title: 'Home',
@@ -107,7 +101,6 @@ const Navbar = () => {
     },
   ];
 
-  // Right-side navigation items with dropdowns
   const rightNavItems: NavItem[] = [
     {
       title: 'Offerings',
@@ -209,8 +202,6 @@ const Navbar = () => {
     },
   ];
 
-  const [activeAccordion, setActiveAccordion] = useState<number | null>(null);
-
   useEffect(() => {
     const handleScroll = () => {
       setBgTransparent(window.scrollY <= 50);
@@ -219,23 +210,17 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Handle mobile accordion toggle
   const toggleMobileAccordion = (index: number) => {
     setMobileAccordion((prev) => {
       const newState = {
         ...prev,
         [index]: !prev[index],
       };
-
-      // If we're opening this accordion, set it as active
-      // If we're closing it, set active to null
       setActiveAccordion(newState[index] ? index : null);
-
       return newState;
     });
   };
 
-  // Toggle dropdown visibility with a delay for smoother hover
   const handleDropdownEnter = (index: number) => {
     setHoveredDropdown(index);
   };
@@ -249,7 +234,6 @@ const Navbar = () => {
       {/* Topmost Navbar */}
       <div className="fixed hidden lg:block z-[60] w-full bg-primary px-4 text-sm font-semibold text-black">
         <div className="container mx-auto flex items-center justify-between">
-          {/* Left Links */}
           <div className="flex space-x-6">
             <a href="https://www.radhakrishnatemple.net/volunteer" className="hover:underline">
               Volunteer
@@ -258,8 +242,6 @@ const Navbar = () => {
               Blog
             </a>
           </div>
-
-          {/* Right Links */}
           <div className="flex items-center space-x-6">
             <a href="https://www.jkyog.org/radha-krishna-bhakti-app" className="hover:underline">
               Get our App
@@ -268,6 +250,7 @@ const Navbar = () => {
           </div>
         </div>
       </div>
+
       {/* Main Navbar */}
       <motion.nav
         initial={{ y: -100, opacity: 0 }}
@@ -278,7 +261,7 @@ const Navbar = () => {
         }`}
       >
         <div className="container mx-auto flex items-center justify-between px-4 py-12 lg:py-4">
-          {/* Left Links */}
+          {/* Left Nav */}
           <div className="hidden md:flex space-x-6 text-white font-medium font-sans">
             {navItems.map((item, index) => (
               <div
@@ -296,8 +279,6 @@ const Navbar = () => {
                     {item.title}
                   </a>
                 )}
-
-                {/* Desktop Dropdown */}
                 {item.dropdown && item.items && (
                   <div
                     className={`absolute top-full left-0 bg-white text-black shadow-md rounded-md w-56 py-4 z-50 ${
@@ -305,9 +286,7 @@ const Navbar = () => {
                     }`}
                     style={{ marginTop: '-2px' }}
                   >
-                    {/* Invisible connector to prevent hover gap */}
                     <div className="absolute h-4 w-full top-[-16px] left-0"></div>
-
                     {item.items.map((subItem, subIndex) => (
                       <a
                         key={subIndex}
@@ -326,14 +305,14 @@ const Navbar = () => {
             ))}
           </div>
 
-          {/* Logo in the center */}
+          {/* Logo */}
           <div className="absolute lg:left-1/2 transform lg:-translate-x-1/2">
             <div className="flex items-center text-lg font-bold text-white">
               <img src={(process.env.NEXT_PUBLIC_IMAGE_URL || '') + '/Logo.svg'} alt="Logo" className="h-12 lg:h-16" />
             </div>
           </div>
 
-          {/* Right Links with Dropdowns */}
+          {/* Right Nav */}
           <div className="hidden md:flex space-x-6 text-white font-medium font-sans ml-auto">
             {rightNavItems.map((item, index) => (
               <div
@@ -351,8 +330,6 @@ const Navbar = () => {
                     {item.title}
                   </a>
                 )}
-
-                {/* Desktop Dropdown for Right Side */}
                 {item.dropdown && item.items && (
                   <div
                     className={`absolute top-full right-0 bg-white text-black shadow-md rounded-md w-56 py-4 z-50 ${
@@ -360,9 +337,7 @@ const Navbar = () => {
                     }`}
                     style={{ marginTop: '-2px' }}
                   >
-                    {/* Invisible connector to prevent hover gap */}
                     <div className="absolute h-4 w-full top-[-16px] left-0"></div>
-
                     {item.items.map((subItem, subIndex) => (
                       <a
                         key={subIndex}
@@ -381,7 +356,7 @@ const Navbar = () => {
             ))}
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Button */}
           <div className="absolute right-4 top-1/2 transform -translate-y-1/2 md:hidden">
             <button onClick={() => setMobileMenuOpen(true)} className="md:hidden text-white">
               <img
@@ -413,7 +388,6 @@ const Navbar = () => {
               transition={{ duration: 0.3 }}
               className="w-[96%] bg-white h-full shadow-lg py-2 px-8 flex flex-col overflow-y-auto"
             >
-              {/* Logo inside Mobile Menu */}
               <div className="mb-6 flex items-center justify-between">
                 <div className="flex items-center text-lg font-bold text-black">
                   <img
@@ -427,7 +401,6 @@ const Navbar = () => {
                 </button>
               </div>
 
-              {/* Mobile Menu Links with Accordion - Combining Both Left and Right */}
               <nav className="flex flex-col mt-4 space-y-4 text-black">
                 {[...navItems, ...rightNavItems].map((item, index) => (
                   <div key={index} className="pb-2">
@@ -442,8 +415,6 @@ const Navbar = () => {
                           {item.title}
                           {mobileAccordion[index] ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
                         </button>
-
-                        {/* Mobile Accordion Content */}
                         <AnimatePresence>
                           {mobileAccordion[index] && item.items && (
                             <motion.div
@@ -482,7 +453,6 @@ const Navbar = () => {
                 ))}
               </nav>
 
-              {/* Topmost navbar links - Now outside the accordion content */}
               <div className="mt-8 pt-4 grid grid-cols-1 gap-y-4">
                 <a
                   href="https://www.radhakrishnatemple.net/volunteer"
@@ -505,7 +475,6 @@ const Navbar = () => {
                 >
                   Stay Connected
                 </a>
-
                 <a
                   href="https://www.jkyog.org/radha-krishna-bhakti-app"
                   className="text-base text-primary font-medium"
