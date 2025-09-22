@@ -35,14 +35,7 @@ import {
   PrimaryRegistrant,
   ValidationErrors,
 } from './types';
-import {
-  getTicketType,
-  validateDatesForTicket,
-  TEN_DAY_START_DATE,
-  TEN_DAY_END_DATE,
-  PASS_TICKET_START_DATE,
-  DAY_PASS_END_DATE,
-} from './utils/date-logic';
+import { getTicketType, validateDatesForTicket, TEN_DAY_START_DATE, TEN_DAY_END_DATE } from './utils/date-logic';
 
 import PaymentSummary from './components/PaymentSummary';
 
