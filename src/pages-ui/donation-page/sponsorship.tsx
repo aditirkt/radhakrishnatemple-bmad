@@ -79,7 +79,6 @@ function SponsorshipContent() {
   const [error, setError] = useState<string | null>(null);
   const searchParams = useSearchParams();
   const slug = searchParams.get('slug');
-  const sevaType = searchParams.get('seva');
   const preselectedSeva = searchParams.get('seva');
 
   const fetchPaymentHistory = async (ids: number[]): Promise<void> => {
@@ -136,10 +135,8 @@ function SponsorshipContent() {
       const fetchedTitle = liveStream?.Title ?? '';
       const fetchedDesc = liveStream?.Description ?? '';
 
+      // Don't filter sevas - show all sevas, preselection will be handled by the component
       let filteredSevas = sevas;
-      if (sevaType) {
-        filteredSevas = sevas.filter((seva) => seva.Title.toLowerCase().includes(sevaType.toLowerCase()));
-      }
 
       await fetchPaymentHistory(filteredSevas.map(({ id }) => id));
       setSevasData({
@@ -160,7 +157,7 @@ function SponsorshipContent() {
       setSevasData(null);
       void fetchEvent(slug);
     }
-  }, [slug, sevaType]);
+  }, [slug]);
 
   if (isLoading) {
     return <LoadingSpinner />;
@@ -192,7 +189,6 @@ function SponsorshipContent() {
       <EventBanner
         title={sevasData?.title || ''}
         description={sevasData?.description || ''}
-        filteredSevaType={sevaType}
       />
       <div className="flex items-center justify-center min-h-screen">
         <section className="pb-16 px-8 bg-white50 shadow-xl relative z-10 rounded-tl-3xl rounded-tr-3xl" id="support">
@@ -208,10 +204,9 @@ function SponsorshipContent() {
                   />
                 ) : (
                   <div className="text-center py-12">
-                    <h3 className="text-2xl font-cinzel text-primaryDark mb-4">No Matching Sevas Found</h3>
+                    <h3 className="text-2xl font-cinzel text-primaryDark mb-4">No Seva Opportunities Available</h3>
                     <p className="text-gray-600 mb-4">
-                      No seva opportunities match &quot;{sevaType}&quot;. Please try a different search term or remove
-                      the filter.
+                      No seva opportunities are currently available for this event.
                     </p>
                     <a
                       href={`/donation-page?slug=${slug}`}
