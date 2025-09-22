@@ -78,6 +78,7 @@ function SponsorshipContent() {
   const [error, setError] = useState<string | null>(null);
   const searchParams = useSearchParams();
   const slug = searchParams.get('slug');
+  const preselectedSeva = searchParams.get('seva');
 
   const fetchPaymentHistory = async (ids: number[]): Promise<void> => {
     try {
@@ -193,6 +194,7 @@ function SponsorshipContent() {
                   slug={slug as string}
                   eventSevas={sevasData.sevas}
                   sevaOpportunitiesPaymentHistory={paymentHistory}
+                  preselectedSeva={preselectedSeva}
                 />
               ) : (
                 <p>No seva opportunities available</p>
