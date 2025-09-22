@@ -96,6 +96,7 @@ export interface PrimaryRegistrant {
   age: number;
   kidsGarba: boolean;
   youthGarba: boolean;
+  promoCode?: string;
 }
 
 export interface ValidationErrors {
@@ -109,6 +110,7 @@ export interface ValidationErrors {
     endDate?: string;
     selectedDates?: string;
     age?: string;
+    promoCode?: string;
   };
   family?: {
     [key: string]:

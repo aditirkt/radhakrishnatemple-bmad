@@ -35,14 +35,7 @@ import {
   PrimaryRegistrant,
   ValidationErrors,
 } from './types';
-import {
-  getTicketType,
-  validateDatesForTicket,
-  TEN_DAY_START_DATE,
-  TEN_DAY_END_DATE,
-  PASS_TICKET_START_DATE,
-  DAY_PASS_END_DATE,
-} from './utils/date-logic';
+import { getTicketType, validateDatesForTicket, TEN_DAY_START_DATE, TEN_DAY_END_DATE } from './utils/date-logic';
 
 import PaymentSummary from './components/PaymentSummary';
 
@@ -368,11 +361,13 @@ const RegistrationForm = () => {
         handleDateChange('startDate', TEN_DAY_START_DATE);
         handleDateChange('endDate', TEN_DAY_END_DATE);
       } else if (ticketType === 'family-pass') {
-        handleDateChange('startDate', PASS_TICKET_START_DATE);
-        handleDateChange('endDate', PASS_TICKET_START_DATE);
+        const currentDate = new Date().toLocaleDateString('en-CA');
+        handleDateChange('startDate', currentDate);
+        handleDateChange('endDate', currentDate);
       } else if (ticketType === 'adult-pass' || ticketType === 'kids-pass') {
-        handleDateChange('startDate', PASS_TICKET_START_DATE);
-        handleDateChange('endDate', PASS_TICKET_START_DATE);
+        const currentDate = new Date().toLocaleDateString('en-CA');
+        handleDateChange('startDate', currentDate);
+        handleDateChange('endDate', currentDate);
       } else if (ticketType === 'garba-workshop') {
         // Garba Workshop doesn't need specific dates, but clear any existing dates
         handleDateChange('startDate', '');
@@ -714,6 +709,7 @@ const RegistrationForm = () => {
     age: 0, // Will be set based on ticket type
     kidsGarba: false,
     youthGarba: false,
+    promoCode: '',
   });
 
   // Family members state
@@ -724,8 +720,6 @@ const RegistrationForm = () => {
 
   // All 11 Day Pass counter values
   const [all11DayPassCounters, setAll11DayPassCounters] = useState({ adult: 1, kids: 1 });
-
-
 
   // All 11 Day Pass checkbox states
   const [all11DayPassCheckboxes, setAll11DayPassCheckboxes] = useState({ adult: false, kids: false });
@@ -768,8 +762,6 @@ const RegistrationForm = () => {
 
   // Form generation is now handled directly in the checkbox and counter handlers
   // This prevents hydration issues by avoiding automatic form creation
-
-
 
   const [feedback, setFeedback] = useState('');
   const [showWhatsAppLink, setShowWhatsAppLink] = useState(false);
@@ -1204,8 +1196,9 @@ const RegistrationForm = () => {
             (ticket.title.toLowerCase().includes('adult') || ticket.title.toLowerCase().includes('kid')) &&
             (!primaryRegistrant.startDate || !primaryRegistrant.endDate)
           ) {
-            handleDateChange('startDate', PASS_TICKET_START_DATE);
-            handleDateChange('endDate', DAY_PASS_END_DATE);
+            const currentDate = new Date().toLocaleDateString('en-CA');
+            handleDateChange('startDate', currentDate);
+            handleDateChange('endDate', currentDate);
           }
 
           return newAddons;
@@ -1961,9 +1954,6 @@ const RegistrationForm = () => {
         setAll11DayPassCounters((prev) => ({ ...prev, kids: quantity }));
       }
 
-
-
-
       // Handle form generation for both checkboxes selected
       if (all11DayPassCheckboxes.adult && all11DayPassCheckboxes.kids) {
         setTimeout(() => {
@@ -2011,9 +2001,6 @@ const RegistrationForm = () => {
           }
         }, 0);
         return; // Exit early to prevent the else block from executing
-
-
-
       } else {
         // Original logic for single checkbox selection
         const formCount = Math.max(0, quantity - 1);
@@ -3064,7 +3051,8 @@ const RegistrationForm = () => {
             }) ||
             (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family'));
 
-          return hasFamilyPass ? 'family-pass' : '';
+          // If family pass is selected, always use 'family-pass', otherwise use user's promo code
+          return hasFamilyPass ? 'family-pass' : primaryRegistrant.promoCode || '';
         })(),
         contactInformation: {
           firstName: primaryRegistrant.firstName,
@@ -4386,6 +4374,11 @@ const RegistrationForm = () => {
           }
           if (garbaAttendance.length > 0) {
             commentParts.push(garbaAttendance.join(', '));
+          }
+
+          // Add promo code if provided
+          if (primaryRegistrant.promoCode) {
+            commentParts.push(`Promo Code: ${primaryRegistrant.promoCode}`);
           }
 
           return commentParts.join(' | ');

@@ -158,35 +158,44 @@ export const validateDatesForTicket = (
 
 // Function to get available dates for date picker based on ticket type
 export const getAvailableDatesForPicker = (ticketType: TicketType) => {
+  // Get current date in YYYY-MM-DD format
+  const today = new Date().toLocaleDateString('en-CA');
+
+  // Maximum date is October 1st, 2025
+  const maxDate = '2025-10-01';
+
+  // For garba workshop, filter out past dates from available dates
+  const availableGarbaDates = GARBA_WORKSHOP_DATES.filter((date) => date >= today);
+
   switch (ticketType) {
     case 'garba-workshop':
       return {
-        min: undefined,
-        max: undefined,
-        availableDates: GARBA_WORKSHOP_DATES,
+        min: today,
+        max: maxDate,
+        availableDates: availableGarbaDates,
       };
 
     case 'adult-pass':
     case 'kids-pass':
     case 'family-pass':
       return {
-        min: PASS_TICKET_START_DATE,
-        max: PASS_TICKET_END_DATE,
+        min: today,
+        max: maxDate,
         availableDates: [],
       };
 
     case 'all-10-day-adult':
     case 'all-10-day-kids':
       return {
-        min: TEN_DAY_START_DATE,
-        max: TEN_DAY_END_DATE,
+        min: today,
+        max: maxDate,
         availableDates: [],
       };
 
     default:
       return {
-        min: undefined,
-        max: undefined,
+        min: today,
+        max: maxDate,
         availableDates: [],
       };
   }
