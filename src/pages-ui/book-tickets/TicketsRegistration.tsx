@@ -368,11 +368,13 @@ const RegistrationForm = () => {
         handleDateChange('startDate', TEN_DAY_START_DATE);
         handleDateChange('endDate', TEN_DAY_END_DATE);
       } else if (ticketType === 'family-pass') {
-        handleDateChange('startDate', PASS_TICKET_START_DATE);
-        handleDateChange('endDate', PASS_TICKET_START_DATE);
+        const currentDate = new Date().toLocaleDateString('en-CA');
+        handleDateChange('startDate', currentDate);
+        handleDateChange('endDate', currentDate);
       } else if (ticketType === 'adult-pass' || ticketType === 'kids-pass') {
-        handleDateChange('startDate', PASS_TICKET_START_DATE);
-        handleDateChange('endDate', PASS_TICKET_START_DATE);
+        const currentDate = new Date().toLocaleDateString('en-CA');
+        handleDateChange('startDate', currentDate);
+        handleDateChange('endDate', currentDate);
       } else if (ticketType === 'garba-workshop') {
         // Garba Workshop doesn't need specific dates, but clear any existing dates
         handleDateChange('startDate', '');
@@ -1201,8 +1203,9 @@ const RegistrationForm = () => {
             (ticket.title.toLowerCase().includes('adult') || ticket.title.toLowerCase().includes('kid')) &&
             (!primaryRegistrant.startDate || !primaryRegistrant.endDate)
           ) {
-            handleDateChange('startDate', PASS_TICKET_START_DATE);
-            handleDateChange('endDate', DAY_PASS_END_DATE);
+            const currentDate = new Date().toLocaleDateString('en-CA');
+            handleDateChange('startDate', currentDate);
+            handleDateChange('endDate', currentDate);
           }
 
           return newAddons;
