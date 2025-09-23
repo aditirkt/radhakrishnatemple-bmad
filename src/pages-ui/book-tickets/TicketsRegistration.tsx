@@ -916,7 +916,6 @@ const RegistrationForm = () => {
   // Form generation is now handled directly in the checkbox and counter handlers
   // This prevents hydration issues by avoiding automatic form creation
 
-
   const [feedback, setFeedback] = useState('');
   const [showWhatsAppLink, setShowWhatsAppLink] = useState(false);
   const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
