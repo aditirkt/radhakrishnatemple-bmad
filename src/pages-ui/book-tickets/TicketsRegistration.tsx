@@ -2,11 +2,11 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 
-// Environment-based UUID configuration
+// Environment-based UUID configuration added for Navratri Tickets
 const getEventUuid = () => {
   const isProduction = process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production';
   return isProduction
-    ? '44ec9e22-7ea5-4ba7-a7da-9203c6e33fc6' // Production UUID reverted uuid for development
+    ? '1030f8a7-e87a-4887-b7fd-e5ad97179096' // Production UUID 1030f8a7-e87a-4887-b7fd-e5ad97179096 live uuid
     : '44ec9e22-7ea5-4ba7-a7da-9203c6e33fc6'; // Development/Staging UUID
 };
 
