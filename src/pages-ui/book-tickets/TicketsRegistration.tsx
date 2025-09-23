@@ -6,7 +6,7 @@ import React, { useState, useEffect, useRef } from 'react';
 const getEventUuid = () => {
   const isProduction = process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production';
   return isProduction
-    ? '1030f8a7-e87a-4887-b7fd-e5ad97179096' // Production UUID
+    ? '1030f8a7-e87a-4887-b7fd-e5ad97179096' // Production UUID for Navratri Tickets
     : '44ec9e22-7ea5-4ba7-a7da-9203c6e33fc6'; // Development/Staging UUID
 };
 
@@ -721,7 +721,6 @@ const RegistrationForm = () => {
   // All 11 Day Pass counter values
   const [all11DayPassCounters, setAll11DayPassCounters] = useState({ adult: 1, kids: 1 });
 
-
   // All 11 Day Pass checkbox states
   const [all11DayPassCheckboxes, setAll11DayPassCheckboxes] = useState({ adult: false, kids: false });
 
@@ -915,7 +914,6 @@ const RegistrationForm = () => {
 
   // Form generation is now handled directly in the checkbox and counter handlers
   // This prevents hydration issues by avoiding automatic form creation
-
 
   const [feedback, setFeedback] = useState('');
   const [showWhatsAppLink, setShowWhatsAppLink] = useState(false);
@@ -2108,7 +2106,6 @@ const RegistrationForm = () => {
         setAll11DayPassCounters((prev) => ({ ...prev, kids: quantity }));
       }
 
-
       // Handle form generation for both checkboxes selected
       if (all11DayPassCheckboxes.adult && all11DayPassCheckboxes.kids) {
         setTimeout(() => {
@@ -2156,7 +2153,6 @@ const RegistrationForm = () => {
           }
         }, 0);
         return; // Exit early to prevent the else block from executing
-
       } else {
         // Original logic for single checkbox selection
         const formCount = Math.max(0, quantity - 1);
