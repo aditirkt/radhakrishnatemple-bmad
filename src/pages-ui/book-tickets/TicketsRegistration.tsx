@@ -724,6 +724,160 @@ const RegistrationForm = () => {
   // All 11 Day Pass checkbox states
   const [all11DayPassCheckboxes, setAll11DayPassCheckboxes] = useState({ adult: false, kids: false });
 
+  // Promocode validation state
+  const [promocodeData, setPromocodeData] = useState<{
+    isValid: boolean;
+    data: {
+      id: number;
+      promocode: string;
+      quantity: number;
+      type: 'percentage' | 'flat';
+      applyToTotal: boolean;
+      discount: number;
+      ticketType: string;
+      expirationDate: string;
+      usageQuantity: number;
+    } | null;
+    error: string | null;
+  }>({
+    isValid: false,
+    data: null,
+    error: null,
+  });
+  const [isPromocodeApplied, setIsPromocodeApplied] = useState(false);
+  const [isValidatingPromocode, setIsValidatingPromocode] = useState(false);
+
+  // Debounced promocode validation
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      if (primaryRegistrant.promoCode?.trim()) {
+        validatePromocode(primaryRegistrant.promoCode);
+      } else {
+        // Reset promocode data when field is cleared
+        setPromocodeData({
+          isValid: false,
+          data: null,
+          error: null,
+        });
+        setIsPromocodeApplied(false);
+      }
+    }, 1000); // Wait 1 second after user stops typing
+
+    return () => clearTimeout(timeoutId);
+  }, [primaryRegistrant.promoCode]);
+
+  // Clear promocode when family pass is selected
+  useEffect(() => {
+    const hasFamilyPass = selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family');
+    const hasFamilyPassAddon = selectedAddons.some((addon) => {
+      const addonData = addons.find((a) => a.id === addon.addonId);
+      return addonData && addonData.title.toLowerCase().includes('family');
+    });
+
+    if (hasFamilyPass || hasFamilyPassAddon) {
+      // Clear promocode field and reset state
+      setPrimaryRegistrant((prev) => ({ ...prev, promoCode: '' }));
+      setPromocodeData({
+        isValid: false,
+        data: null,
+        error: null,
+      });
+      setIsPromocodeApplied(false);
+    }
+  }, [selectedBaseTicket, selectedAddons, addons]);
+
+  // Promocode validation function
+  const validatePromocode = async (promocode: string) => {
+    if (!promocode.trim()) {
+      setPromocodeData({
+        isValid: false,
+        data: null,
+        error: null,
+      });
+      return;
+    }
+
+    setIsValidatingPromocode(true);
+    setPromocodeData({
+      isValid: false,
+      data: null,
+      error: null,
+    });
+
+    try {
+      const response = await fetch(
+        `https://api.jkyog.org/api/event-promocode/check-promocode?eventUuid=${getEventUuid()}&promocode=${encodeURIComponent(promocode)}&registrationFormat=in_person`,
+      );
+
+      if (!response.ok) {
+        throw new Error('Promocode validation failed');
+      }
+
+      const data = await response.json();
+
+      // Check if promocode is expired
+      const expirationDate = new Date(data.expirationDate);
+      const now = new Date();
+
+      if (expirationDate < now) {
+        setPromocodeData({
+          isValid: false,
+          data: null,
+          error: 'This promocode has expired',
+        });
+        return;
+      }
+
+      // Check if promocode usage limit is reached
+      if (data.usageQuantity >= data.quantity) {
+        setPromocodeData({
+          isValid: false,
+          data: null,
+          error: 'This promocode has reached its usage limit',
+        });
+        return;
+      }
+
+      setPromocodeData({
+        isValid: true,
+        data: data,
+        error: null,
+      });
+    } catch (error) {
+      setPromocodeData({
+        isValid: false,
+        data: null,
+        error: 'Invalid promocode or network error',
+      });
+    } finally {
+      setIsValidatingPromocode(false);
+    }
+  };
+
+  // Calculate promocode discount
+  const calculatePromocodeDiscount = (originalPrice: number) => {
+    if (!isPromocodeApplied || !promocodeData.isValid || !promocodeData.data) {
+      return 0;
+    }
+
+    const { type, discount, applyToTotal } = promocodeData.data;
+
+    if (type === 'percentage') {
+      return (originalPrice * discount) / 100;
+    } else if (type === 'flat') {
+      return Math.min(discount, originalPrice); // Don't discount more than the total price
+    }
+
+    return 0;
+  };
+
+  // Get total price with promocode discount applied
+  const getTotalPriceWithDiscount = () => {
+    const originalPrice = getTotalPrice();
+    const discount = calculatePromocodeDiscount(originalPrice);
+    return Math.max(0, originalPrice - discount);
+  };
+
   // Effect to uncheck All 11 Day Pass checkboxes when Day Pass tickets are selected
   useEffect(() => {
     if (selectedBaseTicket) {
@@ -4506,12 +4660,15 @@ const RegistrationForm = () => {
             addons={addons}
             baseTickets={baseTickets}
             getTotalPrice={getTotalPrice}
+            getTotalPriceWithDiscount={getTotalPriceWithDiscount}
             totalAmount={totalAmount}
             isSubmitting={isSubmitting}
             onBack={() => setShowPaymentSummary(false)}
             onProceedToPayment={handleProceedToPayment}
             all11DayPassCounters={all11DayPassCounters}
             all11DayPassCheckboxes={all11DayPassCheckboxes}
+            promocodeData={promocodeData}
+            isPromocodeApplied={isPromocodeApplied}
           />
         ) : showCheckout ? (
           // Checkout View
@@ -4581,6 +4738,7 @@ const RegistrationForm = () => {
             onRemoveKidsForm={removeKidsForm}
             onSubmit={handleSubmit}
             getTotalPrice={getTotalPrice}
+            getTotalPriceWithDiscount={getTotalPriceWithDiscount}
             getRequiredFamilyMemberCount={getRequiredFamilyMemberCount}
             onEnsureFamilyMembers={ensureFamilyMembersForFamilyPass}
             onAll11DayPassCounterChange={handleAll11DayPassCounterChange}
@@ -4592,6 +4750,9 @@ const RegistrationForm = () => {
             hasYouthGarbaDates={hasYouthGarbaDates}
             hasKidsInAgeRange={hasKidsInAgeRange}
             hasYouthInAgeRange={hasYouthInAgeRange}
+            promocodeData={promocodeData}
+            isPromocodeApplied={isPromocodeApplied}
+            onPromocodeApply={setIsPromocodeApplied}
           />
         )}
       </div>
