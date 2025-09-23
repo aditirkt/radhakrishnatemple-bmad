@@ -973,64 +973,50 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                         <label htmlFor="primary-promoCode" className="font-semibold text-white">
                           Promo Code (Optional)
                         </label>
-                        <input
-                          id="primary-promoCode"
-                          name="promoCode"
-                          value={primaryRegistrant.promoCode || ''}
-                          onChange={(e) => onPrimaryChange('primary', 'promoCode', e.target.value)}
-                          className="w-full rounded-lg border-2 px-4 py-3 text-black focus:outline-none focus:ring-2 transition-all duration-200 border-gray-300 bg-white focus:ring-blue-500 focus:border-blue-500"
-                          placeholder="Enter Promo Code"
-                        />
+                        <div className="flex gap-2">
+                          <input
+                            id="primary-promoCode"
+                            name="promoCode"
+                            value={primaryRegistrant.promoCode || ''}
+                            onChange={(e) => onPrimaryChange('primary', 'promoCode', e.target.value)}
+                            className="flex-1 rounded-lg border-2 px-4 py-3 text-black focus:outline-none focus:ring-2 transition-all duration-200 border-gray-300 bg-white focus:ring-blue-500 focus:border-blue-500"
+                            placeholder="Enter Promo Code"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (onPromocodeApply) {
+                                onPromocodeApply(!isPromocodeApplied);
+                              }
+                            }}
+                            disabled={!promocodeData?.isValid || !primaryRegistrant.promoCode?.trim()}
+                            className={`px-6 py-3 rounded-lg text-sm font-medium transition-all duration-200 whitespace-nowrap ${
+                              !promocodeData?.isValid || !primaryRegistrant.promoCode?.trim()
+                                ? 'bg-gray-500 cursor-not-allowed opacity-50 text-white'
+                                : isPromocodeApplied
+                                  ? 'bg-green-600 hover:bg-green-700 text-white'
+                                  : 'bg-purple-600 hover:bg-purple-700 text-white'
+                            }`}
+                          >
+                            {isPromocodeApplied ? 'Applied' : 'Apply'}
+                          </button>
+                        </div>
+
+                        {/* Discount information below the input field */}
+                        {promocodeData?.isValid && promocodeData.data && (
+                          <div className="text-sm text-green-400 font-medium">
+                            Valid promo code -{' '}
+                            {promocodeData.data.type === 'percentage'
+                              ? `${promocodeData.data.discount}%`
+                              : `$${promocodeData.data.discount}`}{' '}
+                            off
+                          </div>
+                        )}
                       </div>
 
                       {/* Promocode validation status */}
                       {promocodeData && primaryRegistrant.promoCode?.trim() && (
                         <div className="mt-2">
-                          {promocodeData.isValid && promocodeData.data && (
-                            <div className="flex items-center gap-3">
-                              <div className="relative">
-                                <input
-                                  type="checkbox"
-                                  id="primary-applyPromocode"
-                                  checked={isPromocodeApplied}
-                                  onChange={(e) => {
-                                    if (onPromocodeApply) {
-                                      onPromocodeApply(e.target.checked);
-                                    }
-                                  }}
-                                  className="hidden"
-                                />
-                                <div
-                                  className={`w-4 h-4 rounded border-2 transition-all duration-200 ${
-                                    isPromocodeApplied
-                                      ? 'bg-purple-600 border-purple-600'
-                                      : 'border-purple-400 hover:border-purple-500'
-                                  }`}
-                                >
-                                  {isPromocodeApplied && (
-                                    <svg
-                                      className="w-3 h-3 text-white absolute top-0.5 left-0.5"
-                                      fill="currentColor"
-                                      viewBox="0 0 20 20"
-                                    >
-                                      <path
-                                        fillRule="evenodd"
-                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                        clipRule="evenodd"
-                                      />
-                                    </svg>
-                                  )}
-                                </div>
-                              </div>
-                              <label htmlFor="primary-applyPromocode" className="text-sm text-white cursor-pointer">
-                                Apply Promocode (
-                                {promocodeData.data.type === 'percentage'
-                                  ? `${promocodeData.data.discount}%`
-                                  : `$${promocodeData.data.discount}`}{' '}
-                                off)
-                              </label>
-                            </div>
-                          )}
                           {promocodeData.error && (
                             <p className="text-red-400 text-sm mt-1 flex items-center gap-1">
                               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
