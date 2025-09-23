@@ -59,9 +59,10 @@ export interface SevaOpportunitiesProps {
   eventSevas: Seva[];
   sevaOpportunitiesPaymentHistory: SevaOpportunitiesPaymentHistory[];
   slug: string;
+  preselectedSeva?: string | null;
 }
 
-export const SevaOpportunities = ({ eventSevas, sevaOpportunitiesPaymentHistory, slug }: SevaOpportunitiesProps) => {
+export const SevaOpportunities = ({ eventSevas, sevaOpportunitiesPaymentHistory, slug, preselectedSeva }: SevaOpportunitiesProps) => {
   const anotherSponsors = additionalSponsors(eventSevas);
   const allSponsors = mergeSevaSponsors(anotherSponsors, sevaOpportunitiesPaymentHistory);
 
@@ -70,7 +71,7 @@ export const SevaOpportunities = ({ eventSevas, sevaOpportunitiesPaymentHistory,
       <div className="centered flex flex-col items-center">
         {eventSevas && eventSevas.length > 0 && (
           <div className="my-6 md:my-8 flex flex-col justify-center">
-            <StepContainer eventSevas={eventSevas} id="eventSevas" slug={slug} />
+            <StepContainer eventSevas={eventSevas} id="eventSevas" slug={slug} preselectedSeva={preselectedSeva} />
           </div>
         )}
         {allSponsors.length > 0 && (
