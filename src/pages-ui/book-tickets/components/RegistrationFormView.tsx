@@ -944,7 +944,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                 </div>
               </div>
 
-              {/* Promocode Section - Hide for family pass and kids pass */}
+              {/* Promocode Section - Hide for family pass */}
               {!(() => {
                 // Check if family pass is selected
                 const hasFamilyPass =
