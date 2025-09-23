@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  assetPrefix: process.env.NODE_ENV === "production" ? "https://ytt-jkyog.vercel.app" : "",
+  assetPrefix: process.env.NEXT_PUBLIC_IMAGE_URL,
   images: {
     remotePatterns: [
       {
