@@ -745,13 +745,12 @@ const RegistrationForm = () => {
     error: null,
   });
   const [isPromocodeApplied, setIsPromocodeApplied] = useState(false);
-  const [isValidatingPromocode, setIsValidatingPromocode] = useState(false);
 
   // Debounced promocode validation
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       if (primaryRegistrant.promoCode?.trim()) {
-        validatePromocode(primaryRegistrant.promoCode);
+        void validatePromocode(primaryRegistrant.promoCode);
       } else {
         // Reset promocode data when field is cleared
         setPromocodeData({
@@ -797,7 +796,6 @@ const RegistrationForm = () => {
       return;
     }
 
-    setIsValidatingPromocode(true);
     setPromocodeData({
       isValid: false,
       data: null,
@@ -816,7 +814,7 @@ const RegistrationForm = () => {
       const data = await response.json();
 
       // Check if promocode is expired
-      const expirationDate = new Date(data.expirationDate);
+      const expirationDate = new Date(data.expirationDate as string);
       const now = new Date();
 
       if (expirationDate < now) {
@@ -843,14 +841,14 @@ const RegistrationForm = () => {
         data: data,
         error: null,
       });
-    } catch (error) {
+    } catch {
       setPromocodeData({
         isValid: false,
         data: null,
         error: 'Invalid promocode or network error',
       });
     } finally {
-      setIsValidatingPromocode(false);
+      // Validation complete
     }
   };
 
@@ -860,7 +858,7 @@ const RegistrationForm = () => {
       return 0;
     }
 
-    const { type, discount, applyToTotal } = promocodeData.data;
+    const { type, discount } = promocodeData.data;
 
     if (type === 'percentage') {
       return (originalPrice * discount) / 100;
