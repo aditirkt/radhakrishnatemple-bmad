@@ -9,12 +9,30 @@ interface PaymentSummaryProps {
   addons: EventAddon[];
   baseTickets: EventTicket[];
   getTotalPrice: () => number;
+  getTotalPriceWithDiscount?: () => number;
   totalAmount: number | null;
   isSubmitting: boolean;
   onBack: () => void;
   onProceedToPayment: () => void;
   all11DayPassCounters?: { adult: number; kids: number };
   all11DayPassCheckboxes?: { adult: boolean; kids: boolean };
+  // Promocode props
+  promocodeData?: {
+    isValid: boolean;
+    data: {
+      id: number;
+      promocode: string;
+      quantity: number;
+      type: 'percentage' | 'flat';
+      applyToTotal: boolean;
+      discount: number;
+      ticketType: string;
+      expirationDate: string;
+      usageQuantity: number;
+    } | null;
+    error: string | null;
+  };
+  isPromocodeApplied?: boolean;
 }
 
 const PaymentSummary: React.FC<PaymentSummaryProps> = ({
@@ -24,12 +42,15 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
   addons,
   baseTickets,
   getTotalPrice,
+  getTotalPriceWithDiscount,
   totalAmount,
   isSubmitting,
   onBack,
   onProceedToPayment,
   all11DayPassCounters = { adult: 1, kids: 1 },
   all11DayPassCheckboxes = { adult: false, kids: false },
+  promocodeData,
+  isPromocodeApplied = false,
 }) => {
   // Calculate number of days between start and end date
   const calculateDays = (startDate: string, endDate: string): number => {
@@ -444,11 +465,46 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
 
         {/* Total and Actions */}
         <div className="p-4">
+          {/* Promocode discount display */}
+          {isPromocodeApplied && promocodeData?.isValid && promocodeData.data && (
+            <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-lg">
+              <div className="flex justify-between items-center mb-2">
+                <span className="text-sm font-medium text-green-800">Promocode Applied:</span>
+                <span className="text-sm font-bold text-green-800">{promocodeData.data.promocode}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-sm text-green-700">
+                  Discount (
+                  {promocodeData.data.type === 'percentage'
+                    ? `${promocodeData.data.discount}%`
+                    : `$${promocodeData.data.discount}`}
+                  ):
+                </span>
+                <span className="text-sm font-bold text-green-800">
+                  -${getTotalPrice() - (getTotalPriceWithDiscount?.() || getTotalPrice())}
+                </span>
+              </div>
+            </div>
+          )}
+
           <div className="flex justify-between items-center mb-4">
             <span className="text-lg font-medium text-black">Total Amount:</span>
-            <span className="text-2xl font-bold text-primaryDark">
-              ${totalAmount !== null ? totalAmount : getTotalPrice()}
-            </span>
+            <div className="text-right">
+              {isPromocodeApplied && promocodeData?.isValid && promocodeData.data ? (
+                <div>
+                  <span className="text-lg text-gray-500 line-through mr-2">
+                    ${totalAmount !== null ? totalAmount : getTotalPrice()}
+                  </span>
+                  <span className="text-2xl font-bold text-primaryDark">
+                    ${getTotalPriceWithDiscount?.() || getTotalPrice()}
+                  </span>
+                </div>
+              ) : (
+                <span className="text-2xl font-bold text-primaryDark">
+                  ${totalAmount !== null ? totalAmount : getTotalPrice()}
+                </span>
+              )}
+            </div>
           </div>
 
           <div className="flex gap-3">
@@ -463,7 +519,7 @@ const PaymentSummary: React.FC<PaymentSummaryProps> = ({
               disabled={isSubmitting}
               className="flex-1 px-4 py-2 bg-primaryDark text-white font-medium rounded-lg hover:bg-primaryDark/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {`Pay $${totalAmount !== null ? totalAmount : getTotalPrice()}`}
+              {`Pay $${getTotalPriceWithDiscount?.() || (totalAmount !== null ? totalAmount : getTotalPrice())}`}
             </button>
           </div>
         </div>

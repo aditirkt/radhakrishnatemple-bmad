@@ -6,7 +6,7 @@ import React, { useState, useEffect, useRef } from 'react';
 const getEventUuid = () => {
   const isProduction = process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production';
   return isProduction
-    ? '1030f8a7-e87a-4887-b7fd-e5ad97179096' // Production UUID
+    ? '44ec9e22-7ea5-4ba7-a7da-9203c6e33fc6' // Production UUID
     : '44ec9e22-7ea5-4ba7-a7da-9203c6e33fc6'; // Development/Staging UUID
 };
 
@@ -35,14 +35,7 @@ import {
   PrimaryRegistrant,
   ValidationErrors,
 } from './types';
-import {
-  getTicketType,
-  validateDatesForTicket,
-  TEN_DAY_START_DATE,
-  TEN_DAY_END_DATE,
-  PASS_TICKET_START_DATE,
-  DAY_PASS_END_DATE,
-} from './utils/date-logic';
+import { getTicketType, validateDatesForTicket, TEN_DAY_START_DATE, TEN_DAY_END_DATE } from './utils/date-logic';
 
 import PaymentSummary from './components/PaymentSummary';
 
@@ -368,11 +361,13 @@ const RegistrationForm = () => {
         handleDateChange('startDate', TEN_DAY_START_DATE);
         handleDateChange('endDate', TEN_DAY_END_DATE);
       } else if (ticketType === 'family-pass') {
-        handleDateChange('startDate', PASS_TICKET_START_DATE);
-        handleDateChange('endDate', PASS_TICKET_START_DATE);
+        const currentDate = new Date().toLocaleDateString('en-CA');
+        handleDateChange('startDate', currentDate);
+        handleDateChange('endDate', currentDate);
       } else if (ticketType === 'adult-pass' || ticketType === 'kids-pass') {
-        handleDateChange('startDate', PASS_TICKET_START_DATE);
-        handleDateChange('endDate', PASS_TICKET_START_DATE);
+        const currentDate = new Date().toLocaleDateString('en-CA');
+        handleDateChange('startDate', currentDate);
+        handleDateChange('endDate', currentDate);
       } else if (ticketType === 'garba-workshop') {
         // Garba Workshop doesn't need specific dates, but clear any existing dates
         handleDateChange('startDate', '');
@@ -714,6 +709,7 @@ const RegistrationForm = () => {
     age: 0, // Will be set based on ticket type
     kidsGarba: false,
     youthGarba: false,
+    promoCode: '',
   });
 
   // Family members state
@@ -726,9 +722,160 @@ const RegistrationForm = () => {
   const [all11DayPassCounters, setAll11DayPassCounters] = useState({ adult: 1, kids: 1 });
 
 
-
   // All 11 Day Pass checkbox states
   const [all11DayPassCheckboxes, setAll11DayPassCheckboxes] = useState({ adult: false, kids: false });
+
+  // Promocode validation state
+  const [promocodeData, setPromocodeData] = useState<{
+    isValid: boolean;
+    data: {
+      id: number;
+      promocode: string;
+      quantity: number;
+      type: 'percentage' | 'flat';
+      applyToTotal: boolean;
+      discount: number;
+      ticketType: string;
+      expirationDate: string;
+      usageQuantity: number;
+    } | null;
+    error: string | null;
+  }>({
+    isValid: false,
+    data: null,
+    error: null,
+  });
+  const [isPromocodeApplied, setIsPromocodeApplied] = useState(false);
+
+  // Debounced promocode validation
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      if (primaryRegistrant.promoCode?.trim()) {
+        void validatePromocode(primaryRegistrant.promoCode);
+      } else {
+        // Reset promocode data when field is cleared
+        setPromocodeData({
+          isValid: false,
+          data: null,
+          error: null,
+        });
+        setIsPromocodeApplied(false);
+      }
+    }, 1000); // Wait 1 second after user stops typing
+
+    return () => clearTimeout(timeoutId);
+  }, [primaryRegistrant.promoCode]);
+
+  // Clear promocode when family pass is selected
+  useEffect(() => {
+    const hasFamilyPass = selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family');
+    const hasFamilyPassAddon = selectedAddons.some((addon) => {
+      const addonData = addons.find((a) => a.id === addon.addonId);
+      return addonData && addonData.title.toLowerCase().includes('family');
+    });
+
+    if (hasFamilyPass || hasFamilyPassAddon) {
+      // Clear promocode field and reset state
+      setPrimaryRegistrant((prev) => ({ ...prev, promoCode: '' }));
+      setPromocodeData({
+        isValid: false,
+        data: null,
+        error: null,
+      });
+      setIsPromocodeApplied(false);
+    }
+  }, [selectedBaseTicket, selectedAddons, addons]);
+
+  // Promocode validation function
+  const validatePromocode = async (promocode: string) => {
+    if (!promocode.trim()) {
+      setPromocodeData({
+        isValid: false,
+        data: null,
+        error: null,
+      });
+      return;
+    }
+
+    setPromocodeData({
+      isValid: false,
+      data: null,
+      error: null,
+    });
+
+    try {
+      const response = await fetch(
+        `https://api.jkyog.org/api/event-promocode/check-promocode?eventUuid=${getEventUuid()}&promocode=${encodeURIComponent(promocode)}&registrationFormat=in_person`,
+      );
+
+      if (!response.ok) {
+        throw new Error('Promocode validation failed');
+      }
+
+      const data = await response.json();
+
+      // Check if promocode is expired
+      const expirationDate = new Date(data.expirationDate as string);
+      const now = new Date();
+
+      if (expirationDate < now) {
+        setPromocodeData({
+          isValid: false,
+          data: null,
+          error: 'This promocode has expired',
+        });
+        return;
+      }
+
+      // Check if promocode usage limit is reached
+      if (data.usageQuantity >= data.quantity) {
+        setPromocodeData({
+          isValid: false,
+          data: null,
+          error: 'This promocode has reached its usage limit',
+        });
+        return;
+      }
+
+      setPromocodeData({
+        isValid: true,
+        data: data,
+        error: null,
+      });
+    } catch {
+      setPromocodeData({
+        isValid: false,
+        data: null,
+        error: 'Invalid promocode or network error',
+      });
+    } finally {
+      // Validation complete
+    }
+  };
+
+  // Calculate promocode discount
+  const calculatePromocodeDiscount = (originalPrice: number) => {
+    if (!isPromocodeApplied || !promocodeData.isValid || !promocodeData.data) {
+      return 0;
+    }
+
+    const { type, discount } = promocodeData.data;
+
+    if (type === 'percentage') {
+      return (originalPrice * discount) / 100;
+    } else if (type === 'flat') {
+      return Math.min(discount, originalPrice); // Don't discount more than the total price
+    }
+
+    return 0;
+  };
+
+  // Get total price with promocode discount applied
+  const getTotalPriceWithDiscount = () => {
+    const originalPrice = getTotalPrice();
+    const discount = calculatePromocodeDiscount(originalPrice);
+    return Math.max(0, originalPrice - discount);
+  };
 
   // Effect to uncheck All 11 Day Pass checkboxes when Day Pass tickets are selected
   useEffect(() => {
@@ -768,7 +915,6 @@ const RegistrationForm = () => {
 
   // Form generation is now handled directly in the checkbox and counter handlers
   // This prevents hydration issues by avoiding automatic form creation
-
 
 
   const [feedback, setFeedback] = useState('');
@@ -1204,8 +1350,9 @@ const RegistrationForm = () => {
             (ticket.title.toLowerCase().includes('adult') || ticket.title.toLowerCase().includes('kid')) &&
             (!primaryRegistrant.startDate || !primaryRegistrant.endDate)
           ) {
-            handleDateChange('startDate', PASS_TICKET_START_DATE);
-            handleDateChange('endDate', DAY_PASS_END_DATE);
+            const currentDate = new Date().toLocaleDateString('en-CA');
+            handleDateChange('startDate', currentDate);
+            handleDateChange('endDate', currentDate);
           }
 
           return newAddons;
@@ -1962,8 +2109,6 @@ const RegistrationForm = () => {
       }
 
 
-
-
       // Handle form generation for both checkboxes selected
       if (all11DayPassCheckboxes.adult && all11DayPassCheckboxes.kids) {
         setTimeout(() => {
@@ -2011,8 +2156,6 @@ const RegistrationForm = () => {
           }
         }, 0);
         return; // Exit early to prevent the else block from executing
-
-
 
       } else {
         // Original logic for single checkbox selection
@@ -3064,7 +3207,8 @@ const RegistrationForm = () => {
             }) ||
             (selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family'));
 
-          return hasFamilyPass ? 'family-pass' : '';
+          // If family pass is selected, always use 'family-pass', otherwise use user's promo code
+          return hasFamilyPass ? 'family-pass' : primaryRegistrant.promoCode || '';
         })(),
         contactInformation: {
           firstName: primaryRegistrant.firstName,
@@ -4388,6 +4532,11 @@ const RegistrationForm = () => {
             commentParts.push(garbaAttendance.join(', '));
           }
 
+          // Add promo code if provided
+          if (primaryRegistrant.promoCode) {
+            commentParts.push(`Promo Code: ${primaryRegistrant.promoCode}`);
+          }
+
           return commentParts.join(' | ');
         })(),
         selectedSignupsOpportunities: selectedAddons.map((ticket) => ({
@@ -4513,12 +4662,15 @@ const RegistrationForm = () => {
             addons={addons}
             baseTickets={baseTickets}
             getTotalPrice={getTotalPrice}
+            getTotalPriceWithDiscount={getTotalPriceWithDiscount}
             totalAmount={totalAmount}
             isSubmitting={isSubmitting}
             onBack={() => setShowPaymentSummary(false)}
             onProceedToPayment={handleProceedToPayment}
             all11DayPassCounters={all11DayPassCounters}
             all11DayPassCheckboxes={all11DayPassCheckboxes}
+            promocodeData={promocodeData}
+            isPromocodeApplied={isPromocodeApplied}
           />
         ) : showCheckout ? (
           // Checkout View
@@ -4588,6 +4740,7 @@ const RegistrationForm = () => {
             onRemoveKidsForm={removeKidsForm}
             onSubmit={handleSubmit}
             getTotalPrice={getTotalPrice}
+            getTotalPriceWithDiscount={getTotalPriceWithDiscount}
             getRequiredFamilyMemberCount={getRequiredFamilyMemberCount}
             onEnsureFamilyMembers={ensureFamilyMembersForFamilyPass}
             onAll11DayPassCounterChange={handleAll11DayPassCounterChange}
@@ -4599,6 +4752,9 @@ const RegistrationForm = () => {
             hasYouthGarbaDates={hasYouthGarbaDates}
             hasKidsInAgeRange={hasKidsInAgeRange}
             hasYouthInAgeRange={hasYouthInAgeRange}
+            promocodeData={promocodeData}
+            isPromocodeApplied={isPromocodeApplied}
+            onPromocodeApply={setIsPromocodeApplied}
           />
         )}
       </div>

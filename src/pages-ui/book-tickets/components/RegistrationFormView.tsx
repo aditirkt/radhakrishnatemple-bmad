@@ -39,6 +39,7 @@ interface RegistrationFormViewProps {
   onRemoveKidsForm: (id: string) => void;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   getTotalPrice: () => number;
+  getTotalPriceWithDiscount?: () => number;
   getRequiredFamilyMemberCount: () => number;
   onEnsureFamilyMembers: () => void;
   onAll11DayPassCounterChange: (ticketType: 'adult' | 'kids', quantity: number) => void;
@@ -50,6 +51,24 @@ interface RegistrationFormViewProps {
   hasYouthGarbaDates?: (startDate: string, endDate: string) => boolean;
   hasKidsInAgeRange?: () => boolean;
   hasYouthInAgeRange?: () => boolean;
+  // Promocode props
+  promocodeData?: {
+    isValid: boolean;
+    data: {
+      id: number;
+      promocode: string;
+      quantity: number;
+      type: 'percentage' | 'flat';
+      applyToTotal: boolean;
+      discount: number;
+      ticketType: string;
+      expirationDate: string;
+      usageQuantity: number;
+    } | null;
+    error: string | null;
+  };
+  isPromocodeApplied?: boolean;
+  onPromocodeApply?: (applied: boolean) => void;
 }
 
 const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
@@ -74,6 +93,7 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   onRemoveKidsForm: _onRemoveKidsForm, // eslint-disable-line @typescript-eslint/no-unused-vars
   onSubmit,
   getTotalPrice,
+  getTotalPriceWithDiscount,
   getRequiredFamilyMemberCount,
   onEnsureFamilyMembers,
   onAll11DayPassCounterChange,
@@ -85,6 +105,9 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
   hasYouthGarbaDates,
   hasKidsInAgeRange,
   hasYouthInAgeRange,
+  promocodeData,
+  isPromocodeApplied = false,
+  onPromocodeApply,
 }) => {
   // Check if any tickets are selected
   const hasSelectedTickets = selectedBaseTicket || selectedAddons.length > 0;
@@ -921,6 +944,98 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                 </div>
               </div>
 
+              {/* Promocode Section - Hide for family pass */}
+              {!(() => {
+                // Check if family pass is selected
+                const hasFamilyPass =
+                  selectedBaseTicket && selectedBaseTicket.ticketName.toLowerCase().includes('family');
+                const hasFamilyPassAddon = selectedAddons.some((addon) => {
+                  const addonData = addons.find((a) => a.id === addon.addonId);
+                  return addonData && addonData.title.toLowerCase().includes('family');
+                });
+                return hasFamilyPass || hasFamilyPassAddon;
+              })() && (
+                <div className="mb-6">
+                  <div className="bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-xl p-4 border border-purple-400/20">
+                    <h3 className="text-base font-semibold text-white mb-4 flex items-center gap-2">
+                      <svg className="w-5 h-5 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                          fillRule="evenodd"
+                          d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                      Promo Code
+                    </h3>
+
+                    <div className="space-y-3">
+                      <div className="flex flex-col space-y-2">
+                        <label htmlFor="primary-promoCode" className="font-semibold text-white">
+                          Promo Code (Optional)
+                        </label>
+                        <div className="flex gap-2">
+                          <input
+                            id="primary-promoCode"
+                            name="promoCode"
+                            value={primaryRegistrant.promoCode || ''}
+                            onChange={(e) => onPrimaryChange('primary', 'promoCode', e.target.value)}
+                            className="flex-1 rounded-lg border-2 px-4 py-3 text-black focus:outline-none focus:ring-2 transition-all duration-200 border-gray-300 bg-white focus:ring-blue-500 focus:border-blue-500"
+                            placeholder="Enter Promo Code"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (onPromocodeApply) {
+                                onPromocodeApply(!isPromocodeApplied);
+                              }
+                            }}
+                            disabled={!promocodeData?.isValid || !primaryRegistrant.promoCode?.trim()}
+                            className={`px-6 py-3 rounded-lg text-sm font-medium transition-all duration-200 whitespace-nowrap ${
+                              !promocodeData?.isValid || !primaryRegistrant.promoCode?.trim()
+                                ? 'bg-gray-500 cursor-not-allowed opacity-50 text-white'
+                                : isPromocodeApplied
+                                  ? 'bg-green-600 hover:bg-green-700 text-white'
+                                  : 'bg-purple-600 hover:bg-purple-700 text-white'
+                            }`}
+                          >
+                            {isPromocodeApplied ? 'Applied' : 'Apply'}
+                          </button>
+                        </div>
+
+                        {/* Discount information below the input field */}
+                        {promocodeData?.isValid && promocodeData.data && (
+                          <div className="text-sm text-green-400 font-medium">
+                            Valid promo code -{' '}
+                            {promocodeData.data.type === 'percentage'
+                              ? `${promocodeData.data.discount}%`
+                              : `$${promocodeData.data.discount}`}{' '}
+                            off
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Promocode validation status */}
+                      {promocodeData && primaryRegistrant.promoCode?.trim() && (
+                        <div className="mt-2">
+                          {promocodeData.error && (
+                            <p className="text-red-400 text-sm mt-1 flex items-center gap-1">
+                              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                  fillRule="evenodd"
+                                  d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                                  clipRule="evenodd"
+                                />
+                              </svg>
+                              {promocodeData.error}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <div className="text-md mb-4 text-white">
                 <p className="mt-2">
                   I acknowledge the
@@ -992,7 +1107,26 @@ const RegistrationFormView: React.FC<RegistrationFormViewProps> = ({
                   ) : !hasSelectedTickets ? (
                     'Please select a ticket to continue'
                   ) : (
-                    `Submit Registration - $${getTotalPrice()}`
+                    <div className="flex flex-col items-center">
+                      <span>Submit Registration</span>
+                      {isPromocodeApplied && promocodeData?.isValid && promocodeData.data ? (
+                        <div className="text-sm">
+                          <span className="line-through text-gray-300">${getTotalPrice()}</span>
+                          <span className="ml-2 text-green-400 font-bold">
+                            ${getTotalPriceWithDiscount?.() || getTotalPrice()}
+                          </span>
+                          <span className="ml-1 text-xs text-green-400">
+                            (
+                            {promocodeData.data.type === 'percentage'
+                              ? `${promocodeData.data.discount}%`
+                              : `$${promocodeData.data.discount}`}{' '}
+                            off)
+                          </span>
+                        </div>
+                      ) : (
+                        <span className="text-sm">${getTotalPrice()}</span>
+                      )}
+                    </div>
                   )}
                 </button>
               </div>

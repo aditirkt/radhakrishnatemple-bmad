@@ -1,8 +1,6 @@
 'use client';
 
-import React from 'react';
-
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -10,7 +8,7 @@ import { X, ChevronDown, ChevronRight } from 'lucide-react';
 
 import { HeaderAuth } from '../../components/layout/header/header-auth';
 
-// Define types for our navigation items
+// Define types for our navigation  items
 interface NavSubItem {
   title: string;
   href: string;
