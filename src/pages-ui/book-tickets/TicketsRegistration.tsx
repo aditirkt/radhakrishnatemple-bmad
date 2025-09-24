@@ -273,9 +273,7 @@ const RegistrationForm = () => {
 
       // If Garba Workshop is selected as base ticket, clear non-workshop addons but keep workshop addons
       if (ticketType === 'garba-workshop') {
-        console.log('Clearing addons for Garba Workshop selection');
         setSelectedAddons((prev) => {
-          console.log('Before clearing, selectedAddons:', prev);
           const filteredAddons = prev.filter((addon) => {
             const addonData = addons.find((a) => a.id === addon.addonId);
             if (!addonData) return false;
@@ -284,7 +282,6 @@ const RegistrationForm = () => {
             const isWorkshopAddon =
               addonData.title.toLowerCase().includes('garba workshop') ||
               addonData.title.toLowerCase().includes('workshop');
-            console.log(`Addon ${addonData.title}: isWorkshopAddon=${isWorkshopAddon}`);
             return isWorkshopAddon;
           });
 
@@ -858,12 +855,101 @@ const RegistrationForm = () => {
       return 0;
     }
 
-    const { type, discount } = promocodeData.data;
+    const { type, discount, ticketType, applyToTotal } = promocodeData.data;
 
+    // If applyToTotal is true, apply discount to entire total
+    if (applyToTotal) {
+      if (type === 'percentage') {
+        return (originalPrice * discount) / 100;
+      } else if (type === 'flat') {
+        return Math.min(discount, originalPrice);
+      }
+      return 0;
+    }
+
+    // If applyToTotal is false, only apply discount to matching ticket types
+    let eligiblePrice = 0;
+
+    // Handle special case for "in_person" ticket type - apply only to Adult/Youth tickets, exclude Dandiya Sticks
+    const isInPersonPromo = ticketType === 'in_person';
+
+    // Check base ticket
+    if (selectedBaseTicket) {
+      const baseTicketType = getTicketType(selectedBaseTicket.ticketName);
+      const shouldApplyToBaseTicket = isInPersonPromo || baseTicketType === ticketType;
+
+      if (shouldApplyToBaseTicket) {
+        if (selectedBaseTicket.ticketName.toLowerCase().includes('all 11 day pass')) {
+          if (selectedBaseTicket.ticketName.toLowerCase().includes('adult')) {
+            eligiblePrice += selectedBaseTicket.price * all11DayPassCounters.adult;
+          } else if (selectedBaseTicket.ticketName.toLowerCase().includes('kids')) {
+            eligiblePrice += selectedBaseTicket.price * all11DayPassCounters.kids;
+          }
+        } else {
+          eligiblePrice += selectedBaseTicket.price;
+        }
+      }
+    }
+
+    // Check addon tickets
+    selectedAddons.forEach((addon) => {
+      const addonData = addons.find((a) => a.id === addon.addonId);
+      if (!addonData) return;
+
+      // Always exclude Dandiya Sticks when applyToTotal is false
+      const isDandiyaSticks = addonData.title.toLowerCase().includes('dandiya');
+
+      if (isDandiyaSticks) {
+        return; // Skip Dandiya Sticks completely
+      }
+
+      const addonTicketType = getTicketType(addonData.title);
+
+      // For "in_person" promocodes, only apply to Adult/Youth tickets, not all tickets
+      let shouldApplyToAddon = false;
+
+      if (isInPersonPromo) {
+        // Only apply to Adult/Youth tickets for "in_person" promocodes
+        // Exclude separate "Kids" addons - only include Adult/Youth addons
+        shouldApplyToAddon =
+          addonData.title.toLowerCase().includes('adult') || addonData.title.toLowerCase().includes('youth');
+      } else {
+        // For other ticket types, use the original logic
+        shouldApplyToAddon =
+          addonTicketType === ticketType ||
+          addonData.title.toLowerCase().includes('adult') ||
+          addonData.title.toLowerCase().includes('youth') ||
+          addonData.title.toLowerCase().includes('kids') ||
+          addonData.title.toLowerCase().includes('child');
+      }
+
+      if (shouldApplyToAddon) {
+        const price = parseFloat(addonData.usdPrice);
+        let totalPrice = addon.quantity * price;
+
+        // Check if this is a day-based ticket (Day Pass addons)
+        const isDayBasedTicket =
+          (addonData.title.toLowerCase().includes('adult') ||
+            addonData.title.toLowerCase().includes('kids') ||
+            addonData.title.toLowerCase().includes('child') ||
+            addonData.title.toLowerCase().trim() === 'kid') &&
+          !addonData.title.toLowerCase().includes('family');
+
+        // Apply day multiplier for day-based tickets
+        if (isDayBasedTicket) {
+          const days = calculateDays(primaryRegistrant.startDate, primaryRegistrant.endDate);
+          totalPrice = totalPrice * days;
+        }
+
+        eligiblePrice += totalPrice;
+      }
+    });
+
+    // Apply discount to eligible price only
     if (type === 'percentage') {
-      return (originalPrice * discount) / 100;
+      return (eligiblePrice * discount) / 100;
     } else if (type === 'flat') {
-      return Math.min(discount, originalPrice); // Don't discount more than the total price
+      return Math.min(discount, eligiblePrice);
     }
 
     return 0;
