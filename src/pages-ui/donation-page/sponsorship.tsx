@@ -3,6 +3,7 @@
 import type { SevaOpportunitiesPaymentHistory } from '@/utils/helpers';
 
 import { useEffect, useState, Suspense } from 'react';
+
 import { useSearchParams } from 'next/navigation';
 import qs from 'qs';
 
@@ -17,11 +18,13 @@ type SevasData = {
   description: string;
 };
 
+// Add the missing EventBannerProps interface
 interface EventBannerProps {
   title: string;
   description: string;
 }
 
+// Loading spinner component
 function LoadingSpinner() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-white50">
@@ -32,6 +35,7 @@ function LoadingSpinner() {
   );
 }
 
+// Event Banner Component
 function EventBanner({
   title,
   description,
@@ -47,8 +51,11 @@ function EventBanner({
         backgroundRepeat: 'no-repeat',
       }}
     >
+      {/* Overlay Filter */}
       <div className="absolute inset-0 bg-black bg-opacity-50 rounded-b-[50px]"></div>
+      {/* Content Container - Positioned at Bottom */}
       <div className="text-white max-w-4xl px-6 sm:px-12 text-center z-10 relative pb-8">
+        {/* Text with highlight/shadow effect */}
         <h2 className="mb-4 text-center font-[Marcellus] text-[28px] md:text-[36px] lg:text-[40px] leading-tight text-white">
           {title || ''} Seva Opportunities
         </h2>
@@ -65,13 +72,14 @@ function EventBanner({
         <p className="text-center font-cinzel text-sm uppercase text-gold">
           {description
             ? description
-            : "Your generous support helps us organize community events and maintain the temple's activities."}
+            : 'Your generous support helps us organize community events and maintain the temple&apos;s activities.'}
         </p>
       </div>
     </section>
   );
 }
 
+// Updated SponsorshipContent component
 function SponsorshipContent() {
   const [sevasData, setSevasData] = useState<SevasData | null>(null);
   const [paymentHistory, setPaymentHistory] = useState<SevaOpportunitiesPaymentHistory[]>([]);
@@ -80,7 +88,6 @@ function SponsorshipContent() {
   const searchParams = useSearchParams();
   const slug = searchParams.get('slug');
   const sevaType = searchParams.get('seva');
-  const preselectedSeva = searchParams.get('seva');
 
   const fetchPaymentHistory = async (ids: number[]): Promise<void> => {
     try {
@@ -136,11 +143,13 @@ function SponsorshipContent() {
       const fetchedTitle = liveStream?.Title ?? '';
       const fetchedDesc = liveStream?.Description ?? '';
 
+      // Filter sevas based on seva type if provided
       let filteredSevas = sevas;
       if (sevaType) {
         filteredSevas = sevas.filter((seva) => seva.Title.toLowerCase().includes(sevaType.toLowerCase()));
       }
 
+      // Fetch payment history and set sevas data
       await fetchPaymentHistory(filteredSevas.map(({ id }) => id));
       setSevasData({
         uuid,
@@ -157,7 +166,7 @@ function SponsorshipContent() {
 
   useEffect(() => {
     if (slug) {
-      setSevasData(null);
+      setSevasData(null); // Reset data when parameters change
       void fetchEvent(slug);
     }
   }, [slug, sevaType]);
@@ -204,7 +213,6 @@ function SponsorshipContent() {
                     slug={slug as string}
                     eventSevas={sevasData.sevas}
                     sevaOpportunitiesPaymentHistory={paymentHistory}
-                    preselectedSeva={preselectedSeva}
                   />
                 ) : (
                   <div className="text-center py-12">
@@ -232,6 +240,7 @@ function SponsorshipContent() {
   );
 }
 
+// Main component with Suspense
 export default function Sponsorship() {
   return (
     <Suspense fallback={<LoadingSpinner />}>
