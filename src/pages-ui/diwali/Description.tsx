@@ -30,25 +30,25 @@ export default function Description() {
             </p>
 
             <p>
-              <strong>Significance of Diwali:</strong> Diwali commemorates Lord Rama's return to Ayodhya after 14 years
-              of exile and his victory over the demon king Ravana. It also celebrates the victory of Lord Krishna over
-              the demon Narakasura. The festival is dedicated to Goddess Lakshmi, the goddess of wealth and prosperity,
-              and marks the beginning of the Hindu New Year.
+              <strong>Significance of Diwali:</strong> Diwali commemorates Lord Rama&apos;s return to Ayodhya after 14
+              years of exile and his victory over the demon king Ravana. It also celebrates the victory of Lord Krishna
+              over the demon Narakasura. The festival is dedicated to Goddess Lakshmi, the goddess of wealth and
+              prosperity, and marks the beginning of the Hindu New Year.
             </p>
 
             <p>
               <strong>How RKT Celebrates Diwali Uniquely:</strong> Our Diwali Mahotsav combines traditional spirituality
               with vibrant cultural celebrations. We offer daily poojas including Lakshmi Pooja, special events like
               11,111 diya lighting, spectacular fireworks displays, cultural programs featuring Ram Leela, food
-              festivals with authentic Indian delicacies, and community service opportunities. This year, we're excited
-              to introduce Govardhan Pooja during Diwali for the first time, along with our traditional Annakut
+              festivals with authentic Indian delicacies, and community service opportunities. This year, we&apos;re
+              excited to introduce Govardhan Pooja during Diwali for the first time, along with our traditional Annakut
               celebration.
             </p>
 
             <p>
-              <strong>Message from Swami Mukundananda:</strong> "Diwali is not just about external lights, but about
-              lighting the lamp of knowledge within our hearts. When we light diyas, we should also light the lamp of
-              wisdom, compassion, and devotion in our souls." - Swami Mukundananda
+              <strong>Message from Swami Mukundananda:</strong> &ldquo;Diwali is not just about external lights, but
+              about lighting the lamp of knowledge within our hearts. When we light diyas, we should also light the lamp
+              of wisdom, compassion, and devotion in our souls.&rdquo; - Swami Mukundananda
             </p>
           </motion.div>
         </div>

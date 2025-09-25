@@ -107,7 +107,7 @@ const FAQSection = () => {
 
         <div className="text-center mt-12">
           <p className="text-lg text-primary-text font-satoshi-regular mb-6">
-            Still have questions? We're here to help!
+            Still have questions? We&apos;re here to help!
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-6">
             <a
