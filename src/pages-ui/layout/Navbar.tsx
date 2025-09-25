@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronDown, ChevronRight } from 'lucide-react';
+
 import { HeaderAuth } from '../../components/layout/header/header-auth';
 
 interface NavSubItem {
