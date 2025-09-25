@@ -1,134 +1,125 @@
-import { motion } from 'framer-motion';
-import { SevaOpportunities } from '../donation-page/sevas-donations/seva-opportunities';
-import { Seva } from '../donation-page/sevas-donations/types';
+'use client';
 
-// Diwali-specific seva opportunities data
-const diwaliSevaOpportunities: Seva[] = [
-  {
-    id: 1,
-    Title: '11,111 Diya Lighting',
-    Description:
-      'Sponsor diyas for the sacred 11,111 Diya Lighting ceremony. Each diya will be lit with your name or intention.',
-    Price: 5,
-    InrPrice: 400,
-    Category: 'Sponsorship',
-    ImageUrl: `${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/diya-lighting.jpg`,
-    IsActive: true,
-    CreatedAt: new Date().toISOString(),
-    UpdatedAt: new Date().toISOString(),
-  },
-  {
-    id: 2,
-    Title: 'Daily Fireworks Display',
-    Description: 'Contribute to the spectacular daily fireworks display that lights up our celebration every evening.',
-    Price: 25,
-    InrPrice: 2000,
-    Category: 'Sponsorship',
-    ImageUrl: `${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/fireworks.jpg`,
-    IsActive: true,
-    CreatedAt: new Date().toISOString(),
-    UpdatedAt: new Date().toISOString(),
-  },
-  {
-    id: 3,
-    Title: 'Govardhan Pooja & Annakut',
-    Description: 'Support the special Govardhan Pooja and Annakut celebration with food offerings to Shree Krishna.',
-    Price: 50,
-    InrPrice: 4000,
-    Category: 'Sponsorship',
-    ImageUrl: `${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/annakut.jpg`,
-    IsActive: true,
-    CreatedAt: new Date().toISOString(),
-    UpdatedAt: new Date().toISOString(),
-  },
-  {
-    id: 4,
-    Title: 'Cultural Programs',
-    Description: 'Support Ram Leela performances, dance shows, and other cultural programs throughout the festival.',
-    Price: 100,
-    InrPrice: 8000,
-    Category: 'Sponsorship',
-    ImageUrl: `${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/cultural-programs.jpg`,
-    IsActive: true,
-    CreatedAt: new Date().toISOString(),
-    UpdatedAt: new Date().toISOString(),
-  },
-  {
-    id: 5,
-    Title: 'Food Festival',
-    Description: 'Support the food festival with authentic Indian delicacies and variety of cuisines.',
-    Price: 75,
-    InrPrice: 6000,
-    Category: 'Sponsorship',
-    ImageUrl: `${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/food-festival.jpg`,
-    IsActive: true,
-    CreatedAt: new Date().toISOString(),
-    UpdatedAt: new Date().toISOString(),
-  },
-  {
-    id: 6,
-    Title: 'Temple Decoration',
-    Description: 'Help decorate the temple with lights, flowers, and rangoli designs for the celebration.',
-    Price: 0,
-    InrPrice: 0,
-    Category: 'Volunteer',
-    ImageUrl: `${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/temple-decoration.jpg`,
-    IsActive: true,
-    CreatedAt: new Date().toISOString(),
-    UpdatedAt: new Date().toISOString(),
-  },
-  {
-    id: 7,
-    Title: 'Event Coordination',
-    Description: 'Help coordinate activities, guide attendees, and manage parking during the event.',
-    Price: 0,
-    InrPrice: 0,
-    Category: 'Volunteer',
-    ImageUrl: `${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/event-coordination.jpg`,
-    IsActive: true,
-    CreatedAt: new Date().toISOString(),
-    UpdatedAt: new Date().toISOString(),
-  },
-  {
-    id: 8,
-    Title: "Children's Activities",
-    Description: 'Supervise arts and crafts, games, face painting, and cultural performances for children.',
-    Price: 0,
-    InrPrice: 0,
-    Category: 'Volunteer',
-    ImageUrl: `${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/children-activities.jpg`,
-    IsActive: true,
-    CreatedAt: new Date().toISOString(),
-    UpdatedAt: new Date().toISOString(),
-  },
-];
+import { useEffect, useState } from 'react';
+
+import React from 'react';
+
+import qs from 'qs';
+
+import { SevaOpportunitiesPaymentHistory } from './../../utils/helpers';
+
+import { SevaOpportunities } from './../donation-page/sevas-donations/seva-opportunities';
+
+import { EventData, Seva } from './../donation-page/sevas-donations/types';
+
+import { api } from './../donation-page/sevas-donations/api/axios';
+
+type SevasData = {
+  uuid: string;
+  sevas: Seva[];
+};
 
 export default function Sponsorship() {
-  return (
-    <section className="py-16 bg-primaryLight">
-      <div className="container mx-auto px-4">
-        <motion.h2
-          className="text-3xl md:text-4xl font-marcellus text-heading text-center mb-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          Seva & Sponsorship Opportunities
-        </motion.h2>
-        <motion.p
-          className="text-center text-primary-text font-satoshi-regular mb-12 max-w-3xl mx-auto"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          Join us in making this Diwali Mahotsav special by supporting our celebration through seva opportunities and
-          sponsorships. Every contribution, no matter how small, helps create a memorable experience for our community.
-        </motion.p>
+  const [sevasData, setSevasData] = useState<SevasData | null>(null);
+  const [paymentHistory, setPaymentHistory] = useState<SevaOpportunitiesPaymentHistory[]>([]);
 
-        <SevaOpportunities eventSevas={diwaliSevaOpportunities} sevaOpportunitiesPaymentHistory={[]} slug="diwali" />
+  const fetchEvent = async (slug: string): Promise<void> => {
+    const query = {
+      filters: {
+        EventURLSlug: {
+          $eq: slug,
+        },
+      },
+      fields: ['uuid', 'LiveStreams', 'Schedule'],
+      populate: {
+        LiveStreams: {
+          populate: {
+            EventSevas: {
+              populate: {
+                SponsorsList: '*',
+              },
+            },
+            Schedule: {
+              populate: '*',
+            },
+            SponsorsInfo: {
+              populate: '*',
+            },
+          },
+        },
+      },
+    };
+
+    try {
+      const response = await fetch(
+        process.env.NEXT_PUBLIC_STRAPI_URL + '/appevents?' + qs.stringify(query, { encodeValuesOnly: true }),
+      );
+
+      const { data } = (await response.json()) as { data: EventData[] };
+
+      const uuid = data[0]?.attributes.uuid;
+      const liveStream = data[0]?.attributes?.LiveStreams?.data?.attributes;
+      const sevas = liveStream.EventSevas;
+
+      await fetchPaymentHistory(sevas.map(({ id }) => id));
+
+      setSevasData({ uuid, sevas });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const fetchPaymentHistory = async (ids: number[]): Promise<void> => {
+    try {
+      const response = await api.post<SevaOpportunitiesPaymentHistory[]>('/seva-opportunities/payment-history', {
+        sevaIds: ids,
+      });
+
+      setPaymentHistory(response.data);
+    } catch {
+      setPaymentHistory([]);
+    }
+  };
+
+  useEffect(() => {
+    if (!sevasData) {
+      void fetchEvent('dallas-yoga-fest');
+    }
+  }, [sevasData, fetchEvent]);
+
+  return (
+    <div className="flex flex-col items-center py-16" data-aos="fade-right" id="seva">
+      <div className="relative mb-20 text-center">
+        <div className="absolute left-1/2 top-0 h-1 w-16 -translate-x-1/2 transform bg-primary/30 sm:w-24 md:w-32"></div>
+        <h2
+          className="mt-8 font-marcellus text-4xl font-bold text-primary md:text-5xl lg:text-6xl"
+          data-aos="fade-up"
+          data-aos-duration="800"
+        >
+          Seva Opportunities
+        </h2>
+        <p
+          className="mx-auto mt-6 max-w-2xl text-lg text-gray-600"
+          data-aos="fade-up"
+          data-aos-duration="800"
+          data-aos-delay="100"
+        >
+          Your generous support helps us organize community events and maintain the temple’s activities.
+        </p>
+        <div className="mx-auto mt-8 flex justify-center space-x-2">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary/30"></span>
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary/60"></span>
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary/90"></span>
+        </div>
       </div>
-    </section>
+
+      {sevasData ? (
+        <SevaOpportunities
+          slug="dallas-yoga-fest"
+          eventSevas={sevasData.sevas}
+          sevaOpportunitiesPaymentHistory={paymentHistory}
+        />
+      ) : null}
+    </div>
   );
 }
