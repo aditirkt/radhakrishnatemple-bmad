@@ -1,0 +1,29 @@
+'use client';
+
+import HeroBanner from '../../src/pages-ui/diwali/HeroBanner';
+import Description from '../../src/pages-ui/diwali/Description';
+import Highlights from '../../src/pages-ui/diwali/Highlights';
+import Schedule from '../../src/pages-ui/diwali/Schedule';
+import Sponsorship from '../../src/pages-ui/diwali/Sponsorship';
+import Registration from '../../src/pages-ui/diwali/Registration';
+import Gallery from '../../src/pages-ui/diwali/Gallery';
+import FAQ from '../../src/pages-ui/diwali/FAQ';
+import Navbar from '@/pages-ui/layout/Navbar';
+import Footer from '@/pages-ui/layout/Footer';
+
+export default function DiwaliPage() {
+  return (
+    <div className="min-h-screen">
+      <Navbar />
+      <HeroBanner />
+      <Description />
+      <Highlights />
+      <Schedule />
+      <Sponsorship />
+      <Registration />
+      <Gallery />
+      <FAQ />
+      <Footer />
+    </div>
+  );
+}
