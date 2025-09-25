@@ -136,7 +136,7 @@ function SponsorshipContent() {
       const fetchedDesc = liveStream?.Description ?? '';
 
       // Don't filter sevas - show all sevas, preselection will be handled by the component
-      let filteredSevas = sevas;
+      const filteredSevas = sevas;
 
       await fetchPaymentHistory(filteredSevas.map(({ id }) => id));
       setSevasData({
@@ -186,10 +186,7 @@ function SponsorshipContent() {
 
   return (
     <div className="tracking-widest bg-white50">
-      <EventBanner
-        title={sevasData?.title || ''}
-        description={sevasData?.description || ''}
-      />
+      <EventBanner title={sevasData?.title || ''} description={sevasData?.description || ''} />
       <div className="flex items-center justify-center min-h-screen">
         <section className="pb-16 px-8 bg-white50 shadow-xl relative z-10 rounded-tl-3xl rounded-tr-3xl" id="support">
           <div className="text-center">
@@ -205,9 +202,7 @@ function SponsorshipContent() {
                 ) : (
                   <div className="text-center py-12">
                     <h3 className="text-2xl font-cinzel text-primaryDark mb-4">No Seva Opportunities Available</h3>
-                    <p className="text-gray-600 mb-4">
-                      No seva opportunities are currently available for this event.
-                    </p>
+                    <p className="text-gray-600 mb-4">No seva opportunities are currently available for this event.</p>
                     <a
                       href={`/donation-page?slug=${slug}`}
                       className="inline-block px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/80 transition-colors"
