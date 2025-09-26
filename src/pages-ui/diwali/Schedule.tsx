@@ -1,9 +1,7 @@
-import React from 'react';
-import Link from 'next/link';
-import { useEffect } from 'react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
-import { Clock, MapPin } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Clock } from 'lucide-react';
+
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_PATH || '';
 
 const scheduleData = [
   {
@@ -72,103 +70,146 @@ const scheduleData = [
 ];
 
 export default function Schedule() {
-  useEffect(() => {
-    // Initialize AOS
-    AOS.init({
-      duration: 800,
-      easing: 'ease-out',
-      once: true,
-      offset: 100,
-    });
-
-    // Refresh AOS when component mounts
-    AOS.refresh();
-
-    return () => {
-      // Clean up if needed
-    };
-  }, []);
-
-  const getTypeColor = (type: string) => {
-    switch (type) {
-      case 'Setup':
-        return 'bg-blue-100 text-blue-800';
-      case 'Puja':
-        return 'bg-gold/20 text-gold';
-      case 'Devotional':
-        return 'bg-purple-100 text-purple-800';
-      case 'Cultural':
-        return 'bg-green-100 text-green-800';
-      case 'Dinner':
-        return 'bg-orange-100 text-orange-800';
-      case 'Children':
-        return 'bg-pink-100 text-pink-800';
-      case 'Celebration':
-        return 'bg-red-100 text-red-800';
-      default:
-        return 'bg-gray-100 text-gray-800';
-    }
-  };
-
   return (
-    <section id="schedule" className="bg-white py-16 md:py-24 lg:py-32 relative text-primaryDark">
-      <h2 data-aos="fade-up" className="text-center mb-12 text-4xl md:text-5xl font-marcellus text-primary">
-        Event Schedule
-      </h2>
+    <section id="schedule" className="py-24 bg-white50 relative overflow-hidden">
+      <div className="container mx-auto px-6">
+        {/* Section Header - Mobile Only */}
+        <motion.div
+          className="text-center mb-16 block lg:hidden"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="mb-4 font-marcellus text-4xl text-heading md:text-5xl">Event Schedule</h2>
+          <div className="mx-auto mb-6 h-0.5 w-16 bg-primary"></div>
+          <p className="mx-auto max-w-2xl font-satoshi-regular text-lg text-primary-text">
+            Join us for a week of spiritual celebration and cultural festivities
+          </p>
+        </motion.div>
 
-      <div className="max-w-4xl mx-auto px-4 font-marcellus">
-        <div className="space-y-6">
-          {scheduleData.map((event, index) => (
-            <div
-              key={index}
-              data-aos="fade-up"
-              data-aos-delay={index * 100}
-              className="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-primary"
-            >
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                <div className="flex items-center mb-2 md:mb-0">
-                  <Clock className="w-5 h-5 text-primary mr-2" />
-                  <span className="text-lg font-satoshi-medium text-primary">{event.time}</span>
-                </div>
-                <span className={`px-3 py-1 rounded-full text-sm font-satoshi-medium ${getTypeColor(event.type)}`}>
-                  {event.type}
-                </span>
-              </div>
+        <div className="grid lg:grid-cols-2 gap-16">
+          {/* Left Side - Schedule Content */}
+          <div className="relative z-10">
+            {/* Compact Timeline */}
+            <div className="space-y-4">
+              {scheduleData.map((event, index) => (
+                <motion.div
+                  key={index}
+                  className="relative"
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                >
+                  {/* Timeline Line */}
+                  {index < scheduleData.length - 1 && (
+                    <div className="absolute left-6 top-16 w-0.5 h-full bg-primaryLight"></div>
+                  )}
 
-              <div className="mb-3">
-                <h3 className="text-2xl font-marcellus text-heading mb-1">{event.title}</h3>
-                <p className="text-sm text-gold font-satoshi-medium">{event.date}</p>
-              </div>
+                  {/* Event Card */}
+                  <div className="flex gap-6">
+                    {/* Date Badge */}
+                    <div className="flex-shrink-0">
+                      <div className="flex size-12 items-center justify-center rounded-full bg-primary font-satoshi-bold text-sm text-white">
+                        {index + 1}
+                      </div>
+                    </div>
 
-              <p className="text-primary-text font-satoshi-regular mb-3">{event.description}</p>
+                    {/* Event Content */}
+                    <div className="flex-1 pb-4">
+                      {/* Date - Highlighted on top */}
+                      <div className="mb-2">
+                        <p className="mb-1 font-satoshi-bold text-base text-primary">{event.date}</p>
+                        <div className="mb-1 flex items-center gap-2 text-sm text-primary-text">
+                          <Clock className="w-4 h-4" />
+                          <span className="font-satoshi-medium">{event.time}</span>
+                        </div>
+                      </div>
 
-              <div className="space-y-2">
-                <div className="flex items-center text-sm text-gray-600">
-                  <MapPin className="w-4 h-4 mr-1" />
-                  <span className="font-satoshi-regular">{event.location}</span>
-                </div>
-                {event.pooja && (
-                  <div className="bg-gold/10 p-3 rounded-lg">
-                    <p className="text-sm font-satoshi-medium text-gold">
-                      <strong>Pooja:</strong> {event.pooja}
-                    </p>
+                      {/* Title - Prominent */}
+                      <h3 className="mb-2 font-marcellus text-xl text-heading">{event.title}</h3>
+
+                      {/* Description */}
+                      <p className="mb-2 font-satoshi-regular text-sm leading-relaxed text-primary-text">
+                        {event.description}
+                      </p>
+
+                      {/* Pooja Information */}
+                      {event.pooja && (
+                        <div className="rounded-r-lg border-l-3 border-primary bg-primaryLight p-3">
+                          <p className="font-satoshi-medium text-sm text-primary">
+                            <span className="font-semibold">Pooja:</span> {event.pooja}
+                          </p>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                )}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Side - Big Vertical Image with Horizontal Text show only on desktop */}
+          <div className="relative lg:block hidden">
+            {/* Header on Right - Extreme Top */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <h2 className="mb-4 font-marcellus text-4xl text-heading md:text-6xl">Event Schedule</h2>
+              <div className="mb-6 h-0.5 w-16 bg-primary"></div>
+              <p className="font-satoshi-regular text-lg text-primary-text">
+                Join us for a week of spiritual celebration and cultural festivities
+              </p>
+            </motion.div>
+
+            {/* Image Container */}
+            <div className="h-[800px] overflow-hidden">
+              {/* Horizontal Moving Text - Marquee */}
+              <div className="absolute inset-0 flex items-center justify-center z-10 overflow-hidden">
+                <motion.div
+                  className="flex whitespace-nowrap"
+                  animate={{ x: [0, -1000] }}
+                  transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
+                >
+                  <h1 className="text-[180px] font-marcellus text-primaryLight select-none leading-none mr-32">
+                    SCHEDULE SCHEDULE SCHEDULE SCHEDULE SCHEDULE SCHEDULE
+                  </h1>
+                </motion.div>
+              </div>
+
+              {/* Vertical Image */}
+              <motion.div
+                className="absolute inset-0 flex items-center justify-center z-20"
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+              >
+                <img
+                  src={`${IMAGE_BASE_PATH}/diwali/schedule-vertical.png`}
+                  alt="Diwali Schedule Visual"
+                  className="h-full w-auto object-contain drop-shadow-2xl"
+                />
+              </motion.div>
+
+              {/* Additional Horizontal Text Layer - Marquee */}
+              <div className="absolute inset-0 flex items-center justify-center z-10 overflow-hidden">
+                <motion.div
+                  className="flex whitespace-nowrap"
+                  animate={{ x: [1000, 0] }}
+                  transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
+                >
+                  <h1 className="text-[120px] font-marcellus text-primaryLight select-none leading-none mr-24 opacity-30">
+                    DIWALI DIWALI DIWALI DIWALI DIWALI DIWALI DIWALI
+                  </h1>
+                </motion.div>
               </div>
             </div>
-          ))}
-        </div>
-
-        <div className="text-center mt-12">
-          <p className="text-lg text-primary-text font-satoshi-regular mb-6">
-            All activities are free and open to the community. No registration required for general attendance.
-          </p>
-          <Link
-            href="#register"
-            className="bg-primary text-white uppercase tracking-wider rounded-md px-8 py-3 font-marcellus text-lg transition duration-300 hover:bg-opacity-80"
-          >
-            Register for Special Activities
-          </Link>
+          </div>
         </div>
       </div>
     </section>

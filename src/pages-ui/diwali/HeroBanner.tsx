@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import React from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
@@ -117,7 +116,7 @@ export default function HeroBanner() {
       {/* Custom Cursor */}
       <motion.div
         ref={cursorRef}
-        className="fixed top-0 left-0 w-6 h-6 bg-yellow-400 rounded-full pointer-events-none z-[9999] shadow-2xl"
+        className="fixed top-0 left-0 w-6 h-6 bg-primary rounded-full pointer-events-none z-[9999] shadow-2xl"
         style={{
           x: cursorPosition.x - 12,
           y: cursorPosition.y - 12,
@@ -136,7 +135,7 @@ export default function HeroBanner() {
       {/* Cursor Ring */}
       <motion.div
         ref={cursorRingRef}
-        className="fixed top-0 left-0 w-12 h-12 border-2 border-yellow-400/50 rounded-full pointer-events-none z-[9998]"
+        className="fixed top-0 left-0 w-12 h-12 border-2 border-primary/50 rounded-full pointer-events-none z-[9998]"
         style={{
           x: cursorPosition.x - 24,
           y: cursorPosition.y - 24,
@@ -155,7 +154,7 @@ export default function HeroBanner() {
       {/* Progress Bar - Fixed at top */}
       <motion.div
         ref={progressRef}
-        className="fixed top-0 left-0 right-0 z-50 h-1 bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500"
+        className="fixed top-0 left-0 right-0 z-50 h-1 bg-gradient-to-r from-primary via-gold to-brightGold"
         style={{
           width: springProgress,
           opacity: progressOpacity,
@@ -164,24 +163,18 @@ export default function HeroBanner() {
 
       <section
         ref={containerRef}
-        className="relative h-screen flex items-center justify-center bg-gradient-to-br from-amber-900 via-orange-900 to-red-900 rounded-b-[50px] overflow-hidden"
+        className="relative h-screen flex items-center justify-center overflow-hidden rounded-b-[50px] bg-gradient-to-br from-heading via-primaryDark to-heading"
       >
         {/* Animated Background Video with Parallax */}
         <motion.div
-          className="absolute inset-0 w-full h-full"
+          className="absolute inset-0 size-full"
           style={{
             y: springY,
             scale: springScale,
             opacity: springOpacity,
           }}
         >
-          <video
-            className="absolute inset-0 w-full h-full object-cover rounded-b-[50px]"
-            autoPlay
-            loop
-            muted
-            playsInline
-          >
+          <video className="absolute inset-0 size-full object-cover rounded-b-[50px]" autoPlay loop muted playsInline>
             <source src={bgVideo} type="video/mp4" />
             <source
               src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/diwali/diwali-hero-mobile-compressed.webm`}
@@ -191,9 +184,9 @@ export default function HeroBanner() {
           </video>
           {/* Fallback image if video doesn't load */}
           <img
-            src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/diwali-hero-banner.jpg`}
+            src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/banner.webp`}
             alt="Diwali Celebration"
-            className="absolute inset-0 w-full h-full object-cover rounded-b-[50px]"
+            className="absolute inset-0 size-full object-cover rounded-b-[50px]"
           />
         </motion.div>
 
@@ -210,11 +203,11 @@ export default function HeroBanner() {
         />
 
         {/* Floating Diya Elements - Optimized for Mobile */}
-        <div className="absolute inset-0 z-15 pointer-events-none">
+        <div className="absolute inset-0 z-[15] pointer-events-none">
           {[...Array(6)].map((_, i) => (
             <motion.div
               key={i}
-              className="absolute w-3 h-3 sm:w-4 sm:h-4 bg-yellow-400 rounded-full opacity-60"
+              className="absolute size-3 bg-primary rounded-full opacity-60 sm:size-4"
               style={{
                 left: `${15 + i * 15}%`,
                 top: `${25 + (i % 2) * 30}%`,
@@ -234,7 +227,7 @@ export default function HeroBanner() {
         </div>
 
         {/* Content Container with Enhanced Animations */}
-        <div className="relative z-20 text-white text-center px-6 sm:px-12 max-w-5xl mx-auto">
+        <div className="relative z-20 mx-auto max-w-5xl px-6 text-center text-white sm:px-12">
           {/* Main Title with Scroll-Triggered Animation */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -242,18 +235,18 @@ export default function HeroBanner() {
             transition={{ duration: 1, ease: 'easeOut' }}
           >
             <motion.h1
-              className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-6 font-marcellus leading-tight"
+              className="mb-6 font-marcellus text-4xl font-bold leading-tight sm:text-6xl md:text-7xl lg:text-8xl"
               style={{
-                background: 'linear-gradient(135deg, #fbbf24, #f59e0b, #d97706, #b45309)',
+                background: 'linear-gradient(135deg, #c99b24, #bc9226, #d1ac3e, #EF6F1F)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
-                textShadow: '0 0 30px rgba(251, 191, 36, 0.5)',
+                textShadow: '0 0 30px rgba(201, 155, 36, 0.5)',
               }}
               animate={{
                 textShadow: [
-                  '0 0 30px rgba(251, 191, 36, 0.5)',
-                  '0 0 50px rgba(251, 191, 36, 0.8)',
-                  '0 0 30px rgba(251, 191, 36, 0.5)',
+                  '0 0 30px rgba(201, 155, 36, 0.5)',
+                  '0 0 50px rgba(201, 155, 36, 0.8)',
+                  '0 0 30px rgba(201, 155, 36, 0.5)',
                 ],
               }}
               transition={{
@@ -273,7 +266,7 @@ export default function HeroBanner() {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             <motion.p
-              className="text-xl sm:text-3xl lg:text-4xl font-semibold mb-6 font-satoshi-medium"
+              className="mb-6 font-satoshi-medium text-xl font-semibold sm:text-3xl lg:text-4xl"
               style={{
                 background: 'linear-gradient(135deg, #ffffff, #f3f4f6, #e5e7eb)',
                 WebkitBackgroundClip: 'text',
@@ -286,12 +279,12 @@ export default function HeroBanner() {
 
           {/* Event Details */}
           <motion.div
-            className="text-base sm:text-lg lg:text-xl mb-12 font-satoshi-regular max-w-4xl mx-auto"
+            className="mx-auto mb-12 max-w-4xl font-satoshi-regular text-base sm:text-lg lg:text-xl"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            <p className="mb-3 text-2xl font-bold text-yellow-300">October 17-21, 2025</p>
+            <p className="mb-3 text-2xl font-bold text-primary">October 17-21, 2025</p>
             <p className="mb-3 text-lg">
               Special Events: 24-Hour Akhand Ramayan Paath (Oct 11) & Govardhan Pooja (Oct 26)
             </p>
@@ -299,7 +292,7 @@ export default function HeroBanner() {
 
           {/* Enhanced CTA Buttons */}
           <motion.div
-            className="flex flex-col sm:flex-row sm:space-x-6 space-y-4 sm:space-y-0 items-center justify-center mt-16"
+            className="mt-16 flex flex-col items-center justify-center space-y-4 sm:flex-row sm:space-x-6 sm:space-y-0"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.9 }}
@@ -311,10 +304,10 @@ export default function HeroBanner() {
             >
               <Link
                 href="#register"
-                className="group relative overflow-hidden bg-gradient-to-r from-yellow-500 to-orange-500 text-white uppercase tracking-wider rounded-2xl px-10 py-4 font-marcellus text-lg font-bold shadow-2xl transition-all duration-300 hover:shadow-yellow-500/25"
+                className="group relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary to-button px-10 py-4 font-marcellus text-lg font-bold uppercase tracking-wider text-white shadow-2xl transition-all duration-300 hover:shadow-primary/25"
               >
                 <span className="relative z-10">Register Now</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-orange-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-r from-gold to-brightGold opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="absolute inset-0 bg-white/20 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
               </Link>
             </motion.div>
@@ -326,10 +319,10 @@ export default function HeroBanner() {
             >
               <Link
                 href="#schedule"
-                className="group relative overflow-hidden border-2 border-white/30 text-white uppercase tracking-wider rounded-2xl px-10 py-4 font-marcellus text-lg font-bold backdrop-blur-sm transition-all duration-300 hover:border-yellow-400 hover:bg-yellow-400/10"
+                className="group relative overflow-hidden rounded-2xl border-2 border-white/30 bg-white/10 px-10 py-4 font-marcellus text-lg font-bold uppercase tracking-wider text-white backdrop-blur-sm transition-all duration-300 hover:border-primary hover:bg-primary/10"
               >
                 <span className="relative z-10">View Schedule</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/10 to-orange-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-gold/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </Link>
             </motion.div>
           </motion.div>

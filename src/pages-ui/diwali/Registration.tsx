@@ -711,20 +711,16 @@ const RegistrationForm = () => {
       });
 
       if (!response.ok) {
-        console.warn('Signups API call failed:', response.status, response.statusText);
-      } else {
-        console.log('Signups API call successful');
+        // Signups API call failed - silently continue
       }
     } catch (error) {
-      console.warn('Error calling signups API:', error);
-      // Don't show error to user as this is a background API call
+      // Error calling signups API - silently continue
     }
   };
 
   const submitRegistration = async () => {
     // Validate form before submission
     if (!validateForm()) {
-      //setFeedback('Please fix the validation errors before submitting.');
       return;
     }
 
@@ -1024,7 +1020,7 @@ const RegistrationForm = () => {
                   {familyMembers.length === 0 && (
                     <div className="hidden md:flex items-center justify-center h-full">
                       <img
-                        src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/diwali-registration.jpg`}
+                        src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/diwali-registration.webp`}
                         alt="Diwali Mahotsav Celebration"
                         className="w-full h-full object-cover rounded-lg"
                       />

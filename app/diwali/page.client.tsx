@@ -11,6 +11,7 @@ import Sponsorship from '../../src/pages-ui/diwali/Sponsorship';
 import Registration from '../../src/pages-ui/diwali/Registration';
 import Gallery from '../../src/pages-ui/diwali/Gallery';
 import FAQ from '../../src/pages-ui/diwali/FAQ';
+import Quote from '../../src/pages-ui/diwali/Quote';
 
 export default function DiwaliPage() {
   return (
@@ -20,6 +21,7 @@ export default function DiwaliPage() {
       <Description />
       <Highlights />
       <Schedule />
+      <Quote />
       <Sponsorship />
       <Registration />
       <Gallery />

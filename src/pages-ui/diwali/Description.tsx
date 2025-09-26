@@ -2,54 +2,48 @@ import { motion } from 'framer-motion';
 
 export default function Description() {
   return (
-    <section className="py-16 bg-white50">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.h2
-            className="text-3xl md:text-4xl font-marcellus text-heading mb-6"
+    <section className="py-24 bg-white50">
+      <div className="container mx-auto px-6">
+        <div className="max-w-4xl mx-auto">
+          {/* Clean Header */}
+          <motion.div
+            className="text-center mb-20"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            About Diwali Mahotsav
-          </motion.h2>
+            <h2 className="mb-6 font-marcellus text-5xl leading-tight text-heading md:text-6xl">
+              About Diwali Mahotsav
+            </h2>
+            <div className="mx-auto h-0.5 w-20 bg-primary"></div>
+          </motion.div>
 
+          {/* Simple Content */}
           <motion.div
-            className="space-y-6 text-lg text-primary-text font-satoshi-regular leading-relaxed"
+            className="space-y-12"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <p>
-              Diwali, the Festival of Lights, is one of the most significant and joyous celebrations in Hindu culture,
-              symbolizing the victory of light over darkness, knowledge over ignorance, and good over evil. At Radha
-              Krishna Temple, we celebrate Diwali uniquely by combining spirituality, culture, and community in our
-              grand Diwali Mahotsav.
-            </p>
-
-            <p>
-              <strong>Significance of Diwali:</strong> Diwali commemorates Lord Rama&apos;s return to Ayodhya after 14
-              years of exile and his victory over the demon king Ravana. It also celebrates the victory of Lord Krishna
-              over the demon Narakasura. The festival is dedicated to Goddess Lakshmi, the goddess of wealth and
-              prosperity, and marks the beginning of the Hindu New Year.
-            </p>
-
-            <p>
-              <strong>How RKT Celebrates Diwali Uniquely:</strong> Our Diwali Mahotsav combines traditional spirituality
-              with vibrant cultural celebrations. We offer daily poojas including Lakshmi Pooja, special events like
-              11,111 diya lighting, spectacular fireworks displays, cultural programs featuring Ram Leela, food
-              festivals with authentic Indian delicacies, and community service opportunities. This year, we&apos;re
-              excited to introduce Govardhan Pooja during Diwali for the first time, along with our traditional Annakut
-              celebration.
-            </p>
-
-            <p>
-              <strong>Message from Swami Mukundananda:</strong> &ldquo;Diwali is not just about external lights, but
-              about lighting the lamp of knowledge within our hearts. When we light diyas, we should also light the lamp
-              of wisdom, compassion, and devotion in our souls.&rdquo; - Swami Mukundananda
-            </p>
+            {/* Main Description */}
+            <div className="text-center">
+              <h3 className="mb-8 font-marcellus text-2xl text-heading">How RKT Celebrates Diwali Uniquely</h3>
+              <p className="mx-auto max-w-3xl font-satoshi-regular text-lg leading-relaxed text-primary-text">
+                Our Diwali Mahotsav combines traditional spirituality with vibrant cultural celebrations. We offer daily
+                poojas including Lakshmi Pooja, special events like 11,111 diya lighting, spectacular fireworks
+                displays, cultural programs featuring Ram Leela, food festivals with authentic Indian delicacies, and
+                community service opportunities.
+              </p>
+              <div className="mx-auto mt-8 max-w-2xl rounded-lg bg-cream p-6">
+                <p className="font-satoshi-medium text-primary-text">
+                  This year, we're excited to introduce{' '}
+                  <span className="text-primary font-semibold">Govardhan Pooja</span> during Diwali for the first time,
+                  along with our traditional <span className="text-primary font-semibold">Annakut celebration</span>.
+                </p>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>
