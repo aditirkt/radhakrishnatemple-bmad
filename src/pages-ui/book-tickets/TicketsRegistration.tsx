@@ -1732,8 +1732,8 @@ const RegistrationForm = () => {
     const start = new Date(startDate + 'T00:00:00');
     const end = new Date(endDate + 'T00:00:00');
 
-    // Check if any date in the range falls on 22nd, 23rd, 24th, or 25th
-    const garbaDates = [22, 23, 24, 25]; // September dates
+    // Check if any date in the range falls on 22nd, 24th, 27th, 28th, or 29th
+    const garbaDates = [22, 24, 27, 28, 29]; // September dates
 
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
       const day = d.getDate();
@@ -1755,7 +1755,7 @@ const RegistrationForm = () => {
     // Parse dates as local dates to avoid timezone issues
     const start = new Date(startDate + 'T00:00:00');
     const end = new Date(endDate + 'T00:00:00');
-    const kidsGarbaDates = [22, 24]; // 22nd and 24th
+    const kidsGarbaDates = [22, 24, 27, 28, 29]; // 22nd and 24th
 
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
       const day = d.getDate();
