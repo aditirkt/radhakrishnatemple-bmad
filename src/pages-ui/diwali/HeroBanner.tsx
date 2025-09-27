@@ -286,7 +286,7 @@ export default function HeroBanner() {
           >
             <p className="mb-3 text-2xl font-bold text-primary">October 17-21, 2025</p>
             <p className="mb-3 text-lg">
-              Special Events: 24-Hour Akhand Ramayan Paath (Oct 11) & Govardhan Pooja (Oct 26)
+              Special Events: 24-Hour Akhand Ramayan Paath (Oct 11) & Govardhan Pooja (Oct 21)
             </p>
           </motion.div>
 

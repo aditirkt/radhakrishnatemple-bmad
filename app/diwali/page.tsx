@@ -1,9 +1,28 @@
-import { metadata } from './page.server';
+import { metadata, faqSchema, eventSchema } from './page.server';
+import Script from 'next/script';
 
 import PageClient from './page.client'; // Import client-side component
 
 export { metadata };
 
 export default function Page() {
-  return <PageClient />; // Render the client-side component
+  return (
+    <>
+      <Script
+        id="faq-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema),
+        }}
+      />
+      <Script
+        id="event-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(eventSchema),
+        }}
+      />
+      <PageClient />
+    </>
+  );
 }

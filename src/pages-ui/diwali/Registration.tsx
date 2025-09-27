@@ -6,6 +6,8 @@ import { isValidPhoneNumber } from 'libphonenumber-js';
 
 import { useUserStore } from './../../zustand/user-store';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_PATH || '';
+
 // Tooltip Component
 const Tooltip: React.FC<{ message: string; children: React.ReactNode; show: boolean }> = ({
   message,
@@ -1020,7 +1022,7 @@ const RegistrationForm = () => {
                   {familyMembers.length === 0 && (
                     <div className="hidden md:flex items-center justify-center h-full">
                       <img
-                        src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/diwali-registration.webp`}
+                        src={`${IMAGE_BASE_PATH}/diwali/diwali-registration.webp`}
                         alt="Diwali Mahotsav Celebration"
                         className="w-full h-full object-cover rounded-lg"
                       />
