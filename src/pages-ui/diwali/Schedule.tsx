@@ -12,15 +12,7 @@ const scheduleData = [
     location: 'Main Temple Hall',
     type: 'Special Event',
   },
-  {
-    date: 'October 12 (Sunday)',
-    time: '10:30 AM',
-    title: 'Poornahuti, Ram Rajya Abhishek, Kirtans, Bhog & Aarti',
-    description: 'Completion ceremony with abhishek, devotional songs, and offerings',
-    location: 'Main Temple Hall',
-    type: 'Spiritual',
-    pooja: 'Ram Rajya Abhishek',
-  },
+
   {
     date: 'October 17 (Friday) - Diwali Program Starts',
     time: '5:30 PM - 9:00 PM',
@@ -213,32 +205,12 @@ export default function Schedule() {
                 </motion.div>
               </div>
             </div>
-
-            {/* Safety Notice - At bottom of right column */}
-            <motion.div
-              className="mt-8 p-6 bg-red-50 border-l-4 border-red-500 rounded-r-lg"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <div className="flex items-start">
-                <div className="text-2xl mr-3">🚫</div>
-                <div>
-                  <h4 className="font-satoshi-bold text-lg text-red-800 mb-2">No Outside Fireworks Allowed</h4>
-                  <p className="font-satoshi-regular text-red-700 leading-relaxed">
-                    For everyone's safety, only authorized fireworks are permitted during the show. Thank you for your
-                    cooperation.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
           </div>
         </div>
 
-        {/* Safety Notice - Mobile Only */}
+        {/* Safety Notice - For all users */}
         <motion.div
-          className="mt-16 p-6 bg-red-50 border-l-4 border-red-500 rounded-r-lg lg:hidden"
+          className="mt-16 p-6 bg-red-50 border-l-4 border-red-500 rounded-r-lg max-w-4xl mx-auto"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

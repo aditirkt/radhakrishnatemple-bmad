@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/diwali-og-image.jpg`,
+        url: `${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/banner.webp`,
         width: 1200,
         height: 630,
         alt: 'Diwali 2025 at Radha Krishna Temple of Dallas',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title: 'Diwali 2025 | Radha Krishna Temple Dallas',
     description:
       'Celebrate Diwali 2025, the Festival of Lights, Oct 17–21 at Radha Krishna Temple with 11,111 diyas, fireworks, poojas, rangoli, sweets & cultural events.',
-    images: [`${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/diwali-og-image.jpg`],
+    images: [`${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/banner.webp`],
   },
   alternates: {
     canonical: 'https://www.radhakrishnatemple.net/diwali/',
