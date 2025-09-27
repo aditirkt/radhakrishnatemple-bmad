@@ -83,7 +83,7 @@ export default function Sponsorship() {
 
   useEffect(() => {
     if (!sevasData) {
-      void fetchEvent('dallas-yoga-fest');
+      void fetchEvent('diwali-mahotsav');
     }
   }, [sevasData, fetchEvent]);
 
@@ -115,7 +115,7 @@ export default function Sponsorship() {
 
       {sevasData ? (
         <SevaOpportunities
-          slug="dallas-yoga-fest"
+          slug="diwali-mahotsav"
           eventSevas={sevasData.sevas}
           sevaOpportunitiesPaymentHistory={paymentHistory}
         />

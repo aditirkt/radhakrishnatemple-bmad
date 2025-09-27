@@ -1,8 +1,10 @@
 'use client';
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Plus, Minus } from 'lucide-react';
 
 const FAQSection = () => {
-  const [activeIndex, setActiveIndex] = useState<number | null>(0);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const toggleAccordion = (index: number) => {
     setActiveIndex(activeIndex === index ? null : index);
@@ -27,7 +29,7 @@ const FAQSection = () => {
     {
       question: "What are the special highlights of this year's celebration?",
       answer:
-        "This year features 11,111 diya lighting, daily fireworks displays, Govardhan Pooja (first time during Diwali), cultural performances including Ram Leela, food festival with authentic Indian delicacies, vendor booths, and special children's activities.",
+        "This year features 11,111 diya lighting, daily fireworks displays, Govardhan Pooja, cultural performances including Ram Leela, food festival with authentic Indian delicacies, vendor booths, and special children's activities.",
     },
     {
       question: 'How can I participate in the 11,111 Diya Lighting?',
@@ -62,68 +64,104 @@ const FAQSection = () => {
   ];
 
   return (
-    <section className="py-16 bg-primaryLight">
-      <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-marcellus text-heading text-center mb-12">
-          Frequently Asked Questions
-        </h2>
+    <section className="py-24 bg-primaryLight">
+      <div className="container mx-auto px-6">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-4xl md:text-5xl font-marcellus text-heading mb-4">Frequently Asked Questions</h2>
+          <div className="w-20 h-0.5 bg-gradient-to-r from-primary to-gold mx-auto mb-6"></div>
+          <p className="text-lg text-primary-text max-w-2xl mx-auto">
+            Find answers to common questions about Diwali Mahotsav 2025
+          </p>
+        </motion.div>
 
+        {/* FAQ Grid */}
         <div className="max-w-4xl mx-auto">
           {faqs.map((faq, index) => (
-            <div key={index} className="mb-4">
-              <button
-                className="w-full text-left bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300"
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="mb-4"
+            >
+              <motion.button
+                className="w-full text-left bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-sm hover:shadow-md border border-white/50 transition-all duration-300 group"
                 onClick={() => toggleAccordion(index)}
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.99 }}
               >
                 <div className="flex justify-between items-center">
-                  <h3 className="text-lg font-marcellus text-heading pr-4">{faq.question}</h3>
+                  <h3 className="text-lg font-satoshi-medium text-heading pr-4 group-hover:text-primary transition-colors duration-300">
+                    {faq.question}
+                  </h3>
                   <div className="flex-shrink-0">
-                    <svg
-                      className={`w-5 h-5 text-primary transition-transform duration-300 ${
-                        activeIndex === index ? 'rotate-180' : ''
-                      }`}
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
+                    <motion.div
+                      animate={{ rotate: activeIndex === index ? 45 : 0 }}
+                      transition={{ duration: 0.3, ease: 'easeInOut' }}
+                      className="w-8 h-8 rounded-full bg-gradient-to-r from-primary/10 to-gold/10 flex items-center justify-center group-hover:from-primary/20 group-hover:to-gold/20 transition-all duration-300"
                     >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
+                      {activeIndex === index ? (
+                        <Minus className="w-4 h-4 text-primary" />
+                      ) : (
+                        <Plus className="w-4 h-4 text-primary" />
+                      )}
+                    </motion.div>
                   </div>
                 </div>
-              </button>
+              </motion.button>
 
-              <div
-                className={`overflow-hidden transition-all duration-300 ${
-                  activeIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                }`}
-              >
-                <div className="bg-white rounded-b-lg px-6 pb-6 shadow-md">
-                  <p className="text-primary-text font-satoshi-regular leading-relaxed pt-4">{faq.answer}</p>
-                </div>
-              </div>
-            </div>
+              <AnimatePresence>
+                {activeIndex === index && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.4, ease: 'easeInOut' }}
+                    className="overflow-hidden"
+                  >
+                    <motion.div
+                      initial={{ y: -10 }}
+                      animate={{ y: 0 }}
+                      exit={{ y: -10 }}
+                      transition={{ duration: 0.3, delay: 0.1 }}
+                      className="bg-white/60 backdrop-blur-sm rounded-b-2xl px-6 pb-6 border-l-4 border-primary/20"
+                    >
+                      <p className="text-primary-text font-satoshi-regular leading-relaxed pt-4">{faq.answer}</p>
+                    </motion.div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
           ))}
         </div>
 
-        <div className="text-center mt-12">
-          <p className="text-lg text-primary-text font-satoshi-regular mb-6">
-            Still have questions? We&apos;re here to help!
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-6">
+        {/* Contact CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="text-center mt-16"
+        >
+          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-8 max-w-2xl mx-auto border border-white/50">
+            <h3 className="text-xl font-marcellus text-heading mb-3">Still have questions?</h3>
+            <p className="text-primary-text mb-6">Contact us for more information about Diwali Mahotsav 2025</p>
             <a
-              href="tel:5551234567"
-              className="bg-primary text-white px-6 py-3 rounded-md font-marcellus hover:bg-opacity-80 transition duration-300"
+              href="mailto:info@radhakrishnatemple.net"
+              className="inline-flex items-center bg-gradient-to-r from-primary to-gold text-white px-6 py-3 rounded-lg font-satoshi-medium hover:shadow-lg transition-all duration-300"
             >
-              Call Us: (555) 123-4567
-            </a>
-            <a
-              href="mailto:diwali@radhakrishnatemple.net"
-              className="bg-gold text-white px-6 py-3 rounded-md font-marcellus hover:bg-opacity-80 transition duration-300"
-            >
-              Email Us
+              Contact Us
             </a>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

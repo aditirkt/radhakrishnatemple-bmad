@@ -736,7 +736,7 @@ const RegistrationForm = () => {
     const formattedPhone = `${primaryRegistrant.countryCode}${primaryRegistrant.phone}`;
 
     const payload = {
-      eventUuid: 'diwali-mahotsav-2025-uuid', // Update with actual Diwali event UUID
+      eventUuid: 'a614dbf6-4b60-48bb-8fd8-71cfda0f0c36',
       contactInformation: {
         firstName: primaryRegistrant.firstName,
         lastName: primaryRegistrant.lastName,

@@ -9,9 +9,11 @@ import Highlights from '../../src/pages-ui/diwali/Highlights';
 import Schedule from '../../src/pages-ui/diwali/Schedule';
 import Sponsorship from '../../src/pages-ui/diwali/Sponsorship';
 import Registration from '../../src/pages-ui/diwali/Registration';
+import Volunteer from '../../src/pages-ui/diwali/Volunteer';
 import Gallery from '../../src/pages-ui/diwali/Gallery';
 import FAQ from '../../src/pages-ui/diwali/FAQ';
 import Quote from '../../src/pages-ui/diwali/Quote';
+import UpcomingEvents from '../../src/pages-ui/layout/UpcomingEvents';
 
 export default function DiwaliPage() {
   return (
@@ -24,7 +26,9 @@ export default function DiwaliPage() {
       <Quote />
       <Sponsorship />
       <Registration />
+      <Volunteer />
       <Gallery />
+      <UpcomingEvents />
       <FAQ />
       <Footer />
     </div>

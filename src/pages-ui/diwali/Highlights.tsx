@@ -17,7 +17,7 @@ const highlights = [
   },
   {
     image: `${IMAGE_BASE_PATH}/diwali/mountain-graphic.png`,
-    title: 'Govardhan Pooja (1st Time)',
+    title: 'Govardhan Pooja',
     description:
       'Special Govardhan Pooja and Annakut celebration with lovingly offered food items to Shree Krishna, marking a new tradition.',
   },
@@ -46,73 +46,97 @@ export default function Highlights() {
     <section className="py-24 bg-primaryLight">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
-          {/* Clean Header */}
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          {/* Header */}
+          <div className="text-center mb-16">
             <h2 className="mb-4 font-marcellus text-4xl text-heading md:text-6xl">Event Highlights</h2>
             <div className="mx-auto mb-6 h-0.5 w-16 bg-primary"></div>
             <p className="mx-auto max-w-2xl font-satoshi-regular text-lg text-primary-text">
               Experience the magic of Diwali with these special highlights that make our celebration unique
             </p>
-          </motion.div>
+          </div>
 
-          {/* Simple Grid */}
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, staggerChildren: 0.1 }}
-          >
+          {/* Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {highlights.map((highlight, index) => (
               <motion.div
                 key={index}
-                className="p-8 text-center"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="group perspective-1000"
               >
-                {/* Popping PNG Image */}
                 <motion.div
-                  className="mb-6 flex justify-center"
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  transition={{ duration: 0.3 }}
+                  className="p-8 text-center"
+                  whileHover={{
+                    rotateY: 5,
+                    rotateX: 5,
+                    scale: 1.02,
+                    z: 50,
+                  }}
+                  style={{
+                    transformStyle: 'preserve-3d',
+                    transformOrigin: 'center center',
+                  }}
+                  transition={{
+                    type: 'spring',
+                    stiffness: 300,
+                    damping: 30,
+                  }}
                 >
-                  <div className="relative">
-                    <img
-                      src={highlight.image}
-                      alt={highlight.title}
-                      className="w-24 h-24 object-contain drop-shadow-lg"
-                    />
+                  {/* Image with 3D effect */}
+                  <div className="mb-6 flex justify-center">
                     <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-orange-400/20 to-yellow-400/20 rounded-full blur-xl"
-                      animate={{
-                        scale: [1, 1.2, 1],
-                        opacity: [0.3, 0.6, 0.3],
+                      className="relative"
+                      whileHover={{
+                        rotateY: -10,
+                        rotateX: -5,
+                        scale: 1.1,
+                        z: 30,
                       }}
                       transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        ease: 'easeInOut',
+                        type: 'spring',
+                        stiffness: 400,
+                        damping: 25,
                       }}
-                    />
+                    >
+                      <img
+                        src={highlight.image}
+                        alt={highlight.title}
+                        className="w-24 h-24 object-contain drop-shadow-lg"
+                      />
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-primary/20 to-gold/20 rounded-full blur-xl opacity-0"
+                        whileHover={{
+                          opacity: 0.6,
+                          scale: 1.2,
+                        }}
+                        transition={{ duration: 0.3 }}
+                      />
+                    </motion.div>
                   </div>
+
+                  {/* Content with 3D text effect */}
+                  <motion.div
+                    whileHover={{
+                      rotateY: -2,
+                      z: 20,
+                    }}
+                    transition={{
+                      type: 'spring',
+                      stiffness: 300,
+                      damping: 30,
+                    }}
+                  >
+                    <h3 className="mb-4 font-marcellus text-xl text-heading group-hover:text-primary transition-colors duration-300">
+                      {highlight.title}
+                    </h3>
+                    <p className="font-satoshi-regular text-primary-text leading-relaxed">{highlight.description}</p>
+                  </motion.div>
                 </motion.div>
-
-                {/* Title */}
-                <h3 className="mb-4 font-marcellus text-xl text-heading">{highlight.title}</h3>
-
-                {/* Description */}
-                <p className="font-satoshi-regular leading-relaxed text-primary-text">{highlight.description}</p>
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

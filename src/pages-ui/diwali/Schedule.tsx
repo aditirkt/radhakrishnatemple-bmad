@@ -137,7 +137,7 @@ export default function Schedule() {
 
                       {/* Pooja Information */}
                       {event.pooja && (
-                        <div className="rounded-r-lg border-l-3 border-primary bg-primaryLight p-3">
+                        <div className="rounded-r-lg border-l-3 border-primary bg-primaryLight/20 p-3">
                           <p className="font-satoshi-medium text-sm text-primary">
                             <span className="font-semibold">Pooja:</span> {event.pooja}
                           </p>
