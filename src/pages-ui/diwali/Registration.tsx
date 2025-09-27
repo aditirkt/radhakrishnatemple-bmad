@@ -713,7 +713,7 @@ const RegistrationForm = () => {
       if (!response.ok) {
         // Signups API call failed - silently continue
       }
-    } catch (error) {
+    } catch {
       // Error calling signups API - silently continue
     }
   };

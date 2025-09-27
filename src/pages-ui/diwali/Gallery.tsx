@@ -60,7 +60,7 @@ const galleryImages = [
   {
     src: '/diwali/diwali-11.jpg',
     alt: 'Ram Leela performance with actors in traditional costumes',
-    caption: "Ram Leela - Traditional drama of Lord Rama's life",
+    caption: 'Ram Leela - Traditional drama of Lord Rama&apos;s life',
     size: 'medium',
   },
   {

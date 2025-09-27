@@ -125,7 +125,7 @@ export default function Quote() {
                   className="absolute -top-4 -left-4 w-16 h-16 bg-gradient-to-br from-primary/20 to-gold/20 rounded-full flex items-center justify-center backdrop-blur-sm border border-primary/20"
                   variants={fadeInUp}
                 >
-                  <span className="text-2xl text-primary font-serif">"</span>
+                  <span className="text-2xl text-primary font-serif">&ldquo;</span>
                 </motion.div>
 
                 {/* Quote Text */}
@@ -184,7 +184,7 @@ export default function Quote() {
               {/* Static fallback */}
               <div className="relative bg-heading/80 backdrop-blur-xl rounded-2xl border border-primary/20 p-12 lg:p-16 shadow-2xl">
                 <div className="absolute -top-4 -left-4 w-16 h-16 bg-gradient-to-br from-primary/20 to-gold/20 rounded-full flex items-center justify-center backdrop-blur-sm border border-primary/20">
-                  <span className="text-2xl text-primary font-serif">"</span>
+                  <span className="text-2xl text-primary font-serif">&ldquo;</span>
                 </div>
 
                 <blockquote className="relative text-2xl lg:text-3xl font-satoshi-medium text-white/95 leading-relaxed mb-8 pl-8">

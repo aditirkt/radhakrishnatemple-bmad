@@ -38,7 +38,7 @@ export default function Description() {
               </p>
               <div className="mx-auto mt-8 max-w-2xl rounded-lg bg-cream p-6">
                 <p className="font-satoshi-medium text-primary-text">
-                  This year, we're excited to celebrate{' '}
+                  This year, we&apos;re excited to celebrate{' '}
                   <span className="text-primary font-semibold">Govardhan Pooja</span> during Diwali, along with our
                   traditional <span className="text-primary font-semibold">Annakut celebration</span>.
                 </p>
