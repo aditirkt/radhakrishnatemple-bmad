@@ -1,6 +1,6 @@
-import { metadata, faqSchema, eventSchema } from './page.server';
 import Script from 'next/script';
 
+import { metadata, faqSchema, eventSchema } from './page.server';
 import PageClient from './page.client'; // Import client-side component
 
 export { metadata };

@@ -221,7 +221,7 @@ export default function Schedule() {
             <div>
               <h4 className="font-satoshi-bold text-lg text-red-800 mb-2">No Outside Fireworks Allowed</h4>
               <p className="font-satoshi-regular text-red-700 leading-relaxed">
-                For everyone's safety, only authorized fireworks are permitted during the show. Thank you for your
+                For everyone&apos;s safety, only authorized fireworks are permitted during the show. Thank you for your
                 cooperation.
               </p>
             </div>
