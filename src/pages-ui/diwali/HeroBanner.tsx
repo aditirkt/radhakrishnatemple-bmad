@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_PATH || '';
+
 export default function HeroBanner() {
   const [bgVideo, setBgVideo] = useState(`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/diwali/diwali-hero-mobile.mp4`);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -184,7 +186,7 @@ export default function HeroBanner() {
           </video>
           {/* Fallback image if video doesn't load */}
           <img
-            src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/banner.webp`}
+            src={`${IMAGE_BASE_PATH}/diwali/banner.webp`}
             alt="Diwali Celebration"
             className="absolute inset-0 size-full object-cover rounded-b-[50px]"
           />
