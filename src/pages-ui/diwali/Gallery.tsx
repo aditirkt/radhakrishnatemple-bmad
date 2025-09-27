@@ -2,87 +2,89 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_PATH || '';
+
 const galleryImages = [
   {
-    src: '/diwali/diwali-1.jpg',
+    src: `${IMAGE_BASE_PATH}/diwali/diwali-1.jpg`,
     alt: 'Daily temple pooja ceremony with devotees offering prayers',
     caption: 'Daily Pooja - Sacred morning prayers and offerings',
     size: 'large', // Large vertical image
   },
   {
-    src: '/diwali/diwali-3.jpg',
+    src: `${IMAGE_BASE_PATH}/diwali/diwali-3.jpg`,
     alt: 'Govardhan Yatra procession with devotees carrying mountain of food',
     caption: 'Annakut - Traditional mountain of food offering',
     size: 'medium',
   },
   {
-    src: '/diwali/diwali-4.jpg',
+    src: `${IMAGE_BASE_PATH}/diwali/diwali-4.jpg`,
     alt: 'Fireworks celebration with Swamiji and community members',
     caption: 'Fireworks with Swamiji - Joyful celebration of light',
     size: 'medium',
   },
   {
-    src: '/diwali/diwali-5.jpg',
+    src: `${IMAGE_BASE_PATH}/diwali/diwali-5.jpg`,
     alt: 'Dhanteras pooja ceremony with traditional rituals and decorations',
     caption: 'Dhanteras Pooja - Worship of wealth and prosperity',
     size: 'small',
   },
   {
-    src: '/diwali/diwali-6.jpg',
+    src: `${IMAGE_BASE_PATH}/diwali/diwali-6.jpg`,
     alt: 'Dhanteras pooja setup with traditional items and offerings',
     caption: 'Dhanteras Pooja - Traditional wealth worship ceremony',
     size: 'medium',
   },
   {
-    src: '/diwali/diwali-7.jpg',
+    src: `${IMAGE_BASE_PATH}/diwali/diwali-7.jpg`,
     alt: 'Dhanteras pooja altar with diyas and sacred items',
     caption: 'Dhanteras Pooja - Sacred altar with traditional diyas',
     size: 'small',
   },
   {
-    src: '/diwali/diwali-8.jpg',
+    src: `${IMAGE_BASE_PATH}/diwali/diwali-8.jpg`,
     alt: 'Annakut festival display with mountain of vegetarian food offerings',
     caption: 'Annakut - Mountain of food offerings to Lord Krishna',
     size: 'medium',
   },
   {
-    src: '/diwali/diwali-9.jpg',
+    src: `${IMAGE_BASE_PATH}/diwali/diwali-9.jpg`,
     alt: 'Govardhan Yatra celebration with community participation',
     caption: 'Govardhan Yatra - Procession celebrating divine protection',
     size: 'medium',
   },
   {
-    src: '/diwali/diwali-10.jpg',
+    src: `${IMAGE_BASE_PATH}/diwali/diwali-10.jpg`,
     alt: 'Annakut festival with beautifully arranged food mountain',
     caption: 'Annakut - Traditional food mountain celebration',
     size: 'small',
   },
   {
-    src: '/diwali/diwali-11.jpg',
+    src: `${IMAGE_BASE_PATH}/diwali/diwali-11.jpg`,
     alt: 'Ram Leela performance with actors in traditional costumes',
     caption: 'Ram Leela - Traditional drama of Lord Rama&apos;s life',
     size: 'medium',
   },
   {
-    src: '/diwali/diwali-12.jpg',
+    src: `${IMAGE_BASE_PATH}/diwali/diwali-12.jpg`,
     alt: 'Ram Leela stage performance with traditional storytelling',
     caption: 'Ram Leela - Sacred drama performance for community',
     size: 'small',
   },
   {
-    src: '/diwali/diwali-13.jpg',
+    src: `${IMAGE_BASE_PATH}/diwali/diwali-13.jpg`,
     alt: 'Food stalls with traditional vegetarian meals and sweets',
     caption: 'Food Stalls - Traditional vegetarian delicacies and sweets',
     size: 'medium',
   },
   {
-    src: '/diwali/diwali-14.jpg',
+    src: `${IMAGE_BASE_PATH}/diwali/diwali-14.jpg`,
     alt: 'Vendor stalls with traditional items, clothing, and decorations',
     caption: 'Vendor Stalls - Traditional items and festive decorations',
     size: 'small',
   },
   {
-    src: '/diwali/diwali-15.jpg',
+    src: `${IMAGE_BASE_PATH}/diwali/diwali-15.jpg`,
     alt: 'Fireworks display lighting up the night sky during Diwali celebration',
     caption: 'Fireworks - Spectacular display of lights and colors',
     size: 'medium',

@@ -7,65 +7,61 @@ const scheduleData = [
   {
     date: 'October 11 (Saturday)',
     time: '10:30 AM',
-    title: '24-Hour Akhand Ramayan Paath',
+    title: '24 Hour Akhand Ramayan',
     description: 'Continuous recitation of Ramayan for 24 hours',
     location: 'Main Temple Hall',
     type: 'Special Event',
-    pooja: 'Akhand Paath Poornahuti: 10:30 AM (Sunday)',
   },
+
   {
-    date: 'October 17 (Friday)',
-    time: '5:30 PM - 7:30 PM',
-    title: 'Opening Ceremony & Family Workshop',
-    description: 'Diya lighting, fireworks, family workshop with cards and diya painting',
-    location: 'Temple Grounds',
-    type: 'Opening',
-    pooja: 'Govatsa Duadasi Pooja: 6:00 PM',
+    date: 'October 17 (Friday) - Diwali Program Starts',
+    time: '5:30 PM - 9:00 PM',
+    title: 'Family Workshop & Govatsa Duadasi Pooja',
+    description:
+      'Diwali Workshop (cards, diya painting) at 5:30 PM, Govatsa Duadasi Pooja (Cow mata pooja) at 6:00 PM, Family Workshop continues at 6:45 PM, Fireworks Display with Sparklers for Kids at 7:30 PM',
+    location: 'Temple Grounds & Main Temple Hall',
+    type: 'Workshop & Pooja',
+    pooja: 'Govatsa Duadasi Pooja (Cow mata pooja)',
   },
   {
     date: 'October 18 (Saturday)',
-    time: '10:00 AM - 6:00 PM',
-    title: 'Online Session & Ram Leela',
-    description: 'Online Diwali Special Interactive Session (10 AM), Ram Leela show (5-6 PM), Diwali Mela activities',
-    location: 'Online & Temple',
-    type: 'Cultural',
-    pooja: 'Dhanteras - Mahalakshmi Pooja (Gold Pooja): 6:00 PM',
+    time: '10:00 AM - 9:00 PM',
+    title: 'Diwali Mela & Dhanteras Celebration',
+    description:
+      'Online Interactive Session (10 AM), Ram Leela Show (5-6 PM), Dhanteras - Mahalakshmi Pooja/Gold Pooja (6 PM), Cultural Program/Dances & Leela (7:30 PM), Fireworks Display with Sparklers for Kids (8 PM)',
+    location: 'Online & Temple Grounds & Main Temple Hall',
+    type: 'Cultural & Main Event',
+    pooja: 'Dhanteras - Mahalakshmi Pooja/Gold Pooja',
   },
   {
     date: 'October 19 (Sunday)',
-    time: '10:30 AM - 7:30 PM',
+    time: '10:30 AM - 7:30 PM onwards',
     title: 'Diwali Special Satsang & 11,111 Diya Lighting',
-    description: 'Diwali Special Satsang (10:30 AM), Open Stage (1 PM), 11,111 Diya Lighting ceremony',
-    location: 'Temple Grounds',
-    type: 'Special',
-    pooja: 'Kali Chaudas/Narak Chaturdashi: 6:00 PM (Mahakali & Hanuman Pooja)',
+    description:
+      'Diwali Special Satsang (10:30 AM), Open Stage (2 PM), 11,111 Diya Lighting with Kali Chaudas/Narak Chaturdashi/Roop Chaturdashi, Mahakali & Hanumanji Pooja, Hanuman Chalisa Chantings (5:30 PM), Fireworks Display with Sparklers for Kids (7:30 PM onwards)',
+    location: 'Main Temple Hall & Temple Grounds',
+    type: 'Spiritual & Special Event',
+    pooja: ' Mahakali & Hanumanji Pooja',
   },
   {
     date: 'October 20 (Monday) - DIWALI',
-    time: '6:00 PM - 7:30 PM',
-    title: 'Sita Ram Abhishek & Grand Finale Fireworks',
-    description: 'Sita Ram Abhishek with Kirtan (6 PM), Grand Finale Fireworks (7:30 PM)',
-    location: 'Main Temple Hall & Grounds',
+    time: '6:00 PM - 9:00 PM',
+    title: 'Sita Ram Abhishek & Diwali Maha Pooja',
+    description:
+      'Sita Ram Abhishek with Kirtans, silent aarti, and dressed up characters (6 PM), Diwali Maha Pooja (Lakshmi Pooja/Chopda Poojan) (6:30 PM), Cultural Program & Grand Finale Fireworks with Sparklers for Kids (7:30 PM)',
+    location: 'Main Temple Hall & Temple Grounds',
     type: 'Main Event',
-    pooja: 'Diwali Maha Pooja (Lakshmi Pooja): 6:00 PM',
+    pooja: 'Sita Ram Abhishek with Kirtans, Diwali Maha Pooja (Lakshmi Pooja/Chopda Poojan)',
   },
   {
     date: 'October 21 (Tuesday)',
     time: '6:00 PM',
-    title: 'Gujarati New Year Celebration',
-    description: 'Celebration of Gujarati New Year with traditional festivities',
-    location: 'Temple Hall',
+    title: 'Govardhan Pooja & Gujarati New Year',
+    description:
+      'Celebration of Govardhan Pooja and Gujarati New Year, Fireworks Display with Sparklers for Kids at 7:30 PM',
+    location: 'Main Temple Hall & Temple Grounds',
     type: 'Cultural',
-    pooja: 'Govardhan Pooja: 6:00 PM',
-  },
-  {
-    date: 'October 26 (Saturday)',
-    time: '6:00 PM',
-    title: 'Govardhan Pooja & Annakut',
-    description: 'Special Govardhan Pooja with Annakut - lots of food items lovingly offered to Shree Krishna',
-    location: 'Main Temple Hall',
-    type: 'Special Event',
-    pooja: 'Govardhan Pooja & Annakut: 6:00 PM',
+    pooja: 'Govardhan Pooja',
   },
 ];
 
@@ -175,7 +171,7 @@ export default function Schedule() {
                   animate={{ x: [0, -1000] }}
                   transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
                 >
-                  <h1 className="text-[180px] font-marcellus text-primaryLight select-none leading-none mr-32">
+                  <h1 className="text-[180px] font-marcellus text-primaryDark opacity-30 select-none leading-none mr-32">
                     SCHEDULE SCHEDULE SCHEDULE SCHEDULE SCHEDULE SCHEDULE
                   </h1>
                 </motion.div>
@@ -203,7 +199,7 @@ export default function Schedule() {
                   animate={{ x: [1000, 0] }}
                   transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
                 >
-                  <h1 className="text-[120px] font-marcellus text-primaryLight select-none leading-none mr-24 opacity-30">
+                  <h1 className="text-[120px] font-marcellus text-primaryLight select-none leading-none mr-24">
                     DIWALI DIWALI DIWALI DIWALI DIWALI DIWALI DIWALI
                   </h1>
                 </motion.div>
@@ -211,6 +207,26 @@ export default function Schedule() {
             </div>
           </div>
         </div>
+
+        {/* Safety Notice - For all users */}
+        <motion.div
+          className="mt-16 p-6 bg-red-50 border-l-4 border-red-500 rounded-r-lg max-w-4xl mx-auto"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="flex items-start">
+            <div className="text-2xl mr-3">🚫</div>
+            <div>
+              <h4 className="font-satoshi-bold text-lg text-red-800 mb-2">No Outside Fireworks Allowed</h4>
+              <p className="font-satoshi-regular text-red-700 leading-relaxed">
+                For everyone&apos;s safety, only authorized fireworks are permitted during the show. Thank you for your
+                cooperation.
+              </p>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

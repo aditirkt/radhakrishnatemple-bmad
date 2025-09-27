@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 export default function Description() {
   return (
-    <section className="py-24 bg-white50">
+    <section className="py-24 bg-white">
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto">
           {/* Clean Header */}
