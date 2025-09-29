@@ -186,7 +186,11 @@ function SponsorshipContent() {
 
   return (
     <div className="tracking-widest bg-white50">
-      <EventBanner title={sevasData?.title || ''} description={sevasData?.description || ''} />
+      <EventBanner
+        title={sevasData?.title || ''}
+        description={sevasData?.description || ''}
+        filteredSevaType={preselectedSeva}
+      />
       <div className="flex items-center justify-center min-h-screen">
         <section className="pb-16 px-8 bg-white50 shadow-xl relative z-10 rounded-tl-3xl rounded-tr-3xl" id="support">
           <div className="text-center">
