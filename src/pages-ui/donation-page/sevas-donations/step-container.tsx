@@ -21,7 +21,7 @@ import { SuccessDonation } from './success-donation';
 import { validatePersonalInformation } from './validation';
 import { Button } from './ui/button/button';
 
-interface StepContainerProps extends Pick<SevaOpportunitiesProps, 'eventSevas' | 'slug'> {
+interface StepContainerProps extends Pick<SevaOpportunitiesProps, 'eventSevas' | 'slug' | 'preselectedSeva'> {
   id: string;
 }
 
@@ -30,7 +30,7 @@ export enum CurrencyCode {
   INR = 'inr',
 }
 
-export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
+export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepContainerProps) => {
   const successRef = useRef<null | HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(1);
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
@@ -198,6 +198,21 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
       setIsDataLoaded(true);
     }
   }, [eventSevas]);
+
+  // Handle preselected seva from URL parameter
+  useEffect(() => {
+    if (preselectedSeva && eventSevas && eventSevas.length > 0) {
+      // Find the seva that matches the preselectedSeva parameter
+      const matchingSeva = eventSevas.find(seva => 
+        seva.Title.toLowerCase().trim() === preselectedSeva.toLowerCase().trim()
+      );
+      
+      if (matchingSeva) {
+        setSelectedItems(new Set([matchingSeva.id]));
+        setUserChoiseItems(new Set([matchingSeva.id]));
+      }
+    }
+  }, [preselectedSeva, eventSevas]);
 
   return (
     <>
