@@ -147,10 +147,9 @@ export function Gallery({ eventData }: GalleryProps) {
                 <img
                   src={src}
                   alt={`Gallery Image ${index + 1}`}
-                  className="h-auto max-h-[400px] w-auto object-contain rounded-3xl mx-auto"
+                  className="h-64 md:h-80 lg:h-96 w-auto rounded-3xl"
                   loading="lazy"
                 />
-
               </div>
             ))}
           </div>
