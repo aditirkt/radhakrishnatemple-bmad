@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 
+
 // Environment-based UUID configuration added for Navratri Tickets
 
 const getEventUuid = () => {
