@@ -79,7 +79,7 @@ function SponsorshipContent() {
   const [error, setError] = useState<string | null>(null);
   const searchParams = useSearchParams();
   const slug = searchParams.get('slug');
-  const preselectedSeva = searchParams.get('seva');
+  const preselectedSeva = searchParams.get('seva'); //preselected sevas for the event
 
   const fetchPaymentHistory = async (ids: number[]): Promise<void> => {
     try {
