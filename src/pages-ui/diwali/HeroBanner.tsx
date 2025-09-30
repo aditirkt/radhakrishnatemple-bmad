@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
-const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_PATH || '';
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
 export default function HeroBanner() {
   const [bgVideo, setBgVideo] = useState(`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/diwali/diwali-hero-mobile.mp4`);
