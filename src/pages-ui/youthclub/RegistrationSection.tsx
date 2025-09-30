@@ -76,10 +76,41 @@ export default function RegistrationSection() {
                       </p>
                     </div>
 
-                    <div className="grid gap-6 sm:grid-cols-2">
+                    <div className="grid gap-6 sm:grid-cols-3">
+                      {/* Friday Batch */}
+                      <motion.a
+                        href="https://zfrmz.com/3vHq9JjMxIHTrZtS5xyN"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative block bg-primary text-white p-6 rounded-[20px] shadow-md hover:shadow-lg transition-all duration-300 border border-primary/20 hover:bg-primary/90"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        <div className="flex items-center justify-between mb-4">
+                          <div className="flex items-center gap-3">
+                            <Calendar className="w-6 h-6" />
+                            <span className="font-satoshi-bold text-lg">Friday Batch</span>
+                          </div>
+                          <div className="px-3 py-1 bg-yellow-400 text-yellow-900 rounded-full text-xs font-satoshi-medium">
+                            NEW
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <p className="text-white/90 font-satoshi-medium">6:30 PM - 8:00 PM</p>
+                          <p className="text-white/80 font-satoshi-medium text-sm">Starts Jan 9, 2026</p>
+                          <div className="flex items-center gap-2 text-sm text-white/80">
+                            <CheckCircle className="w-4 h-4" />
+                            <span>Srinivas Sripada</span>
+                          </div>
+                          <div className="mt-3 pt-3 border-t border-white/20">
+                            <p className="text-white/90 font-satoshi-medium text-sm">Register Now →</p>
+                          </div>
+                        </div>
+                      </motion.a>
+
                       {/* Saturday Batch */}
                       <motion.a
-                        href="https://forms.zohopublic.com/RKT_JKYog/form/RKTYouthClub20252026SaturdayBatch/formperma/tivfhRdlZ3v7979kNVn2wkRhp_lbaDpPzEFeY_Yx27k"
+                        href="https://zfrmz.com/AjLml9HVsQiWKDjdVUEz"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group relative block bg-primary text-white p-6 rounded-[20px] shadow-md hover:shadow-lg transition-all duration-300 border border-primary/20 hover:bg-primary/90"
@@ -95,64 +126,60 @@ export default function RegistrationSection() {
                         </div>
                         <div className="space-y-2">
                           <p className="text-white/90 font-satoshi-medium">2:30 PM - 4:00 PM</p>
+                          <p className="text-white/80 font-satoshi-medium text-sm">Starts Jan 10, 2026</p>
                           <div className="flex items-center gap-2 text-sm text-white/80">
                             <CheckCircle className="w-4 h-4" />
                             <span>Madhan Thirukonda</span>
+                          </div>
+                          <div className="mt-3 pt-3 border-t border-white/20">
+                            <p className="text-white/90 font-satoshi-medium text-sm">Register Now →</p>
                           </div>
                         </div>
                       </motion.a>
 
                       {/* Sunday Batch */}
-                      <motion.a
-                        href="https://forms.zohopublic.com/RKT_JKYog/form/RKTYouthClub20252026TEST/formperma/wFv_EOD2RHIY3unkZNCh7FzA88Ebk4LfN_OF_0dLMFY"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group relative block bg-gold text-white p-6 rounded-[20px] shadow-md hover:shadow-lg transition-all duration-300 border border-gold/20 hover:bg-gold/90"
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                      >
+                      <motion.div className="relative block bg-gray-100 text-gray-600 p-6 rounded-[20px] border border-gray-200">
                         <div className="flex items-center justify-between mb-4">
                           <div className="flex items-center gap-3">
                             <Calendar className="w-6 h-6" />
                             <span className="font-satoshi-bold text-lg">Sunday Batch</span>
                           </div>
-                          <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+                          <div className="px-3 py-1 bg-gray-300 text-gray-700 rounded-full text-xs font-satoshi-medium">
+                            FULL
+                          </div>
                         </div>
                         <div className="space-y-2">
-                          <p className="text-white/90 font-satoshi-medium">10:30 AM - 12:00 PM</p>
-                          <div className="flex items-center gap-2 text-sm text-white/80">
+                          <p className="text-gray-500 font-satoshi-medium">10:30 AM - 12:00 PM</p>
+                          <div className="flex items-center gap-2 text-sm text-gray-500">
                             <CheckCircle className="w-4 h-4" />
                             <span>Ajay Arora</span>
                           </div>
+                          <p className="text-sm text-gray-600 font-satoshi-medium mt-3 p-3 bg-gray-50 rounded-lg">
+                            Thanks for your interest! This class is currently full and registration is closed.
+                          </p>
                         </div>
-                      </motion.a>
+                      </motion.div>
                     </div>
                   </div>
 
-                  {/* Express Interest Form */}
+                  {/* Promo Code Section */}
                   <motion.div
-                    className="mt-8 bg-gradient-to-r from-blue-50 to-indigo-50/50 p-6 rounded-[25px] border border-blue-200/50"
+                    className="mt-8 bg-gradient-to-r from-yellow-50 to-orange-50/50 p-6 rounded-[25px] border border-yellow-200/50"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.3 }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
                   >
                     <h5 className="font-satoshi-bold text-heading mb-4 flex items-center gap-2">
-                      <Calendar className="w-5 h-5 text-blue-600" />
-                      Friday Batch - Coming Soon
+                      <Star className="w-5 h-5 text-yellow-600" />
+                      Limited Time Offer
                     </h5>
-                    <p className="text-sm text-primary-text/80 mb-4">
-                      We&apos;re exploring a new Friday batch (6:30 PM - 8:00 PM). This is not formal enrollment—simply
-                      an expression of interest.
+                    <p className="text-sm text-primary-text/80 mb-3">
+                      Use promo code{' '}
+                      <span className="font-satoshi-bold text-yellow-600 bg-yellow-100 px-2 py-1 rounded">25OFF</span>{' '}
+                      to save $25 on early bird registrations!
                     </p>
-                    <a
-                      href="https://forms.gle/gTfVkpDxXJzeNGFM6"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center text-sm font-satoshi-medium text-blue-600 hover:text-blue-800 transition-colors"
-                    >
-                      Express Interest →
-                    </a>
+                    <p className="text-xs text-primary-text/60">Valid for Saturday and Friday batch registrations</p>
                   </motion.div>
 
                   {/* Important Information */}
@@ -175,13 +202,13 @@ export default function RegistrationSection() {
                         </div>
                         <div className="flex items-start gap-2">
                           <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0"></div>
-                          <span>Same curriculum across both batches</span>
+                          <span>Same curriculum across all batches</span>
                         </div>
                       </div>
                       <div className="space-y-2">
                         <div className="flex items-start gap-2">
                           <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0"></div>
-                          <span>August 2025 - May 2026 program</span>
+                          <span>January 2026 - May 2026 program</span>
                         </div>
                         <div className="flex items-start gap-2">
                           <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0"></div>
@@ -238,6 +265,10 @@ export default function RegistrationSection() {
               <div className="bg-white/60 backdrop-blur-sm p-8 rounded-[30px] border border-white/50 shadow-lg">
                 <h4 className="text-xl font-marcellus text-heading mb-6">Meet Your Instructors</h4>
                 <div className="space-y-4">
+                  <div className="bg-gradient-to-r from-primary/5 to-primary/10 p-4 rounded-[20px] border border-primary/20">
+                    <p className="font-satoshi-medium text-primary-text text-sm mb-1">Friday 6:30-8:00 PM</p>
+                    <p className="font-satoshi-bold text-primary text-lg">Srinivas Sripada</p>
+                  </div>
                   <div className="bg-gradient-to-r from-primary/5 to-primary/10 p-4 rounded-[20px] border border-primary/20">
                     <p className="font-satoshi-medium text-primary-text text-sm mb-1">Saturday 2:30-4:00 PM</p>
                     <p className="font-satoshi-bold text-primary text-lg">Madhan Thirukonda</p>

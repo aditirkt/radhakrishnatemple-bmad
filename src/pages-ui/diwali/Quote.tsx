@@ -1,7 +1,9 @@
 import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
 import { useRef } from 'react';
 
-const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_PATH || '';
+
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 
 export default function Quote() {
   const containerRef = useRef<HTMLDivElement>(null);
