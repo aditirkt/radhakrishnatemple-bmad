@@ -1096,37 +1096,6 @@ const RegistrationForm = () => {
               </div>
             </div>
 
-            {/* Mobile-only: Add Family Member Button */}
-            <div className="block md:hidden mt-6">
-              {familyMembers.length === 0 && (
-                <div className="text-center mb-6">
-                  <h3 className="text-lg font-semibold text-white mb-2">Bring Your Family!</h3>
-                  <p className="text-white/80 text-sm mb-4">
-                    Register your family members to join the Diwali Mahotsav celebration
-                  </p>
-                  <button
-                    type="button"
-                    onClick={addFamilyMember}
-                    className="w-full group relative overflow-hidden bg-gradient-to-r from-gold/20 to-gold/10 hover:from-gold/30 hover:to-gold/20 backdrop-blur-sm border-2 border-gold/40 hover:border-gold/60 text-white py-3 rounded-xl font-medium transition-all duration-300 hover:scale-[1.02]"
-                  >
-                    <div className="flex items-center justify-center gap-2">
-                      <div className="w-5 h-5 bg-gold/30 rounded-full flex items-center justify-center group-hover:bg-gold/40 transition-colors">
-                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                          />
-                        </svg>
-                      </div>
-                      <span className="text-sm">Add Family Member</span>
-                    </div>
-                  </button>
-                </div>
-              )}
-            </div>
-
             {/* Mobile-only: Join WhatsApp, Terms, and Submit - appears after all forms */}
             <div className="block md:hidden mt-8">
               {/* Join WhatsApp */}
