@@ -47,12 +47,7 @@ const galleryImages = [
     caption: 'Annakut - Mountain of food offerings to Lord Krishna',
     size: 'medium',
   },
-  {
-    src: `${IMAGE_BASE_PATH}/diwali/diwali-9.jpg`,
-    alt: 'Govardhan Yatra celebration with community participation',
-    caption: 'Govardhan Yatra - Procession celebrating divine protection',
-    size: 'medium',
-  },
+
   {
     src: `${IMAGE_BASE_PATH}/diwali/diwali-10.jpg`,
     alt: 'Annakut festival with beautifully arranged food mountain',
@@ -71,18 +66,7 @@ const galleryImages = [
     caption: 'Ram Leela - Sacred drama performance for community',
     size: 'small',
   },
-  {
-    src: `${IMAGE_BASE_PATH}/diwali/diwali-13.jpg`,
-    alt: 'Food stalls with traditional vegetarian meals and sweets',
-    caption: 'Food Stalls - Traditional vegetarian delicacies and sweets',
-    size: 'medium',
-  },
-  {
-    src: `${IMAGE_BASE_PATH}/diwali/diwali-14.jpg`,
-    alt: 'Vendor stalls with traditional items, clothing, and decorations',
-    caption: 'Vendor Stalls - Traditional items and festive decorations',
-    size: 'small',
-  },
+
   {
     src: `${IMAGE_BASE_PATH}/diwali/diwali-15.jpg`,
     alt: 'Fireworks display lighting up the night sky during Diwali celebration',
