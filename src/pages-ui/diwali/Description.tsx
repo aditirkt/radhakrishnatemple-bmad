@@ -33,8 +33,8 @@ export default function Description() {
               <p className="mx-auto max-w-3xl font-satoshi-regular text-lg leading-relaxed text-primary-text">
                 Our Diwali Mahotsav combines traditional spirituality with vibrant cultural celebrations. We offer daily
                 poojas including Lakshmi Pooja, special events such as 11,111 diya lighting, spectacular fireworks
-                displays, cultural programs featuring Ram Leela, food festivals with authentic Indian delicacies, and
-                community service opportunities.
+                displays, cultural programs featuring Ram Leela, food festivals with authentic Indian delicacies
+                including Diwali sweets and traditional rangoli decorations, and community service opportunities.
               </p>
               <div className="mx-auto mt-8 max-w-2xl rounded-lg bg-cream p-6">
                 <p className="font-satoshi-medium text-primary-text">
