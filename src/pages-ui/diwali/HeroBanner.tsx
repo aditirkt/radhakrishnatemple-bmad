@@ -258,6 +258,7 @@ export default function HeroBanner() {
               }}
             >
               Dallas Diwali 2025 at Radha Krishna Temple
+
             </motion.h1>
           </motion.div>
 
@@ -286,7 +287,9 @@ export default function HeroBanner() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
+
             <p className="mb-3 text-2xl font-bold text-primary">Oct 17th - 21st</p>
+
             <p className="mb-3 text-lg">
               Special Events: 24-Hour Akhand Ramayan Paath (Oct 11) & Govardhan Pooja (Oct 21)
             </p>

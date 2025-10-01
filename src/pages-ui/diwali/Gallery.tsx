@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
+
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
 const galleryImages = [
@@ -47,7 +48,6 @@ const galleryImages = [
     caption: 'Annakut - Mountain of food offerings to Lord Krishna',
     size: 'medium',
   },
-
   {
     src: `${IMAGE_BASE_PATH}/diwali/diwali-10.jpg`,
     alt: 'Annakut festival with beautifully arranged food mountain',
@@ -66,7 +66,6 @@ const galleryImages = [
     caption: 'Ram Leela - Sacred drama performance for community',
     size: 'small',
   },
-
   {
     src: `${IMAGE_BASE_PATH}/diwali/diwali-15.jpg`,
     alt: 'Fireworks display lighting up the night sky during Diwali celebration',
