@@ -1,15 +1,15 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Diwali 2025 | Radha Krishna Temple Dallas',
+  title: 'Diwali Mela 2025 Dallas Celebration at Radha Krishna Temple',
   description:
-    'Celebrate Diwali 2025, the Festival of Lights, Oct 17–21 at Radha Krishna Temple with 11,111 diyas, fireworks, poojas, rangoli, sweets & cultural events.',
+    'Celebrate Dallas Deepawali 2025 – the Festival of Lights, Oct 17–21 at Radha Krishna Temple with 11,111 diyas, fireworks, poojas, rangoli, sweets & cultural events.',
   keywords:
     'Deepawali, diwali, deepawali diwali, Happy Deepawali, Diwali 2025, Rangoli, rangolis, Diwali Greeting, Diwali Decoration, deepavali, festival of lights, Happy Diwali, Diwali Sweets, Diwali Gifts, Diwali Lights, Deepawali Lights, Deepawali Gifts, Deepawali Decor, Diwali Decor, Diwali Festival, Deepawali Festival, Diwali Foods, india ayodhya, india varanasi, udaipur india, when is the diwali, what is diwali about, Diwali 2025 date, indian culture, Diwali gift ideas, Dhanteras, Bhai Dooj, Diwali decoration, Deepawali Decoration, Diwali Flower Decoration, Diwali corporate gifting ideas',
   openGraph: {
-    title: 'Diwali 2025 | Radha Krishna Temple Dallas',
+    title: 'Diwali Mela 2025 Dallas Celebration at Radha Krishna Temple',
     description:
-      'Celebrate Diwali 2025, the Festival of Lights, Oct 17–21 at Radha Krishna Temple with 11,111 diyas, fireworks, poojas, rangoli, sweets & cultural events.',
+      'Celebrate Dallas Deepawali 2025 – the Festival of Lights, Oct 17–21 at Radha Krishna Temple with 11,111 diyas, fireworks, poojas, rangoli, sweets & cultural events.',
     type: 'website',
     images: [
       {
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Diwali 2025 | Radha Krishna Temple Dallas',
+    title: 'Diwali Mela 2025 Dallas Celebration at Radha Krishna Temple',
     description:
-      'Celebrate Diwali 2025, the Festival of Lights, Oct 17–21 at Radha Krishna Temple with 11,111 diyas, fireworks, poojas, rangoli, sweets & cultural events.',
+      'Celebrate Dallas Deepawali 2025 – the Festival of Lights, Oct 17–21 at Radha Krishna Temple with 11,111 diyas, fireworks, poojas, rangoli, sweets & cultural events.',
     images: [`${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/banner.webp`],
   },
   alternates: {
@@ -39,7 +39,7 @@ export const faqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'When is the Radha Krishna Temple of Dallas Diwali Festival in 2025?',
+      name: 'When is the Diwali Festival in 2025?',
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'The Diwali Festival at Radha Krishna Temple of Dallas will be celebrated from October 17th to October 21st, 2025. The 5-day celebration includes poojas, cultural programs, fireworks, satsangs, and special festivities.',
@@ -51,6 +51,14 @@ export const faqSchema = {
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Highlights include the grand Diwali Mela, Lakshmi Pooja, Sita Ram Abhishek, Govardhan Pooja & Gujarati New Year, lighting of 11,111 diyas, open stage performances, family workshops, vendor booths, Diwali special food, Diwali satsang, and fireworks.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Best places to celebrate Diwali in Dallas?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Some of the best places to celebrate Diwali in Dallas include Radha Krishna Temple of Dallas for its grand festival with 11,111 diyas and cultural events.',
       },
     },
     {

@@ -19,7 +19,7 @@ const FAQSection = () => {
     {
       question: 'When is the Diwali Mahotsav celebration?',
       answer:
-        'The main Diwali Mahotsav runs from October 17-21, 2025, with special events including 24-Hour Akhand Ramayan Paath on October 11 and Govardhan Pooja and Annakut on October 26. Each day features unique activities, poojas, and cultural programs.',
+        'The main Diwali Mahotsav runs from October 17-21, 2025, with special events including 24-Hour Akhand Ramayan Paath on October 11 and Govardhan Pooja on October 26. Each day features unique activities, poojas, and cultural programs.',
     },
     {
       question: 'Do I need to register to attend Diwali Mahotsav?',
@@ -54,7 +54,7 @@ const FAQSection = () => {
     {
       question: 'How can I volunteer or contribute to the celebration?',
       answer:
-        "We welcome volunteers for various seva opportunities including decoration, food preparation, event coordination, children's activities, and cleanup. You can also sponsor specific aspects like fireworks, cultural programs, or Annakut offerings.",
+        "We welcome volunteers for various seva opportunities including decoration, food preparation, event coordination, children's activities, and cleanup. You can also sponsor specific aspects like fireworks, cultural programs, or Govardhan Pooja offerings.",
     },
     {
       question: 'Will there be food available during the celebration?',
