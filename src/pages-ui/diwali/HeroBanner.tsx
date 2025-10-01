@@ -2,9 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
-
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
-
 
 export default function HeroBanner() {
   const [bgVideo, setBgVideo] = useState(`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/diwali/diwali-hero-mobile.mp4`);
@@ -259,7 +257,8 @@ export default function HeroBanner() {
                 ease: 'easeInOut',
               }}
             >
-              Diwali Mahotsav 2025
+              Dallas Diwali 2025 at Radha Krishna Temple
+
             </motion.h1>
           </motion.div>
 
@@ -288,7 +287,9 @@ export default function HeroBanner() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            <p className="mb-3 text-2xl font-bold text-primary">October 17-21, 2025</p>
+
+            <p className="mb-3 text-2xl font-bold text-primary">Oct 17th - 21st</p>
+
             <p className="mb-3 text-lg">
               Special Events: 24-Hour Akhand Ramayan Paath (Oct 11) & Govardhan Pooja (Oct 21)
             </p>

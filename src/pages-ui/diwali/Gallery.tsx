@@ -49,12 +49,6 @@ const galleryImages = [
     size: 'medium',
   },
   {
-    src: `${IMAGE_BASE_PATH}/diwali/diwali-9.jpg`,
-    alt: 'Govardhan Yatra celebration with community participation',
-    caption: 'Govardhan Yatra - Procession celebrating divine protection',
-    size: 'medium',
-  },
-  {
     src: `${IMAGE_BASE_PATH}/diwali/diwali-10.jpg`,
     alt: 'Annakut festival with beautifully arranged food mountain',
     caption: 'Annakut - Traditional food mountain celebration',
@@ -70,18 +64,6 @@ const galleryImages = [
     src: `${IMAGE_BASE_PATH}/diwali/diwali-12.jpg`,
     alt: 'Ram Leela stage performance with traditional storytelling',
     caption: 'Ram Leela - Sacred drama performance for community',
-    size: 'small',
-  },
-  {
-    src: `${IMAGE_BASE_PATH}/diwali/diwali-13.jpg`,
-    alt: 'Food stalls with traditional vegetarian meals and sweets',
-    caption: 'Food Stalls - Traditional vegetarian delicacies and sweets',
-    size: 'medium',
-  },
-  {
-    src: `${IMAGE_BASE_PATH}/diwali/diwali-14.jpg`,
-    alt: 'Vendor stalls with traditional items, clothing, and decorations',
-    caption: 'Vendor Stalls - Traditional items and festive decorations',
     size: 'small',
   },
   {

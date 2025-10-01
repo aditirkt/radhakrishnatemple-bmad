@@ -6,7 +6,6 @@ import { isValidPhoneNumber } from 'libphonenumber-js';
 
 import { useUserStore } from './../../zustand/user-store';
 
-
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
 
