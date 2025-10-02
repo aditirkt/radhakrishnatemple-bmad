@@ -1,5 +1,7 @@
 'use client';
 
+import { Suspense } from 'react';
+
 import Navbar from '@/pages-ui/layout/Navbar';
 import Footer from '@/pages-ui/layout/Footer';
 
@@ -15,7 +17,7 @@ import FAQ from '../../src/pages-ui/diwali/FAQ';
 import Quote from '../../src/pages-ui/diwali/Quote';
 import UpcomingEvents from '../../src/pages-ui/layout/UpcomingEvents';
 
-export default function DiwaliPage() {
+function DiwaliPageContent() {
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -32,5 +34,13 @@ export default function DiwaliPage() {
       <FAQ />
       <Footer />
     </div>
+  );
+}
+
+export default function DiwaliPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <DiwaliPageContent />
+    </Suspense>
   );
 }

@@ -5,13 +5,10 @@ import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
 export default function HeroBanner() {
-  const [bgVideo, setBgVideo] = useState(`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/diwali/diwali-hero-mobile.mp4`);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
+  const [isClient, setIsClient] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const cursorRingRef = useRef<HTMLDivElement>(null);
   const { scrollY } = useScroll();
 
   // Parallax transforms
@@ -29,74 +26,28 @@ export default function HeroBanner() {
   const springOpacity = useSpring(opacity, { stiffness: 100, damping: 30 });
   const springProgress = useSpring(progressWidth, { stiffness: 200, damping: 30 });
 
+  // Client-side initialization
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth <= 768) {
-        setBgVideo(`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/diwali/diwali-hero-mobile.mp4`);
-      } else {
-        setBgVideo(`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/diwali/diwali-hero-desktop.mp4`);
-      }
-    };
-
-    if (typeof window !== 'undefined') {
-      handleResize();
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
-    }
+    setIsClient(true);
   }, []);
 
   // Mobile performance optimization
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const isMobile = window.innerWidth <= 768;
-      if (isMobile) {
-        // Reduce animation complexity on mobile
-        document.documentElement.style.setProperty('--animation-duration', '0.5s');
-      } else {
-        document.documentElement.style.setProperty('--animation-duration', '1s');
-      }
+    if (!isClient) return;
+
+    const isMobile = window.innerWidth <= 768;
+    if (isMobile) {
+      // Reduce animation complexity on mobile
+      document.documentElement.style.setProperty('--animation-duration', '0.5s');
+    } else {
+      document.documentElement.style.setProperty('--animation-duration', '1s');
     }
-  }, []);
-
-  // Global cursor effect
-  useEffect(() => {
-    const handleGlobalMouseMove = (e: MouseEvent) => {
-      setCursorPosition({ x: e.clientX, y: e.clientY });
-    };
-
-    const handleMouseEnter = () => {
-      if (cursorRef.current && cursorRingRef.current) {
-        cursorRef.current.style.opacity = '1';
-        cursorRingRef.current.style.opacity = '1';
-      }
-    };
-
-    const handleMouseLeave = () => {
-      if (cursorRef.current && cursorRingRef.current) {
-        cursorRef.current.style.opacity = '0';
-        cursorRingRef.current.style.opacity = '0';
-      }
-    };
-
-    // Hide default cursor
-    document.body.style.cursor = 'none';
-
-    // Add global mouse move listener
-    document.addEventListener('mousemove', handleGlobalMouseMove);
-    document.addEventListener('mouseenter', handleMouseEnter);
-    document.addEventListener('mouseleave', handleMouseLeave);
-
-    return () => {
-      // Restore default cursor on cleanup
-      document.body.style.cursor = 'auto';
-      document.removeEventListener('mousemove', handleGlobalMouseMove);
-      document.removeEventListener('mouseenter', handleMouseEnter);
-      document.removeEventListener('mouseleave', handleMouseLeave);
-    };
-  }, []);
+  }, [isClient]);
 
   // Hero section mouse tracking for overlay effect
   useEffect(() => {
+    if (!isClient) return;
+
     const handleMouseMove = (e: MouseEvent) => {
       if (containerRef.current) {
         const rect = containerRef.current.getBoundingClientRect();
@@ -111,48 +62,10 @@ export default function HeroBanner() {
       container.addEventListener('mousemove', handleMouseMove);
       return () => container.removeEventListener('mousemove', handleMouseMove);
     }
-  }, []);
+  }, [isClient]);
 
   return (
     <>
-      {/* Custom Cursor */}
-      <motion.div
-        ref={cursorRef}
-        className="fixed top-0 left-0 w-6 h-6 bg-primary rounded-full pointer-events-none z-[9999] shadow-2xl"
-        style={{
-          x: cursorPosition.x - 12,
-          y: cursorPosition.y - 12,
-          opacity: 0,
-        }}
-        animate={{
-          scale: [1, 1.2, 1],
-        }}
-        transition={{
-          duration: 1,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-      />
-
-      {/* Cursor Ring */}
-      <motion.div
-        ref={cursorRingRef}
-        className="fixed top-0 left-0 w-12 h-12 border-2 border-primary/50 rounded-full pointer-events-none z-[9998]"
-        style={{
-          x: cursorPosition.x - 24,
-          y: cursorPosition.y - 24,
-          opacity: 0,
-        }}
-        animate={{
-          scale: [1, 1.1, 1],
-        }}
-        transition={{
-          duration: 2,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-      />
-
       {/* Progress Bar - Fixed at top */}
       <motion.div
         ref={progressRef}
@@ -167,7 +80,7 @@ export default function HeroBanner() {
         ref={containerRef}
         className="relative h-screen flex items-center justify-center overflow-hidden rounded-b-[50px] bg-gradient-to-br from-heading via-primaryDark to-heading"
       >
-        {/* Animated Background Video with Parallax */}
+        {/* Background Image with Parallax */}
         <motion.div
           className="absolute inset-0 size-full"
           style={{
@@ -176,15 +89,6 @@ export default function HeroBanner() {
             opacity: springOpacity,
           }}
         >
-          <video className="absolute inset-0 size-full object-cover rounded-b-[50px]" autoPlay loop muted playsInline>
-            <source src={bgVideo} type="video/mp4" />
-            <source
-              src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/videos/diwali/diwali-hero-mobile-compressed.webm`}
-              type="video/webm"
-            />
-            Your browser does not support the video tag.
-          </video>
-          {/* Fallback image if video doesn't load */}
           <img
             src={`${IMAGE_BASE_PATH}/diwali/banner.webp`}
             alt="Diwali Celebration"
@@ -192,17 +96,26 @@ export default function HeroBanner() {
           />
         </motion.div>
 
-        {/* Dynamic Gradient Overlay with Mouse Parallax */}
+        {/* Enhanced Gradient Overlay for Better Text Contrast */}
         <motion.div
           className="absolute inset-0 z-10 rounded-b-[50px]"
           style={{
-            background: `radial-gradient(circle at ${mousePosition.x}% ${mousePosition.y}%, 
-            rgba(0,0,0,0.2) 0%, 
-            rgba(0,0,0,0.4) 30%, 
-            rgba(0,0,0,0.6) 70%, 
-            rgba(0,0,0,0.8) 100%)`,
+            background: isClient
+              ? `radial-gradient(circle at ${mousePosition.x}% ${mousePosition.y}%, 
+                rgba(0,0,0,0.3) 0%, 
+                rgba(0,0,0,0.5) 30%, 
+                rgba(0,0,0,0.7) 70%, 
+                rgba(0,0,0,0.85) 100%)`
+              : `radial-gradient(circle at 50% 50%, 
+                rgba(0,0,0,0.3) 0%, 
+                rgba(0,0,0,0.5) 30%, 
+                rgba(0,0,0,0.7) 70%, 
+                rgba(0,0,0,0.85) 100%)`,
           }}
         />
+
+        {/* Additional Text Readability Overlay */}
+        <div className="absolute inset-0 z-15 bg-black/20 rounded-b-[50px]" />
 
         {/* Floating Diya Elements - Optimized for Mobile */}
         <div className="absolute inset-0 z-[15] pointer-events-none">
@@ -228,89 +141,90 @@ export default function HeroBanner() {
           ))}
         </div>
 
-        {/* Content Container with Enhanced Animations */}
-        <div className="relative z-20 mx-auto max-w-5xl px-6 text-center text-white sm:px-12">
-          {/* Main Title with Scroll-Triggered Animation */}
+        {/* Content Container with Enhanced Typography */}
+        <div className="relative z-20 mx-auto max-w-6xl px-6 text-center text-white sm:px-12 lg:px-16">
+          {/* Main Title with Elegant Typography */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: 'easeOut' }}
+            transition={{ duration: 1.2, ease: 'easeOut' }}
+            className="mb-8"
           >
             <motion.h1
-              className="mb-6 font-marcellus text-4xl font-bold leading-tight sm:text-6xl md:text-7xl lg:text-8xl"
+              className="mb-4 font-marcellus text-5xl font-bold leading-[1.1] tracking-wide sm:text-7xl md:text-8xl lg:text-9xl"
               style={{
-                background: 'linear-gradient(135deg, #c99b24, #bc9226, #d1ac3e, #EF6F1F)',
+                background: 'linear-gradient(135deg, #ffffff, #fff8dc, #ffd700, #ffb347, #ff8c00, #ff6347)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
-                textShadow: '0 0 30px rgba(201, 155, 36, 0.5)',
-              }}
-              animate={{
-                textShadow: [
-                  '0 0 30px rgba(201, 155, 36, 0.5)',
-                  '0 0 50px rgba(201, 155, 36, 0.8)',
-                  '0 0 30px rgba(201, 155, 36, 0.5)',
-                ],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: 'easeInOut',
+                letterSpacing: '-0.02em',
               }}
             >
-              Dallas Diwali 2025 at Radha Krishna Temple
+              Dallas Diwali 2025
             </motion.h1>
+
+            {/* Temple Name Subtitle */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
+              <h2 className="font-marcellus text-2xl font-bold italic tracking-wider sm:text-2xl md:text-3xl lg:text-4xl text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]">
+                at Radha Krishna Temple
+              </h2>
+            </motion.div>
           </motion.div>
 
-          {/* Subtitle with Typewriter Effect */}
+          {/* Elegant Subtitle */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 1, delay: 0.6 }}
+            className="mb-12"
           >
             <motion.p
-              className="mb-6 font-satoshi-medium text-xl font-semibold sm:text-3xl lg:text-4xl"
+              className="mx-auto max-w-4xl font-satoshi-medium text-xl font-semibold leading-relaxed sm:text-2xl lg:text-3xl text-primary drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]"
               style={{
-                background: 'linear-gradient(135deg, #ffffff, #f3f4f6, #e5e7eb)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
+                letterSpacing: '0.01em',
               }}
             >
-              A Celebration of Lights, Devotion & Festivities
+              A Celebration of Lights, Devotion & Divine Festivities
             </motion.p>
           </motion.div>
 
-          {/* Event Details */}
+          {/* Event Details with Better Typography */}
           <motion.div
-            className="mx-auto mb-12 max-w-4xl font-satoshi-regular text-base sm:text-lg lg:text-xl"
+            className="mx-auto mb-16 max-w-5xl"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ duration: 1, delay: 0.8 }}
           >
-            <p className="mb-3 text-2xl font-bold text-primary">Oct 17th - 21st</p>
-            <p className="mb-3 text-lg">
-              Special Events: 24-Hour Akhand Ramayan Paath (Oct 11) & Govardhan Pooja (Oct 21)
-            </p>
+            <div className="mb-6">
+              <p className="font-marcellus text-3xl font-bold text-white mb-2 sm:text-4xl lg:text-5xl tracking-wide drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]">
+                October 17th - 21st, 2025
+              </p>
+            </div>
           </motion.div>
 
-          {/* Enhanced CTA Buttons */}
+          {/* Elegant CTA Buttons */}
           <motion.div
-            className="mt-16 flex flex-col items-center justify-center space-y-4 sm:flex-row sm:space-x-6 sm:space-y-0"
-            initial={{ opacity: 0, y: 20 }}
+            className="flex flex-col items-center justify-center space-y-6 sm:flex-row sm:space-x-8 sm:space-y-0"
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ duration: 1, delay: 1 }}
           >
             <Link
               href="#register"
-              className="rounded-2xl bg-gradient-to-r from-primary to-gold px-10 py-4 font-marcellus text-lg font-bold uppercase tracking-wider text-white shadow-lg hover:shadow-xl transition-shadow duration-300"
+              className="group relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary via-gold to-primary px-12 py-5 font-marcellus text-xl font-medium uppercase tracking-[0.1em] text-white shadow-2xl transition-all duration-500 hover:shadow-3xl hover:scale-105"
             >
-              Register Now
+              <span className="relative z-10">Register Now</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-gold via-primary to-gold opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
             </Link>
 
             <Link
               href="#schedule"
-              className="rounded-2xl border-2 border-white/30 bg-white/10 px-10 py-4 font-marcellus text-lg font-bold uppercase tracking-wider text-white backdrop-blur-sm hover:border-primary hover:bg-primary/10 transition-all duration-300"
+              className="group rounded-3xl border-2 border-white/40 bg-white/5 px-12 py-5 font-marcellus text-xl font-medium uppercase tracking-[0.1em] text-white backdrop-blur-md transition-all duration-500 hover:border-primary hover:bg-primary/20 hover:scale-105 hover:shadow-2xl"
             >
-              View Schedule
+              <span className="relative z-10">View Schedule</span>
             </Link>
           </motion.div>
         </div>

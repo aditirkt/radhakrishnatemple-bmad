@@ -371,7 +371,7 @@ export const SevaTable = ({
                           {/* Show date and schedule title for daily schedule sevas */}
                           {(eventSeva as SevaWithDate).date && (
                             <span className="text-xs text-blue-600 font-semibold mx-2">
-                              {(eventSeva as SevaWithDate).formattedDate} - {(eventSeva as SevaWithDate).scheduleTitle}
+                              {(eventSeva as SevaWithDate).formattedDate}
                             </span>
                           )}
                           <span className="text-xs text-gray-600 mx-2">{eventSeva?.Description}</span>

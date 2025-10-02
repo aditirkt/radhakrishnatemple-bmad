@@ -209,6 +209,13 @@ export type LiveStreamScheduleItem = {
     latitude?: number;
     longitude?: number;
   };
+  Stream?: {
+    id: number;
+    StreamIFrame?: string;
+    ChatIFrame?: string;
+    Default?: boolean;
+  };
+  Sevas?: unknown[]; // Will be typed as Seva[] in components that use it
 };
 
 // Note: We're NOT defining Seva here to avoid type conflicts

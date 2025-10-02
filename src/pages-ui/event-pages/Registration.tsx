@@ -40,7 +40,6 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid, schedule = []
 
   // Transform schedule data for dropdown
   const dropdownOptions = useMemo(() => {
-    console.log('Creating dropdown options from schedule:', schedule);
     const today = new Date();
     today.setHours(0, 0, 0, 0); // Reset time to start of day
 
@@ -57,20 +56,13 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid, schedule = []
           if (localDate >= today) {
             const formattedDate = format(localDate, 'MMMM d, yyyy');
             const weekday = format(localDate, 'EEEE');
-            console.log('Formatted dropdown option:', {
-              original: item.Date,
-              localDate: localDate.toISOString(),
-              formatted: formattedDate,
-              weekday,
-            });
             return {
               value: formattedDate,
               display: `${weekday}, ${formattedDate}`,
             };
           }
           return null;
-        } catch (error) {
-          console.error('Error formatting date:', error, 'Date value:', item.Date);
+        } catch {
           return null;
         }
       })
@@ -82,15 +74,8 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid, schedule = []
         return dateA.getTime() - dateB.getTime();
       });
 
-    console.log('Final dropdown options:', options);
     return options;
   }, [schedule]);
-
-  console.log('Current form state:', {
-    dropdownOptions,
-    selectedDate: formData.selectedDate,
-    schedule,
-  });
 
   const countryCodes = [
     { code: '+1', label: 'United States' },
