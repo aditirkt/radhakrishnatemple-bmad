@@ -159,7 +159,7 @@ export default function HeroBanner() {
                 letterSpacing: '-0.02em',
               }}
             >
-              Dallas Diwali 2025 at Radha Krishna Temple
+              Dallas Diwali 2025
             </motion.h1>
 
             {/* Temple Name Subtitle */}
