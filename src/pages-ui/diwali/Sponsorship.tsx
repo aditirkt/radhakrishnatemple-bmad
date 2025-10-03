@@ -100,7 +100,7 @@ export default function Sponsorship() {
 
   useEffect(() => {
     if (!sevasData) {
-      void fetchEvent('diwali-mahotsav');
+      void fetchEvent('diwali');
     }
   }, [sevasData, fetchEvent]);
 
@@ -166,7 +166,7 @@ export default function Sponsorship() {
               Diwali Special Pooja
             </h3>
             <SevaOpportunities
-              slug="diwali-mahotsav"
+              slug="diwali"
               eventSevas={filterSevasBySearch(
                 sevasData.sevas.filter((seva) =>
                   [
@@ -202,7 +202,7 @@ export default function Sponsorship() {
               General Seva Opportunities
             </h3>
             <SevaOpportunities
-              slug="diwali-mahotsav"
+              slug="diwali"
               eventSevas={filterSevasBySearch(
                 sevasData.sevas.filter(
                   (seva) =>
