@@ -16,6 +16,7 @@ import Gallery from '../../src/pages-ui/diwali/Gallery';
 import FAQ from '../../src/pages-ui/diwali/FAQ';
 import Quote from '../../src/pages-ui/diwali/Quote';
 import UpcomingEvents from '../../src/pages-ui/layout/UpcomingEvents';
+import SponsorsSection from '@/pages-ui/layout/Sponsors';
 
 function DiwaliPageContent() {
   return (
@@ -31,6 +32,7 @@ function DiwaliPageContent() {
       <Volunteer />
       <Gallery />
       <UpcomingEvents />
+      <SponsorsSection />
       <FAQ />
       <Footer />
     </div>
