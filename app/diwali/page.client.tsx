@@ -4,6 +4,8 @@ import { Suspense } from 'react';
 
 import Navbar from '@/pages-ui/layout/Navbar';
 import Footer from '@/pages-ui/layout/Footer';
+import UpcomingEvents from '@/pages-ui/layout/UpcomingEvents';
+import SponsorsSection from '@/pages-ui/layout/Sponsors';
 
 import HeroBanner from '../../src/pages-ui/diwali/HeroBanner';
 import Description from '../../src/pages-ui/diwali/Description';
@@ -15,8 +17,6 @@ import Volunteer from '../../src/pages-ui/diwali/Volunteer';
 import Gallery from '../../src/pages-ui/diwali/Gallery';
 import FAQ from '../../src/pages-ui/diwali/FAQ';
 import Quote from '../../src/pages-ui/diwali/Quote';
-import UpcomingEvents from '../../src/pages-ui/layout/UpcomingEvents';
-import SponsorsSection from '@/pages-ui/layout/Sponsors';
 
 function DiwaliPageContent() {
   return (
