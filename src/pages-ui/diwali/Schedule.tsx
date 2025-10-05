@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { Clock } from 'lucide-react';
 
-
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
 const scheduleData = [
@@ -19,7 +18,7 @@ const scheduleData = [
     time: '5:30 PM - 9:00 PM',
     title: 'Family Workshop & Govatsa Duadasi Pooja',
     description:
-      'Diwali Workshop (cards, diya painting) at 5:30 PM, Govatsa Duadasi Pooja (Cow mata pooja) at 6:00 PM, Family Workshop continues at 6:45 PM, Fireworks Display with Sparklers for Kids at 7:30 PM',
+      '• Family Workshop (cards, diya painting) at 5:30 PM\n• Govatsa Duadasi Pooja (Cow mata pooja) at 6:00 PM\n• Family Workshop continues at 6:45 PM\n• Fireworks Display with Sparklers for Kids at 7:30 PM',
     location: 'Temple Grounds & Main Temple Hall',
     type: 'Workshop & Pooja',
     pooja: 'Govatsa Duadasi Pooja (Cow mata pooja)',
@@ -29,7 +28,7 @@ const scheduleData = [
     time: '10:00 AM - 9:00 PM',
     title: 'Diwali Mela & Dhanteras Celebration',
     description:
-      'Online Interactive Session (10 AM), Ram Leela Show (5-6 PM), Dhanteras - Mahalakshmi Pooja/Gold Pooja (6 PM), Cultural Program/Dances & Leela (7:30 PM), Fireworks Display with Sparklers for Kids (8 PM)',
+      '• Online Interactive Session at 10:00 AM\n• Ram Leela Show at 5:00 PM\n• Dhanteras - Mahalakshmi Pooja/Gold Pooja at 6:00 PM\n• Cultural Program/Dances & Leela at 7:30 PM\n• Fireworks Display with Sparklers for Kids at 8:00 PM',
     location: 'Online & Temple Grounds & Main Temple Hall',
     type: 'Cultural & Main Event',
     pooja: 'Dhanteras - Mahalakshmi Pooja/Gold Pooja',
@@ -39,17 +38,17 @@ const scheduleData = [
     time: '10:30 AM - 7:30 PM onwards',
     title: 'Diwali Special Satsang & 11,111 Diya Lighting',
     description:
-      'Diwali Special Satsang (10:30 AM), Open Stage (2 PM), 11,111 Diya Lighting with Kali Chaudas/Narak Chaturdashi/Roop Chaturdashi, Mahakali & Hanumanji Pooja, Hanuman Chalisa Chantings (5:30 PM), Fireworks Display with Sparklers for Kids (7:30 PM onwards)',
+      '• Diwali Special Satsang at 10:30 AM\n• Open Stage at 2:00 PM\n• 11,111 Diya Lighting with Kali Chaudas/Narak Chaturdashi/Roop Chaturdashi\n• Mahakali & Hanumanji Pooja\n• Hanuman Chalisa Chantings at 5:30 PM\n• Fireworks Display with Sparklers for Kids at 7:30 PM onwards',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Spiritual & Special Event',
-    pooja: ' Mahakali & Hanumanji Pooja',
+    pooja: 'Mahakali & Hanumanji Pooja',
   },
   {
     date: 'October 20 (Monday) - DIWALI',
     time: '6:00 PM - 9:00 PM',
     title: 'Sita Ram Abhishek & Diwali Maha Pooja',
     description:
-      'Sita Ram Abhishek with Kirtans, silent aarti, and dressed up characters (6 PM), Diwali Maha Pooja (Lakshmi Pooja/Chopda Poojan) (6:30 PM), Cultural Program & Grand Finale Fireworks with Sparklers for Kids (7:30 PM)',
+      '• Sita Ram Abhishek with Kirtans and dressed up characters at 6:00 PM\n• Diwali Maha Pooja (Lakshmi Pooja/Chopda Poojan) at 6:30 PM\n• Cultural Program & Grand Finale Fireworks with Sparklers for Kids at 7:30 PM',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Main Event',
     pooja: 'Sita Ram Abhishek with Kirtans, Diwali Maha Pooja (Lakshmi Pooja/Chopda Poojan)',
@@ -59,7 +58,7 @@ const scheduleData = [
     time: '6:00 PM',
     title: 'Govardhan Pooja & Gujarati New Year',
     description:
-      'Celebration of Govardhan Pooja and Gujarati New Year, Fireworks Display with Sparklers for Kids at 7:30 PM',
+      '• Celebration of Govardhan Pooja and Gujarati New Year at 6:00 PM\n• Fireworks Display with Sparklers for Kids at 7:30 PM',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Cultural',
     pooja: 'Govardhan Pooja',
@@ -128,9 +127,13 @@ export default function Schedule() {
                       <h3 className="mb-2 font-marcellus text-xl text-heading">{event.title}</h3>
 
                       {/* Description */}
-                      <p className="mb-2 font-satoshi-regular text-sm leading-relaxed text-primary-text">
-                        {event.description}
-                      </p>
+                      <div className="mb-2 font-satoshi-regular text-sm leading-relaxed text-primary-text">
+                        {event.description.split('\n').map((line, lineIndex) => (
+                          <p key={lineIndex} className={lineIndex > 0 ? 'mt-1' : ''}>
+                            {line}
+                          </p>
+                        ))}
+                      </div>
 
                       {/* Pooja Information */}
                       {event.pooja && (

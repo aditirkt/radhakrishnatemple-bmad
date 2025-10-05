@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
-
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
 const galleryImages = [
@@ -14,14 +13,14 @@ const galleryImages = [
   },
   {
     src: `${IMAGE_BASE_PATH}/diwali/diwali-3.jpg`,
-    alt: 'Govardhan Yatra procession with devotees carrying mountain of food',
-    caption: 'Annakut - Traditional mountain of food offering',
+    alt: 'Govardhan Yatra',
+    caption: 'Govardhan Yatra - Devotees performing sacred parikrama around the temple',
     size: 'medium',
   },
   {
     src: `${IMAGE_BASE_PATH}/diwali/diwali-4.jpg`,
     alt: 'Fireworks celebration with Swamiji and community members',
-    caption: 'Fireworks with Swamiji - Joyful celebration of light',
+    caption: 'Festive Fireworks - Swamiji and community celebrating the triumph of light',
     size: 'medium',
   },
   {
@@ -44,32 +43,32 @@ const galleryImages = [
   },
   {
     src: `${IMAGE_BASE_PATH}/diwali/diwali-8.jpg`,
-    alt: 'Annakut festival display with mountain of vegetarian food offerings',
-    caption: 'Annakut - Mountain of food offerings to Lord Krishna',
+    alt: 'Annakut',
+    caption: 'Sacred Food Offering - Devotees presenting lovingly prepared offerings to Lord Krishna',
     size: 'medium',
   },
   {
     src: `${IMAGE_BASE_PATH}/diwali/diwali-10.jpg`,
-    alt: 'Annakut festival with beautifully arranged food mountain',
-    caption: 'Annakut - Traditional food mountain celebration',
+    alt: 'Annakut',
+    caption: 'Divine Feast - Beautifully arranged food offerings celebrating the spirit of devotion',
     size: 'small',
   },
   {
     src: `${IMAGE_BASE_PATH}/diwali/diwali-11.jpg`,
     alt: 'Ram Leela performance with actors in traditional costumes',
-    caption: 'Ram Leela - Traditional drama of Lord Rama&apos;s life',
+    caption: 'Ram Leela Performance - Bringing the epic tale of Lord Rama to life',
     size: 'medium',
   },
   {
     src: `${IMAGE_BASE_PATH}/diwali/diwali-12.jpg`,
     alt: 'Ram Leela stage performance with traditional storytelling',
-    caption: 'Ram Leela - Sacred drama performance for community',
+    caption: 'Epic Storytelling - Sacred Ram Leela performance captivating the community',
     size: 'small',
   },
   {
     src: `${IMAGE_BASE_PATH}/diwali/diwali-15.jpg`,
     alt: 'Fireworks display lighting up the night sky during Diwali celebration',
-    caption: 'Fireworks - Spectacular display of lights and colors',
+    caption: 'Spectacular fireworks illuminating the night sky with joy',
     size: 'medium',
   },
 ];
@@ -126,7 +125,8 @@ export default function Gallery() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          Take a look at our previous Diwali celebrations and get excited for this year&apos;s festivities!
+          Take a look at these previous glimpses of our Diwali celebrations and get excited for this year&apos;s
+          festivities!
         </motion.p>
 
         {/* Two-column masonry grid layout */}

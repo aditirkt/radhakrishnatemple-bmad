@@ -9,7 +9,7 @@ import qs from 'qs';
 import { useEventData } from '@/modules/events/context/EventContext';
 
 import { SevaOpportunities } from '../donation-page/sevas-donations/seva-opportunities';
-import { EventData, Seva } from '../donation-page/sevas-donations/types';
+import { EventData, Seva, SevaWithDate } from '../donation-page/sevas-donations/types';
 import { SevaOpportunitiesPaymentHistory } from '../../utils/helpers';
 import { api } from '../donation-page/sevas-donations/api/axios';
 
@@ -25,7 +25,7 @@ type SponsorshipProps = {
 
 export default function Sponsorship({ eventSlug }: SponsorshipProps) {
   // Get shared data from context
-  const { eventData: contextEventData, isLoading: contextLoading } = useEventData();
+  const { eventData: contextEventData } = useEventData();
 
   const [sevasData, setSevasData] = useState<SevasData | null>(null);
   const [paymentHistory, setPaymentHistory] = useState<SevaOpportunitiesPaymentHistory[]>([]);
@@ -38,14 +38,56 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
 
   // Initialize sevas from context data if available
   useEffect(() => {
-    if (contextEventData && contextEventData.EventSevas) {
+    if (contextEventData) {
       const uuid = contextEventData.uuid;
-      const sevas = (contextEventData.EventSevas as unknown[]).filter(isSeva);
+      let allSevas: Seva[] = [];
+
+      // Add general EventSevas
+      if (contextEventData.EventSevas) {
+        const generalSevas = (contextEventData.EventSevas as unknown[]).filter(isSeva);
+        allSevas = [...allSevas, ...generalSevas];
+      }
+
+      // Add schedule-specific sevas from liveStreamSchedule
+      if (contextEventData.liveStreamSchedule) {
+        const scheduleSevas: Seva[] = [];
+
+        contextEventData.liveStreamSchedule.forEach((scheduleItem) => {
+          if (scheduleItem.Sevas && Array.isArray(scheduleItem.Sevas)) {
+            scheduleItem.Sevas.forEach((seva) => {
+              if (isSeva(seva)) {
+                // Add date information to schedule sevas
+                const sevaWithDate: SevaWithDate = {
+                  ...seva,
+                  date: scheduleItem.Date,
+                  scheduleTitle: scheduleItem.Details
+                    ? scheduleItem.Details.replace(/<[^>]*>/g, '').trim()
+                    : 'Sunday Satsang',
+                  formattedDate: (() => {
+                    // Parse date components to avoid timezone issues
+                    const [year, month, day] = scheduleItem.Date.split('-').map(Number);
+                    const date = new Date(year, month - 1, day);
+                    return date.toLocaleDateString('en-US', {
+                      weekday: 'long',
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric',
+                    });
+                  })(),
+                };
+                scheduleSevas.push(sevaWithDate);
+              }
+            });
+          }
+        });
+
+        allSevas = [...allSevas, ...scheduleSevas];
+      }
 
       // Set the sevas data using context data
       setSevasData({
         uuid,
-        sevas,
+        sevas: allSevas,
         eventSlug,
       });
 
@@ -59,13 +101,13 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
       }
 
       // Fetch payment history for the sevas
-      void fetchPaymentHistory(sevas.map(({ id }) => id));
+      void fetchPaymentHistory(allSevas.map(({ id }) => id));
     }
   }, [contextEventData, eventSlug]);
 
   const fetchEvent = async (slug: string): Promise<void> => {
     // Skip if we already have the data from context
-    if (contextEventData?.EventSevas && !contextLoading) {
+    if (contextEventData?.EventSevas) {
       return;
     }
 
@@ -104,7 +146,6 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
 
       // Check if data array is empty or if first element doesn't exist
       if (!data || data.length === 0 || !data[0]) {
-        console.warn('No event data found for slug:', slug);
         return;
       }
 
@@ -121,8 +162,8 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
       setSevasData({ uuid, sevas, eventSlug: fetchedEventSlug });
       setTitle(fetchedTitle);
       setDesc(fetchedDesc);
-    } catch (error) {
-      console.warn('Error fetching event data:', error);
+    } catch {
+      // Handle error silently
     }
   };
 

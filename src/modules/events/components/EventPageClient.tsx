@@ -16,6 +16,7 @@ import GalleryComponent from '@/pages-ui/event-pages/Gallery';
 import SponsorsSection from '@/pages-ui/layout/Sponsors';
 import ScheduleSection from '@/pages-ui/event-pages/ScheduleSection';
 import UpcomingEvents from '@/pages-ui/event-pages/UpcomingEvents'; // Or use { UpcomingEvents } if it's a named export
+import BroadcastSection from '@/pages-ui/event-pages/broadcast';
 import { EventData } from '@/types/event';
 
 import { EventDataProvider } from '@/modules/events/context/EventContext';
@@ -28,9 +29,10 @@ interface AosType {
 interface EventPageClientProps {
   eventSlug: string;
   eventData: EventData;
+  youtubeUrl?: string;
 }
 
-export default function EventPageClient({ eventSlug, eventData: initialData }: EventPageClientProps) {
+export default function EventPageClient({ eventSlug, eventData: initialData, youtubeUrl }: EventPageClientProps) {
   // Always call hooks at the top level!
   useEffect(() => {
     const initAos = async (): Promise<void> => {
@@ -78,6 +80,12 @@ export default function EventPageClient({ eventSlug, eventData: initialData }: E
           }}
           eventSlug={eventSlug}
         />
+        {/* Show broadcast section only for sunday-satsang events */}
+        {eventSlug === 'sunday-satsang' && (
+          <BroadcastSection
+            youtubeUrl={youtubeUrl || 'https://www.youtube.com/embed/73Gl2MYDm8o?si=p1Mvr2ikWS7yjuNf'}
+          />
+        )}
         <Sponsorship eventSlug={eventSlug} />
         <RegistrationForm
           uuid={initialData.uuid}

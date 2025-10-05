@@ -32,9 +32,12 @@ export default function Description() {
               <h3 className="mb-8 font-marcellus text-2xl text-heading">How RKT Celebrates Diwali Uniquely</h3>
               <p className="mx-auto max-w-3xl font-satoshi-regular text-lg leading-relaxed text-primary-text">
                 Our Diwali Mahotsav combines traditional spirituality with vibrant cultural celebrations. We offer daily
-                poojas including Lakshmi Pooja, special events such as 11,111 diya lighting, spectacular fireworks
-                displays, cultural programs featuring Ram Leela, food festivals with authentic Indian delicacies
-                including Diwali sweets and traditional rangoli decorations, and community service opportunities.
+                poojas, including Lakshmi Pooja, as well as special events such as 11,111 diya lighting, spectacular
+                fireworks displays, cultural programs featuring Ram Leela, and a food festival featuring authentic
+                Indian delicacies (e.g., Diwali sweets). We also delight you with traditional rangoli decorations to
+                elevate the festive spirit! For interested participants, we will provide opportunities for community
+                service.
+
               </p>
               <div className="mx-auto mt-8 max-w-2xl rounded-lg bg-cream p-6">
                 <p className="font-satoshi-medium text-primary-text">

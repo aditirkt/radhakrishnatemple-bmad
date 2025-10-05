@@ -1,8 +1,6 @@
 import { motion } from 'framer-motion';
 
-
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
-
 
 const highlights = [
   {
@@ -21,13 +19,13 @@ const highlights = [
     image: `${IMAGE_BASE_PATH}/diwali/mountain-graphic.png`,
     title: 'Govardhan Pooja',
     description:
-      'Special Govardhan Pooja and Annakut celebration with lovingly offered food items to Shree Krishna, marking a new tradition.',
+      'Special Govardhan Pooja celebration honoring Lord Krishna and the mountain he lifted to protect the villagers.',
   },
   {
     image: `${IMAGE_BASE_PATH}/diwali/fireworks-graphic.png`,
     title: 'Daily Fireworks Display',
     description:
-      'Spectacular fireworks display every evening at 7:30 PM, with grand finale on main Diwali day. Safe firework packets available for children.',
+      'Spectacular fireworks display every day at 7:30 PM, with grand finale on main Diwali day. Safe firework packets available for children.',
   },
   {
     image: `${IMAGE_BASE_PATH}/diwali/culture-graphic.png`,
@@ -39,7 +37,7 @@ const highlights = [
     image: `${IMAGE_BASE_PATH}/diwali/food-graphic.png`,
     title: 'Food Festival & Vendors',
     description:
-      'Authentic Indian delicacies and variety of cuisines. Vendor booths for clothing, jewelry, festive décor, and gifts. Apply for vendor stalls.',
+      'Authentic Indian delicacies and variety of cuisines. Vendor booths for clothing, jewelry, festive décor, and gifts. Contact us for vendor stall applications.',
   },
 ];
 
