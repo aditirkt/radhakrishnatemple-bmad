@@ -1,11 +1,13 @@
 'use client';
 
 import { useMemo, useState, useEffect } from 'react';
+
 import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
-import { SevaOpportunitiesPaymentHistory } from './../../utils/helpers';
-import { api } from '../../api/axios';
 import qs from 'qs';
+
+import { api } from '../../api/axios';
+import { SevaOpportunitiesPaymentHistory } from './../../utils/helpers';
 
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
@@ -99,7 +101,7 @@ export default function DiyaSponsor({ onSponsorClick }: DiyaSponsorProps) {
       }
     };
 
-    fetchEventData();
+    void fetchEventData();
   }, []);
 
   // Calculate total diyas sponsored from payment history
