@@ -43,6 +43,14 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
   const [paypalAmount] = useState(0);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
   const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>(CurrencyCode.USD);
+  const [quantities, setQuantities] = useState<Map<number, number>>(new Map());
+
+  // Helper function to check if a seva is a diya seva
+  const isDiyaSeva = (sevaTitle: string) => {
+    const isDiya = sevaTitle?.toLowerCase().includes('offer a diya') || sevaTitle?.toLowerCase().includes('diya');
+    console.log('Checking diya seva for title:', sevaTitle, 'isDiya:', isDiya);
+    return isDiya;
+  };
 
   // Check if INR is available
   const isInrAvailable = useMemo(() => {
@@ -66,22 +74,26 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
   const amount = useMemo(() => {
     return eventSevas.reduce((amount, eventSeva) => {
       if (selectedItems.has(eventSeva.id)) {
-        return amount + eventSeva.Price;
+        const quantity = quantities.get(eventSeva.id) || 1;
+        const multiplier = isDiyaSeva(eventSeva.Title) ? quantity : 1;
+        return amount + eventSeva.Price * multiplier;
       }
 
       return amount;
     }, 0);
-  }, [selectedItems]);
+  }, [selectedItems, quantities, eventSevas]);
 
   const inrAmount = useMemo(() => {
     return eventSevas.reduce((amount, eventSeva) => {
       if (selectedItems.has(eventSeva.id)) {
-        return amount + eventSeva.InrPrice;
+        const quantity = quantities.get(eventSeva.id) || 1;
+        const multiplier = isDiyaSeva(eventSeva.Title) ? quantity : 1;
+        return amount + eventSeva.InrPrice * multiplier;
       }
 
       return amount;
     }, 0);
-  }, [selectedItems, eventSevas]);
+  }, [selectedItems, quantities, eventSevas]);
 
   const amounts = useMemo(
     () => ({
@@ -150,18 +162,32 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
         ).substring(0, 100);
       }
 
+      // Debug: Log current quantities state
+      console.log('Current quantities state:', quantities);
+      console.log('User choice items:', Array.from(userChoiseItems));
+      
       const params: SevaOpportunitiesParams = {
         contactDetails,
         comment: enhancedComment,
         paymentType: paymentService,
         selectedSevaOpportunities: Array.from(userChoiseItems).map((id) => {
+          const seva = eventSevas.find((seva) => seva.id === id);
+          const isDiya = seva && isDiyaSeva(seva.Title);
+          const quantity = isDiya ? quantities.get(id) || 1 : 1;
+          
+          // Debug logging
+          console.log('Seva ID:', id, 'Title:', seva?.Title, 'Is Diya:', isDiya, 'Quantity:', quantity);
+          
           return {
             sevaOpportunityId: id,
-            quantity: 1,
+            quantity: quantity,
           };
         }),
         currency: selectedCurrency,
       };
+      
+      // Debug: Log final params
+      console.log('Final payment params:', params);
 
       try {
         const {
@@ -194,6 +220,7 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
     setSelectedItems(new Set());
     setUserChoiseItems(new Set());
     setPaymentService(PaymentService.STRIPE);
+    setQuantities(new Map());
     if (eventSevas && eventSevas.length > 0) {
       setIsDataLoaded(true);
     }
@@ -203,10 +230,10 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
   useEffect(() => {
     if (preselectedSeva && eventSevas && eventSevas.length > 0) {
       // Find the seva that matches the preselectedSeva parameter
-      const matchingSeva = eventSevas.find(seva => 
-        seva.Title.toLowerCase().trim() === preselectedSeva.toLowerCase().trim()
+      const matchingSeva = eventSevas.find(
+        (seva) => seva.Title.toLowerCase().trim() === preselectedSeva.toLowerCase().trim(),
       );
-      
+
       if (matchingSeva) {
         setSelectedItems(new Set([matchingSeva.id]));
         setUserChoiseItems(new Set([matchingSeva.id]));
@@ -235,6 +262,8 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
               selectedCurrency={selectedCurrency}
               onCurrencyChange={handleCurrencyChange}
               isDataLoaded={isDataLoaded}
+              quantities={quantities}
+              setQuantities={setQuantities}
             />
           )}
           {activeStep === 2 && (
@@ -272,6 +301,8 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
                   selectedCurrency={selectedCurrency}
                   onCurrencyChange={handleCurrencyChange}
                   isDataLoaded={isDataLoaded}
+                  quantities={quantities}
+                  setQuantities={setQuantities}
                 />
               </div>
             </>

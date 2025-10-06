@@ -173,7 +173,7 @@ export default function Sponsorship() {
                     'diwali special pooja package',
                     'dhanteras & laxmi pooja',
                     'diwali pooja',
-                    'offer a diya ($1/diya in multiples of 5)',
+                    'offer a diya ($1/diya)',
                   ].includes(seva.Title?.trim().toLowerCase() ?? ''),
                 ),
               )}
@@ -188,7 +188,7 @@ export default function Sponsorship() {
                     'diwali special pooja package',
                     'dhanteras & laxmi pooja',
                     'diwali pooja',
-                    'offer a diya ($1/diya in multiples of 5)',
+                    'offer a diya ($1/diya)',
                   ].includes(payment.sevaOpportunity?.trim().toLowerCase() ?? '') && correspondingSeva
                 );
               })}
