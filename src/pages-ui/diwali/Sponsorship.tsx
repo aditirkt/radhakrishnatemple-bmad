@@ -21,6 +21,11 @@ type SevasData = {
   sevas: Seva[];
 };
 
+// Seva categories
+const DIYA_SEVAS = ['offer a diya ($1/diya)', 'offer diyas ($1/diya in multiples of 5)'];
+const POOJA_SEVAS = ['diwali special pooja package', 'dhanteras & laxmi pooja', 'diwali pooja'];
+const ALL_SPECIAL_SEVAS = [...DIYA_SEVAS, ...POOJA_SEVAS];
+
 export default function Sponsorship() {
   const [sevasData, setSevasData] = useState<SevasData | null>(null);
   const [paymentHistory, setPaymentHistory] = useState<SevaOpportunitiesPaymentHistory[]>([]);
@@ -86,7 +91,30 @@ export default function Sponsorship() {
     }
   };
 
-  // Filter sevas based on search query
+  // Helper functions
+  const normalizeTitle = (title?: string) => title?.trim().toLowerCase() ?? '';
+
+  const filterSevasByCategory = (sevas: Seva[], categories: string[], exclude = false) => {
+    return sevas.filter((seva) => {
+      const matches = categories.includes(normalizeTitle(seva.Title));
+      return exclude ? !matches : matches;
+    });
+  };
+
+  const filterPaymentsByCategory = (
+    payments: SevaOpportunitiesPaymentHistory[],
+    categories: string[],
+    exclude = false,
+  ) => {
+    return payments.filter((payment) => {
+      const correspondingSeva = sevasData?.sevas.find(
+        (seva) => normalizeTitle(seva.Title) === normalizeTitle(payment.sevaOpportunity),
+      );
+      const matches = categories.includes(normalizeTitle(payment.sevaOpportunity));
+      return (exclude ? !matches : matches) && correspondingSeva;
+    });
+  };
+
   const filterSevasBySearch = (sevas: Seva[]): Seva[] => {
     if (!searchQuery.trim()) return sevas;
 
@@ -160,6 +188,19 @@ export default function Sponsorship() {
 
       {sevasData ? (
         <>
+          {/* Sponsor diyas Section */}
+          <div className="mb-12">
+            <h3 className="mb-8 text-center font-[Marcellus] text-[24px] md:text-[28px] lg:text-[32px] text-primaryDark">
+              Sponsor diyas
+            </h3>
+            <SevaOpportunities
+              slug="diwali"
+              eventSevas={filterSevasBySearch(filterSevasByCategory(sevasData.sevas, DIYA_SEVAS))}
+              sevaOpportunitiesPaymentHistory={filterPaymentsByCategory(paymentHistory, DIYA_SEVAS)}
+              preselectedSeva={preselectedSeva}
+            />
+          </div>
+
           {/* Diwali Special Pooja Package Section */}
           <div className="mb-12">
             <h3 className="mb-8 text-center font-[Marcellus] text-[24px] md:text-[28px] lg:text-[32px] text-primaryDark">
@@ -167,31 +208,8 @@ export default function Sponsorship() {
             </h3>
             <SevaOpportunities
               slug="diwali"
-              eventSevas={filterSevasBySearch(
-                sevasData.sevas.filter((seva) =>
-                  [
-                    'diwali special pooja package',
-                    'dhanteras & laxmi pooja',
-                    'diwali pooja',
-                    'offer a diya ($1/diya)',
-                  ].includes(seva.Title?.trim().toLowerCase() ?? ''),
-                ),
-              )}
-              sevaOpportunitiesPaymentHistory={paymentHistory.filter((payment) => {
-                // Find the corresponding seva to check its price
-                const correspondingSeva = sevasData.sevas.find(
-                  (seva) => seva.Title?.trim().toLowerCase() === payment.sevaOpportunity?.trim().toLowerCase(),
-                );
-
-                return (
-                  [
-                    'diwali special pooja package',
-                    'dhanteras & laxmi pooja',
-                    'diwali pooja',
-                    'offer a diya ($1/diya)',
-                  ].includes(payment.sevaOpportunity?.trim().toLowerCase() ?? '') && correspondingSeva
-                );
-              })}
+              eventSevas={filterSevasBySearch(filterSevasByCategory(sevasData.sevas, POOJA_SEVAS))}
+              sevaOpportunitiesPaymentHistory={filterPaymentsByCategory(paymentHistory, POOJA_SEVAS)}
               preselectedSeva={preselectedSeva}
             />
           </div>
@@ -203,86 +221,31 @@ export default function Sponsorship() {
             </h3>
             <SevaOpportunities
               slug="diwali"
-              eventSevas={filterSevasBySearch(
-                sevasData.sevas.filter(
-                  (seva) =>
-                    ![
-                      'diwali special pooja package',
-                      'dhanteras & laxmi pooja',
-                      'diwali pooja',
-                      'offer a diya ($1/diya in multiples of 5)',
-                    ].includes(seva.Title?.trim().toLowerCase() ?? ''),
-                ),
-              )}
-              sevaOpportunitiesPaymentHistory={paymentHistory.filter((payment) => {
-                // Find the corresponding seva to check its price
-                const correspondingSeva = sevasData.sevas.find(
-                  (seva) => seva.Title?.trim().toLowerCase() === payment.sevaOpportunity?.trim().toLowerCase(),
-                );
-
-                return (
-                  ![
-                    'diwali special pooja package',
-                    'dhanteras & laxmi pooja',
-                    'diwali pooja',
-                    'offer a diya ($1/diya in multiples of 5)',
-                  ].includes(payment.sevaOpportunity?.trim().toLowerCase() ?? '') && correspondingSeva
-                );
-              })}
+              eventSevas={filterSevasBySearch(filterSevasByCategory(sevasData.sevas, ALL_SPECIAL_SEVAS, true))}
+              sevaOpportunitiesPaymentHistory={filterPaymentsByCategory(paymentHistory, ALL_SPECIAL_SEVAS, true)}
               preselectedSeva={preselectedSeva}
             />
           </div>
 
           {/* No Results Message */}
-          {searchQuery &&
-            (() => {
-              const allFilteredSevas = [
-                ...filterSevasBySearch(
-                  sevasData.sevas.filter((seva) =>
-                    [
-                      'diwali special pooja package',
-                      'dhanteras & laxmi pooja',
-                      'diwali pooja',
-                      'offer a diya ($1/diya in multiples of 5)',
-                    ].includes(seva.Title?.trim().toLowerCase() ?? ''),
-                  ),
-                ),
-                ...filterSevasBySearch(
-                  sevasData.sevas.filter(
-                    (seva) =>
-                      ![
-                        'diwali special pooja package',
-                        'dhanteras & laxmi pooja',
-                        'diwali pooja',
-                        'offer a diya ($1/diya in multiples of 5)',
-                      ].includes(seva.Title?.trim().toLowerCase() ?? ''),
-                  ),
-                ),
-              ];
-
-              if (allFilteredSevas.length === 0) {
-                return (
-                  <div className="w-full max-w-2xl text-center py-16" data-aos="fade-up" data-aos-duration="800">
-                    <div className="text-gray-400 mb-4">
-                      <svg className="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={1}
-                          d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.47-.881-6.08-2.33"
-                        />
-                      </svg>
-                    </div>
-                    <h3 className="text-xl font-semibold text-gray-600 mb-2">No seva opportunities found</h3>
-                    <p className="text-gray-500">
-                      No seva opportunities match your search for &ldquo;{searchQuery}&rdquo;. Try a different search
-                      term.
-                    </p>
-                  </div>
-                );
-              }
-              return null;
-            })()}
+          {searchQuery && filterSevasBySearch(sevasData.sevas).length === 0 && (
+            <div className="w-full max-w-2xl text-center py-16" data-aos="fade-up" data-aos-duration="800">
+              <div className="text-gray-400 mb-4">
+                <svg className="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1}
+                    d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.47-.881-6.08-2.33"
+                  />
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold text-gray-600 mb-2">No seva opportunities found</h3>
+              <p className="text-gray-500">
+                No seva opportunities match your search for &ldquo;{searchQuery}&rdquo;. Try a different search term.
+              </p>
+            </div>
+          )}
         </>
       ) : null}
     </div>
