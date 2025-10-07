@@ -7,7 +7,7 @@ import { Heart } from 'lucide-react';
 import qs from 'qs';
 
 import { api } from '../../api/axios';
-import { SevaOpportunitiesPaymentHistory } from './../../utils/helpers';
+import { SevaOpportunitiesPaymentHistory } from '../../utils/helpers';
 
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
