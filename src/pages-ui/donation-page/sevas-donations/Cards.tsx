@@ -104,6 +104,17 @@ export const SevaTable = ({
     const updatedItems = new Set(selectedItems);
     updatedItems.add(id);
     setSelectedItems(updatedItems);
+
+    // Initialize diya sevas with quantity 5
+    const seva = eventSevas.find((s) => s.id === id);
+    if (seva && isDiyaSeva(seva.Title)) {
+      const currentQuantity = quantities.get(id);
+      if (!currentQuantity) {
+        const newQuantities = new Map(quantities);
+        newQuantities.set(id, 5);
+        setQuantities(newQuantities);
+      }
+    }
   };
 
   const removeItem = (id: number) => {
@@ -119,7 +130,9 @@ export const SevaTable = ({
 
   // Helper functions for quantity management
   const getQuantity = (id: number) => {
-    return quantities.get(id) || 1;
+    const seva = eventSevas.find((s) => s.id === id);
+    const defaultQuantity = seva && isDiyaSeva(seva.Title) ? 5 : 1;
+    return quantities.get(id) || defaultQuantity;
   };
 
   const updateQuantity = (id: number, quantity: number) => {

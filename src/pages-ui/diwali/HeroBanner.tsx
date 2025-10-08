@@ -216,15 +216,15 @@ export default function HeroBanner() {
               href="#register"
               className="group relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary via-gold to-primary px-12 py-5 font-marcellus text-xl font-medium uppercase tracking-[0.1em] text-white shadow-2xl transition-all duration-500 hover:shadow-3xl hover:scale-105"
             >
-              <span className="relative z-10">Register Now</span>
+              <span className="relative z-10">Sign Up</span>
               <div className="absolute inset-0 bg-gradient-to-r from-gold via-primary to-gold opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
             </Link>
 
             <Link
-              href="#schedule"
+              href="#seva"
               className="group rounded-3xl border-2 border-white/40 bg-white/5 px-12 py-5 font-marcellus text-xl font-medium uppercase tracking-[0.1em] text-white backdrop-blur-md transition-all duration-500 hover:border-primary hover:bg-primary/20 hover:scale-105 hover:shadow-2xl"
             >
-              <span className="relative z-10">View Schedule</span>
+              <span className="relative z-10">Sponsor Diyas</span>
             </Link>
           </motion.div>
         </div>
