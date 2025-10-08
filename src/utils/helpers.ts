@@ -3,6 +3,7 @@ import { Seva } from '@/pages-ui/ltp-2025/sevas-donations/types';
 export type SevaOpportunitiesPaymentHistory = {
   sevaOpportunity: string;
   sevaSponsors: string[];
+  quantity?: string | number;
 };
 
 export const additionalSponsors = (sevas: Seva[]): SevaOpportunitiesPaymentHistory[] => {

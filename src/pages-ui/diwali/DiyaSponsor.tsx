@@ -29,13 +29,7 @@ interface DiyaSponsorProps {
 }
 
 export default function DiyaSponsor({ onSponsorClick }: DiyaSponsorProps) {
-  // Initialize with sample data directly
-  const [paymentHistory, setPaymentHistory] = useState<SevaOpportunitiesPaymentHistory[]>([
-    {
-      sevaOpportunity: 'Offer a Diya ($1/diya)',
-      sevaSponsors: ['Aditi Mantri'],
-    },
-  ]);
+  const [paymentHistory, setPaymentHistory] = useState<SevaOpportunitiesPaymentHistory[]>([]);
 
   // Fetch payment history from the API
   useEffect(() => {
@@ -95,6 +89,7 @@ export default function DiyaSponsor({ onSponsorClick }: DiyaSponsorProps) {
 
         if (response.data && response.data.length > 0) {
           setPaymentHistory(response.data);
+          //console.log(response.data);
         }
       } catch (error) {
         console.error('Error fetching payment history:', error);
@@ -110,15 +105,9 @@ export default function DiyaSponsor({ onSponsorClick }: DiyaSponsorProps) {
       return 0;
     }
 
-    let total = 0;
-    paymentHistory.forEach((payment) => {
-      if (payment.sevaOpportunity?.toLowerCase().includes('diya')) {
-        // Count each sponsor name as 1 diya
-        total += payment.sevaSponsors.length;
-      }
-    });
+    const diyaSeva = paymentHistory.find((payment) => payment.sevaOpportunity?.toLowerCase().includes('diya'));
 
-    return total;
+    return diyaSeva?.quantity ? Number(diyaSeva.quantity) : 0;
   }, [paymentHistory]);
 
   const handleSponsorClick = () => {

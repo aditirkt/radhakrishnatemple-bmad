@@ -7,8 +7,8 @@ const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 const galleryImages = [
   {
     src: `${IMAGE_BASE_PATH}/diwali/diwali-1.jpg`,
-    alt: 'Daily temple pooja ceremony with devotees offering prayers',
-    caption: 'Daily Pooja - Sacred morning prayers and offerings',
+    alt: 'Temple pooja ceremony with devotees offering prayers',
+    caption: 'Temple Pooja - Sacred morning prayers and offerings',
     size: 'large', // Large vertical image
   },
   {

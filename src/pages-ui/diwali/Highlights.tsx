@@ -11,7 +11,7 @@ const highlights = [
   },
   {
     image: `${IMAGE_BASE_PATH}/diwali/temple-graphic.png`,
-    title: 'Daily Diwali Poojas',
+    title: 'Diwali Poojas (Oct 17-20)',
     description:
       'Traditional Lakshmi Pooja, Govatsa Duadasi, Dhanteras, Kali Chaudas, and Diwali Maha Pooja with sacred rituals and prayers.',
   },
