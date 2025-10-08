@@ -43,7 +43,7 @@ export const SevaTable = ({
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
 
-  // Check if INR is available (at least one eventSeva has InrPrice > 0)
+  // Check if INR is available (at least one eventSeva  has InrPrice > 0)
   const isInrAvailable = useMemo(() => {
     return eventSevas.some((eventSeva) => eventSeva.InrPrice > 0);
   }, [eventSevas]);
