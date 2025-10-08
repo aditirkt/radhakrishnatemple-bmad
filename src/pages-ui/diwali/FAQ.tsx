@@ -29,7 +29,7 @@ const FAQSection = () => {
     {
       question: "What are the special highlights of this year's celebration?",
       answer:
-        "This year features 11,111 diya lighting, daily fireworks displays, Govardhan Pooja, cultural performances including Ram Leela, food festival with authentic Indian delicacies, vendor booths, and special children's activities.",
+        "This year features 11,111 diya lighting, fireworks displays (Oct 17-20), Govardhan Pooja, cultural performances including Ram Leela, food festival with authentic Indian delicacies, vendor booths, and special children's activities.",
     },
     {
       question: 'How can I participate in the 11,111 Diya Lighting?',

@@ -15,10 +15,10 @@ const scheduleData = [
 
   {
     date: 'October 17 (Friday) - Diwali Program Starts',
-    time: '5:30 PM - 9:00 PM',
+    time: '5:00 PM - 8:15 PM',
     title: 'Family Workshop & Govatsa Duadasi Pooja',
     description:
-      '• Family Workshop (cards, diya painting) at 5:30 PM\n• Govatsa Duadasi Pooja (Cow mata pooja) at 6:00 PM\n• Family Workshop continues at 6:45 PM\n• Fireworks Display with Sparklers for Kids at 7:30 PM',
+      '• Diwali Special Family Workshop - Session 1 at 5:00 PM\n• Govatsa Duadasi Pooja (Cow mata pooja) at 6:00 PM\n• Diwali Special Family Workshop - Session 2 at 6:15 PM\n• 7:00 PM: Family fireworks (City-approved Sparklers available at RKT)\n• 7:30 to 8:15 PM: Interactive Activity and Firework Display\n• 8:15 PM: Family fireworks (City-approved Sparklers available at RKT)\n• No outside (non-city-approved) fireworks',
     location: 'Temple Grounds & Main Temple Hall',
     type: 'Workshop & Pooja',
     pooja: 'Govatsa Duadasi Pooja (Cow mata pooja)',
@@ -28,17 +28,17 @@ const scheduleData = [
     time: '10:00 AM - 9:00 PM',
     title: 'Diwali Mela & Dhanteras Celebration',
     description:
-      '• Online Interactive Session at 10:00 AM\n• Ram Leela Show at 5:00 PM\n• Dhanteras - Mahalakshmi Pooja/Gold Pooja at 6:00 PM\n• Cultural Program/Dances & Leela at 7:30 PM\n• Fireworks Display with Sparklers for Kids at 8:00 PM',
+      '• Online Interactive Session at 10:00 AM\n• 4:30 to 7:30 PM - Diwali Mela (Face painting, mehndi, kids tattoo, games, rangoli, balloons)\n• Ram Leela Show at 5:00 PM\n• Dhanteras - Mahalakshmi Pooja/Gold Pooja at 6:00 PM\n• 7:00 PM - Aarti\n• 7:15 PM - Archana\n• Cultural Program/Dances & Leela at 7:30 PM\n• Fireworks Display with Sparklers for Kids at 8:00 PM',
     location: 'Online & Temple Grounds & Main Temple Hall',
     type: 'Cultural & Main Event',
     pooja: 'Dhanteras - Mahalakshmi Pooja/Gold Pooja',
   },
   {
     date: 'October 19 (Sunday)',
-    time: '10:30 AM - 7:30 PM onwards',
+    time: '10:30 AM - 8:15 PM onward',
     title: 'Diwali Special Satsang & 11,111 Diya Lighting',
     description:
-      '• Diwali Special Satsang at 10:30 AM\n• Open Stage at 2:00 PM\n• 11,111 Diya Lighting with Kali Chaudas/Narak Chaturdashi/Roop Chaturdashi\n• Mahakali & Hanumanji Pooja\n• Hanuman Chalisa Chantings at 5:30 PM\n• Fireworks Display with Sparklers for Kids at 7:30 PM onwards',
+      '• Diwali Special Satsang at 10:30 AM\n• Open Stage at 2:00 PM\n• 4:30 to 7:30 PM - Diwali Mela (Face painting, mehndi, kids tattoo, games, rangoli, balloons)\n• 11,111 Diya Lighting with Kali Chaudas/Narak Chaturdashi/Roop Chaturdashi\n• Mahakali & Hanumanji Pooja\n• Hanuman Chalisa Chantings at 5:30 PM\n• 8:15 PM: Firework Display followed by Family fireworks',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Spiritual & Special Event',
     pooja: 'Mahakali & Hanumanji Pooja',
@@ -57,8 +57,7 @@ const scheduleData = [
     date: 'October 21 (Tuesday)',
     time: '6:00 PM',
     title: 'Govardhan Pooja & Gujarati New Year',
-    description:
-      '• Celebration of Govardhan Pooja and Gujarati New Year at 6:00 PM\n• Fireworks Display with Sparklers for Kids at 7:30 PM',
+    description: '• Celebration of Govardhan Pooja and Gujarati New Year at 6:00 PM',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Cultural',
     pooja: 'Govardhan Pooja',
