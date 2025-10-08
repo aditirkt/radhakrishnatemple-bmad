@@ -12,6 +12,7 @@ import { TableBody } from './ui/table/table-body';
 import { TableCell } from './ui/table/table-cell';
 import { TableHead } from './ui/table/table-head';
 import { TableRow } from './ui/table/table-row';
+import { DiyaCard } from './DiyaCard';
 
 interface SevaTableProps extends Pick<SevaOpportunitiesProps, 'eventSevas'> {
   selectedItems: Set<number>;
@@ -141,14 +142,6 @@ export const SevaTable = ({
     setQuantities(newQuantities);
   };
 
-  const incrementQuantity = (id: number) => {
-    updateQuantity(id, getQuantity(id) + 1);
-  };
-
-  const decrementQuantity = (id: number) => {
-    updateQuantity(id, Math.max(1, getQuantity(id) - 1));
-  };
-
   // Mobile Table View
   if (isMobile) {
     return (
@@ -206,6 +199,35 @@ export const SevaTable = ({
           </div>
         )}
 
+        {/* Diya controls outside table */}
+        {eventSevas
+          .filter((eventSeva) => isDiyaSeva(eventSeva.Title))
+          .map((eventSeva) => {
+            const isSelected = selectedItems.has(eventSeva.id);
+            const handleSelectItem = () => {
+              if (!isSelected) {
+                addItem(eventSeva.id);
+              } else {
+                removeItem(eventSeva.id);
+              }
+            };
+            const quantity = getQuantity(eventSeva.id);
+
+            return (
+              <div key={eventSeva.id} className="mb-4">
+                <DiyaCard
+                  eventSeva={eventSeva}
+                  isSelected={isSelected}
+                  quantity={quantity}
+                  selectedCurrency={selectedCurrency}
+                  onSelectItem={handleSelectItem}
+                  onQuantityChange={(qty) => updateQuantity(eventSeva.id, qty)}
+                  isMobile={true}
+                />
+              </div>
+            );
+          })}
+
         <Table>
           <TableHead className="bg-white/50 text-center">
             <TableRow className="grid grid-cols-[1.6fr_0.4fr]">
@@ -243,50 +265,45 @@ export const SevaTable = ({
                 return (
                   <TableRow key={eventSeva.id} className="grid grid-cols-[1.6fr_0.4fr]">
                     <TableCell component="td" className="border-0">
-                      <Radio
-                        className="border-gold"
-                        text={
-                          <div className="flex flex-col">
-                            <span className="font-cinzel !font-bold text-primaryDark">{eventSeva?.Title}</span>
-                            {/* Show date and schedule title for daily schedule sevas */}
-                            {(eventSeva as SevaWithDate).date && (
-                              <span className="text-xs text-blue-600 font-semibold">
-                                {(eventSeva as SevaWithDate).formattedDate} -{' '}
-                                {(eventSeva as SevaWithDate).scheduleTitle}
-                              </span>
-                            )}
-                            {/* Counter for diya sevas */}
-                            {isDiya && isSelected && (
-                              <div className="flex items-center gap-2 mt-2">
-                                <button
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    decrementQuantity(eventSeva.id);
-                                  }}
-                                  className="w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm font-bold"
-                                >
-                                  -
-                                </button>
-                                <span className="text-sm font-semibold text-primaryDark min-w-[20px] text-center">
-                                  {quantity}
+                      {isDiya ? (
+                        <Radio
+                          className="border-gold"
+                          text={
+                            <div className="flex flex-col">
+                              <span className="font-cinzel !font-bold text-primaryDark">{eventSeva?.Title}</span>
+                              {/* Show date and schedule title for daily schedule sevas */}
+                              {(eventSeva as SevaWithDate).date && (
+                                <span className="text-xs text-blue-600 font-semibold">
+                                  {(eventSeva as SevaWithDate).formattedDate} -{' '}
+                                  {(eventSeva as SevaWithDate).scheduleTitle}
                                 </span>
-                                <button
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    incrementQuantity(eventSeva.id);
-                                  }}
-                                  className="w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm font-bold"
-                                >
-                                  +
-                                </button>
-                              </div>
-                            )}
-                          </div>
-                        }
-                        checked={isSelected}
-                        onClick={handleSelectItem}
-                        onChange={() => {}}
-                      />
+                              )}
+                            </div>
+                          }
+                          checked={isSelected}
+                          onClick={handleSelectItem}
+                          onChange={() => {}}
+                        />
+                      ) : (
+                        <Radio
+                          className="border-gold"
+                          text={
+                            <div className="flex flex-col">
+                              <span className="font-cinzel !font-bold text-primaryDark">{eventSeva?.Title}</span>
+                              {/* Show date and schedule title for daily schedule sevas */}
+                              {(eventSeva as SevaWithDate).date && (
+                                <span className="text-xs text-blue-600 font-semibold">
+                                  {(eventSeva as SevaWithDate).formattedDate} -{' '}
+                                  {(eventSeva as SevaWithDate).scheduleTitle}
+                                </span>
+                              )}
+                            </div>
+                          }
+                          checked={isSelected}
+                          onClick={handleSelectItem}
+                          onChange={() => {}}
+                        />
+                      )}
                     </TableCell>
                     <TableCell component="td" className="border-0" align="end">
                       {selectedCurrency === CurrencyCode.USD && (
@@ -417,6 +434,24 @@ export const SevaTable = ({
                 }
               };
 
+              // Use DiyaCard for diya sevas - spans full grid width
+              if (isDiya) {
+                return (
+                  <div key={eventSeva.id} className="col-span-full">
+                    <DiyaCard
+                      eventSeva={eventSeva}
+                      isSelected={isSelected}
+                      quantity={quantity}
+                      selectedCurrency={selectedCurrency}
+                      onSelectItem={handleSelectItem}
+                      onQuantityChange={(qty) => updateQuantity(eventSeva.id, qty)}
+                      isMobile={false}
+                    />
+                  </div>
+                );
+              }
+
+              // Regular seva card
               return (
                 <div
                   key={eventSeva.id}
@@ -451,32 +486,6 @@ export const SevaTable = ({
                             </span>
                           )}
                           <span className="text-xs text-gray-600 mx-2">{eventSeva?.Description}</span>
-                          {/* Counter for diya sevas */}
-                          {isDiya && isSelected && (
-                            <div className="flex items-center gap-2 mt-2 mx-2">
-                              <button
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  decrementQuantity(eventSeva.id);
-                                }}
-                                className="w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm font-bold"
-                              >
-                                -
-                              </button>
-                              <span className="text-sm font-semibold text-primaryDark min-w-[20px] text-center">
-                                {quantity}
-                              </span>
-                              <button
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  incrementQuantity(eventSeva.id);
-                                }}
-                                className="w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm font-bold"
-                              >
-                                +
-                              </button>
-                            </div>
-                          )}
                         </div>
                       </div>
                     </div>
@@ -487,13 +496,11 @@ export const SevaTable = ({
                     >
                       <div className="w-1/2 h-[5px] bg-gray-200 mb-3"></div>
                       {selectedCurrency === CurrencyCode.USD && (
-                        <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">
-                          ${isDiya && isSelected ? eventSeva.Price * quantity : eventSeva.Price}
-                        </p>
+                        <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">${eventSeva.Price}</p>
                       )}
                       {selectedCurrency === CurrencyCode.INR && (
                         <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">
-                          ₹{isDiya && isSelected ? eventSeva.InrPrice * quantity : eventSeva.InrPrice}
+                          ₹{eventSeva.InrPrice}
                         </p>
                       )}
                     </div>

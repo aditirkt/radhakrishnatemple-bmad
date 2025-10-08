@@ -22,7 +22,7 @@ type SevasData = {
 };
 
 // Seva categories
-const DIYA_SEVAS = ['offer a diya ($1/diya)', 'offer diyas ($1/diya in multiples of 5)'];
+const DIYA_SEVAS = ['offer diyas ($1/diya)'];
 const POOJA_SEVAS = ['diwali special pooja package', 'dhanteras & laxmi pooja', 'diwali pooja'];
 const ALL_SPECIAL_SEVAS = [...DIYA_SEVAS, ...POOJA_SEVAS];
 

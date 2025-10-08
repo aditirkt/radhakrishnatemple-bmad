@@ -136,7 +136,10 @@ export default function DiyaSponsor({ onSponsorClick }: DiyaSponsorProps) {
           >
             <div className="absolute left-1/2 top-0 h-1 w-16 -translate-x-1/2 transform bg-gold sm:w-24 md:w-32"></div>
             <h2 className="mt-4 font-cinzel text-2xl font-bold text-primaryDark md:text-3xl">11,111 Diya Seva</h2>
-            <p className="mx-auto mt-2 max-w-xl text-sm text-gray-600">Light up Diwali with divine blessings</p>
+            <p className="mx-auto mt-2 max-w-xl text-sm text-gray-600">
+              Let your light join ours! Sponsor a Diya today to help us reach the blessed goal of 11,111 lights and
+              illuminate the temple.
+            </p>
           </motion.div>
         </div>
 
