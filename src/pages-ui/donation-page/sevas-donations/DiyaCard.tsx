@@ -28,12 +28,13 @@ export const DiyaCard = ({
   const [customQuantity, setCustomQuantity] = useState('');
 
   const handlePresetClick = (qty: number) => {
-    onQuantityChange(qty);
-    setCustomQuantity(''); // Clear custom input when preset is clicked
-    // Auto-select the card when quantity is chosen
+    // Auto-select the card first if not selected
     if (!isSelected) {
       onSelectItem();
     }
+    // Then update quantity (this ensures the quantity change happens after selection)
+    onQuantityChange(qty);
+    setCustomQuantity(''); // Clear custom input when preset is clicked
   };
 
   const handleCustomQuantityChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -41,30 +42,33 @@ export const DiyaCard = ({
     setCustomQuantity(value);
     const numValue = parseInt(value, 10);
     if (!isNaN(numValue) && numValue > 0) {
-      onQuantityChange(numValue);
-      // Auto-select the card when custom quantity is entered
+      // Auto-select the card first if not selected
       if (!isSelected) {
         onSelectItem();
       }
+      // Then update quantity
+      onQuantityChange(numValue);
     }
   };
 
   const incrementQuantity = () => {
-    onQuantityChange(quantity + 1);
-    setCustomQuantity('');
-    // Auto-select the card when increment is clicked
+    // Auto-select the card first if not selected
     if (!isSelected) {
       onSelectItem();
     }
+    // Then update quantity
+    onQuantityChange(quantity + 1);
+    setCustomQuantity('');
   };
 
   const decrementQuantity = () => {
-    onQuantityChange(Math.max(1, quantity - 1));
-    setCustomQuantity('');
-    // Auto-select the card when decrement is clicked
+    // Auto-select the card first if not selected
     if (!isSelected) {
       onSelectItem();
     }
+    // Then update quantity
+    onQuantityChange(Math.max(1, quantity - 1));
+    setCustomQuantity('');
   };
 
   // Mobile view

@@ -105,17 +105,8 @@ export const SevaTable = ({
     const updatedItems = new Set(selectedItems);
     updatedItems.add(id);
     setSelectedItems(updatedItems);
-
-    // Initialize diya sevas with quantity 5
-    const seva = eventSevas.find((s) => s.id === id);
-    if (seva && isDiyaSeva(seva.Title)) {
-      const currentQuantity = quantities.get(id);
-      if (!currentQuantity) {
-        const newQuantities = new Map(quantities);
-        newQuantities.set(id, 5);
-        setQuantities(newQuantities);
-      }
-    }
+    // Note: No need to initialize quantity here since getQuantity() already
+    // returns the correct default (5 for diya sevas, 1 for others)
   };
 
   const removeItem = (id: number) => {
