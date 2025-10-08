@@ -25,10 +25,10 @@ function DiwaliPageContent() {
       <Navbar />
       <HeroBanner />
       <Description />
-      <DiyaSponsor />
       <Highlights />
       <Schedule />
       <Quote />
+      <DiyaSponsor />
       <Sponsorship />
       <Registration />
       <Volunteer />
