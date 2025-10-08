@@ -492,7 +492,7 @@ export const SevaTable = ({
                               <button
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  decrementQuantity(eventSeva.id);
+                                  updateQuantity(eventSeva.id, Math.max(1, quantity - 1));
                                 }}
                                 className="w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm font-bold"
                               >
@@ -504,7 +504,7 @@ export const SevaTable = ({
                               <button
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  incrementQuantity(eventSeva.id);
+                                  updateQuantity(eventSeva.id, quantity + 1);
                                 }}
                                 className="w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm font-bold"
                               >
