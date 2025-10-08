@@ -486,6 +486,32 @@ export const SevaTable = ({
                             </span>
                           )}
                           <span className="text-xs text-gray-600 mx-2">{eventSeva?.Description}</span>
+                          {/* Counter for diya sevas */}
+                          {isDiya && isSelected && (
+                            <div className="flex items-center gap-2 mt-2 mx-2">
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  decrementQuantity(eventSeva.id);
+                                }}
+                                className="w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm font-bold"
+                              >
+                                -
+                              </button>
+                              <span className="text-sm font-semibold text-primaryDark min-w-[20px] text-center">
+                                {quantity}
+                              </span>
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  incrementQuantity(eventSeva.id);
+                                }}
+                                className="w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm font-bold"
+                              >
+                                +
+                              </button>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -496,11 +522,13 @@ export const SevaTable = ({
                     >
                       <div className="w-1/2 h-[5px] bg-gray-200 mb-3"></div>
                       {selectedCurrency === CurrencyCode.USD && (
-                        <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">${eventSeva.Price}</p>
+                        <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">
+                          ${isDiya && isSelected ? eventSeva.Price * quantity : eventSeva.Price}
+                        </p>
                       )}
                       {selectedCurrency === CurrencyCode.INR && (
                         <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">
-                          ₹{eventSeva.InrPrice}
+                          ₹{isDiya && isSelected ? eventSeva.InrPrice * quantity : eventSeva.InrPrice}
                         </p>
                       )}
                     </div>
