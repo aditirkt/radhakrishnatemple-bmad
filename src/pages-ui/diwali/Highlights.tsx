@@ -11,7 +11,7 @@ const highlights = [
   },
   {
     image: `${IMAGE_BASE_PATH}/diwali/temple-graphic.png`,
-    title: 'Daily Diwali Poojas',
+    title: 'Diwali Poojas (Oct 17-20)',
     description:
       'Traditional Lakshmi Pooja, Govatsa Duadasi, Dhanteras, Kali Chaudas, and Diwali Maha Pooja with sacred rituals and prayers.',
   },
@@ -23,9 +23,9 @@ const highlights = [
   },
   {
     image: `${IMAGE_BASE_PATH}/diwali/fireworks-graphic.png`,
-    title: 'Daily Fireworks Display',
+    title: 'Fireworks Display (Oct 17-20)',
     description:
-      'Spectacular fireworks display every day at 7:30 PM, with grand finale on main Diwali day. Safe firework packets available for children.',
+      'Spectacular fireworks display (Oct 17-20) at 7:30 PM, with grand finale on main Diwali day. Safe firework packets available for children.',
   },
   {
     image: `${IMAGE_BASE_PATH}/diwali/culture-graphic.png`,

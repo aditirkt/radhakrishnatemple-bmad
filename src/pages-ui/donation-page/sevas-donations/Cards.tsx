@@ -23,6 +23,8 @@ interface SevaTableProps extends Pick<SevaOpportunitiesProps, 'eventSevas'> {
   selectedCurrency: CurrencyCode;
   onCurrencyChange: (currency: CurrencyCode) => void;
   isDataLoaded?: boolean;
+  quantities?: Map<number, number>;
+  setQuantities?: (quantities: Map<number, number>) => void;
 }
 
 export const SevaTable = ({
@@ -33,6 +35,8 @@ export const SevaTable = ({
   selectedCurrency,
   onCurrencyChange,
   isDataLoaded = false,
+  quantities = new Map(),
+  setQuantities = () => {},
 }: SevaTableProps) => {
   const cardsRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -106,6 +110,30 @@ export const SevaTable = ({
     const updatedItems = new Set(selectedItems);
     updatedItems.delete(id);
     setSelectedItems(updatedItems);
+  };
+
+  // Helper function to check if a seva is a diya seva
+  const isDiyaSeva = (sevaTitle: string) => {
+    return sevaTitle?.toLowerCase().includes('offer a diya') || sevaTitle?.toLowerCase().includes('diya');
+  };
+
+  // Helper functions for quantity management
+  const getQuantity = (id: number) => {
+    return quantities.get(id) || 1;
+  };
+
+  const updateQuantity = (id: number, quantity: number) => {
+    const newQuantities = new Map(quantities);
+    newQuantities.set(id, Math.max(1, quantity));
+    setQuantities(newQuantities);
+  };
+
+  const incrementQuantity = (id: number) => {
+    updateQuantity(id, getQuantity(id) + 1);
+  };
+
+  const decrementQuantity = (id: number) => {
+    updateQuantity(id, Math.max(1, getQuantity(id) - 1));
   };
 
   // Mobile Table View
@@ -196,6 +224,9 @@ export const SevaTable = ({
                     removeItem(eventSeva.id);
                   }
                 };
+                const isDiya = isDiyaSeva(eventSeva.Title);
+                const quantity = getQuantity(eventSeva.id);
+
                 return (
                   <TableRow key={eventSeva.id} className="grid grid-cols-[1.6fr_0.4fr]">
                     <TableCell component="td" className="border-0">
@@ -211,6 +242,32 @@ export const SevaTable = ({
                                 {(eventSeva as SevaWithDate).scheduleTitle}
                               </span>
                             )}
+                            {/* Counter for diya sevas */}
+                            {isDiya && isSelected && (
+                              <div className="flex items-center gap-2 mt-2">
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    decrementQuantity(eventSeva.id);
+                                  }}
+                                  className="w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm font-bold"
+                                >
+                                  -
+                                </button>
+                                <span className="text-sm font-semibold text-primaryDark min-w-[20px] text-center">
+                                  {quantity}
+                                </span>
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    incrementQuantity(eventSeva.id);
+                                  }}
+                                  className="w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm font-bold"
+                                >
+                                  +
+                                </button>
+                              </div>
+                            )}
                           </div>
                         }
                         checked={isSelected}
@@ -220,10 +277,14 @@ export const SevaTable = ({
                     </TableCell>
                     <TableCell component="td" className="border-0" align="end">
                       {selectedCurrency === CurrencyCode.USD && (
-                        <span className="font-cinzel text-lg text-primaryDark">${eventSeva.Price}</span>
+                        <span className="font-cinzel text-lg text-primaryDark">
+                          ${isDiya && isSelected ? eventSeva.Price * quantity : eventSeva.Price}
+                        </span>
                       )}
                       {selectedCurrency === CurrencyCode.INR && (
-                        <span className="font-cinzel text-sm text-gray-600">₹{eventSeva.InrPrice}</span>
+                        <span className="font-cinzel text-sm text-gray-600">
+                          ₹{isDiya && isSelected ? eventSeva.InrPrice * quantity : eventSeva.InrPrice}
+                        </span>
                       )}
                     </TableCell>
                   </TableRow>
@@ -333,6 +394,8 @@ export const SevaTable = ({
           <div ref={cardsRef} className={createCardLayout(filteredSevas.length)}>
             {filteredSevas.map((eventSeva) => {
               const isSelected = selectedItems.has(eventSeva.id);
+              const isDiya = isDiyaSeva(eventSeva.Title);
+              const quantity = getQuantity(eventSeva.id);
               const handleSelectItem = () => {
                 if (!isSelected) {
                   addItem(eventSeva.id);
@@ -375,6 +438,32 @@ export const SevaTable = ({
                             </span>
                           )}
                           <span className="text-xs text-gray-600 mx-2">{eventSeva?.Description}</span>
+                          {/* Counter for diya sevas */}
+                          {isDiya && isSelected && (
+                            <div className="flex items-center gap-2 mt-2 mx-2">
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  decrementQuantity(eventSeva.id);
+                                }}
+                                className="w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm font-bold"
+                              >
+                                -
+                              </button>
+                              <span className="text-sm font-semibold text-primaryDark min-w-[20px] text-center">
+                                {quantity}
+                              </span>
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  incrementQuantity(eventSeva.id);
+                                }}
+                                className="w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm font-bold"
+                              >
+                                +
+                              </button>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -385,11 +474,13 @@ export const SevaTable = ({
                     >
                       <div className="w-1/2 h-[5px] bg-gray-200 mb-3"></div>
                       {selectedCurrency === CurrencyCode.USD && (
-                        <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">${eventSeva.Price}</p>
+                        <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">
+                          ${isDiya && isSelected ? eventSeva.Price * quantity : eventSeva.Price}
+                        </p>
                       )}
                       {selectedCurrency === CurrencyCode.INR && (
                         <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">
-                          ₹{eventSeva.InrPrice}
+                          ₹{isDiya && isSelected ? eventSeva.InrPrice * quantity : eventSeva.InrPrice}
                         </p>
                       )}
                     </div>

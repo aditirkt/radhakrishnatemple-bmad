@@ -37,7 +37,6 @@ export default function Description() {
                 Indian delicacies (e.g., Diwali sweets). We also delight you with traditional rangoli decorations to
                 elevate the festive spirit! For interested participants, we will provide opportunities for community
                 service.
-
               </p>
               <div className="mx-auto mt-8 max-w-2xl rounded-lg bg-cream p-6">
                 <p className="font-satoshi-medium text-primary-text">

@@ -11,6 +11,7 @@ import HeroBanner from '../../src/pages-ui/diwali/HeroBanner';
 import Description from '../../src/pages-ui/diwali/Description';
 import Highlights from '../../src/pages-ui/diwali/Highlights';
 import Schedule from '../../src/pages-ui/diwali/Schedule';
+import DiyaSponsor from '../../src/pages-ui/diwali/DiyaSponsor';
 import Sponsorship from '../../src/pages-ui/diwali/Sponsorship';
 import Registration from '../../src/pages-ui/diwali/Registration';
 import Volunteer from '../../src/pages-ui/diwali/Volunteer';
@@ -27,6 +28,7 @@ function DiwaliPageContent() {
       <Highlights />
       <Schedule />
       <Quote />
+      <DiyaSponsor />
       <Sponsorship />
       <Registration />
       <Volunteer />
