@@ -5,7 +5,7 @@ import { CurrencyCode } from './step-container';
 import { SevaWithDate } from './types';
 
 interface DiyaCardProps {
-  eventSeva: any;
+  eventSeva: SevaWithDate;
   isSelected: boolean;
   quantity: number;
   selectedCurrency: CurrencyCode;
