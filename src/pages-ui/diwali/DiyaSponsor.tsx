@@ -114,13 +114,11 @@ export default function DiyaSponsor({ onSponsorClick }: DiyaSponsorProps) {
     if (onSponsorClick) {
       onSponsorClick();
     } else {
-      // Create URL with diya seva parameter
-      const url = new URL(window.location.href);
-      url.searchParams.set('seva', 'offer a diya');
-      url.hash = 'seva';
-
-      // Navigate to the seva section with parameters
-      window.location.href = url.toString();
+      // Smoothly scroll to the seva section
+      const sevaSection = document.getElementById('seva');
+      if (sevaSection) {
+        sevaSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
   };
 
@@ -137,8 +135,11 @@ export default function DiyaSponsor({ onSponsorClick }: DiyaSponsorProps) {
             className="relative"
           >
             <div className="absolute left-1/2 top-0 h-1 w-16 -translate-x-1/2 transform bg-gold sm:w-24 md:w-32"></div>
-            <h2 className="mt-4 font-cinzel text-2xl font-bold text-primaryDark md:text-3xl">11,111 Diya Initiative</h2>
-            <p className="mx-auto mt-2 max-w-xl text-sm text-gray-600">Light up Diwali with divine blessings</p>
+            <h2 className="mt-4 font-cinzel text-2xl font-bold text-primaryDark md:text-3xl">11,111 Diya Seva</h2>
+            <p className="mx-auto mt-2 max-w-xl text-sm text-gray-600">
+              Let your light join ours! Sponsor a Diya today to help us reach the blessed goal of 11,111 lights and
+              illuminate the temple.
+            </p>
           </motion.div>
         </div>
 
@@ -196,7 +197,7 @@ export default function DiyaSponsor({ onSponsorClick }: DiyaSponsorProps) {
                   </div>
                 </div>
                 <p className="text-gray-600 mt-3 text-sm font-satoshi-medium">
-                  {totalDiyasSponsored > 0 ? `${totalDiyasSponsored} diyas sponsored` : 'Join the sacred initiative'}
+                  {totalDiyasSponsored > 0 ? `${totalDiyasSponsored} diyas sponsored` : 'Join the sacred seva'}
                 </p>
               </div>
 

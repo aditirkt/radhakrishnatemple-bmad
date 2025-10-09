@@ -22,14 +22,13 @@ type SevasData = {
 };
 
 // Seva categories
-const DIYA_SEVAS = ['offer a diya ($1/diya)', 'offer diyas ($1/diya in multiples of 5)'];
+const DIYA_SEVAS = ['offer diyas ($1/diya)'];
 const POOJA_SEVAS = ['diwali special pooja package', 'dhanteras & laxmi pooja', 'diwali pooja'];
 const ALL_SPECIAL_SEVAS = [...DIYA_SEVAS, ...POOJA_SEVAS];
 
 export default function Sponsorship() {
   const [sevasData, setSevasData] = useState<SevasData | null>(null);
   const [paymentHistory, setPaymentHistory] = useState<SevaOpportunitiesPaymentHistory[]>([]);
-  const [searchQuery, setSearchQuery] = useState<string>('');
   const searchParams = useSearchParams();
   const preselectedSeva = searchParams.get('seva');
 
@@ -115,17 +114,6 @@ export default function Sponsorship() {
     });
   };
 
-  const filterSevasBySearch = (sevas: Seva[]): Seva[] => {
-    if (!searchQuery.trim()) return sevas;
-
-    const query = searchQuery.toLowerCase().trim();
-    return sevas.filter((seva) => {
-      const title = seva.Title?.toLowerCase() || '';
-      const description = seva.Description?.toLowerCase() || '';
-      return title.includes(query) || description.includes(query);
-    });
-  };
-
   useEffect(() => {
     if (!sevasData) {
       void fetchEvent('diwali');
@@ -153,99 +141,46 @@ export default function Sponsorship() {
         </p>
       </div>
 
-      {/* Search Input */}
-      {sevasData && (
-        <div className="w-full max-w-2xl mb-12" data-aos="fade-up" data-aos-duration="800">
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Search for Diwali seva opportunities..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-4 py-3 pl-12 text-lg border-2 border-gray-200 rounded-lg focus:border-primary focus:outline-none transition-colors duration-200 text-primaryDark placeholder-gray-400"
-            />
-            <svg
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
-          </div>
-          {searchQuery && (
-            <p className="mt-2 text-sm text-gray-500 text-center">
-              Showing results for: <span className="font-semibold text-primary">&ldquo;{searchQuery}&rdquo;</span>
-            </p>
-          )}
-        </div>
-      )}
-
       {sevasData ? (
         <>
           {/* Sponsor diyas Section */}
-          <div className="mb-12">
-            <h3 className="mb-8 text-center font-[Marcellus] text-[24px] md:text-[28px] lg:text-[32px] text-primaryDark">
+          <div className="mb-8">
+            <h3 className="text-center font-[Marcellus] text-[24px] md:text-[28px] lg:text-[32px] text-primaryDark">
               Sponsor diyas
             </h3>
             <SevaOpportunities
               slug="diwali"
-              eventSevas={filterSevasBySearch(filterSevasByCategory(sevasData.sevas, DIYA_SEVAS))}
+              eventSevas={filterSevasByCategory(sevasData.sevas, DIYA_SEVAS)}
               sevaOpportunitiesPaymentHistory={filterPaymentsByCategory(paymentHistory, DIYA_SEVAS)}
               preselectedSeva={preselectedSeva}
             />
           </div>
 
           {/* Diwali Special Pooja Package Section */}
-          <div className="mb-12">
-            <h3 className="mb-8 text-center font-[Marcellus] text-[24px] md:text-[28px] lg:text-[32px] text-primaryDark">
+          <div className="mt-8 border-t border-gray-100">
+            <h3 className="mt-8 text-center font-[Marcellus] text-[24px] md:text-[28px] lg:text-[32px] text-primaryDark">
               Diwali Special Pooja
             </h3>
             <SevaOpportunities
               slug="diwali"
-              eventSevas={filterSevasBySearch(filterSevasByCategory(sevasData.sevas, POOJA_SEVAS))}
+              eventSevas={filterSevasByCategory(sevasData.sevas, POOJA_SEVAS)}
               sevaOpportunitiesPaymentHistory={filterPaymentsByCategory(paymentHistory, POOJA_SEVAS)}
               preselectedSeva={preselectedSeva}
             />
           </div>
 
           {/* General Seva Opportunities Section */}
-          <div>
-            <h3 className="mb-8 text-center font-[Marcellus] text-[24px] md:text-[28px] lg:text-[32px] text-primaryDark">
+          <div className="mt-8 border-t border-gray-100">
+            <h3 className="mt-8 text-center font-[Marcellus] text-[24px] md:text-[28px] lg:text-[32px] text-primaryDark">
               General Seva Opportunities
             </h3>
             <SevaOpportunities
               slug="diwali"
-              eventSevas={filterSevasBySearch(filterSevasByCategory(sevasData.sevas, ALL_SPECIAL_SEVAS, true))}
+              eventSevas={filterSevasByCategory(sevasData.sevas, ALL_SPECIAL_SEVAS, true)}
               sevaOpportunitiesPaymentHistory={filterPaymentsByCategory(paymentHistory, ALL_SPECIAL_SEVAS, true)}
               preselectedSeva={preselectedSeva}
             />
           </div>
-
-          {/* No Results Message */}
-          {searchQuery && filterSevasBySearch(sevasData.sevas).length === 0 && (
-            <div className="w-full max-w-2xl text-center py-16" data-aos="fade-up" data-aos-duration="800">
-              <div className="text-gray-400 mb-4">
-                <svg className="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1}
-                    d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.47-.881-6.08-2.33"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold text-gray-600 mb-2">No seva opportunities found</h3>
-              <p className="text-gray-500">
-                No seva opportunities match your search for &ldquo;{searchQuery}&rdquo;. Try a different search term.
-              </p>
-            </div>
-          )}
         </>
       ) : null}
     </div>
