@@ -155,33 +155,23 @@ export const DiyaCard = ({
     );
   }
 
-  // Desktop view - Single card with quantity controls inside
+  // Desktop view - Two separate cards with space between
   return (
-    <div
-      className={`seva-card bg-white rounded-lg shadow-lg overflow-hidden w-full h-64 transition-all duration-300 ${
-        isSelected ? 'ring-2 ring-gold transform selected' : 'hover:shadow-xl'
-      }`}
-      style={{
-        backgroundColor: isSelected ? '#edf3ed' : 'white',
-      }}
-    >
-      <div className="p-4 md:p-6 h-full flex gap-4">
-        {/* Left side: Quantity controls (always visible) */}
-        <div className="w-44 border-r border-gray-200 pr-3 flex flex-col justify-between">
-          {/* Auspicious number buttons */}
-          <div className="space-y-2">
-            <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-[0.1em] text-center">
-              Quick Select
-            </p>
-            <div className="grid grid-cols-3 gap-1.5">
-              {AUSPICIOUS_QUANTITIES.map((qty) => (
-                <button
-                  key={qty}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handlePresetClick(qty);
-                  }}
-                  className={`
+    <div className="flex gap-4">
+      {/* Left Card: Quantity controls */}
+      <div className="bg-white rounded-lg shadow-lg overflow-hidden w-64 h-64 p-4 flex flex-col justify-between">
+        {/* Auspicious number buttons */}
+        <div className="space-y-2">
+          <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-[0.1em] text-center">Quick Select</p>
+          <div className="grid grid-cols-3 gap-1.5">
+            {AUSPICIOUS_QUANTITIES.map((qty) => (
+              <button
+                key={qty}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handlePresetClick(qty);
+                }}
+                className={`
                   h-9 rounded-lg font-semibold text-xs transition-all duration-200
                   ${
                     quantity === qty && !customQuantity
@@ -189,60 +179,68 @@ export const DiyaCard = ({
                       : 'bg-gray-50 text-gray-700 hover:bg-gray-100 hover:shadow-sm border border-gray-200 hover:border-gold/50 hover:scale-105'
                   }
                 `}
-                >
-                  {qty}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Custom quantity input */}
-          <div className="space-y-1.5">
-            <label className="text-[10px] font-semibold text-gray-400 uppercase tracking-[0.1em] text-center block">
-              Custom
-            </label>
-            <input
-              type="number"
-              min="1"
-              value={customQuantity}
-              onChange={handleCustomQuantityChange}
-              onClick={(e) => e.stopPropagation()}
-              placeholder="0"
-              className="w-full h-9 px-3 text-sm font-bold border-2 border-gray-300 rounded-lg focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/20 text-center bg-white hover:border-gold/50 transition-all duration-200 placeholder:text-gray-400 text-gray-900"
-            />
-          </div>
-
-          {/* Manual counter */}
-          <div className="space-y-1.5">
-            <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-[0.1em] text-center">Quantity</p>
-            <div className="flex items-center gap-1.5 justify-center">
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  decrementQuantity();
-                }}
-                className="w-9 h-9 rounded-lg bg-gray-50 hover:bg-gray-100 flex items-center justify-center text-sm font-bold border border-gray-200 transition-all duration-200 hover:border-gold/50 hover:scale-110 active:scale-95"
               >
-                <span className="text-gray-600">−</span>
+                {qty}
               </button>
-              <div className="min-w-[44px] h-9 flex items-center justify-center bg-primaryDark text-white rounded-lg">
-                <span className="text-sm font-bold">{quantity}</span>
-              </div>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  incrementQuantity();
-                }}
-                className="w-9 h-9 rounded-lg bg-gray-50 hover:bg-gray-100 flex items-center justify-center text-sm font-bold border border-gray-200 transition-all duration-200 hover:border-gold/50 hover:scale-110 active:scale-95"
-              >
-                <span className="text-gray-600">+</span>
-              </button>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Right side: Card content - Square */}
-        <div className="w-48 h-48 flex flex-col">
+        {/* Custom quantity input */}
+        <div className="space-y-1.5">
+          <label className="text-[10px] font-semibold text-gray-400 uppercase tracking-[0.1em] text-center block">
+            Custom
+          </label>
+          <input
+            type="number"
+            min="1"
+            value={customQuantity}
+            onChange={handleCustomQuantityChange}
+            onClick={(e) => e.stopPropagation()}
+            placeholder="0"
+            className="w-full h-9 px-3 text-sm font-bold border-2 border-gray-300 rounded-lg focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/20 text-center bg-white hover:border-gold/50 transition-all duration-200 placeholder:text-gray-400 text-gray-900"
+          />
+        </div>
+
+        {/* Manual counter */}
+        <div className="space-y-1.5">
+          <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-[0.1em] text-center">Quantity</p>
+          <div className="flex items-center gap-1.5 justify-center">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                decrementQuantity();
+              }}
+              className="w-9 h-9 rounded-lg bg-gray-50 hover:bg-gray-100 flex items-center justify-center text-sm font-bold border border-gray-200 transition-all duration-200 hover:border-gold/50 hover:scale-110 active:scale-95"
+            >
+              <span className="text-gray-600">−</span>
+            </button>
+            <div className="min-w-[44px] h-9 flex items-center justify-center bg-primaryDark text-white rounded-lg">
+              <span className="text-sm font-bold">{quantity}</span>
+            </div>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                incrementQuantity();
+              }}
+              className="w-9 h-9 rounded-lg bg-gray-50 hover:bg-gray-100 flex items-center justify-center text-sm font-bold border border-gray-200 transition-all duration-200 hover:border-gold/50 hover:scale-110 active:scale-95"
+            >
+              <span className="text-gray-600">+</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Right Card: Card content */}
+      <div
+        className={`seva-card bg-white rounded-lg shadow-lg overflow-hidden w-64 h-64 transition-all duration-300 ${
+          isSelected ? 'ring-2 ring-gold transform selected' : 'hover:shadow-xl'
+        }`}
+        style={{
+          backgroundColor: isSelected ? '#edf3ed' : 'white',
+        }}
+      >
+        <div className="p-4 md:p-6 h-full flex flex-col">
           {/* Title section */}
           <div className="flex items-start mb-4">
             <Radio

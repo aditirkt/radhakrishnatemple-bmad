@@ -122,7 +122,7 @@ export default function Sponsorship() {
 
   return (
     <div className="flex flex-col items-center py-16" data-aos="fade-right" id="seva">
-      <div className="relative mb-6 text-center">
+      {/* <div className="relative mb-6 text-center">
         <div className="absolute left-1/2 top-0 h-1 w-16 -translate-x-1/2 transform bg-primary/30 sm:w-24 md:w-32"></div>
         <h2
           className="mt-8 font-marcellus text-4xl font-bold text-primary md:text-5xl lg:text-6xl"
@@ -139,15 +139,19 @@ export default function Sponsorship() {
         >
           Your generous support helps us organize community events and maintain the temple’s activities.
         </p>
-      </div>
+      </div> */}
 
       {sevasData ? (
         <>
           {/* Sponsor diyas Section */}
-          <div className="mb-8">
-            <h3 className="text-center font-[Marcellus] text-[24px] md:text-[28px] lg:text-[32px] text-primaryDark">
+          <div className="mb-8 text-center">
+            <h2
+              className="mt-8 font-marcellus text-4xl font-bold text-primary md:text-5xl lg:text-6xl"
+              data-aos="fade-up"
+              data-aos-duration="800"
+            >
               Sponsor diyas
-            </h3>
+            </h2>
             <SevaOpportunities
               slug="diwali"
               eventSevas={filterSevasByCategory(sevasData.sevas, DIYA_SEVAS)}
@@ -158,9 +162,13 @@ export default function Sponsorship() {
 
           {/* Diwali Special Pooja Package Section */}
           <div className="mt-8 border-t border-gray-100">
-            <h3 className="mt-8 text-center font-[Marcellus] text-[24px] md:text-[28px] lg:text-[32px] text-primaryDark">
+            <h2
+              className="mt-8 font-marcellus text-center text-4xl font-bold text-primary md:text-5xl lg:text-6xl"
+              data-aos="fade-up"
+              data-aos-duration="800"
+            >
               Diwali Special Pooja
-            </h3>
+            </h2>
             <SevaOpportunities
               slug="diwali"
               eventSevas={filterSevasByCategory(sevasData.sevas, POOJA_SEVAS)}
@@ -171,9 +179,13 @@ export default function Sponsorship() {
 
           {/* General Seva Opportunities Section */}
           <div className="mt-8 border-t border-gray-100">
-            <h3 className="mt-8 text-center font-[Marcellus] text-[24px] md:text-[28px] lg:text-[32px] text-primaryDark">
+            <h2
+              className="mt-8 font-marcellus text-center text-4xl font-bold text-primary md:text-5xl lg:text-6xl"
+              data-aos="fade-up"
+              data-aos-duration="800"
+            >
               General Seva Opportunities
-            </h3>
+            </h2>
             <SevaOpportunities
               slug="diwali"
               eventSevas={filterSevasByCategory(sevasData.sevas, ALL_SPECIAL_SEVAS, true)}
