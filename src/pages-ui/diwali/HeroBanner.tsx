@@ -151,7 +151,7 @@ export default function HeroBanner() {
             className="mb-8"
           >
             <motion.h1
-              className="mb-4 font-marcellus text-5xl font-bold leading-[1.1] tracking-wide sm:text-7xl md:text-8xl lg:text-9xl"
+              className="mb-4 font-marcellus text-5xl font-bold leading-[1.1] tracking-wide sm:text-5xl md:text-7xl lg:text-8xl"
               style={{
                 background: 'linear-gradient(135deg, #ffffff, #fff8dc, #ffd700, #ffb347, #ff8c00, #ff6347)',
                 WebkitBackgroundClip: 'text',
@@ -159,7 +159,7 @@ export default function HeroBanner() {
                 letterSpacing: '-0.02em',
               }}
             >
-              Dallas Diwali 2025
+              Dallas Diwali Mahotsav 2025
             </motion.h1>
 
             {/* Temple Name Subtitle */}
