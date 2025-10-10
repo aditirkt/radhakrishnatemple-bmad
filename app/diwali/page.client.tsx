@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 
 import Navbar from '@/pages-ui/layout/Navbar';
 import Footer from '@/pages-ui/layout/Footer';
-import UpcomingEvents from '@/pages-ui/layout/UpcomingEvents';
+//import UpcomingEvents from '@/pages-ui/layout/UpcomingEvents';
 import SponsorsSection from '@/pages-ui/layout/Sponsors';
 
 import HeroBanner from '../../src/pages-ui/diwali/HeroBanner';
@@ -15,7 +15,9 @@ import DiyaSponsor from '../../src/pages-ui/diwali/DiyaSponsor';
 import Sponsorship from '../../src/pages-ui/diwali/Sponsorship';
 import Registration from '../../src/pages-ui/diwali/Registration';
 import Volunteer from '../../src/pages-ui/diwali/Volunteer';
+import VendorSection from '../../src/pages-ui/diwali/VendorSection';
 import Gallery from '../../src/pages-ui/diwali/Gallery';
+import BlogSection from '../../src/pages-ui/diwali/BlogSection';
 import FAQ from '../../src/pages-ui/diwali/FAQ';
 import Quote from '../../src/pages-ui/diwali/Quote';
 
@@ -32,8 +34,11 @@ function DiwaliPageContent() {
       <Sponsorship />
       <Registration />
       <Volunteer />
+
       <Gallery />
-      <UpcomingEvents />
+      <BlogSection />
+      {/* <UpcomingEvents /> */}
+      <VendorSection />
       <SponsorsSection />
       <FAQ />
       <Footer />
