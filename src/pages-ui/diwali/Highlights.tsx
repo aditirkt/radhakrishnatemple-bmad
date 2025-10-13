@@ -44,8 +44,7 @@ const highlights: Highlight[] = [
   {
     image: `${IMAGE_BASE_PATH}/diwali/open-stage-graphic.png`,
     title: 'Open Stage (Oct 19)',
-    description:
-      'Showcase your talents at our Open Stage event! Share your musical, dance, or artistic performances with our community at 2:00 PM.',
+    description: 'Showcase your talents at 2:00 PM! Categories: Individual/Group Singing and Individual/Group Dance.',
     link: 'https://www.radhakrishnatemple.net/diwali-openstage',
     linkText: 'Sign Up for Open Stage',
   },
