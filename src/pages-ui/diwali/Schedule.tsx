@@ -15,52 +15,53 @@ const scheduleData = [
 
   {
     date: 'October 17 (Friday) - Diwali Program Starts',
-    time: '5:00 PM - 8:15 PM',
-    title: 'Family Workshop & Govatsa Duadasi Pooja',
+    time: '5:00 PM - 10:00 PM',
+    title: 'Diwali Family Celebration',
     description:
-      '• Diwali Special Family Workshop - Session 1 at 5:00 PM\n• Govatsa Duadasi Pooja (Cow mata pooja) at 6:00 PM\n• Diwali Special Family Workshop - Session 2 at 6:15 PM\n• Diwali Celebration for Families: 7:00 to 7:45 PM (City-approved Sparklers available at RKT)\n• Fireworks Display: 7:45 PM onward',
+      '• 5:00 PM (Session 1) & 6:00 PM (Session 2) – Family Workshop (Pushpak-Making)\n• 6:30 PM: Govatsa Dwadashi Pooja\n• 7:00 to 7:45 PM: Diwali Celebration for Families (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Cultural Program\n• 7:45 PM onward: Fireworks Display\n\nHighlights: Family Workshop, Govatsa Dwadashi Pooja & Diwali Family Celebration',
     location: 'Temple Grounds & Main Temple Hall',
     type: 'Workshop & Pooja',
-    pooja: 'Govatsa Duadasi Pooja (Cow mata pooja)',
+    pooja: 'Govatsa Dwadashi Pooja',
   },
   {
     date: 'October 18 (Saturday)',
-    time: '10:00 AM - 9:00 PM',
-    title: 'Diwali Mela & Dhanteras Celebration',
+    time: '4:00 PM - 10:00 PM',
+    title: 'Diwali Mela',
     description:
-      '• Online Interactive Session at 10:00 AM\n• Diwali Mela: 4:30 to 7:45 PM\n• Ram Leela Show at 5:00 PM\n• Dhanteras - Mahalakshmi Pooja/Gold Pooja at 6:00 PM\n• 7:00 PM - Aarti\n• 7:15 PM - Archana\n• Diwali Celebration for Families: 7:00 to 7:45 PM (City-approved Sparklers available at RKT)\n• Cultural Program/Dances & Leela at 7:30 PM\n• Fireworks Display: 7:45 PM onward',
-    location: 'Online & Temple Grounds & Main Temple Hall',
+      '• 6:00 PM: Dhanteras - Mahalakshmi Pooja/Gold Pooja\n• 7:00 to 7:45 PM: Diwali Celebration for Families (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Cultural Program\n• 7:45 PM onward: Fireworks Display\n\nHighlights: Ram Leela, Diwali Family Celebration, Dhanteras Pooja, & Diwali Carnival Games (Face Painting, mehndi tattoo, rangoli, & more.)',
+    location: 'Temple Grounds & Main Temple Hall',
     type: 'Cultural & Main Event',
     pooja: 'Dhanteras - Mahalakshmi Pooja/Gold Pooja',
   },
   {
     date: 'October 19 (Sunday)',
-    time: '10:30 AM - 8:15 PM onward',
-    title: 'Diwali Special Satsang & 11,111 Diya Lighting',
+    time: '4:00 PM - 10:00 PM',
+    title: 'Diwali Mela',
     description:
-      '• Diwali Special Satsang at 10:30 AM\n• Open Stage at 2:00 PM\n• Diwali Mela: 4:30 to 7:45 PM (Face tattoo, balloon art, mehndi tattoo, games, rangoli, etc.)\n• 5:30 PM: Kali Chaudas/ Narak Chaturdashi, Mahakali & Hanuman Pooja: 1008 Hanuman Chalisa chants (In person & Online).\n• Sita Ram Abhishek with Kirtan: 6:00 PM\n• 11,111 Diya Lighting with Kali Chaudas/Narak Chaturdashi/Roop Chaturdashi\n• Diwali Celebration for Families: 7:00 to 7:45 PM (City-approved Sparklers available at RKT)\n• Fireworks Display: 7:45 PM onward',
+      '• 6:00 PM: **1008 Hanuman Chalisa Chanting**\n• 7:00 to 7:45 PM: Diwali Celebration for Families (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Sita Ram Procession\n• 7:45 PM onward: Fireworks Display\n\nHighlights: 11,111 Diyas, Diwali Family Celebrations, Kali Chaudas/Narak Chaturdashi, Mahakali & Hanuman Pooja, & **1008 Hanuman Chalisa chants (In person & Online)**',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Spiritual & Special Event',
-    pooja: 'Mahakali & Hanumanji Pooja',
+    pooja: 'Kali Chaudas/Narak Chaturdashi, Mahakali & Hanuman Pooja',
   },
   {
     date: 'October 20 (Monday) - DIWALI',
-    time: '6:00 PM - 9:00 PM',
-    title: 'Sita Ram Abhishek & Diwali Maha Pooja',
+    time: 'Darshan Open All Day',
+    title: 'Happy Diwali! Sita Ram Abhishek & Diwali Mahapooja',
     description:
-      '• Sita Ram Abhishek with Kirtan at 6:00 PM\n• Diwali Maha Pooja (Lakshmi Pooja/Chopda Poojan) at 6:30 PM\n• Diwali Celebration for Families: 7:00 to 7:45 PM (City-approved Sparklers available at RKT)\n• Cultural Program & Grand Finale Fireworks at 7:30 PM\n• Fireworks Display: 7:45 PM onward',
+      '• 9:30 AM to 1:00 PM: Diwali Special Hourly Archana\n• 6:00 PM: Sita Ram Abhishek\n• 6:30 PM: Diwali Mahapooja (Lakshmi Pooja/Chopda Poojan)\n• 7:00 to 7:45 PM: Diwali Celebration for Families (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Cultural Program\n  - Grand Finale Fireworks\n• 7:45 PM onward: Fireworks Display\n\nHighlights: Sita Ram Abhishek, Diwali Mahapooja & Diwali Family Celebration',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Main Event',
-    pooja: 'Sita Ram Abhishek with Kirtan, Diwali Maha Pooja (Lakshmi Pooja/Chopda Poojan)',
+    pooja: 'Sita Ram Abhishek, Diwali Mahapooja (Lakshmi Pooja/Chopda Poojan)',
   },
   {
     date: 'October 21 (Tuesday)',
-    time: '6:00 PM',
-    title: 'Govardhan Pooja & Gujarati New Year',
-    description: '• Celebration of Govardhan Pooja and Gujarati New Year at 6:00 PM',
+    time: '6:00 PM - 10:00 PM',
+    title: 'Gujarati New Year! Diwali Family Celebration',
+    description:
+      '• 6:00 PM: Govardhan Pooja & Gujarati New Year Archana\n• 7:00 PM: Gujarati Bhajan Sandhya\n• 8:30 PM: Mahaprasad\n\nHighlights: Govardhan Pooja & Gujarati Bhajan Sandhya',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Cultural',
-    pooja: 'Govardhan Pooja',
+    pooja: 'Govardhan Pooja & Gujarati New Year Archana',
   },
 ];
 
@@ -127,11 +128,24 @@ export default function Schedule() {
 
                       {/* Description */}
                       <div className="mb-2 font-satoshi-regular text-sm leading-relaxed text-primary-text">
-                        {event.description.split('\n').map((line, lineIndex) => (
-                          <p key={lineIndex} className={lineIndex > 0 ? 'mt-1' : ''}>
-                            {line}
-                          </p>
-                        ))}
+                        {event.description.split('\n').map((line, lineIndex) => {
+                          // Parse bold syntax **text**
+                          const parts = line.split(/(\*\*.*?\*\*)/g);
+                          return (
+                            <p key={lineIndex} className={lineIndex > 0 ? 'mt-1' : ''}>
+                              {parts.map((part, partIndex) => {
+                                if (part.startsWith('**') && part.endsWith('**')) {
+                                  return (
+                                    <strong key={partIndex} className="font-satoshi-bold text-primary">
+                                      {part.slice(2, -2)}
+                                    </strong>
+                                  );
+                                }
+                                return part;
+                              })}
+                            </p>
+                          );
+                        })}
                       </div>
 
                       {/* Pooja Information */}
