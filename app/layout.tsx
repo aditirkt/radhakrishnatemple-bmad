@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 
 import { ToastContainer } from 'react-toastify';
+import Script from 'next/script';
 
 import { Marcellus } from 'next/font/google';
 
 import '../src/styles/globals.css';
+import 'react-toastify/dist/ReactToastify.css';
 import { Layout } from '@/components/layout';
 
 const marcellus = Marcellus({
@@ -79,6 +81,21 @@ export default function RootLayout({
       <body className="antialiased">
         <Layout>{children}</Layout>
         <ToastContainer />
+        
+        {/* Writesonic SEO Fixer Scripts */}
+        <Script
+          src="https://seo-fixer.writesonic.com/site-audit/fixer-script/index.js"
+          id="wsAiSeoMb"
+          strategy="afterInteractive"
+        />
+        <Script id="wsAiSeoInitScript" strategy="afterInteractive">
+          {`
+            wsSEOfixer.configure({
+              hostURL: 'https://seo-fixer.writesonic.com',
+              siteID: '688e25123068713e29fcb076'
+            });
+          `}
+        </Script>
       </body>
     </html>
   );
