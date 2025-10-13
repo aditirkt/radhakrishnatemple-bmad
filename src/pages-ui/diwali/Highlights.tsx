@@ -2,7 +2,15 @@ import { motion } from 'framer-motion';
 
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
-const highlights = [
+interface Highlight {
+  image: string;
+  title: string;
+  description: string;
+  link?: string;
+  linkText?: string;
+}
+
+const highlights: Highlight[] = [
   {
     image: `${IMAGE_BASE_PATH}/diwali/diya-graphic.png`,
     title: '11,111 Diya Lighting',
@@ -32,6 +40,22 @@ const highlights = [
     title: 'Cultural Programs',
     description:
       'Ram Leela performances, dance, music, and Leela performances showcasing our rich cultural heritage and spiritual stories.',
+  },
+  {
+    image: `${IMAGE_BASE_PATH}/diwali/open-stage-graphic.png`,
+    title: 'Open Stage (Oct 19)',
+    description:
+      'Showcase your talents at our Open Stage event! Share your musical, dance, or artistic performances with our community at 2:00 PM.',
+    link: 'https://www.radhakrishnatemple.net/diwali-openstage',
+    linkText: 'Sign Up for Open Stage',
+  },
+  {
+    image: `${IMAGE_BASE_PATH}/diwali/workshop-graphic.png`,
+    title: 'Pushpak Viman Workshop (Oct 17)',
+    description:
+      'Join our special family workshop to create Pushpak Viman! Two sessions at 5:00 PM & 6:15 PM. Workshop fee $5/kit at check-in.',
+    link: 'https://rktdallas.live/kids-activities',
+    linkText: 'Register for Workshop',
   },
   {
     image: `${IMAGE_BASE_PATH}/diwali/food-graphic.png`,
@@ -132,6 +156,28 @@ export default function Highlights() {
                       {highlight.title}
                     </h3>
                     <p className="font-satoshi-regular text-primary-text leading-relaxed">{highlight.description}</p>
+
+                    {/* Action Button for highlights with links */}
+                    {highlight.link && (
+                      <div className="flex justify-center mt-4">
+                        <a
+                          href={highlight.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-6 py-3 font-satoshi-bold text-sm text-primary transition-all duration-300 hover:text-primaryDark hover:gap-3"
+                        >
+                          <span>{highlight.linkText}</span>
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M13 7l5 5m0 0l-5 5m5-5H6"
+                            />
+                          </svg>
+                        </a>
+                      </div>
+                    )}
                   </motion.div>
                 </motion.div>
               </motion.div>
