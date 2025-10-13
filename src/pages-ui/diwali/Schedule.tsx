@@ -142,26 +142,6 @@ export default function Schedule() {
                           </p>
                         </div>
                       )}
-
-                      {/* Sign-up Button for Family Workshop */}
-                      {index === 1 && (
-                        <a
-                          href="https://docs.google.com/forms/d/e/1FAIpQLSdv3FheFTGlBsKsBRqa2cXDI4-KX1Z5z9yvBESnGT0FTxA19Q/viewform"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-3 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-satoshi-bold text-sm text-white transition-all duration-300 hover:bg-primaryDark hover:shadow-lg"
-                        >
-                          <span>Sign Up for Pushpak Viman Workshop</span>
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M13 7l5 5m0 0l-5 5m5-5H6"
-                            />
-                          </svg>
-                        </a>
-                      )}
                     </div>
                   </div>
                 </motion.div>
