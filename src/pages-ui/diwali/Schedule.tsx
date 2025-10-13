@@ -18,7 +18,7 @@ const scheduleData = [
     time: '5:00 PM - 8:15 PM',
     title: 'Family Workshop & Govatsa Duadasi Pooja',
     description:
-      '• Diwali Special Family Workshop - Session 1 at 5:00 PM\n• Govatsa Duadasi Pooja (Cow mata pooja) at 6:00 PM\n• Diwali Special Family Workshop - Session 2 at 6:15 PM\n• 7:00 PM: Family fireworks (City-approved Sparklers available at RKT)\n• 7:30 to 8:15 PM: Interactive Activity and Firework Display\n• 8:15 PM: Family fireworks (City-approved Sparklers available at RKT)\n• No outside (non-city-approved) fireworks',
+      '• Diwali Special Family Workshop - Session 1 at 5:00 PM\n• Govatsa Duadasi Pooja (Cow mata pooja) at 6:00 PM\n• Diwali Special Family Workshop - Session 2 at 6:15 PM\n• Diwali Celebration for Families: 7:00 to 7:45 PM (City-approved Sparklers available at RKT)\n• Fireworks Display: 7:45 PM onward',
     location: 'Temple Grounds & Main Temple Hall',
     type: 'Workshop & Pooja',
     pooja: 'Govatsa Duadasi Pooja (Cow mata pooja)',
@@ -28,7 +28,7 @@ const scheduleData = [
     time: '10:00 AM - 9:00 PM',
     title: 'Diwali Mela & Dhanteras Celebration',
     description:
-      '• Online Interactive Session at 10:00 AM\n• 4:30 to 7:30 PM - Diwali Mela (Face painting, mehndi, kids tattoo, games, rangoli, balloons)\n• Ram Leela Show at 5:00 PM\n• Dhanteras - Mahalakshmi Pooja/Gold Pooja at 6:00 PM\n• 7:00 PM - Aarti\n• 7:15 PM - Archana\n• Cultural Program/Dances & Leela at 7:30 PM\n• Fireworks Display with Sparklers for Kids at 8:00 PM',
+      '• Online Interactive Session at 10:00 AM\n• Diwali Mela: 4:30 to 7:45 PM\n• Ram Leela Show at 5:00 PM\n• Dhanteras - Mahalakshmi Pooja/Gold Pooja at 6:00 PM\n• 7:00 PM - Aarti\n• 7:15 PM - Archana\n• Diwali Celebration for Families: 7:00 to 7:45 PM (City-approved Sparklers available at RKT)\n• Cultural Program/Dances & Leela at 7:30 PM\n• Fireworks Display: 7:45 PM onward',
     location: 'Online & Temple Grounds & Main Temple Hall',
     type: 'Cultural & Main Event',
     pooja: 'Dhanteras - Mahalakshmi Pooja/Gold Pooja',
@@ -38,7 +38,7 @@ const scheduleData = [
     time: '10:30 AM - 8:15 PM onward',
     title: 'Diwali Special Satsang & 11,111 Diya Lighting',
     description:
-      '• Diwali Special Satsang at 10:30 AM\n• Open Stage at 2:00 PM\n• 4:30 to 7:30 PM - Diwali Mela (Face painting, mehndi, kids tattoo, games, rangoli, balloons)\n• 11,111 Diya Lighting with Kali Chaudas/Narak Chaturdashi/Roop Chaturdashi\n• Mahakali & Hanumanji Pooja\n• Hanuman Chalisa Chantings at 5:30 PM\n• 8:15 PM: Firework Display followed by Family fireworks',
+      '• Diwali Special Satsang at 10:30 AM\n• Open Stage at 2:00 PM\n• Diwali Mela: 4:30 to 7:45 PM (Face tattoo, balloon art, mehndi tattoo, games, rangoli, etc.)\n• 5:30 PM: Kali Chaudas/ Narak Chaturdashi, Mahakali & Hanuman Pooja: 1008 Hanuman Chalisa chants (In person & Online).\n• Sita Ram Abhishek with Kirtan: 6:00 PM\n• 11,111 Diya Lighting with Kali Chaudas/Narak Chaturdashi/Roop Chaturdashi\n• Diwali Celebration for Families: 7:00 to 7:45 PM (City-approved Sparklers available at RKT)\n• Fireworks Display: 7:45 PM onward',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Spiritual & Special Event',
     pooja: 'Mahakali & Hanumanji Pooja',
@@ -48,10 +48,10 @@ const scheduleData = [
     time: '6:00 PM - 9:00 PM',
     title: 'Sita Ram Abhishek & Diwali Maha Pooja',
     description:
-      '• Sita Ram Abhishek with Kirtans and dressed up characters at 6:00 PM\n• Diwali Maha Pooja (Lakshmi Pooja/Chopda Poojan) at 6:30 PM\n• Cultural Program & Grand Finale Fireworks with Sparklers for Kids at 7:30 PM',
+      '• Sita Ram Abhishek with Kirtan at 6:00 PM\n• Diwali Maha Pooja (Lakshmi Pooja/Chopda Poojan) at 6:30 PM\n• Diwali Celebration for Families: 7:00 to 7:45 PM (City-approved Sparklers available at RKT)\n• Cultural Program & Grand Finale Fireworks at 7:30 PM\n• Fireworks Display: 7:45 PM onward',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Main Event',
-    pooja: 'Sita Ram Abhishek with Kirtans, Diwali Maha Pooja (Lakshmi Pooja/Chopda Poojan)',
+    pooja: 'Sita Ram Abhishek with Kirtan, Diwali Maha Pooja (Lakshmi Pooja/Chopda Poojan)',
   },
   {
     date: 'October 21 (Tuesday)',
@@ -243,7 +243,9 @@ export default function Schedule() {
           <div className="flex items-start">
             <div className="text-2xl mr-3">🚫</div>
             <div>
-              <h4 className="font-satoshi-bold text-lg text-red-800 mb-2">No Outside Fireworks Allowed</h4>
+              <h4 className="font-satoshi-bold text-lg text-red-800 mb-2">
+                No Outside (non-city-approved) Fireworks Allowed
+              </h4>
               <p className="font-satoshi-regular text-red-700 leading-relaxed">
                 For everyone&apos;s safety, only authorized fireworks are permitted during the show. Thank you for your
                 cooperation.
