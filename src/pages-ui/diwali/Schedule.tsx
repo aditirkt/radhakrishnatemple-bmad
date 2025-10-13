@@ -142,6 +142,26 @@ export default function Schedule() {
                           </p>
                         </div>
                       )}
+
+                      {/* Sign-up Button for Family Workshop */}
+                      {index === 1 && (
+                        <a
+                          href="https://docs.google.com/forms/d/e/1FAIpQLSdv3FheFTGlBsKsBRqa2cXDI4-KX1Z5z9yvBESnGT0FTxA19Q/viewform"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-3 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-satoshi-bold text-sm text-white transition-all duration-300 hover:bg-primaryDark hover:shadow-lg"
+                        >
+                          <span>Sign Up for Pushpak Viman Workshop</span>
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M13 7l5 5m0 0l-5 5m5-5H6"
+                            />
+                          </svg>
+                        </a>
+                      )}
                     </div>
                   </div>
                 </motion.div>
@@ -150,13 +170,14 @@ export default function Schedule() {
           </div>
 
           {/* Right Side - Big Vertical Image with Horizontal Text show only on desktop */}
-          <div className="relative lg:block hidden">
-            {/* Header on Right - Extreme Top */}
+          <div className="relative lg:flex lg:flex-col hidden">
+            {/* Header on Right - Top */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
+              className="mb-8"
             >
               <h2 className="mb-4 font-marcellus text-4xl text-heading md:text-6xl">Event Schedule</h2>
               <div className="mb-6 h-0.5 w-16 bg-primary"></div>
@@ -165,8 +186,8 @@ export default function Schedule() {
               </p>
             </motion.div>
 
-            {/* Image Container */}
-            <div className="h-[800px] overflow-hidden">
+            {/* Image Container - Below Heading */}
+            <div className="h-[600px] overflow-hidden relative mt-36 flex-shrink-0">
               {/* Horizontal Moving Text - Marquee */}
               <div className="absolute inset-0 flex items-center justify-center z-10 overflow-hidden">
                 <motion.div
@@ -208,12 +229,32 @@ export default function Schedule() {
                 </motion.div>
               </div>
             </div>
+
+            {/* Safety Notice - Bottom of right column */}
+            <motion.div
+              className="mt-auto pt-12 px-6 pb-6 bg-red-50 border-l-4 border-red-500 rounded-r-lg"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <div className="flex items-start">
+                <div className="text-2xl mr-3">🚫</div>
+                <div>
+                  <h4 className="font-satoshi-bold text-lg text-red-800 mb-2">No Outside Fireworks Allowed</h4>
+                  <p className="font-satoshi-regular text-red-700 leading-relaxed">
+                    For everyone&apos;s safety, only authorized fireworks are permitted during the show. Thank you for
+                    your cooperation.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
 
-        {/* Safety Notice - For all users */}
+        {/* Safety Notice - Mobile Only */}
         <motion.div
-          className="mt-16 p-6 bg-red-50 border-l-4 border-red-500 rounded-r-lg max-w-4xl mx-auto"
+          className="mt-16 p-6 bg-red-50 border-l-4 border-red-500 rounded-r-lg lg:hidden"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
