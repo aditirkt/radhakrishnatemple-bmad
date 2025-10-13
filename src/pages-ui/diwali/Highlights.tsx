@@ -15,7 +15,7 @@ const highlights: Highlight[] = [
     image: `${IMAGE_BASE_PATH}/diwali/diya-graphic.png`,
     title: '11,111 Diya Lighting',
     description:
-      'Symbolic lighting of 11,111 diyas representing the victory of light over darkness. Sponsor a diya for $5 and participate in this sacred ceremony.',
+      'Symbolic lighting of 11,111 diyas representing the victory of light over darkness. Sponsor a 5 diyas for $5 and participate in this sacred ceremony.',
   },
   {
     image: `${IMAGE_BASE_PATH}/diwali/temple-graphic.png`,
