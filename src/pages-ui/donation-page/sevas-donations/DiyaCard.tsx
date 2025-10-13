@@ -264,12 +264,10 @@ export const DiyaCard = ({
           <div className="flex-1 flex flex-col items-center justify-center cursor-pointer" onClick={onSelectItem}>
             <div className="w-1/2 h-[3px] bg-gray-200 mb-3"></div>
             {selectedCurrency === CurrencyCode.USD && (
-              <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">${eventSeva.Price * quantity}</p>
+              <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">${quantity}</p>
             )}
             {selectedCurrency === CurrencyCode.INR && (
-              <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">
-                ₹{eventSeva.InrPrice * quantity}
-              </p>
+              <p className="font-marcellus text-3xl md:text-4xl text-gold font-medium">₹{quantity}</p>
             )}
           </div>
 

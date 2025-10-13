@@ -34,7 +34,7 @@ const FAQSection = () => {
     {
       question: 'How can I participate in the 11,111 Diya Lighting?',
       answer:
-        "You can sponsor a diya for $5 each, and we'll light it during the special ceremony. You can also participate by lighting diyas in person during the ceremony. All sponsored diyas will be lit with your name or intention.",
+        "You can sponsor 5 diyas for $5 each, and we'll light it during the special ceremony. You can also participate by lighting diyas in person during the ceremony. All sponsored diyas will be lit with your name or intention.",
     },
     {
       question: 'What should I wear to the Diwali celebration?',
@@ -49,7 +49,7 @@ const FAQSection = () => {
     {
       question: 'Can children participate in all activities?',
       answer:
-        "Yes! We have special children's workshops, arts and crafts, face painting, games, and cultural performances designed for kids. There's also a dedicated children's area with supervised activities.",
+        "Yes! We have special children's workshops, arts and crafts, face tattoo, games, and cultural performances designed for kids. There's also a dedicated children's area with supervised activities.",
     },
     {
       question: 'How can I volunteer or contribute to the celebration?',

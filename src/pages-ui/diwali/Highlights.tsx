@@ -15,7 +15,7 @@ const highlights: Highlight[] = [
     image: `${IMAGE_BASE_PATH}/diwali/diya-graphic.png`,
     title: '11,111 Diya Lighting',
     description:
-      'Symbolic lighting of 11,111 diyas representing the victory of light over darkness. Sponsor a diya for $5 and participate in this sacred ceremony.',
+      'Symbolic lighting of 11,111 diyas representing the victory of light over darkness. Sponsor a 5 diyas for $5 and participate in this sacred ceremony.',
   },
   {
     image: `${IMAGE_BASE_PATH}/diwali/temple-graphic.png`,
@@ -31,9 +31,9 @@ const highlights: Highlight[] = [
   },
   {
     image: `${IMAGE_BASE_PATH}/diwali/fireworks-graphic.png`,
-    title: 'Fireworks Display (Oct 17-20)',
+    title: 'Diwali Family Celebration',
     description:
-      'Spectacular fireworks display (Oct 17-20) at 7:30 PM, with grand finale on main Diwali day. Safe firework packets available for children.',
+      'Interactive fun activities, cultural programs, and spectacular fireworks display (Oct 17-20) at 7:30 PM, with grand finale on main Diwali day. City-approved sparklers available at RKT. No Outside (non-city-approved) Fireworks Allowed',
   },
   {
     image: `${IMAGE_BASE_PATH}/diwali/culture-graphic.png`,
@@ -44,8 +44,7 @@ const highlights: Highlight[] = [
   {
     image: `${IMAGE_BASE_PATH}/diwali/open-stage-graphic.png`,
     title: 'Open Stage (Oct 19)',
-    description:
-      'Showcase your talents at our Open Stage event! Share your musical, dance, or artistic performances with our community at 2:00 PM.',
+    description: 'Showcase your talents at 2:00 PM! Categories: Individual/Group Singing and Individual/Group Dance.',
     link: 'https://www.radhakrishnatemple.net/diwali-openstage',
     linkText: 'Sign Up for Open Stage',
   },
