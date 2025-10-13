@@ -31,9 +31,9 @@ const highlights: Highlight[] = [
   },
   {
     image: `${IMAGE_BASE_PATH}/diwali/fireworks-graphic.png`,
-    title: 'Fireworks Display (Oct 17-20)',
+    title: 'Diwali Family Celebration',
     description:
-      'Spectacular fireworks display (Oct 17-20) at 7:30 PM, with grand finale on main Diwali day. Safe firework packets available for children.',
+      'Interactive fun activities, cultural programs, and spectacular fireworks display (Oct 17-20) at 7:30 PM, with grand finale on main Diwali day. City-approved sparklers available at RKT. No Outside (non-city-approved) Fireworks Allowed',
   },
   {
     image: `${IMAGE_BASE_PATH}/diwali/culture-graphic.png`,

@@ -18,50 +18,52 @@ const scheduleData = [
     time: '5:00 PM - 10:00 PM',
     title: 'Diwali Family Celebration',
     description:
-      '• 5:00 PM (Session 1) & 6:00 PM (Session 2) – Family Workshop (Pushpak-Making)\n• 6:30 PM: Govatsa Dwadashi Pooja\n• 7:00 to 7:45 PM: Diwali Celebration for Families (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Cultural Program\n• 7:45 PM onward: Fireworks Display\n\nHighlights: Family Workshop, Govatsa Dwadashi Pooja & Diwali Family Celebration',
+      '• 5:00 PM (Session 1) & 6:00 PM (Session 2) – Family Workshop (Pushpak-Making)\n• 6:30 PM: Govatsa Dwadashi Pooja\n• 7:30 PM: Diwali Family Celebration\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Cultural Program\n  - Fireworks Display',
     location: 'Temple Grounds & Main Temple Hall',
     type: 'Workshop & Pooja',
-    pooja: 'Govatsa Dwadashi Pooja',
+    highlights: 'Family Workshop, Govatsa Dwadashi Pooja & Diwali Family Celebration',
   },
   {
     date: 'October 18 (Saturday)',
     time: '4:00 PM - 10:00 PM',
     title: 'Diwali Mela',
     description:
-      '• 6:00 PM: Dhanteras - Mahalakshmi Pooja/Gold Pooja\n• 7:00 to 7:45 PM: Diwali Celebration for Families (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Cultural Program\n• 7:45 PM onward: Fireworks Display\n\nHighlights: Ram Leela, Diwali Family Celebration, Dhanteras Pooja, & Diwali Carnival Games (Face Painting, mehndi tattoo, rangoli, & more.)',
+      '• 10:00 AM: Online Interactive Session\n• 6:00 PM: Dhanteras - Mahalakshmi Pooja/Gold Pooja\n• 7:30 PM: Diwali Family Celebration (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Cultural Program\n  - Fireworks Display',
     location: 'Temple Grounds & Main Temple Hall',
     type: 'Cultural & Main Event',
-    pooja: 'Dhanteras - Mahalakshmi Pooja/Gold Pooja',
+    highlights:
+      'Ram Leela, Diwali Family Celebration, Dhanteras Pooja, & Diwali Carnival Games (Face tattoo, mehndi tattoo, rangoli, & more.)',
   },
   {
     date: 'October 19 (Sunday)',
     time: '4:00 PM - 10:00 PM',
     title: 'Diwali Mela',
     description:
-      '• 6:00 PM: **1008 Hanuman Chalisa Chanting**\n• 7:00 to 7:45 PM: Diwali Celebration for Families (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Sita Ram Procession\n• 7:45 PM onward: Fireworks Display\n\nHighlights: 11,111 Diyas, Diwali Family Celebrations, Kali Chaudas/Narak Chaturdashi, Mahakali & Hanuman Pooja, & **1008 Hanuman Chalisa chants (In person & Online)**',
+      '• 10:30 AM: Diwali Special Satsang\n• 2:00 PM: Open Stage\n• 5:00 PM: Ram Leela - Grand Show\n• 6:00 PM: 11,111 Diyas\n• 6:00 PM: **1008 Hanuman Chalisa Chanting**\n• 7:00 PM: Diwali Family Celebration (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Sit Ram Procession\n  - Fireworks Display',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Spiritual & Special Event',
-    pooja: 'Kali Chaudas/Narak Chaturdashi, Mahakali & Hanuman Pooja',
+    highlights:
+      '11,111 Diyas, Diwali Family Celebrations, Kali Chaudas/Narak Chaturdashi, Mahakali & Hanuman Pooja, & 1008 Hanuman Chalisa chants (In person & Online)',
   },
   {
     date: 'October 20 (Monday) - DIWALI',
-    time: 'Darshan Open All Day',
+    time: 'Darshan Open All Day (9:30 AM - 10:00 PM)',
     title: 'Happy Diwali! Sita Ram Abhishek & Diwali Mahapooja',
     description:
-      '• 9:30 AM to 1:00 PM: Diwali Special Hourly Archana\n• 6:00 PM: Sita Ram Abhishek\n• 6:30 PM: Diwali Mahapooja (Lakshmi Pooja/Chopda Poojan)\n• 7:00 to 7:45 PM: Diwali Celebration for Families (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Cultural Program\n  - Grand Finale Fireworks\n• 7:45 PM onward: Fireworks Display\n\nHighlights: Sita Ram Abhishek, Diwali Mahapooja & Diwali Family Celebration',
+      '• 9:30 AM to 1:00 PM: Diwali Special Hourly Archana\n• 6:00 PM: Sita Ram Abhishek\n• 6:30 PM: Diwali Mahapooja (Lakshmi Pooja/Chopda Poojan)\n• 7:30 PM: Diwali Family Celebration\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Cultural Program\n  - Grand Finale Fireworks',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Main Event',
-    pooja: 'Sita Ram Abhishek, Diwali Mahapooja (Lakshmi Pooja/Chopda Poojan)',
+    highlights: 'Sita Ram Abhishek, Diwali Mahapooja & Diwali Family Celebration',
   },
   {
     date: 'October 21 (Tuesday)',
     time: '6:00 PM - 10:00 PM',
     title: 'Gujarati New Year! Diwali Family Celebration',
     description:
-      '• 6:00 PM: Govardhan Pooja & Gujarati New Year Archana\n• 7:00 PM: Gujarati Bhajan Sandhya\n• 8:30 PM: Mahaprasad\n\nHighlights: Govardhan Pooja & Gujarati Bhajan Sandhya',
+      '• 6:00 PM: Govardhan Pooja & Gujarati New Year Archana\n• 7:00 PM: Gujarati Bhajan Sandhya\n• 8:30 PM: Mahaprasad',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Cultural',
-    pooja: 'Govardhan Pooja & Gujarati New Year Archana',
+    highlights: 'Govardhan Pooja & Gujarati Bhajan Sandhya',
   },
 ];
 
@@ -149,10 +151,10 @@ export default function Schedule() {
                       </div>
 
                       {/* Pooja Information */}
-                      {event.pooja && (
+                      {event.highlights && (
                         <div className="rounded-r-lg border-l-3 border-primary bg-primaryLight/20 p-3">
                           <p className="font-satoshi-medium text-sm text-primary">
-                            <span className="font-semibold">Pooja:</span> {event.pooja}
+                            <span className="font-semibold">Highlights:</span> {event.highlights}
                           </p>
                         </div>
                       )}
