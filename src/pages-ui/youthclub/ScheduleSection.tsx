@@ -57,26 +57,14 @@ export default function ScheduleSection() {
                 <p className="text-2xl font-satoshi-bold text-heading">10:30 AM – 12:00 PM</p>
               </div>
 
-              <div className="bg-blue-50 p-6 rounded-xl border border-blue-200">
+              <div className="bg-gray-50 p-6 rounded-xl">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-satoshi-medium text-blue-700 uppercase tracking-wide">Friday</span>
-                  <span className="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-satoshi-medium">
-                    Coming Soon
+                  <span className="text-sm font-satoshi-medium text-primary-text uppercase tracking-wide">Friday</span>
+                  <span className="text-xs bg-primary/10 text-primary px-3 py-1 rounded-full font-satoshi-medium">
+                    Evening
                   </span>
                 </div>
-                <p className="text-lg font-satoshi-bold text-blue-800 mb-2">6:30 PM – 8:00 PM</p>
-                <p className="text-sm text-blue-700 font-satoshi-medium mb-3">
-                  We&apos;re exploring a new Friday batch. This is not formal enrollment—simply an expression of
-                  interest.
-                </p>
-                <a
-                  href="https://forms.gle/gTfVkpDxXJzeNGFM6"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center text-sm font-satoshi-medium text-blue-600 hover:text-blue-800 transition-colors"
-                >
-                  Express Interest →
-                </a>
+                <p className="text-2xl font-satoshi-bold text-heading">6:30 PM – 8:00 PM</p>
               </div>
             </div>
           </motion.div>
@@ -109,7 +97,7 @@ export default function ScheduleSection() {
 
               <div className="bg-gray-50 p-6 rounded-xl">
                 <h4 className="text-lg font-satoshi-bold text-heading mb-2">Academic Year</h4>
-                <p className="text-primary-text font-satoshi-medium">Fall to Spring semester</p>
+                <p className="text-primary-text font-satoshi-medium">January to May semester</p>
               </div>
             </div>
           </motion.div>

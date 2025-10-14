@@ -119,7 +119,6 @@ export const EventDataProvider = ({
           }));
         }
       } catch (error) {
-        console.error('Error fetching livestream data:', error);
         setError(error instanceof Error ? error.message : 'Unknown error occurred');
       } finally {
         setIsLoading(false);

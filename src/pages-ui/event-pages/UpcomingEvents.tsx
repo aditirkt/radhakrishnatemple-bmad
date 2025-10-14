@@ -97,7 +97,6 @@ export const UpcomingEvents = () => {
         queryParams.append('filters[$or][1][EndTime][$gte]', currentDate);
 
         const fullUrl = `${apiUrl}?${queryParams.toString()}`;
-        console.log('Fetching from:', fullUrl);
 
         const response = await fetch(fullUrl);
 
@@ -115,7 +114,6 @@ export const UpcomingEvents = () => {
         } else if (responseData.data && Array.isArray(responseData.data)) {
           eventsData = responseData.data;
         } else {
-          console.error('Unexpected API response structure:', responseData);
           throw new Error('Invalid API response structure');
         }
 
@@ -176,7 +174,6 @@ export const UpcomingEvents = () => {
         setEvents(topThreeEvents);
         setLoading(false);
       } catch (err) {
-        console.error('Error fetching events:', err);
         setError(err instanceof Error ? err.message : 'An unknown error occurred');
         setLoading(false);
       }

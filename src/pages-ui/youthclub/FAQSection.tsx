@@ -9,7 +9,7 @@ export default function FAQSection() {
     {
       question: 'Can I transfer to a different class?',
       answer:
-        'Yes, you can change during re-enrollment. There are 2 classes open for registration now and you may choose any class that better suits your schedule. All two batches are aligned to the four pillars of RKT Youth Club and have the same objectives. Each class is conducted by the following instructors:\n\n• Saturday 2:30-4:00 PM: Madhan Thirukonda\n• Sunday 10:30-12:00 PM: Ajay Arora\n\nOnce the student joins a class, we do not encourage a change to avoid disruption for the program and to ensure continuity for the student. Please feel free to call one of the above instructors if you have any questions.',
+        'Yes, you can change during re-enrollment. There are 3 classes open for registration now and you may choose any class that better suits your schedule. All batches are aligned to the four pillars of RKT Youth Club and have the same objectives. Each class is conducted by the following instructors:\n\n• Saturday 2:30-4:00 PM: Madhan Thirukonda\n• Sunday 10:30-12:00 PM: Ajay Arora\n• Friday 6:30-8:00 PM: Srinivas Sripada\n\nOnce the student joins a class, we do not encourage a change to avoid disruption for the program and to ensure continuity for the student. Please feel free to call one of the above instructors if you have any questions.',
     },
     {
       question: "Will the next year's program be a repeat of the current one?",

@@ -45,7 +45,6 @@ async function getEventData(slug: string): Promise<EventData | null> {
     const response = await fetch(query);
 
     if (!response.ok) {
-      console.error(`API request failed with status: ${response.status}`);
       return null;
     }
 
@@ -76,8 +75,7 @@ async function getEventData(slug: string): Promise<EventData | null> {
     }
 
     return null;
-  } catch (err) {
-    console.error('Error fetching event data:', err);
+  } catch {
     return null;
   }
 }
@@ -85,12 +83,37 @@ async function getEventData(slug: string): Promise<EventData | null> {
 export default function EventPage({ eventSlug }: { eventSlug: string }) {
   const [eventData, setEventData] = useState<EventData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [youtubeUrl, setYoutubeUrl] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     const fetchEvent = async () => {
       setLoading(true);
       const data = await getEventData(eventSlug);
       setEventData(data);
+
+      // Set YouTube URL for Sunday Satsang events
+      if (eventSlug === 'sunday-satsang') {
+        // Try to get iframe URL from schedule data first
+        let iframeUrl = 'https://www.youtube.com/embed/73Gl2MYDm8o?si=p1Mvr2ikWS7yjuNf'; // fallback
+
+        if (data?.liveStreamSchedule) {
+          // Find the most recent schedule item with a stream
+          const scheduleWithStream = data.liveStreamSchedule
+            .filter((item) => item.Stream && item.Stream.StreamIFrame)
+            .sort((a, b) => new Date(b.Date).getTime() - new Date(a.Date).getTime())[0];
+
+          if (scheduleWithStream?.Stream?.StreamIFrame) {
+            // Extract src URL from iframe
+            const iframeMatch = scheduleWithStream.Stream.StreamIFrame.match(/src="([^"]+)"/);
+            if (iframeMatch && iframeMatch[1]) {
+              iframeUrl = iframeMatch[1];
+            }
+          }
+        }
+
+        setYoutubeUrl(iframeUrl);
+      }
+
       setLoading(false);
     };
 
@@ -114,5 +137,5 @@ export default function EventPage({ eventSlug }: { eventSlug: string }) {
     );
   }
 
-  return <EventPageClient eventSlug={eventSlug} eventData={eventData} />;
+  return <EventPageClient eventSlug={eventSlug} eventData={eventData} youtubeUrl={youtubeUrl} />;
 }

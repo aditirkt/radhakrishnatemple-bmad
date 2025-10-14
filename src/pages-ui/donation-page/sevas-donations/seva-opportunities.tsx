@@ -62,7 +62,12 @@ export interface SevaOpportunitiesProps {
   preselectedSeva?: string | null;
 }
 
-export const SevaOpportunities = ({ eventSevas, sevaOpportunitiesPaymentHistory, slug, preselectedSeva }: SevaOpportunitiesProps) => {
+export const SevaOpportunities = ({
+  eventSevas,
+  sevaOpportunitiesPaymentHistory,
+  slug,
+  preselectedSeva,
+}: SevaOpportunitiesProps) => {
   const anotherSponsors = additionalSponsors(eventSevas);
   const allSponsors = mergeSevaSponsors(anotherSponsors, sevaOpportunitiesPaymentHistory);
 
