@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-
   title: 'Diwali Mela 2025 Dallas Celebration at Radha Krishna Temple',
   description:
     'Celebrate Dallas Deepawali 2025 – the Festival of Lights, Oct 17–21 at Radha Krishna Temple with 11,111 diyas, fireworks, poojas, rangoli, sweets & cultural events.',
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
     images: [`${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/banner.webp`],
   },
   alternates: {
-    canonical: 'https://www.radhakrishnatemple.net/diwali/',
+    canonical: 'https://www.radhakrishnatemple.net/diwali-mela-dallas',
   },
 };
 
