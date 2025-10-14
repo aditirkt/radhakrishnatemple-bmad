@@ -3,13 +3,13 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Diwali Mela 2025 Dallas Celebration at Radha Krishna Temple',
   description:
-    'Celebrate Dallas Deepawali 2025 – the Festival of Lights, Oct 17–21 at Radha Krishna Temple with 11,111 diyas, fireworks, poojas, rangoli, sweets & cultural events.',
+    'Celebrate Dallas Diwali mela 2025 – the Festival of Lights, Oct 17–21 at Radha Krishna Temple with 11,111 diyas, fireworks, poojas, rangoli, sweets & cultural events.',
   keywords:
     'Deepawali, diwali, deepawali diwali, Happy Deepawali, Diwali 2025, Rangoli, rangolis, Diwali Greeting, Diwali Decoration, deepavali, festival of lights, Happy Diwali, Diwali Sweets, Diwali Gifts, Diwali Lights, Deepawali Lights, Deepawali Gifts, Deepawali Decor, Diwali Decor, Diwali Festival, Deepawali Festival, Diwali Foods, india ayodhya, india varanasi, udaipur india, when is the diwali, what is diwali about, Diwali 2025 date, indian culture, Diwali gift ideas, Dhanteras, Bhai Dooj, Diwali decoration, Deepawali Decoration, Diwali Flower Decoration, Diwali corporate gifting ideas',
   openGraph: {
     title: 'Diwali Mela 2025 Dallas Celebration at Radha Krishna Temple',
     description:
-      'Celebrate Dallas Deepawali 2025 – the Festival of Lights, Oct 17–21 at Radha Krishna Temple with 11,111 diyas, fireworks, poojas, rangoli, sweets & cultural events.',
+      'Celebrate Dallas Diwali mela 2025 – the Festival of Lights, Oct 17–21 at Radha Krishna Temple with 11,111 diyas, fireworks, poojas, rangoli, sweets & cultural events.',
 
     type: 'website',
     images: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Diwali Mela 2025 Dallas Celebration at Radha Krishna Temple',
     description:
-      'Celebrate Dallas Deepawali 2025 – the Festival of Lights, Oct 17–21 at Radha Krishna Temple with 11,111 diyas, fireworks, poojas, rangoli, sweets & cultural events.',
+      'Celebrate Dallas Diwali mela 2025 – the Festival of Lights, Oct 17–21 at Radha Krishna Temple with 11,111 diyas, fireworks, poojas, rangoli, sweets & cultural events.',
 
     images: [`${process.env.NEXT_PUBLIC_IMAGE_URL}/diwali/banner.webp`],
   },
