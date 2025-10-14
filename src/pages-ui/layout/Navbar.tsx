@@ -7,7 +7,6 @@ import { X, ChevronDown, ChevronRight } from 'lucide-react';
 
 import { HeaderAuth } from '../../components/layout/header/header-auth';
 
-
 // Define types for our navigation  items
 
 interface NavSubItem {
@@ -68,16 +67,12 @@ const Navbar = () => {
           href: 'https://www.radhakrishnatemple.net/sites/default/files/Documents/RKT-Calendar-2025.pdf',
         },
         {
-          title: 'Janmashtami 2025',
-          href: 'https://www.radhakrishnatemple.net/janmashtami',
+          title: 'Diwali',
+          href: 'https://www.radhakrishnatemple.net/diwali-mela-dallas',
         },
         {
-          title: 'Ganesh Chaturthi',
-          href: 'https://www.radhakrishnatemple.net/ganesh-chaturthi',
-        },
-        {
-          title: 'Spiritual Retreat',
-          href: 'https://www.jkyog.org/dallas-spiritual-retreat-with-swami-mukundanandaa',
+          title: 'Bhakti Kirtan Retreat',
+          href: 'https://www.radhakrishnatemple.net/bhakti-kirtan-retreat',
         },
       ],
     },
