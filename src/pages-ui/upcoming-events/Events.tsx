@@ -346,9 +346,9 @@ export const UpcomingEvents = () => {
                 {/* Registration Button */}
                 <div className="mt-4">
                   {event.attributes.IsEvent && event.attributes.IsRegistration ? (
-                    event.attributes.EventURLSlug ? (
+                    event.attributes.WebsiteURL || event.attributes.EventURLSlug ? (
                       <Link
-                        href={`/${event.attributes.EventURLSlug || event.id}`}
+                        href={event.attributes.WebsiteURL || `/${event.attributes.EventURLSlug || event.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-block bg-primary text-white py-2 px-6 rounded-md hover:bg-[#2c2c2] transition-colors duration-300 font-medium"
