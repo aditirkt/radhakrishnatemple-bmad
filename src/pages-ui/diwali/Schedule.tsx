@@ -69,28 +69,28 @@ const scheduleData = [
 
 export default function Schedule() {
   return (
-    <section id="schedule" className="py-24 bg-white50 relative overflow-hidden">
-      <div className="container mx-auto px-6">
+    <section id="schedule" className="py-16 sm:py-20 md:py-24 bg-white50 relative overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6">
         {/* Section Header - Mobile Only */}
         <motion.div
-          className="text-center mb-16 block lg:hidden"
+          className="text-center mb-12 sm:mb-16 block lg:hidden"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="mb-4 font-marcellus text-4xl text-heading md:text-5xl">Event Schedule</h2>
-          <div className="mx-auto mb-6 h-0.5 w-16 bg-primary"></div>
-          <p className="mx-auto max-w-2xl font-satoshi-regular text-lg text-primary-text">
+          <h2 className="mb-3 sm:mb-4 font-marcellus text-3xl sm:text-4xl md:text-5xl text-heading">Event Schedule</h2>
+          <div className="mx-auto mb-4 sm:mb-6 h-0.5 w-12 sm:w-16 bg-primary"></div>
+          <p className="mx-auto max-w-2xl font-satoshi-regular text-base sm:text-lg text-primary-text px-2">
             Join us for a week of spiritual celebration and cultural festivities
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16">
+        <div className="grid lg:grid-cols-2 gap-12 sm:gap-16">
           {/* Left Side - Schedule Content */}
           <div className="relative z-10">
             {/* Compact Timeline */}
-            <div className="space-y-4">
+            <div className="space-y-6 sm:space-y-8">
               {scheduleData.map((event, index) => (
                 <motion.div
                   key={index}
@@ -102,14 +102,14 @@ export default function Schedule() {
                 >
                   {/* Timeline Line */}
                   {index < scheduleData.length - 1 && (
-                    <div className="absolute left-6 top-16 w-0.5 h-full bg-primaryLight"></div>
+                    <div className="absolute left-4 sm:left-6 top-12 sm:top-16 w-0.5 h-full bg-primaryLight"></div>
                   )}
 
                   {/* Event Card */}
-                  <div className="flex gap-6">
+                  <div className="flex gap-4 sm:gap-6">
                     {/* Date Badge */}
                     <div className="flex-shrink-0">
-                      <div className="flex size-12 items-center justify-center rounded-full bg-primary font-satoshi-bold text-sm text-white">
+                      <div className="flex size-8 sm:size-10 md:size-12 items-center justify-center rounded-full bg-primary font-satoshi-bold text-xs sm:text-sm text-white">
                         {index + 1}
                       </div>
                     </div>
@@ -118,18 +118,18 @@ export default function Schedule() {
                     <div className="flex-1 pb-4">
                       {/* Date - Highlighted on top */}
                       <div className="mb-2">
-                        <p className="mb-1 font-satoshi-bold text-base text-primary">{event.date}</p>
-                        <div className="mb-1 flex items-center gap-2 text-sm text-primary-text">
-                          <Clock className="w-4 h-4" />
+                        <p className="mb-1 font-satoshi-bold text-sm sm:text-base text-primary">{event.date}</p>
+                        <div className="mb-1 flex items-center gap-2 text-xs sm:text-sm text-primary-text">
+                          <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
                           <span className="font-satoshi-medium">{event.time}</span>
                         </div>
                       </div>
 
                       {/* Title - Prominent */}
-                      <h3 className="mb-2 font-marcellus text-xl text-heading">{event.title}</h3>
+                      <h3 className="mb-2 font-marcellus text-lg sm:text-xl text-heading">{event.title}</h3>
 
                       {/* Description */}
-                      <div className="mb-2 font-satoshi-regular text-sm leading-relaxed text-primary-text">
+                      <div className="mb-2 font-satoshi-regular text-xs sm:text-sm leading-relaxed text-primary-text">
                         {event.description.split('\n').map((line, lineIndex) => {
                           // Parse bold syntax **text**
                           const parts = line.split(/(\*\*.*?\*\*)/g);
@@ -152,8 +152,8 @@ export default function Schedule() {
 
                       {/* Pooja Information */}
                       {event.highlights && (
-                        <div className="rounded-r-lg border-l-3 border-primary bg-primaryLight/20 p-3">
-                          <p className="font-satoshi-medium text-sm text-primary">
+                        <div className="rounded-r-lg border-l-3 border-primary bg-primaryLight/20 p-2 sm:p-3">
+                          <p className="font-satoshi-medium text-xs sm:text-sm text-primary">
                             <span className="font-semibold">Highlights:</span> {event.highlights}
                           </p>
                         </div>
@@ -226,9 +226,41 @@ export default function Schedule() {
               </div>
             </div>
 
+            {/* WhatsApp Kids Community Link - Above Safety Notice */}
+            <motion.div
+              className="mt-auto mb-6 px-6 py-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                  <svg className="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.86 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
+                  </svg>
+                </div>
+                <h4 className="font-satoshi-bold text-lg text-blue-800">Kids & Family Events</h4>
+              </div>
+              <p className="font-satoshi-regular text-blue-700 mb-3 leading-relaxed">
+                Stay updated about kids events and family activities by joining our WhatsApp community!
+              </p>
+              <a
+                href="https://rktdallas.live/kids-community"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-satoshi-medium transition-all duration-200 hover:scale-105"
+              >
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.86 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
+                </svg>
+                Join Kids Community
+              </a>
+            </motion.div>
+
             {/* Safety Notice - Bottom of right column */}
             <motion.div
-              className="mt-auto pt-12 px-6 pb-6 bg-red-50 border-l-4 border-red-500 rounded-r-lg"
+              className="px-6 pb-6 bg-red-50 border-l-4 border-red-500 rounded-r-lg"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -248,21 +280,53 @@ export default function Schedule() {
           </div>
         </div>
 
+        {/* WhatsApp Kids Community Link - Mobile Only */}
+        <motion.div
+          className="mt-12 sm:mt-16 p-4 sm:p-6 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg lg:hidden"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="flex items-center gap-3 mb-3">
+            <div className="w-6 h-6 sm:w-8 sm:h-8 bg-blue-100 rounded-full flex items-center justify-center">
+              <svg className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.86 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
+              </svg>
+            </div>
+            <h4 className="font-satoshi-bold text-base sm:text-lg text-blue-800">Kids & Family Events</h4>
+          </div>
+          <p className="font-satoshi-regular text-sm sm:text-base text-blue-700 mb-3 leading-relaxed">
+            Stay updated about kids events and family activities by joining our WhatsApp community!
+          </p>
+          <a
+            href="https://rktdallas.live/kids-community"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-3 py-2 sm:px-4 sm:py-2 rounded-lg font-satoshi-medium text-sm sm:text-base transition-all duration-200 hover:scale-105"
+          >
+            <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.86 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
+            </svg>
+            Join Kids Community
+          </a>
+        </motion.div>
+
         {/* Safety Notice - Mobile Only */}
         <motion.div
-          className="mt-16 p-6 bg-red-50 border-l-4 border-red-500 rounded-r-lg lg:hidden"
+          className="mt-4 sm:mt-6 p-4 sm:p-6 bg-red-50 border-l-4 border-red-500 rounded-r-lg lg:hidden"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
           <div className="flex items-start">
-            <div className="text-2xl mr-3">🚫</div>
+            <div className="text-xl sm:text-2xl mr-3">🚫</div>
             <div>
-              <h4 className="font-satoshi-bold text-lg text-red-800 mb-2">
+              <h4 className="font-satoshi-bold text-base sm:text-lg text-red-800 mb-2">
                 No Outside (non-city-approved) Fireworks Allowed
               </h4>
-              <p className="font-satoshi-regular text-red-700 leading-relaxed">
+              <p className="font-satoshi-regular text-sm sm:text-base text-red-700 leading-relaxed">
                 For everyone&apos;s safety, only authorized fireworks are permitted during the show. Thank you for your
                 cooperation.
               </p>
