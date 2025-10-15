@@ -42,8 +42,8 @@ export default function RootLayout({
             "@type": "Organization",
             "name": "Radha Krishna Temple",
             "url": "https://www.radhakrishnatemple.net/",
-            "image": "https://www.radhakrishnatemple.net/images/schedule-main.jpg",
-            "logo": "https://www.radhakrishnatemple.net/sites/default/files/logo.png",
+            "image": "https://www.radhakrishnatemple.net/donation/images/schedule-main.jpg",
+            "logo": "https://www.radhakrishnatemple.net/donation/favicon.ico",
             "description": "Radha Krishna Temple is a spiritual and cultural center dedicated to devotion, community service, and spiritual enlightenment through various events and activities.",
             "address": {
               "@type": "PostalAddress",
