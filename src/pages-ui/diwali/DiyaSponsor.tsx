@@ -123,7 +123,10 @@ export default function DiyaSponsor({ onSponsorClick }: DiyaSponsorProps) {
   };
 
   return (
-    <div className="py-8 bg-gradient-to-br from-primaryLight/10 via-gold/5 to-primaryDark/10" id="diya-sponsor">
+    <div
+      className="py-8 bg-gradient-to-br from-primaryLight/10 via-gold/5 to-primaryDark/10 scroll-mt-12 md:scroll-mt-24"
+      id="diya-sponsor"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
         <div className="text-center mb-6">

@@ -54,7 +54,7 @@ const sevaOpportunities = [
 
 export default function Volunteer() {
   return (
-    <section id="volunteer" className="py-16 bg-primaryLight">
+    <section id="seva" className="py-16 bg-primaryLight scroll-mt-12 md:scroll-mt-24">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <motion.div
