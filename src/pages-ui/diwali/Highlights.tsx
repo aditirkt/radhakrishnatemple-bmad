@@ -49,7 +49,7 @@ const highlights: Highlight[] = [
     image: `${IMAGE_BASE_PATH}/diwali/workshop-graphic.png`,
     title: 'Kids Diwali Workshop (Oct 17)',
     description:
-      'Join our special workshop! Activities: Color & Decorate a Diya, Make a Divine Plane for Sita Ram, Learn about the 5 days of Diwali. Two sessions at 5:00 PM & 6:15 PM. Workshop fee $5/kit at check-in.',
+      'Join our special workshop! Activities: Color & Decorate a Diya, Make a Divine Plane for Sita Ram, Learn about the 5 days of Diwali. Two sessions at 5:00 PM & 6:00 PM. Workshop fee $5/kit at check-in.',
     link: 'https://rktdallas.live/kids-activities',
     linkText: 'Register for Workshop',
   },
