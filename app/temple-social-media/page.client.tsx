@@ -13,6 +13,7 @@ import FacebookSection from '@/pages-ui/temple-social-media/FacebookSection';
 import TwitterSection from '@/pages-ui/temple-social-media/TwitterSection';
 import WhatsappSection from '@/pages-ui/temple-social-media/WhatsappSection';
 import CTASection from '@/pages-ui/temple-social-media/CTASection';
+
 import { SocialMediaSchemas } from './page.server';
 
 export default function SocialMediaPageClient() {
