@@ -1,11 +1,13 @@
 import React from 'react';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 export default function HeroSection() {
   return (
     <section
       className="relative min-h-[80vh] md:min-h-[90vh] flex items-center justify-center bg-cover bg-center"
       style={{
-        backgroundImage: `url(${process.env.NEXT_PUBLIC_IMAGE_URL}/images/temple.jpg)`,
+        backgroundImage: `url(${IMAGE_BASE_PATH}/images/temple.jpg)`,
       }}
     >
       {/* Minimal Overlay */}
