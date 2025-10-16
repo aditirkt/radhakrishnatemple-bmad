@@ -39,6 +39,11 @@ const SponsorsSection: React.FC = () => {
       name: 'Gupta Agarwal',
       src: `${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/sponsors/Gupta-Agarwal-Charity.jpg`,
     },
+    {
+      id: 6,
+      name: 'Universal Green Developers',
+      src: `${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/sponsors/universal-green-developers.jpg`,
+    },
   ];
 
   // Memoize values to prevent dependency array changes
