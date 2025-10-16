@@ -52,7 +52,7 @@ function DiwaliPageContent() {
       <BlogSection />
       {/* <UpcomingEvents /> */}
       <VendorSection />
-      <SponsorsSection />
+      <SponsorsSection event="diwali" />
       <FAQ />
       <Footer />
     </div>

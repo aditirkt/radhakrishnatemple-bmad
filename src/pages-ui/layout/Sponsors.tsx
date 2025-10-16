@@ -5,15 +5,20 @@ interface Sponsor {
   id: number;
   name: string;
   src: string;
+  events?: string[]; // Optional: if specified, sponsor only shows for these events
 }
 
-const SponsorsSection: React.FC = () => {
+interface SponsorsSectionProps {
+  event?: string; // Optional: event name to filter sponsors by
+}
+
+const SponsorsSection: React.FC<SponsorsSectionProps> = ({ event }) => {
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const [position, setPosition] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   // Example sponsor logos
-  const sponsors: Sponsor[] = [
+  const allSponsors: Sponsor[] = [
     /*{
       id: 1,
       name: 'Patel Brothers',
@@ -41,10 +46,21 @@ const SponsorsSection: React.FC = () => {
     },
     {
       id: 6,
-      name: 'Universal Green Developers',
-      src: `${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/sponsors/universal-green-developers.jpg`,
+      name: 'UGD',
+      src: `${process.env.NEXT_PUBLIC_IMAGE_URL || ''}/sponsors/UGD Logo.jpg`,
+      events: ['diwali'], // Only show for Diwali event
     },
   ];
+
+  // Filter sponsors based on event prop
+  const sponsors = useMemo(() => {
+    if (!event) {
+      // If no event specified, show sponsors without event restrictions
+      return allSponsors.filter((sponsor) => !sponsor.events);
+    }
+    // Show sponsors without event restrictions OR sponsors for this specific event
+    return allSponsors.filter((sponsor) => !sponsor.events || sponsor.events.includes(event));
+  }, [event]);
 
   // Memoize values to prevent dependency array changes
   const shouldShowCarousel = useMemo(() => sponsors.length > 4, [sponsors.length]);
