@@ -9,6 +9,8 @@ import { useBlockScroll } from '@/hooks/use-block-scroll';
 
 import { SignInView } from './sign-in-view';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 export const Modal: FC = () => {
   const { open, view, handleModalOpen } = useModalStore();
   const router = useRouter();
@@ -45,12 +47,7 @@ export const Modal: FC = () => {
           }}
           className="absolute right-6 top-6 size-12 cursor-pointer rounded-[100px] bg-[#FBE5C4]/[.4] p-3.5 hover:bg-[#FBE5C4]/[.5]"
         >
-          <Image
-            src={`${process.env.NEXT_PUBLIC_IMAGE_URL ?? ''}/icons/close.svg`}
-            alt="close"
-            width={20}
-            height={20}
-          />
+          <Image src={`${IMAGE_BASE_PATH}/icons/close.svg`} alt="close" width={20} height={20} />
         </div>
         {views[view]}
       </div>

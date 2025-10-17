@@ -13,6 +13,8 @@ import { useIsMount } from '@/hooks/use-is-mount';
 
 import { ArrowDownIcon } from '../icons/arrow-down';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 const DropdownIndicator = <T,>(props: DropdownIndicatorProps<T>) => {
   return (
     <components.DropdownIndicator {...props}>
@@ -27,14 +29,7 @@ const Option = <T,>(props: OptionProps<T, false>) => {
     <components.Option {...props}>
       <div className="flex cursor-pointer items-center gap-2.5 rounded-2xl px-5 py-3 hover:bg-gray-50">
         <div className="size-5 rounded-full border border-warm-gray">
-          {isSelected && (
-            <Image
-              src={`${process.env.NEXT_PUBLIC_IMAGE_URL ?? ''}/icons/radio-checked.svg`}
-              alt=""
-              width={20}
-              height={20}
-            />
-          )}
+          {isSelected && <Image src={`${IMAGE_BASE_PATH}/icons/radio-checked.svg`} alt="" width={20} height={20} />}
         </div>
         <span className="font-satoshi-medium text-base text-heading">{props.label}</span>
       </div>

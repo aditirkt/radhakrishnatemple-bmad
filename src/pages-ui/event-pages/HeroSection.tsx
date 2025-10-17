@@ -10,6 +10,8 @@ import { format, parseISO, isPast, isToday } from 'date-fns';
 import { useEventData } from '@/modules/events/context/EventContext';
 import { LiveStreamScheduleItem } from '@/types/event'; // Import the type from the central type definition
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 // Define props interface
 export interface HeroSectionProps {
   eventData?: {
@@ -32,8 +34,8 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
   // Extract values from props with fallbacks
   const title = eventData?.EventTitle || 'Celebration';
   const subtitle = eventData?.EventSubtitle || 'At Radha Krishna Temple of Dallas';
-  const defaultDesktopBanner = `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/banner.jpeg`;
-  const defaultMobileBanner = `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/banner-mobile.jpeg`;
+  const defaultDesktopBanner = `${IMAGE_BASE_PATH}/images/banner.jpeg`;
+  const defaultMobileBanner = `${IMAGE_BASE_PATH}/images/banner-mobile.jpeg`;
 
   // Initialize background image with fallback
   const [bgImage, setBgImage] = useState(defaultDesktopBanner);

@@ -11,6 +11,8 @@ import { motion, useTransform, useScroll } from 'framer-motion';
 // Import as GsapAnimation to fix import/no-named-as-default warning
 import gsap from 'gsap';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 {
   /*const formatDate = (dateString: string) => {
   // Convert to CST (UTC-6)
@@ -53,11 +55,7 @@ const MobileImageSection = ({ images }: { images: string[] }) => {
     <div className="flex gap-4">
       {images.map((image, index) => (
         <div key={index} className="w-1/2 overflow-hidden rounded-lg shadow-lg h-48">
-          <img
-            src={process.env.NEXT_PUBLIC_IMAGE_URL + image}
-            alt="Event Image"
-            className="w-full h-full object-cover"
-          />
+          <img src={`${IMAGE_BASE_PATH}${image}`} alt="Event Image" className="w-full h-full object-cover" />
         </div>
       ))}
     </div>

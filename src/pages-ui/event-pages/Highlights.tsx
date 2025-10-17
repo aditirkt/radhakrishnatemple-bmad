@@ -4,6 +4,8 @@ import React from 'react';
 
 import Image from 'next/image';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 // Interface for the data structure expected by the component
 interface ContentItem {
   __component: string;
@@ -186,9 +188,7 @@ export default function HighlightsSection({ eventData, eventSlug }: { eventData?
             >
               <div className="relative h-16 w-16 sm:h-20 sm:w-20">
                 <Image
-                  src={
-                    item.Image?.data?.attributes?.url || process.env.NEXT_PUBLIC_IMAGE_URL + '/images/default-icon.png'
-                  }
+                  src={item.Image?.data?.attributes?.url || `${IMAGE_BASE_PATH}/images/default-icon.png`}
                   alt={item.Title}
                   width={80}
                   height={80}

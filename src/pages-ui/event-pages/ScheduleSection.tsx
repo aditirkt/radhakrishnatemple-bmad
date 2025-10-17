@@ -11,6 +11,8 @@ import { format, parseISO } from 'date-fns';
 
 import { EventData, LiveStreamScheduleItem } from '@/types/event';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 // Enhanced EventData interface that includes Details property
 interface EnhancedEventData extends EventData {
   Details?: string;
@@ -408,7 +410,7 @@ const ScheduleSection: React.FC<ScheduleSectionProps> = ({ eventData }) => {
                 className="relative h-64 overflow-hidden rounded-[50px] shadow-xl transition-all duration-700 ease-out hover:scale-105 sm:h-80 md:h-full"
               >
                 <img
-                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/schedule-main-2.jpg`}
+                  src={`${IMAGE_BASE_PATH}/images/schedule-main-2.jpg`}
                   alt="Event Celebration"
                   className="h-64 sm:h-80 md:h-96 w-full object-cover object-bottom"
                 />
@@ -449,7 +451,7 @@ const ScheduleSection: React.FC<ScheduleSectionProps> = ({ eventData }) => {
             <div className="relative mb-10">
               <div className="aspect-[4/3] md:aspect-[3/4] overflow-hidden rounded-[50px]">
                 <img
-                  src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/schedule-main.jpg`}
+                  src={`${IMAGE_BASE_PATH}/images/schedule-main.jpg`}
                   alt="Event Celebration"
                   className="size-full object-cover transition-transform duration-700 hover:scale-105"
                 />

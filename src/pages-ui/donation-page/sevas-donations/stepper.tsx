@@ -2,6 +2,8 @@ import { FC } from 'react';
 
 import Image from 'next/image';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 //import { useBreakpoint } from './hooks/use-breakpoint';
 
 interface StepperProps {
@@ -56,12 +58,7 @@ export const Stepper: FC<StepperProps> = ({ steps, activeStep, className, id }) 
                   `}
                 >
                   {currentStep < activeStep ? (
-                    <Image
-                      alt="check"
-                      height={24}
-                      width={24}
-                      src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/icons/tick.svg`}
-                    />
+                    <Image alt="check" height={24} width={24} src={`${IMAGE_BASE_PATH}/icons/tick.svg`} />
                   ) : (
                     index + 1
                   )}

@@ -357,11 +357,22 @@ export const CompactUpcomingEvents = () => {
 
                     {/* Learn More Icon - Right aligned */}
                     <div className="ml-auto">
-                      {event.attributes.WebsiteURL ? (
+                      {(event.attributes.WebsiteURL && event.attributes.WebsiteURL.trim()) ||
+                      (event.attributes.EventURLSlug && event.attributes.EventURLSlug.trim()) ? (
                         <Link
-                          href={event.attributes.WebsiteURL}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href={
+                            event.attributes.WebsiteURL && event.attributes.WebsiteURL.trim()
+                              ? event.attributes.WebsiteURL
+                              : `/${event.attributes.EventURLSlug}`
+                          }
+                          target={
+                            event.attributes.WebsiteURL && event.attributes.WebsiteURL.trim() ? '_blank' : '_self'
+                          }
+                          rel={
+                            event.attributes.WebsiteURL && event.attributes.WebsiteURL.trim()
+                              ? 'noopener noreferrer'
+                              : undefined
+                          }
                           className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary hover:bg-brightGold transition-colors"
                           aria-label="Learn more about this event"
                         >

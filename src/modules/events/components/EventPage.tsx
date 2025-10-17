@@ -92,7 +92,7 @@ export default function EventPage({ eventSlug }: { eventSlug: string }) {
       setEventData(data);
 
       // Set YouTube URL for Sunday Satsang events
-      if (eventSlug === 'sunday-satsang') {
+      if (eventSlug === 'sunday-satsang' || eventSlug === 'RKT-Weekly-Satsang') {
         // Try to get iframe URL from schedule data first
         let iframeUrl = 'https://www.youtube.com/embed/73Gl2MYDm8o?si=p1Mvr2ikWS7yjuNf'; // fallback
 

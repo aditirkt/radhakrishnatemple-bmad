@@ -5,6 +5,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { format } from 'date-fns';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 interface ScheduleItem {
   Date: string;
   StartTime: string;
@@ -346,7 +348,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({ uuid, schedule = []
           <div className="hidden md:block md:w-1/2">
             <div className="flex h-full w-full items-center justify-center">
               <img
-                src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-2.JPG`}
+                src={`${IMAGE_BASE_PATH}/images/description-section-2.JPG`}
                 alt="Event Registration"
                 className="max-h-full max-w-full rounded-[50px] object-contain shadow-lg"
                 width={500}
