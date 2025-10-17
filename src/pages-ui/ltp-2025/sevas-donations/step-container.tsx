@@ -19,12 +19,14 @@ import { HandleFormValues, PaymentService } from './types';
 import { SuccessDonation } from './success-donation';
 import { validatePersonalInformation } from './validation';
 import { Button } from './ui/button/button';
+import { useAuthStore } from '@/zustand/auth-store';
 
 interface StepContainerProps extends Pick<SevaOpportunitiesProps, 'eventSevas' | 'slug'> {
   id: string;
 }
 
 export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
+  const { accessToken } = useAuthStore();
   const successRef = useRef<null | HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(1);
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
@@ -89,10 +91,13 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
       try {
         const {
           data: { clientSecret },
-        } = await createSevaOpportunitiesPayment({
-          ...params,
-          slug,
-        });
+        } = await createSevaOpportunitiesPayment(
+          {
+            ...params,
+            slug,
+          },
+          accessToken,
+        );
 
         setClientSecret(clientSecret);
         setActiveStep(activeStep + 1);
