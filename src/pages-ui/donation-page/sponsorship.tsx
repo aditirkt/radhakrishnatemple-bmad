@@ -10,6 +10,8 @@ import { SevaOpportunities } from './sevas-donations/seva-opportunities';
 import { EventData, Seva } from './sevas-donations/types';
 import { api } from './sevas-donations/api/axios';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 type SevasData = {
   uuid: string;
   sevas: Seva[];
@@ -43,7 +45,7 @@ function EventBanner({
     <section
       className="relative h-[700px] flex items-center justify-center rounded-b-[50px] px-4 sm:px-12 mb-12"
       style={{
-        backgroundImage: `url('${`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/kirtans.jpg`}')`,
+        backgroundImage: `url('${IMAGE_BASE_PATH}/images/kirtans.jpg')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center bottom',
         backgroundRepeat: 'no-repeat',

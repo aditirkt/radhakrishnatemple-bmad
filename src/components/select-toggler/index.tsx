@@ -5,6 +5,8 @@ import parse from 'html-react-parser';
 
 import { cn } from '@/utils/tailwind';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 export interface SelectTogglerProps extends InputHTMLAttributes<HTMLInputElement> {
   text: string | ReactElement | ReturnType<typeof parse>;
   checked: boolean;
@@ -21,13 +23,7 @@ export const SelectToggler: FC<SelectTogglerProps> = (props) => {
           props.className,
         )}
       >
-        <Image
-          src={`${process.env.NEXT_PUBLIC_IMAGE_URL ?? ''}/icons/tick.svg`}
-          alt="tick"
-          fill
-          sizes="100%"
-          className="p-0.5"
-        />
+        <Image src={`${IMAGE_BASE_PATH}/icons/tick.svg`} alt="tick" fill sizes="100%" className="p-0.5" />
       </div>
       <input {...props} className="hidden" />
       {props.text}

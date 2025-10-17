@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 export default function MothersDaySpecial() {
   const [isClient, setIsClient] = useState(false);
   const [isMothersDayActive, setIsMothersDayActive] = useState(false);
@@ -22,23 +24,23 @@ export default function MothersDaySpecial() {
   // Carousel images for Mother's Day
   const carouselImages = [
     {
-      src: `${process.env.NEXT_PUBLIC_IMAGE_URL}/mothers-day/mothers-day-thali-1.webp`,
+      src: `${IMAGE_BASE_PATH}/mothers-day/mothers-day-thali-1.webp`,
       alt: "Mother's Day Special Thali",
     },
     {
-      src: `${process.env.NEXT_PUBLIC_IMAGE_URL}/mothers-day/mothers-day-thali-2.webp`,
+      src: `${IMAGE_BASE_PATH}/mothers-day/mothers-day-thali-2.webp`,
       alt: "Mother's Day Special Thali",
     },
     {
-      src: `${process.env.NEXT_PUBLIC_IMAGE_URL}/mothers-day/mothers-day-thali-3.webp`,
+      src: `${IMAGE_BASE_PATH}/mothers-day/mothers-day-thali-3.webp`,
       alt: "Mother's Day Celebration",
     },
     {
-      src: `${process.env.NEXT_PUBLIC_IMAGE_URL}/mothers-day/mothers-day-thali-4.webp`,
+      src: `${IMAGE_BASE_PATH}/mothers-day/mothers-day-thali-4.webp`,
       alt: "Mother's Day Celebration",
     },
     {
-      src: `${process.env.NEXT_PUBLIC_IMAGE_URL}/mothers-day/mothers-day-thali-5.webp`,
+      src: `${IMAGE_BASE_PATH}/mothers-day/mothers-day-thali-5.webp`,
       alt: "Mother's Day Celebration",
     },
   ];

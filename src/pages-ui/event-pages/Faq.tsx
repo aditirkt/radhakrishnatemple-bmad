@@ -1,6 +1,8 @@
 'use client';
 import React, { useState } from 'react';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 // Define the structure of a FAQ item
 interface FAQItem {
   id?: number;
@@ -40,7 +42,7 @@ const FAQSection: React.FC<FAQSectionProps> = ({ eventData }) => {
         <div className="flex flex-col md:flex-row md:items-center md:space-x-8">
           <div className="w-full md:w-2/5 flex justify-center">
             <img
-              src={process.env.NEXT_PUBLIC_IMAGE_URL + '/images/section-image-1.JPG'}
+              src={`${IMAGE_BASE_PATH}/images/section-image-1.JPG`}
               alt="Common Image for FAQs"
               className="w-full h-auto rounded-[50px]"
             />
