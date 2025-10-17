@@ -81,7 +81,7 @@ export default function EventPageClient({ eventSlug, eventData: initialData, you
           eventSlug={eventSlug}
         />
         {/* Show broadcast section only for sunday-satsang events */}
-        {eventSlug === 'sunday-satsang' && (
+        {(eventSlug === 'sunday-satsang' || eventSlug === 'RKT-Weekly-Satsang') && (
           <BroadcastSection
             youtubeUrl={youtubeUrl || 'https://www.youtube.com/embed/73Gl2MYDm8o?si=p1Mvr2ikWS7yjuNf'}
           />
