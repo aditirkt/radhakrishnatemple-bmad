@@ -1,8 +1,10 @@
-import { toast } from 'react-toastify';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import { SevaTable } from './table';
+import { toast } from 'react-toastify';
 
+import { useAuthStore } from '@/zustand/auth-store';
+
+import { SevaTable } from './table';
 import {
   initialErrors,
   initialValuesSevas,
@@ -25,6 +27,7 @@ interface StepContainerProps extends Pick<SevaOpportunitiesProps, 'eventSevas' |
 }
 
 export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
+  const { accessToken } = useAuthStore();
   const successRef = useRef<null | HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(1);
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
@@ -89,10 +92,13 @@ export const StepContainer = ({ eventSevas, id, slug }: StepContainerProps) => {
       try {
         const {
           data: { clientSecret },
-        } = await createSevaOpportunitiesPayment({
-          ...params,
-          slug,
-        });
+        } = await createSevaOpportunitiesPayment(
+          {
+            ...params,
+            slug,
+          },
+          accessToken,
+        );
 
         setClientSecret(clientSecret);
         setActiveStep(activeStep + 1);

@@ -21,9 +21,17 @@ export type SevaOpportunitiesParams = {
   currency: string;
 };
 
-export const createSevaOpportunitiesPayment = async (params: SevaOpportunitiesParams) => {
+export const createSevaOpportunitiesPayment = async (params: SevaOpportunitiesParams, token: string | null) => {
+  const config = token
+    ? {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    : undefined;
+
   return api.post<{
     clientSecret: string;
     approvalUrl: string;
-  }>('/seva-opportunities/payment', params);
+  }>('/seva-opportunities/payment', params, config);
 };
