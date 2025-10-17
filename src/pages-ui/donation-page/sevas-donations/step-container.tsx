@@ -20,6 +20,7 @@ import { HandleFormValues, PaymentService } from './types';
 import { SuccessDonation } from './success-donation';
 import { validatePersonalInformation } from './validation';
 import { Button } from './ui/button/button';
+import { useAuthStore } from '@/zustand/auth-store';
 
 interface StepContainerProps extends Pick<SevaOpportunitiesProps, 'eventSevas' | 'slug' | 'preselectedSeva'> {
   id: string;
@@ -31,6 +32,7 @@ export enum CurrencyCode {
 }
 
 export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepContainerProps) => {
+  const { accessToken } = useAuthStore();
   const successRef = useRef<null | HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(1);
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
@@ -165,7 +167,7 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
       // Debug: Log current quantities state
       console.log('Current quantities state:', quantities);
       console.log('User choice items:', Array.from(userChoiseItems));
-      
+
       const params: SevaOpportunitiesParams = {
         contactDetails,
         comment: enhancedComment,
@@ -174,10 +176,10 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
           const seva = eventSevas.find((seva) => seva.id === id);
           const isDiya = seva && isDiyaSeva(seva.Title);
           const quantity = isDiya ? quantities.get(id) || 1 : 1;
-          
+
           // Debug logging
           console.log('Seva ID:', id, 'Title:', seva?.Title, 'Is Diya:', isDiya, 'Quantity:', quantity);
-          
+
           return {
             sevaOpportunityId: id,
             quantity: quantity,
@@ -185,17 +187,20 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
         }),
         currency: selectedCurrency,
       };
-      
+
       // Debug: Log final params
       console.log('Final payment params:', params);
 
       try {
         const {
           data: { clientSecret },
-        } = await createSevaOpportunitiesPayment({
-          ...params,
-          slug,
-        });
+        } = await createSevaOpportunitiesPayment(
+          {
+            ...params,
+            slug,
+          },
+          accessToken,
+        );
 
         setClientSecret(clientSecret);
         setActiveStep(activeStep + 1);
