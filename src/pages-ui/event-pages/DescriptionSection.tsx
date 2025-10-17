@@ -123,7 +123,7 @@ eventData.StartTime && eventData.EndTime && isSameDay(new Date(eventData.StartTi
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
                   <img
-                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-1.webp`}
+                    src={`${IMAGE_BASE_PATH}/images/description-section-1.webp`}
                     alt="Speaker"
                     className="w-full h-full object-cover"
                   />
@@ -135,7 +135,7 @@ eventData.StartTime && eventData.EndTime && isSameDay(new Date(eventData.StartTi
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
                   <img
-                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-2.JPG`}
+                    src={`${IMAGE_BASE_PATH}/images/description-section-2.JPG`}
                     alt="Speaker"
                     className="w-full h-full object-cover"
                   />
@@ -168,7 +168,7 @@ eventData.StartTime && eventData.EndTime && isSameDay(new Date(eventData.StartTi
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
                   <img
-                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-3.jpg`}
+                    src={`${IMAGE_BASE_PATH}/images/description-section-3.jpg`}
                     alt="Speaker"
                     className="w-full h-full object-top"
                   />
@@ -180,7 +180,7 @@ eventData.StartTime && eventData.EndTime && isSameDay(new Date(eventData.StartTi
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
                   <img
-                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-4.webp`}
+                    src={`${IMAGE_BASE_PATH}/images/description-section-4.webp`}
                     alt="Speaker"
                     className="w-full h-full object-cover"
                   />
