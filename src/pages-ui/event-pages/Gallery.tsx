@@ -5,6 +5,8 @@ import * as React from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 // Define types for event data and gallery images
 interface GalleryImage {
   id: number;
@@ -78,7 +80,7 @@ export function Gallery({ eventData }: GalleryProps) {
     // Create fallback images array based on data length
     const fallbackImages = Array.from(
       { length: dataLength > 0 ? dataLength : 9 },
-      (_, index) => `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/Gallery-${index + 1}.jpg`,
+      (_, index) => `${IMAGE_BASE_PATH}/images/Gallery-${index + 1}.jpg`,
     );
 
     // If we don't have gallery component data, return fallbacks
@@ -109,7 +111,7 @@ export function Gallery({ eventData }: GalleryProps) {
       }
 
       // If no usable URL is found, return a placeholder
-      return `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/placeholder.jpg`;
+      return `${IMAGE_BASE_PATH}/images/placeholder.jpg`;
     });
   }, [galleryComponent]);
 
@@ -150,7 +152,6 @@ export function Gallery({ eventData }: GalleryProps) {
                   className="h-auto max-h-[400px] w-auto object-contain rounded-3xl mx-auto"
                   loading="lazy"
                 />
-
               </div>
             ))}
           </div>

@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import { FC } from 'react';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 interface AvatarProps {
   url: string;
   size?: number;
@@ -20,11 +22,6 @@ export const Avatar: FC<AvatarProps> = ({ url, letter, size = 32 }) => {
       {letter?.toUpperCase()}
     </div>
   ) : (
-    <Image
-      src={`${process.env.NEXT_PUBLIC_IMAGE_URL ?? ''}/icons/avatar-default.svg`}
-      alt="avatar"
-      width={size}
-      height={size}
-    />
+    <Image src={`${IMAGE_BASE_PATH}/icons/avatar-default.svg`} alt="avatar" width={size} height={size} />
   );
 };

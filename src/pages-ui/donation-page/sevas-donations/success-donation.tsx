@@ -4,6 +4,8 @@ import Image from 'next/image';
 
 import { Button } from './ui/button/button';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 type SuccessDonationProps = {
   email: string;
   amount: string;
@@ -20,7 +22,13 @@ export const SuccessDonation: FC<SuccessDonationProps> = ({ email, amount, class
         ${className}
       `}
     >
-      <Image src="/icons/thank-you-icon.svg" alt="thank you" width={72} height={72} className="mb-4" />
+      <Image
+        src={`${IMAGE_BASE_PATH}/icons/thank-you-icon.svg`}
+        alt="thank you"
+        width={72}
+        height={72}
+        className="mb-4"
+      />
       <div className="mb-6 flex max-w-[560px] flex-col items-center justify-start gap-3">
         <h2 className="text-center font-ptserif text-[32px] font-bold leading-10 text-heading md:text-[40px] md:leading-[48px]">
           Thank You for Your Generous Contribution!
@@ -38,9 +46,15 @@ export const SuccessDonation: FC<SuccessDonationProps> = ({ email, amount, class
         <span className="block w-32 text-center font-satoshi-medium text-base leading-5 text-heading">
           {description}
         </span>
-        <Image src="/icons/leafes.svg" alt="leafes" width={38} height={80} className="absolute left-[-38px] top-0" />
         <Image
-          src="/icons/leafes-right.svg"
+          src={`${IMAGE_BASE_PATH}/icons/leafes.svg`}
+          alt="leafes"
+          width={38}
+          height={80}
+          className="absolute left-[-38px] top-0"
+        />
+        <Image
+          src={`${IMAGE_BASE_PATH}/icons/leafes-right.svg`}
           alt="leafes"
           width={38}
           height={80}

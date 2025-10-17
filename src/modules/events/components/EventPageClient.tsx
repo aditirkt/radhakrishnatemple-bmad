@@ -15,7 +15,7 @@ import FAQSection from '@/pages-ui/event-pages/Faq';
 import GalleryComponent from '@/pages-ui/event-pages/Gallery';
 import SponsorsSection from '@/pages-ui/layout/Sponsors';
 import ScheduleSection from '@/pages-ui/event-pages/ScheduleSection';
-import UpcomingEvents from '@/pages-ui/event-pages/UpcomingEvents'; // Or use { UpcomingEvents } if it's a named export
+import UpcomingEvents from '@/pages-ui/layout/UpcomingEvents'; // Or use { UpcomingEvents } if it's a named export
 import BroadcastSection from '@/pages-ui/event-pages/broadcast';
 import { EventData } from '@/types/event';
 
@@ -81,7 +81,7 @@ export default function EventPageClient({ eventSlug, eventData: initialData, you
           eventSlug={eventSlug}
         />
         {/* Show broadcast section only for sunday-satsang events */}
-        {eventSlug === 'sunday-satsang' && (
+        {(eventSlug === 'sunday-satsang' || eventSlug === 'RKT-Weekly-Satsang') && (
           <BroadcastSection
             youtubeUrl={youtubeUrl || 'https://www.youtube.com/embed/73Gl2MYDm8o?si=p1Mvr2ikWS7yjuNf'}
           />

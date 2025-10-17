@@ -11,6 +11,8 @@ import { motion, useTransform, useScroll } from 'framer-motion';
 // Import as GsapAnimation to fix import/no-named-as-default warning
 import gsap from 'gsap';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 {
   /*const formatDate = (dateString: string) => {
   // Convert to CST (UTC-6)
@@ -53,11 +55,7 @@ const MobileImageSection = ({ images }: { images: string[] }) => {
     <div className="flex gap-4">
       {images.map((image, index) => (
         <div key={index} className="w-1/2 overflow-hidden rounded-lg shadow-lg h-48">
-          <img
-            src={process.env.NEXT_PUBLIC_IMAGE_URL + image}
-            alt="Event Image"
-            className="w-full h-full object-cover"
-          />
+          <img src={`${IMAGE_BASE_PATH}${image}`} alt="Event Image" className="w-full h-full object-cover" />
         </div>
       ))}
     </div>
@@ -125,7 +123,7 @@ eventData.StartTime && eventData.EndTime && isSameDay(new Date(eventData.StartTi
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
                   <img
-                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-1.webp`}
+                    src={`${IMAGE_BASE_PATH}/images/description-section-1.webp`}
                     alt="Speaker"
                     className="w-full h-full object-cover"
                   />
@@ -137,7 +135,7 @@ eventData.StartTime && eventData.EndTime && isSameDay(new Date(eventData.StartTi
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
                   <img
-                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-2.JPG`}
+                    src={`${IMAGE_BASE_PATH}/images/description-section-2.JPG`}
                     alt="Speaker"
                     className="w-full h-full object-cover"
                   />
@@ -170,7 +168,7 @@ eventData.StartTime && eventData.EndTime && isSameDay(new Date(eventData.StartTi
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
                   <img
-                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-3.jpg`}
+                    src={`${IMAGE_BASE_PATH}/images/description-section-3.jpg`}
                     alt="Speaker"
                     className="w-full h-full object-top"
                   />
@@ -182,7 +180,7 @@ eventData.StartTime && eventData.EndTime && isSameDay(new Date(eventData.StartTi
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
                   <img
-                    src={process.env.NEXT_PUBLIC_IMAGE_URL + `/images/description-section-4.webp`}
+                    src={`${IMAGE_BASE_PATH}/images/description-section-4.webp`}
                     alt="Speaker"
                     className="w-full h-full object-cover"
                   />
