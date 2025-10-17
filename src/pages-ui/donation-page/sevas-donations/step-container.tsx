@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { toast } from 'react-toastify';
 
-import { SevaTable } from './Cards';
+import { useAuthStore } from '@/zustand/auth-store';
 
+import { SevaTable } from './Cards';
 import {
   initialErrors,
   initialValuesSevas,
@@ -20,7 +21,6 @@ import { HandleFormValues, PaymentService } from './types';
 import { SuccessDonation } from './success-donation';
 import { validatePersonalInformation } from './validation';
 import { Button } from './ui/button/button';
-import { useAuthStore } from '@/zustand/auth-store';
 
 interface StepContainerProps extends Pick<SevaOpportunitiesProps, 'eventSevas' | 'slug' | 'preselectedSeva'> {
   id: string;
