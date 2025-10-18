@@ -28,7 +28,7 @@ const scheduleData = [
     time: '4:00 PM - 10:00 PM',
     title: 'Diwali Mela',
     description:
-      '• 10:00 AM: Online Interactive Session\n• 6:00 PM: Dhanteras - Mahalakshmi Pooja/Gold Pooja\n• 7:30 PM: Diwali Family Celebration (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Cultural Program\n  - Fireworks Display',
+      '• 10:00 AM: Online Interactive Session\n• 5:00 PM: Ram Leela - Grand Show\n• 6:00 PM: Dhanteras - Mahalakshmi Pooja/Gold Pooja\n• 7:30 PM: Diwali Family Celebration (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Cultural Program\n  - Fireworks Display',
     location: 'Temple Grounds & Main Temple Hall',
     type: 'Cultural & Main Event',
     highlights:
@@ -39,7 +39,7 @@ const scheduleData = [
     time: '4:00 PM - 10:00 PM',
     title: 'Diwali Mela',
     description:
-      '• 10:30 AM: Diwali Special Satsang\n• 2:00 PM: Open Stage\n• 5:00 PM: Ram Leela - Grand Show\n• 6:00 PM: 11,111 Diyas\n• 6:00 PM: **1008 Hanuman Chalisa Chanting**\n• 7:00 PM: Diwali Family Celebration (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Sit Ram Procession\n  - Fireworks Display',
+      '• 10:30 AM: Diwali Special Satsang\n• 2:00 PM: Open Stage\n• 6:00 PM: 11,111 Diyas\n• 6:00 PM: **1008 Hanuman Chalisa Chanting**\n• 7:00 PM: Diwali Family Celebration (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Sit Ram Procession\n  - Fireworks Display',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Spiritual & Special Event',
     highlights:
