@@ -156,8 +156,8 @@ export default function GallerySection() {
         <div className="text-center mt-16" data-aos="fade-up" data-aos-delay="300">
           <h3 className="font-marcellus text-3xl md:text-4xl text-heading mb-6">Be Part of Something Beautiful</h3>
           <p className="font-satoshi-regular text-lg text-primary-text max-w-2xl mx-auto mb-8">
-            Don't miss out on these incredible moments. Follow us on social media to stay updated with all our upcoming
-            events and celebrations.
+            Don&apos;t miss out on these incredible moments. Follow us on social media to stay updated with all our
+            upcoming events and celebrations.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
