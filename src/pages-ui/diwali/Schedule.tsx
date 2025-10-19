@@ -39,7 +39,7 @@ const scheduleData = [
     time: '4:00 PM - 10:00 PM',
     title: 'Diwali Mela',
     description:
-      '• 10:30 AM: Diwali Special Satsang\n• 2:00 PM: Open Stage\n• 6:00 PM: 11,111 Diyas\n• 6:00 PM: **1008 Hanuman Chalisa Chanting**\n• 7:00 PM: Diwali Family Celebration (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Sit Ram Procession\n  - Fireworks Display',
+      '• 10:30 AM: Diwali Special Satsang\n• 2:00 PM: Open Stage\n• 6:00 PM: Kids Workshop - Make Clay Hanuman, Learn Hanuman Chalisa, Group Chanting in courtyard\n• 6:00 PM: 11,111 Diyas\n• 6:00 PM: **1008 Hanuman Chalisa Chanting**\n• 7:00 PM: Diwali Family Celebration (City-approved Sparklers available at RKT)\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Sit Ram Procession\n  - Fireworks Display',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Spiritual & Special Event',
     highlights:
@@ -50,7 +50,7 @@ const scheduleData = [
     time: 'Darshan Open All Day (9:30 AM - 10:00 PM)',
     title: 'Happy Diwali! Sita Ram Abhishek & Diwali Mahapooja',
     description:
-      '• 9:30 AM to 1:00 PM: Diwali Special Hourly Archana\n• 6:00 PM: Sita Ram Abhishek\n• 6:30 PM: Diwali Mahapooja (Lakshmi Pooja/Chopda Poojan)\n• 7:30 PM: Diwali Family Celebration\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Cultural Program\n  - Grand Finale Fireworks',
+      '• 9:30 AM to 1:00 PM: Diwali Special Hourly Archana\n• 6:00 PM: Kids Workshop - Make Rangoli & Diwali Greeting Card\n• 6:00 PM: Sita Ram Abhishek\n• 6:30 PM: Diwali Mahapooja (Lakshmi Pooja/Chopda Poojan)\n• 7:30 PM: Diwali Family Celebration\n  - Family Fireworks\n  - Interactive Fun Activities\n  - Cultural Program\n  - Grand Finale Fireworks',
     location: 'Main Temple Hall & Temple Grounds',
     type: 'Main Event',
     highlights: 'Sita Ram Abhishek, Diwali Mahapooja & Diwali Family Celebration',

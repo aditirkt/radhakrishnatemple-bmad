@@ -7,6 +7,7 @@ import 'aos/dist/aos.css';
 import Navbar from '@/pages-ui/layout/Navbar';
 import Footer from '@/pages-ui/layout/Footer';
 import HeroSection from '@/pages-ui/temple-social-media/HeroSection';
+import GallerySection from '@/pages-ui/temple-social-media/GallerySection';
 import YoutubeSection from '@/pages-ui/temple-social-media/YoutubeSection';
 import InstagramSection from '@/pages-ui/temple-social-media/InstagramSection';
 import FacebookSection from '@/pages-ui/temple-social-media/FacebookSection';
@@ -25,6 +26,7 @@ export default function SocialMediaPageClient() {
     <>
       <Navbar />
       <HeroSection />
+      <GallerySection />
       <YoutubeSection />
       <InstagramSection />
       <FacebookSection />
