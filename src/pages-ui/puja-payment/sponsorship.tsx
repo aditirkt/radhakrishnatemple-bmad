@@ -177,6 +177,7 @@ export default function Sponsorship({ pujaType }: SponsorshipProps) {
       'Jayshta Shanti',
       'Moola Shanti',
       'Hiranya Shraddh Tarpan',
+      'Tarpan',
       'Yearly Shraddh',
       'Shraddh Pooja 12th/13th Day - Dwadasha Trayodasha Pind Pooja',
     ];
