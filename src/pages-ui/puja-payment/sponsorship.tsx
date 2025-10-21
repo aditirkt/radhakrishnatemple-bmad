@@ -428,7 +428,7 @@ export default function Sponsorship({ pujaType }: SponsorshipProps) {
             return null;
           })()}
 
-          {/* NAKSHATRA POOJA Section */}
+          {/* Shraddh/Tarpan Pooja Section */}
           {(() => {
             const { nakshatra } = filterPoojasByTitle(sevasData.sevas);
             const filteredNakshatra = filterSevasBySearch(nakshatra);
@@ -440,7 +440,7 @@ export default function Sponsorship({ pujaType }: SponsorshipProps) {
                     data-aos="fade-up"
                     data-aos-duration="800"
                   >
-                    NAKSHATRA POOJA
+                    Shraddh/Tarpan Pooja
                   </h3>
                   <SevaOpportunities
                     slug="puja-services"

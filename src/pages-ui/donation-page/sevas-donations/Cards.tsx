@@ -474,19 +474,21 @@ export const SevaTable = ({
                           text={''}
                         />
                         <div className="flex flex-col cursor-pointer" onClick={handleSelectItem}>
-                          <span className="text-sm lg:text-[16px] text-primaryDark font-bold ml-2 mr-2">
+                          <span
+                            className={`${eventSeva?.Title && eventSeva.Title.length > 50 ? 'text-xs' : 'text-md'} text-primaryDark font-bold ml-1 mr-1`}
+                          >
                             {eventSeva?.Title}
                           </span>
                           {/* Show date and schedule title for daily schedule sevas */}
                           {(eventSeva as SevaWithDate).date && (
-                            <span className="text-xs text-blue-600 font-semibold mx-2">
+                            <span className="text-xs text-blue-600 font-semibold mx-1">
                               {(eventSeva as SevaWithDate).formattedDate}
                             </span>
                           )}
-                          <span className="text-xs text-gray-600 mx-2">{eventSeva?.Description}</span>
+                          <span className="text-xs text-gray-600 mx-1">{eventSeva?.Description}</span>
                           {/* Counter for diya sevas */}
                           {isDiya && isSelected && (
-                            <div className="flex items-center gap-2 mt-2 mx-2">
+                            <div className="flex items-center gap-2 mt-1 mx-1">
                               <button
                                 onClick={(e) => {
                                   e.stopPropagation();
