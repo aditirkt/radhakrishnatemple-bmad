@@ -106,30 +106,6 @@ export default function MediaHeroSection() {
             <p className="font-satoshi-regular text-lg md:text-xl text-gray-600 leading-relaxed max-w-lg">
               Discover inspiring stories, spiritual insights, and temple updates through our curated media collection
             </p>
-
-            {/* Creative CTA Section */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-8">
-              <a
-                href="#content"
-                className="inline-flex items-center px-6 py-3 bg-gray-900 text-white rounded-none hover:bg-gray-800 transition-colors duration-200 font-medium group"
-              >
-                Explore Stories
-                <svg
-                  className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </a>
-              <a
-                href="https://www.radhakrishnatemple.net/newsletter"
-                className="inline-flex items-center px-6 py-3 border-2 border-gray-900 text-gray-900 rounded-none hover:bg-gray-900 hover:text-white transition-all duration-200 font-medium"
-              >
-                Subscribe
-              </a>
-            </div>
           </div>
 
           {/* Right Visual - Takes 5 columns */}
