@@ -1,10 +1,10 @@
 import { Suspense } from 'react';
 
-import Navbar from '@/pages-ui/layout/Navbar';
 import Footer from '@/pages-ui/layout/Footer';
-import MediaPageClient from './page.client';
-
+import Navbar from '@/pages-ui/layout/Navbar';
 import { getPageMetadata } from '@/utils/metatags';
+
+import MediaPageClient from './page.client';
 
 export const metadata = getPageMetadata({
   title: 'Media - Radha Krishna Temple Dallas',

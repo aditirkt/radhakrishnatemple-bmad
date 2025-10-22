@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronDown, ChevronRight } from 'lucide-react';
@@ -241,9 +242,9 @@ const Navbar = () => {
             <a href="https://www.radhakrishnatemple.net/blog/" className="hover:underline">
               Blog
             </a>
-            <a href="/media" className="hover:underline">
+            <Link href="/media" className="hover:underline">
               Media
-            </a>
+            </Link>
           </div>
           <div className="flex items-center space-x-6">
             <a href="https://www.jkyog.org/radha-krishna-bhakti-app" className="hover:underline">
@@ -471,13 +472,13 @@ const Navbar = () => {
                 >
                   Blog
                 </a>
-                <a
+                <Link
                   href="/media"
                   className="text-base text-primary font-medium"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Media
-                </a>
+                </Link>
                 <a
                   href="#social"
                   className="text-base text-primary font-medium"

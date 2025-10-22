@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
@@ -83,9 +84,9 @@ export default function MediaHeroSection() {
             {/* Breadcrumb */}
             <nav className="mb-8">
               <div className="flex items-center space-x-3 text-gray-500 text-sm font-medium">
-                <a href="/" className="hover:text-gray-900 transition-colors duration-200">
+                <Link href="/" className="hover:text-gray-900 transition-colors duration-200">
                   Home
-                </a>
+                </Link>
                 <span className="text-gray-300">→</span>
                 <span className="text-gray-900 font-semibold">Media</span>
               </div>

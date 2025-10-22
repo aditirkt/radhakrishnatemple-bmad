@@ -113,7 +113,7 @@ export default function PrintMediaSection() {
             data-aos="fade-up"
             data-aos-delay="100"
           >
-            Featured articles and coverage from newspapers and magazines highlighting our temple's impact in the
+            Featured articles and coverage from newspapers and magazines highlighting our temple&apos;s impact in the
             community
           </p>
         </div>
