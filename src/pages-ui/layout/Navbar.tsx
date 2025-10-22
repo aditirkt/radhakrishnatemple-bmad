@@ -241,6 +241,9 @@ const Navbar = () => {
             <a href="https://www.radhakrishnatemple.net/blog/" className="hover:underline">
               Blog
             </a>
+            <a href="/media" className="hover:underline">
+              Media
+            </a>
           </div>
           <div className="flex items-center space-x-6">
             <a href="https://www.jkyog.org/radha-krishna-bhakti-app" className="hover:underline">
@@ -467,6 +470,13 @@ const Navbar = () => {
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Blog
+                </a>
+                <a
+                  href="/media"
+                  className="text-base text-primary font-medium"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Media
                 </a>
                 <a
                   href="#social"
