@@ -180,6 +180,8 @@ export default function Sponsorship({ pujaType }: SponsorshipProps) {
       'Tarpan',
       'Yearly Shraddh',
       'Shraddh Pooja 12th/13th Day - Dwadasha Trayodasha Pind Pooja',
+      'Shraddh Pooja (13th, 14th day)',
+      'Varshik (yearly) Shraddh Pooja',
     ];
 
     const nakshatra = sevas.filter(
