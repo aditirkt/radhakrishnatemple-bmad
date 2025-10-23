@@ -130,7 +130,7 @@ export default function PrintMediaSection() {
           throw new Error('Failed to fetch print media data');
         }
 
-        const data = await response.json();
+        const data = (await response.json()) as StrapiApiResponse;
         const apiArticles = transformStrapiData(data);
 
         // --- KEY CHANGE: PREPEND STATIC ARTICLE ---
