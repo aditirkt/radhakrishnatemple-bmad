@@ -112,7 +112,7 @@ export default function MediaHeroSection() {
           <div className="lg:col-span-5" data-aos="fade-left" data-aos-delay="200">
             <div className="relative">
               {/* Main Image */}
-              <div className="relative h-96 lg:h-[500px] overflow-hidden">
+              <div className="relative h-96 lg:h-[500px] overflow-hidden rounded-[50px]">
                 <img
                   src={`${IMAGE_BASE_PATH}/images/temple.jpg`}
                   alt="Radha Krishna Temple"
@@ -131,8 +131,9 @@ export default function MediaHeroSection() {
               </div>
 
               {/* Decorative Elements */}
-              <div className="absolute -top-4 -right-4 w-8 h-8 bg-gray-900"></div>
-              <div className="absolute -bottom-4 -right-4 w-4 h-4 bg-gray-300"></div>
+              <div className="absolute -top-3 -right-3 w-24 h-24 border border-primaryDark rounded-3xl"></div>
+              <div className="absolute -bottom-3 -left-3 w-16 h-16 bg-gold/10 rounded-2xl"></div>
+              <div className="absolute top-1/3 -right-6 w-1 h-32 bg-gray-900 rounded-full"></div>
             </div>
           </div>
         </div>
