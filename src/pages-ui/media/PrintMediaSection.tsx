@@ -12,6 +12,7 @@ export type PrintMediaArticle = {
   description: string;
   source: string;
   readMoreUrl: string;
+  videoUrl?: string; // Optional video URL
   isLatest: boolean;
 };
 
@@ -22,6 +23,7 @@ interface StrapiItemAttributes {
   ImageURL: string;
   Source: string;
   ReadMoreUrl: string;
+  VideoURL?: string;
   createdAt: string;
 }
 
@@ -89,6 +91,7 @@ const transformStrapiData = (apiData: StrapiApiResponse): PrintMediaArticle[] =>
       description: item.attributes.Description || '',
       source: item.attributes.Source || item.attributes.Title || 'Untitled Article',
       readMoreUrl: item.attributes.ReadMoreUrl || '#',
+      videoUrl: item.attributes.VideoURL, // Optional video URL from API
       // Simple logic to mark as latest: current year or one of the first 5 fetched
       isLatest: year === currentYear || index < 5,
     };
@@ -316,59 +319,88 @@ export default function PrintMediaSection() {
                         </p>
 
                         {/* Read More Link or View Image Button */}
-                        {article.readMoreUrl !== '#' ? (
-                          <a
-                            href={article.readMoreUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-heading hover:text-gold transition-colors duration-300 font-satoshi-medium group"
-                          >
-                            <span className="border-b border-heading group-hover:border-gold transition-colors duration-300">
-                              Read Full Article
-                            </span>
-                            <svg
-                              className="w-4 h-4 transition-transform group-hover:translate-x-1 duration-300"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
+                        <div className="flex flex-col sm:flex-row gap-4">
+                          {article.readMoreUrl !== '#' ? (
+                            <a
+                              href={article.readMoreUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 text-heading hover:text-gold transition-colors duration-300 font-satoshi-medium group"
                             >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M17 8l4 4m0 0l-4 4m4-4H3"
-                              />
-                            </svg>
-                          </a>
-                        ) : (
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              window.open(
-                                article.id === STATIC_ARTICLE.id ? `/images/temple.jpg` : article.image,
-                                '_blank',
-                              );
-                            }}
-                            className="inline-flex items-center gap-2 text-heading hover:text-gold transition-colors duration-300 font-satoshi-medium group"
-                          >
-                            <span className="border-b border-heading group-hover:border-gold transition-colors duration-300">
-                              View Full Image
-                            </span>
-                            <svg
-                              className="w-5 h-5 transition-transform group-hover:scale-110 duration-300"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
+                              <span className="border-b border-heading group-hover:border-gold transition-colors duration-300">
+                                Read Full Article
+                              </span>
+                              <svg
+                                className="w-4 h-4 transition-transform group-hover:translate-x-1 duration-300"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                                />
+                              </svg>
+                            </a>
+                          ) : (
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                window.open(
+                                  article.id === STATIC_ARTICLE.id ? `/images/temple.jpg` : article.image,
+                                  '_blank',
+                                );
+                              }}
+                              className="inline-flex items-center gap-2 text-heading hover:text-gold transition-colors duration-300 font-satoshi-medium group"
                             >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"
-                              />
-                            </svg>
-                          </button>
-                        )}
+                              <span className="border-b border-heading group-hover:border-gold transition-colors duration-300">
+                                View Full Image
+                              </span>
+                              <svg
+                                className="w-5 h-5 transition-transform group-hover:scale-110 duration-300"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"
+                                />
+                              </svg>
+                            </button>
+                          )}
+
+                          {/* Video Button - Show if videoUrl exists */}
+                          {article.videoUrl && (
+                            <a
+                              href={article.videoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 text-heading hover:text-gold transition-colors duration-300 font-satoshi-medium group"
+                            >
+                              <span className="border-b border-heading group-hover:border-gold transition-colors duration-300">
+                                Click Here
+                              </span>
+                              <svg
+                                className="w-4 h-4 transition-transform group-hover:translate-x-1 duration-300"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                                />
+                              </svg>
+                            </a>
+                          )}
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -385,7 +417,7 @@ export default function PrintMediaSection() {
               {groupedArticles[year].map((article, index) => (
                 <article
                   key={article.id}
-                  className="group cursor-pointer"
+                  className="group cursor-pointer flex flex-col h-full"
                   data-aos="fade-up"
                   data-aos-delay={index * 100}
                 >
@@ -400,8 +432,8 @@ export default function PrintMediaSection() {
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
                   </div>
 
-                  {/* Article Content (unchanged) */}
-                  <div className="space-y-4">
+                  {/* Article Content */}
+                  <div className="space-y-4 flex-1 flex flex-col">
                     <div className="flex items-center justify-between text-sm text-gray-500">
                       <span>{article.source}</span>
                       <span>{article.date}</span>
@@ -411,46 +443,73 @@ export default function PrintMediaSection() {
                       {article.title}
                     </h3>
 
-                    <p className="font-satoshi-regular text-gray-600 leading-relaxed">{article.description}</p>
+                    <p className="font-satoshi-regular text-gray-600 leading-relaxed flex-1">{article.description}</p>
 
-                    {article.id === STATIC_ARTICLE.id ? (
-                      <a
-                        href={article.readMoreUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center text-gray-900 hover:text-gray-600 transition-colors duration-200 font-medium group"
-                      >
-                        Read More
-                        <svg
-                          className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
+                    <div className="flex flex-col gap-2 mt-auto">
+                      {article.id === STATIC_ARTICLE.id ? (
+                        <a
+                          href={article.readMoreUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center text-gray-900 hover:text-gray-600 transition-colors duration-200 font-medium group"
                         >
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                      </a>
-                    ) : (
-                      <button
-                        onClick={() => setSelectedStory(article.id)}
-                        className="inline-flex items-center text-gray-900 hover:text-gray-600 transition-colors duration-200 font-medium group"
-                      >
-                        View Image
-                        <svg
-                          className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:scale-110"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
+                          Read More
+                          <svg
+                            className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </a>
+                      ) : (
+                        <button
+                          onClick={() => setSelectedStory(article.id)}
+                          className="inline-flex items-center text-gray-900 hover:text-gray-600 transition-colors duration-200 font-medium group"
                         >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"
-                          />
-                        </svg>
-                      </button>
-                    )}
+                          View Image
+                          <svg
+                            className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:scale-110"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"
+                            />
+                          </svg>
+                        </button>
+                      )}
+
+                      {/* Video Button - Show if videoUrl exists */}
+                      {article.videoUrl && (
+                        <a
+                          href={article.videoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center text-gray-900 hover:text-gray-600 transition-colors duration-200 font-medium group"
+                        >
+                          Click Here
+                          <svg
+                            className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M17 8l4 4m0 0l-4 4m4-4H3"
+                            />
+                          </svg>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </article>
               ))}
