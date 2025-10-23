@@ -15,6 +15,31 @@ export type PrintMediaArticle = {
   isLatest: boolean;
 };
 
+// Strapi API response types
+interface StrapiItemAttributes {
+  Title: string;
+  Description: string;
+  ImageURL: string;
+  Source: string;
+  ReadMoreUrl: string;
+  createdAt: string;
+}
+
+interface StrapiItem {
+  id: number;
+  attributes: StrapiItemAttributes;
+}
+
+interface StrapiApiResponse {
+  data?: {
+    attributes?: {
+      LinkedStoryItems?: {
+        data?: StrapiItem[];
+      };
+    };
+  };
+}
+
 // --- STATIC DATA (The article you want to keep static) ---
 const STATIC_ARTICLE: PrintMediaArticle = {
   id: 9999, // Use a high ID to avoid conflicts with API data
@@ -37,7 +62,7 @@ const API_URL = 'https://prod-strapi.jkyog.org/api/appstorycollections/226?popul
 /**
  * Converts the nested Strapi API response into a flat array of PrintMediaArticle objects.
  */
-const transformStrapiData = (apiData: any): PrintMediaArticle[] => {
+const transformStrapiData = (apiData: StrapiApiResponse): PrintMediaArticle[] => {
   const items = apiData?.data?.attributes?.LinkedStoryItems?.data;
   if (!items) {
     return [];
@@ -45,7 +70,7 @@ const transformStrapiData = (apiData: any): PrintMediaArticle[] => {
 
   const currentYear = new Date().getFullYear();
 
-  return items.map((item: any, index: number) => {
+  return items.map((item: StrapiItem, index: number) => {
     // We use 'createdAt' from the API response for the article date.
     const dateString = item.attributes.createdAt.split('T')[0];
     const dateObject = new Date(dateString);
@@ -218,7 +243,7 @@ export default function PrintMediaSection() {
           </div>
         )}
 
-        {/* Story Modal - Modern Squarespace Style */}
+        {/* Story Modal - Modern Style */}
         {selectedStory && (
           <div
             className="fixed inset-0 z-[70] bg-black/95 backdrop-blur-sm overflow-y-auto"
