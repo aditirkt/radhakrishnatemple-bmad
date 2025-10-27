@@ -32,7 +32,7 @@ interface StrapiItem {
   attributes: StrapiItemAttributes;
 }
 
-interface StrapiApiResponse {
+/*interface StrapiApiResponse {
   data?: {
     attributes?: {
       LinkedStoryItems?: {
@@ -40,30 +40,66 @@ interface StrapiApiResponse {
       };
     };
   };
-}
+} */
 
-// --- STATIC DATA (The article you want to keep static) ---
-const STATIC_ARTICLE: PrintMediaArticle = {
-  id: 9999, // Use a high ID to avoid conflicts with API data
-  title: 'Radha Krishna Temple Inaugural Ceremony',
-  date: 'July 4, 2017',
-  year: 2017,
-  image: '/images/temple.jpg', // Local image path
-  description:
-    'The grand opening ceremony of the Radha Krishna Temple in Dallas, marking a significant milestone for the Hindu community in North Texas.',
-  source: 'Local News Coverage',
-  readMoreUrl: 'https://www.radhakrishnatemple.net/radha-krishna-temple-inaugural-ceremony',
-  isLatest: false,
-};
+// --- STATIC DATA (Using static images from media folder) ---
+const STATIC_ARTICLES: PrintMediaArticle[] = [
+  {
+    id: 1,
+    title: 'Radha Krishna Temple Inaugural Ceremony',
+    date: '04 July, 2017',
+    year: 2017,
+    image: '/images/temple.jpg',
+    description:
+      'The grand opening ceremony of the Radha Krishna Temple in Dallas, marking a significant milestone for the Hindu community in North Texas.',
+    source: 'Temple Inaugural Ceremony',
+    readMoreUrl: 'https://www.radhakrishnatemple.net/radha-krishna-temple-inaugural-ceremony',
+    isLatest: true,
+  },
+  {
+    id: 2,
+    title: 'Grand Navratri and Dussehra Festival at Radha Krishna Temple in Dallas',
+    date: '13 October, 2025',
+    year: 2025,
+    image: '/media/gujarat-samachaar.jpeg',
+    description: 'RKT of Dallas organized a grand Garba festival and dussehra',
+    source: 'Gujarat Samachaar',
+    readMoreUrl: '#',
+    isLatest: true,
+  },
+  {
+    id: 3,
+    title: 'Grand Navratri and Dussehra Festival at Radha Krishna Temple in Dallas',
+    date: '11 October, 2025',
+    year: 2025,
+    image: '/media/india-abroad-gujarat.jpeg',
+    description: 'Grand Navratri and Dussehra festival celebrated at Radha Krishna Temple in Dallas.',
+    source: 'India Abroad Gujarat',
+    readMoreUrl: '#',
+    isLatest: true,
+  },
+  {
+    id: 4,
+    title: 'Grand Navratri & Dussehra Celebration',
+    date: '07 October, 2025',
+    year: 2025,
+    image: '/media/sacharachar.png',
+    description: 'Dussehra celebration in Dallas - Grand Navratri & Dussehra Celebration at Radha Krishna Temple.',
+    source: 'Sacharachar',
+    readMoreUrl:
+      'https://sacharachar.com/%E0%AA%A1%E0%AA%B2%E0%AA%BE%E0%AA%B8%E0%AA%AE%E0%AA%BE%E0%AA%82-%E0%AA%B0%E0%AA%BE%E0%AA%B5%E0%AA%A3-%E0%AA%A6%E0%AA%B9%E0%AA%A8',
+    isLatest: true,
+  },
+];
 
 // --- API URL ---
-const API_URL = 'https://prod-strapi.jkyog.org/api/appstorycollections/226?populate=*';
+// const API_URL = 'https://prod-strapi.jkyog.org/api/appstorycollections/226?populate=*';
 
 // --- HELPER FUNCTIONS ---
 
 /**
  * Converts the nested Strapi API response into a flat array of PrintMediaArticle objects.
- */
+
 const transformStrapiData = (apiData: StrapiApiResponse): PrintMediaArticle[] => {
   const items = apiData?.data?.attributes?.LinkedStoryItems?.data;
   if (!items) {
@@ -96,7 +132,7 @@ const transformStrapiData = (apiData: StrapiApiResponse): PrintMediaArticle[] =>
       isLatest: year === currentYear || index < 5,
     };
   });
-};
+}; */
 
 // Group articles by year (remains unchanged)
 const groupArticlesByYear = (articles: PrintMediaArticle[]) => {
@@ -124,31 +160,31 @@ export default function PrintMediaSection() {
 
   const storiesContainerRef = useRef<HTMLDivElement>(null);
 
-  // 1. Data Fetching Effect: Prepend the static article
+  // 1. Data Fetching Effect: Use static articles
   useEffect(() => {
-    const fetchArticles = async () => {
-      try {
-        const response = await fetch(API_URL);
-        if (!response.ok) {
-          throw new Error('Failed to fetch print media data');
-        }
+    // Using static articles instead of API fetch
+    setArticles(STATIC_ARTICLES);
+    setIsLoading(false);
 
-        const data = (await response.json()) as StrapiApiResponse;
-        const apiArticles = transformStrapiData(data);
-
-        // --- KEY CHANGE: PREPEND STATIC ARTICLE ---
-        const combinedArticles = [STATIC_ARTICLE, ...apiArticles];
-        // --- END KEY CHANGE ---
-
-        setArticles(combinedArticles);
-      } catch (error) {
-        console.error('Error fetching story collection data:', error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    void fetchArticles();
+    // Uncomment below to fetch from API:
+    // const fetchArticles = async () => {
+    //   try {
+    //     const response = await fetch(API_URL);
+    //     if (!response.ok) {
+    //       throw new Error('Failed to fetch print media data');
+    //     }
+    //     const data = (await response.json()) as StrapiApiResponse;
+    //     const apiArticles = transformStrapiData(data);
+    //     const combinedArticles = [...STATIC_ARTICLES, ...apiArticles];
+    //     setArticles(combinedArticles);
+    //   } catch (error) {
+    //     console.error('Error fetching story collection data:', error);
+    //     setArticles(STATIC_ARTICLES);
+    //   } finally {
+    //     setIsLoading(false);
+    //   }
+    // };
+    // void fetchArticles();
   }, []);
 
   // Handle ESC key to close modal (unchanged)
@@ -222,9 +258,9 @@ export default function PrintMediaSection() {
                       <div className="relative">
                         <div className="w-20 h-20 rounded-full p-[3px] bg-gradient-to-tr from-gold via-brightGold to-button">
                           <div className="w-full h-full rounded-full p-[3px] bg-white">
-                            {/* --- IMAGE PATH ADJUSTMENT (Use IMAGE_BASE_PATH only for local/static path) --- */}
+                            {/* Image */}
                             <img
-                              src={article.id === STATIC_ARTICLE.id ? `/images/temple.jpg` : article.image}
+                              src={article.image}
                               alt={article.title}
                               className="w-full h-full object-cover rounded-full"
                             />
@@ -270,18 +306,13 @@ export default function PrintMediaSection() {
                     <div key={article.id} className="bg-white overflow-hidden animate-fadeIn">
                       {/* Full Readable Newspaper Image */}
                       <div className="relative w-full bg-gray-100">
-                        {/* --- IMAGE PATH ADJUSTMENT --- */}
                         <img
-                          src={article.id === STATIC_ARTICLE.id ? `/images/temple.jpg` : article.image}
+                          src={article.image}
                           alt={article.title}
                           className="w-full h-auto cursor-zoom-in hover:opacity-95 transition-opacity"
                           onClick={(e) => {
                             e.stopPropagation();
-                            // Open original path for both static and API images
-                            window.open(
-                              article.id === STATIC_ARTICLE.id ? `/images/temple.jpg` : article.image,
-                              '_blank',
-                            );
+                            window.open(article.image, '_blank');
                           }}
                         />
                         {/* Zoom hint */}
@@ -348,10 +379,7 @@ export default function PrintMediaSection() {
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
-                                window.open(
-                                  article.id === STATIC_ARTICLE.id ? `/images/temple.jpg` : article.image,
-                                  '_blank',
-                                );
+                                window.open(article.image, '_blank');
                               }}
                               className="inline-flex items-center gap-2 text-heading hover:text-gold transition-colors duration-300 font-satoshi-medium group"
                             >
@@ -423,9 +451,8 @@ export default function PrintMediaSection() {
                 >
                   {/* Article Image */}
                   <div className="relative h-64 overflow-hidden mb-6">
-                    {/* --- IMAGE PATH ADJUSTMENT --- */}
                     <img
-                      src={article.id === STATIC_ARTICLE.id ? `/images/temple.jpg` : article.image}
+                      src={article.image}
                       alt={article.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
@@ -446,14 +473,14 @@ export default function PrintMediaSection() {
                     <p className="font-satoshi-regular text-gray-600 leading-relaxed flex-1">{article.description}</p>
 
                     <div className="flex flex-col gap-2 mt-auto">
-                      {article.id === STATIC_ARTICLE.id ? (
+                      {article.readMoreUrl !== '#' ? (
                         <a
                           href={article.readMoreUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center text-gray-900 hover:text-gray-600 transition-colors duration-200 font-medium group"
                         >
-                          Read More
+                          Read Full Article
                           <svg
                             className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1"
                             fill="none"
