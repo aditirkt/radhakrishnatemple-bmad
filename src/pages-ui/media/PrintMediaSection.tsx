@@ -17,7 +17,7 @@ export type PrintMediaArticle = {
 };
 
 // Strapi API response types
-interface StrapiItemAttributes {
+/*interface StrapiItemAttributes {
   Title: string;
   Description: string;
   ImageURL: string;
@@ -30,7 +30,7 @@ interface StrapiItemAttributes {
 interface StrapiItem {
   id: number;
   attributes: StrapiItemAttributes;
-}
+}*/
 
 /*interface StrapiApiResponse {
   data?: {
@@ -93,7 +93,7 @@ const STATIC_ARTICLES: PrintMediaArticle[] = [
 ];
 
 // --- API URL ---
-// const API_URL = 'https://prod-strapi.jkyog.org/api/appstorycollections/226?populate=*';
+/*const API_URL = 'https://prod-strapi.jkyog.org/api/appstorycollections/226?populate=*';*/
 
 // --- HELPER FUNCTIONS ---
 
