@@ -68,23 +68,35 @@ const Navbar = () => {
           href: 'https://www.radhakrishnatemple.net/sites/default/files/Documents/RKT-Calendar-2025.pdf',
         },
         {
-          title: 'Diwali',
-          href: 'https://www.radhakrishnatemple.net/diwali-mela-dallas',
+          title: 'Tulsi Vivah',
+          href: 'https://www.radhakrishnatemple.net/tulsi-vivah/',
         },
         {
-          title: 'Bhakti Kirtan Retreat',
-          href: 'https://www.radhakrishnatemple.net/bhakti-kirtan-retreat',
+          title: 'Satyanarayan Pooja',
+          href: 'https://www.radhakrishnatemple.net/satyanarayan-pooja',
         },
       ],
     },
     {
-      title: 'Services',
+      title: 'Poojas & Services',
       href: '#',
       dropdown: true,
       items: [
         {
-          title: 'Puja Services',
-          href: 'https://www.radhakrishnatemple.net/pooja-services',
+          title: 'Pooja Services',
+          href: 'https://www.radhakrishnatemple.net/puja-services',
+        },
+        {
+          title: 'Car Pooja Service',
+          href: 'https://www.radhakrishnatemple.net/car-pooja',
+        },
+        {
+          title: 'Kirtans at Home',
+          href: 'https://www.radhakrishnatemple.net/kirtan-at-home',
+        },
+        {
+          title: 'Griha Pravesh',
+          href: 'https://www.radhakrishnatemple.net/griha-pravesh',
         },
         {
           title: 'Hall Rentals',
@@ -93,10 +105,6 @@ const Navbar = () => {
         {
           title: 'Yugal Kunj / Cafeteria',
           href: 'https://www.radhakrishnatemple.net/tiffin',
-        },
-        {
-          title: 'Kirtans at Home',
-          href: 'https://www.radhakrishnatemple.net/kirtan-at-home',
         },
       ],
     },
