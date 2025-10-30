@@ -36,7 +36,6 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
   const successRef = useRef<null | HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(1);
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
-  const [userChoiseItems, setUserChoiseItems] = useState<Set<number>>(new Set());
   const [paymentService, setPaymentService] = useState<PaymentService>(PaymentService.STRIPE);
   const [loading, setLoading] = useState(false);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
@@ -120,7 +119,7 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
 
   const nextStep = async () => {
     if (activeStep === 2) {
-      setUserChoiseItems(selectedItems);
+      // no-op: selections are read directly from selectedItems
     }
 
     if (activeStep >= 2) {
@@ -214,7 +213,6 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
   useEffect(() => {
     setActiveStep(1);
     setSelectedItems(new Set());
-    setUserChoiseItems(new Set());
     setPaymentService(PaymentService.STRIPE);
     setQuantities(new Map());
     if (eventSevas && eventSevas.length > 0) {
@@ -232,7 +230,6 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
 
       if (matchingSeva) {
         setSelectedItems(new Set([matchingSeva.id]));
-        setUserChoiseItems(new Set([matchingSeva.id]));
       }
     }
   }, [preselectedSeva, eventSevas]);
