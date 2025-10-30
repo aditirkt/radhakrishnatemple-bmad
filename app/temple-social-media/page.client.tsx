@@ -26,6 +26,7 @@ export default function SocialMediaPageClient() {
     <>
       <Navbar />
       <HeroSection />
+      <GallerySection />
       <YoutubeSection />
       <InstagramSection />
       <FacebookSection />
