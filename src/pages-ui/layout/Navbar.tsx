@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronDown, ChevronRight } from 'lucide-react';
@@ -67,23 +68,35 @@ const Navbar = () => {
           href: 'https://www.radhakrishnatemple.net/sites/default/files/Documents/RKT-Calendar-2025.pdf',
         },
         {
-          title: 'Diwali',
-          href: 'https://www.radhakrishnatemple.net/diwali-mela-dallas',
+          title: 'Tulsi Vivah',
+          href: 'https://www.radhakrishnatemple.net/tulsi-vivah/',
         },
         {
-          title: 'Bhakti Kirtan Retreat',
-          href: 'https://www.radhakrishnatemple.net/bhakti-kirtan-retreat',
+          title: 'Satyanarayan Pooja',
+          href: 'https://www.radhakrishnatemple.net/satyanarayan-pooja',
         },
       ],
     },
     {
-      title: 'Services',
+      title: 'Poojas & Services',
       href: '#',
       dropdown: true,
       items: [
         {
-          title: 'Puja Services',
-          href: 'https://www.radhakrishnatemple.net/pooja-services',
+          title: 'Pooja Services',
+          href: 'https://www.radhakrishnatemple.net/puja-services',
+        },
+        {
+          title: 'Car Pooja Service',
+          href: 'https://www.radhakrishnatemple.net/car-pooja',
+        },
+        {
+          title: 'Kirtans at Home',
+          href: 'https://www.radhakrishnatemple.net/kirtan-at-home',
+        },
+        {
+          title: 'Griha Pravesh',
+          href: 'https://www.radhakrishnatemple.net/griha-pravesh',
         },
         {
           title: 'Hall Rentals',
@@ -92,10 +105,6 @@ const Navbar = () => {
         {
           title: 'Yugal Kunj / Cafeteria',
           href: 'https://www.radhakrishnatemple.net/tiffin',
-        },
-        {
-          title: 'Kirtans at Home',
-          href: 'https://www.radhakrishnatemple.net/kirtan-at-home',
         },
       ],
     },
@@ -241,6 +250,9 @@ const Navbar = () => {
             <a href="https://www.radhakrishnatemple.net/blog/" className="hover:underline">
               Blog
             </a>
+            <Link href="/media" className="hover:underline">
+              Media
+            </Link>
           </div>
           <div className="flex items-center space-x-6">
             <a href="https://www.jkyog.org/radha-krishna-bhakti-app" className="hover:underline">
@@ -468,6 +480,13 @@ const Navbar = () => {
                 >
                   Blog
                 </a>
+                <Link
+                  href="/media"
+                  className="text-base text-primary font-medium"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Media
+                </Link>
                 <a
                   href="#social"
                   className="text-base text-primary font-medium"

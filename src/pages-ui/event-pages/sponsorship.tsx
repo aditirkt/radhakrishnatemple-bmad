@@ -188,7 +188,7 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
     <div className="flex flex-col items-center py-16" id="seva">
       {sevasData && (
         <>
-          <div>
+          <div className="px-4 sm:px-12 md:px-24 lg:px-32">
             <h2 className="mb-12 text-center font-[Marcellus] text-[32px] md:text-[40px] lg:text-[45px] leading-tight text-primaryDark">
               {title}
               <br />

@@ -32,6 +32,7 @@ export default function SocialMediaPageClient() {
       <FacebookSection />
       <TwitterSection />
       <WhatsappSection />
+      <GallerySection />
       <CTASection />
       <Footer />
       <SocialMediaSchemas />

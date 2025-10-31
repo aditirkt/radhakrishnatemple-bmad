@@ -9,7 +9,6 @@ const heroImages = [
   '/janmashtami/Gallery-1.jpg',
   '/diwali/diwali-8.jpg',
   '/images/Highlights-1.JPG',
-  '/janmashtami/Gallery-5.jpg',
   '/diwali/diwali-11.jpg',
   '/images/Gallery-3.JPG',
 ];
@@ -26,7 +25,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="relative min-h-[85vh] md:min-h-[95vh] flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[85vh] md:min-h-[95vh] rounded-b-[50px] overflow-hidden">
       {/* Background Image Carousel */}
       {heroImages.map((image, index) => (
         <div
