@@ -31,15 +31,16 @@ export default function YoutubeSection() {
               <iframe
                 width="100%"
                 height="100%"
-                src="https://www.youtube.com/embed/73Gl2MYDm8o?si=p1Mvr2ikWS7yjuNf"
-                title="Sunday Satsang"
+                src="https://www.youtube.com/embed/B1k5OEYPQm8?si=O-wBUIr1m0jpUf9h"
+                title="Bhakti Kirtan Retreat 2025"
                 frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
                 className="w-full h-full"
               ></iframe>
             </div>
-            <p className="font-satoshi-bold text-lg text-center mt-6 text-heading">Sunday Satsang & Darshan</p>
+            <p className="font-satoshi-bold text-lg text-center mt-6 text-heading">Bhakti Kirtan Retreat 2025</p>
           </div>
 
           <div data-aos="fade-up" data-aos-delay="200">
@@ -47,15 +48,16 @@ export default function YoutubeSection() {
               <iframe
                 width="100%"
                 height="100%"
-                src="https://www.youtube.com/embed/Dzytm3bI5Jk?si=L59kQThzb5LSWEGE"
-                title="Janmashtami Celebration"
+                src="https://www.youtube.com/embed/8aL57rEl6LU?si=GyHyrEAeK6QEiHap"
+                title="Temple Shorts"
                 frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
                 className="w-full h-full"
               ></iframe>
             </div>
-            <p className="font-satoshi-bold text-lg text-center mt-6 text-heading">Festival Celebrations</p>
+            <p className="font-satoshi-bold text-lg text-center mt-6 text-heading">Temple Moments</p>
           </div>
 
           <div data-aos="fade-up" data-aos-delay="300">
@@ -63,15 +65,16 @@ export default function YoutubeSection() {
               <iframe
                 width="100%"
                 height="100%"
-                src="https://www.youtube.com/embed/VKtp-WaVfXc"
-                title="Temple Programs"
+                src="https://www.youtube.com/embed/3UPTTsuiR8U?si=CazqJzCvYO_4Rum_"
+                title="Sunday Satsang"
                 frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
                 className="w-full h-full"
               ></iframe>
             </div>
-            <p className="font-satoshi-bold text-lg text-center mt-6 text-heading">Temple Programs & Events</p>
+            <p className="font-satoshi-bold text-lg text-center mt-6 text-heading">Sunday Satsang</p>
           </div>
         </div>
       </div>

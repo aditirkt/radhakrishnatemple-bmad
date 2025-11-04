@@ -6,11 +6,11 @@ const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
 // Hero background images showcasing festivals and events
 const heroImages = [
-  '/janmashtami/Gallery-1.jpg',
-  '/diwali/diwali-8.jpg',
-  '/images/Highlights-1.JPG',
-  '/diwali/diwali-11.jpg',
-  '/images/Gallery-3.JPG',
+  '/social-media/banner-1.JPG',
+  '/social-media/banner-2.JPG',
+  '/social-media/banner-3.JPG',
+  '/social-media/banner-4.JPG',
+  '/social-media/banner-6.JPG',
 ];
 
 export default function HeroSection() {
@@ -25,12 +25,12 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="relative min-h-[85vh] md:min-h-[95vh] rounded-b-[50px] overflow-hidden">
+    <section className="relative h-screen rounded-b-[50px] overflow-hidden">
       {/* Background Image Carousel */}
       {heroImages.map((image, index) => (
         <div
           key={index}
-          className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${
+          className={`absolute inset-0 bg-cover bg-top transition-opacity duration-1000 ${
             index === currentImageIndex ? 'opacity-100' : 'opacity-0'
           }`}
           style={{
@@ -40,9 +40,9 @@ export default function HeroSection() {
       ))}
 
       {/* Gradient Overlay for better text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/80"></div>
 
-      <div className="container mx-auto px-4 text-center py-24 md:py-40 relative z-10">
+      <div className="container mx-auto px-4 text-center absolute bottom-0 left-0 right-0 pb-16 md:pb-20 z-10">
         {/* Main Title */}
         <h1
           className="font-marcellus text-5xl md:text-6xl lg:text-8xl text-white mb-8 leading-tight drop-shadow-2xl"
