@@ -6,11 +6,12 @@ const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
 // Hero background images showcasing festivals and events
 const heroImages = [
-  '/social-media/banner-1.JPG',
-  '/social-media/banner-2.JPG',
+  '/social-media/banner-1.jpg',
+  '/social-media/banner-2.jpg',
   '/social-media/banner-3.JPG',
-  '/social-media/banner-4.JPG',
-  '/social-media/banner-6.JPG',
+  '/social-media/banner-4.jpg',
+  '/social-media/banner-5.JPG',
+  '/social-media/banner-6.jpg',
 ];
 
 export default function HeroSection() {
