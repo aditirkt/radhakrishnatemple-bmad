@@ -8,63 +8,98 @@ const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 // Gallery images organized by event type
 const galleryImages = [
   {
-    src: '/janmashtami/Gallery-1.jpg',
+    src: '/social-media/janmashtami.jpg',
     title: 'Janmashtami Celebrations',
     category: 'Festival',
   },
   {
-    src: '/diwali/diwali-8.jpg',
-    title: 'Diwali Festival of Lights',
+    src: '/social-media/dahi-handi-2.jpg',
+    title: 'Dahi Handi Celebration',
     category: 'Festival',
   },
   {
-    src: '/images/Highlights-1.JPG',
-    title: 'Grand Cultural Programs',
+    src: '/social-media/mahashivratri.jpg',
+    title: 'Mahashivratri Festival',
+    category: 'Festival',
+  },
+  {
+    src: '/social-media/ganesh-visarjan.jpg',
+    title: 'Ganesh Visarjan',
+    category: 'Festival',
+  },
+  {
+    src: '/social-media/tulsi-vivah.jpg',
+    title: 'Tulsi Vivah Ceremony',
+    category: 'Festival',
+  },
+  {
+    src: '/social-media/lohri.jpg',
+    title: 'Lohri Celebrations',
+    category: 'Festival',
+  },
+  {
+    src: '/social-media/garba.jpg',
+    title: 'Garba Night',
     category: 'Cultural',
   },
   {
-    src: '/janmashtami/cultural-program.jpg',
-    title: 'Cultural Performances',
+    src: '/social-media/cultural-dance-1.jpg',
+    title: 'Cultural Dance Performance',
     category: 'Cultural',
   },
   {
-    src: '/diwali/diwali-11.jpg',
-    title: 'Community Celebrations',
+    src: '/social-media/cultural-dance-2.jpg',
+    title: 'Traditional Dance',
+    category: 'Cultural',
+  },
+  {
+    src: '/social-media/kids-garba.jpg',
+    title: 'Kids Garba',
+    category: 'Cultural',
+  },
+  {
+    src: '/social-media/bhajan-1.jpg',
+    title: 'Bhajan & Kirtan',
+    category: 'Spiritual',
+  },
+  {
+    src: '/social-media/temple-bhajan-aarti.jpg',
+    title: 'Temple Aarti',
+    category: 'Spiritual',
+  },
+  {
+    src: '/social-media/retreat-with-swamiji.jpg',
+    title: 'Spiritual Retreat with Swamiji',
+    category: 'Spiritual',
+  },
+  {
+    src: '/social-media/janmashtamii-with-swamiji.jpg',
+    title: 'Janmashtami with Swamiji',
+    category: 'Spiritual',
+  },
+  {
+    src: '/social-media/kids-workshop.jpg',
+    title: 'Kids Workshop',
     category: 'Community',
   },
   {
-    src: '/images/Gallery-3.JPG',
-    title: 'Spiritual Gatherings',
-    category: 'Spiritual',
-  },
-  {
-    src: '/janmashtami/Gallery-5.jpg',
-    title: 'Devotional Events',
-    category: 'Spiritual',
-  },
-  {
-    src: '/diwali/diwali-3.jpg',
-    title: 'Festive Joy',
-    category: 'Festival',
-  },
-  {
-    src: '/images/Highlights-3.jpg',
-    title: 'Sacred Rituals',
-    category: 'Spiritual',
-  },
-  {
-    src: '/janmashtami/Gallery-8.jpg',
-    title: 'Community Unity',
+    src: '/social-media/senior-club.jpg',
+    title: 'Senior Club Gathering',
     category: 'Community',
   },
   {
-    src: '/diwali/diwali-7.jpg',
-    title: 'Joyful Moments',
-    category: 'Festival',
+    src: '/social-media/yoga-fest.jpg',
+    title: 'Dallas Yoga Fest',
+    category: 'Community',
   },
   {
-    src: '/images/Gallery-6.JPG',
-    title: 'Divine Celebrations',
+    src: '/social-media/lohri-fun-dance.jpg',
+    title: 'Community Dance',
+    category: 'Community',
+  },
+  {
+    src: '/social-media/dhol.jpg',
+    title: 'Dhol Performance',
     category: 'Cultural',
   },
 ];

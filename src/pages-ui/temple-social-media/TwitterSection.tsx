@@ -1,11 +1,26 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faXTwitter } from '@fortawesome/free-brands-svg-icons';
 
 export default function TwitterSection() {
+  useEffect(() => {
+    // Load Twitter widget script
+    const script = document.createElement('script');
+    script.src = 'https://platform.twitter.com/widgets.js';
+    script.async = true;
+    script.charset = 'utf-8';
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
   return (
     <section className="py-24 md:py-32 bg-gray-50">
-      <div className="container mx-auto px-4 max-w-4xl">
+      <div className="container mx-auto px-4 max-w-6xl">
         <div className="text-center mb-16" data-aos="fade-up">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-black mb-6 shadow-lg">
             <FontAwesomeIcon icon={faXTwitter} className="text-white text-3xl" />
@@ -23,40 +38,6 @@ export default function TwitterSection() {
             <FontAwesomeIcon icon={faXTwitter} className="text-xl" />
             Follow @RKT_Dallas
           </a>
-        </div>
-
-        <div
-          className="bg-gradient-to-br from-white to-primaryLight border border-gold/20 rounded-3xl p-10 shadow-xl"
-          data-aos="fade-up"
-          data-aos-delay="100"
-        >
-          <div className="flex items-start space-x-6 mb-8">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-gold to-primary flex items-center justify-center flex-shrink-0 shadow-md">
-              <FontAwesomeIcon icon={faXTwitter} className="text-white text-2xl" />
-            </div>
-            <div className="flex-1">
-              <p className="font-satoshi-bold text-2xl text-heading mb-3">@RKT_Dallas</p>
-              <p className="font-satoshi-regular text-lg text-primary-text leading-relaxed">
-                Daily spiritual wisdom, event updates, and community highlights. Get instant notifications about temple
-                timings and special celebrations.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="text-center p-4 rounded-xl bg-white/50">
-              <p className="font-satoshi-bold text-sm text-primary-text mb-1">Quick Updates</p>
-              <p className="text-2xl">⚡</p>
-            </div>
-            <div className="text-center p-4 rounded-xl bg-white/50">
-              <p className="font-satoshi-bold text-sm text-primary-text mb-1">Daily Wisdom</p>
-              <p className="text-2xl">📿</p>
-            </div>
-            <div className="text-center p-4 rounded-xl bg-white/50">
-              <p className="font-satoshi-bold text-sm text-primary-text mb-1">Event Alerts</p>
-              <p className="text-2xl">🔔</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
