@@ -24,7 +24,7 @@ export default function CTASection() {
             href="https://www.facebook.com/RadhaKrishnaTempleofDallas"
             target="_blank"
             rel="noopener noreferrer"
-            className="group bg-white/95 hover:bg-white text-primary font-satoshi-bold px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-2xl inline-flex items-center gap-3 transform hover:-translate-y-1"
+            className="group bg-white/95 hover:bg-white text-primary font-satoshi-bold px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-2xl inline-flex items-center gap-3 transform hover:-translate-y-1 cursor-pointer"
           >
             <FontAwesomeIcon icon={faFacebookF} className="text-xl group-hover:scale-110 transition-transform" />
             Facebook
@@ -33,7 +33,7 @@ export default function CTASection() {
             href="https://www.instagram.com/rkt_dallas/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group bg-white/95 hover:bg-white text-primary font-satoshi-bold px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-2xl inline-flex items-center gap-3 transform hover:-translate-y-1"
+            className="group bg-white/95 hover:bg-white text-primary font-satoshi-bold px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-2xl inline-flex items-center gap-3 transform hover:-translate-y-1 cursor-pointer"
           >
             <FontAwesomeIcon icon={faInstagram} className="text-xl group-hover:scale-110 transition-transform" />
             Instagram
@@ -42,7 +42,7 @@ export default function CTASection() {
             href="https://x.com/RKT_Dallas"
             target="_blank"
             rel="noopener noreferrer"
-            className="group bg-white/95 hover:bg-white text-primary font-satoshi-bold px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-2xl inline-flex items-center gap-3 transform hover:-translate-y-1"
+            className="group bg-white/95 hover:bg-white text-primary font-satoshi-bold px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-2xl inline-flex items-center gap-3 transform hover:-translate-y-1 cursor-pointer"
           >
             <FontAwesomeIcon icon={faXTwitter} className="text-xl group-hover:scale-110 transition-transform" />
             Twitter
@@ -51,7 +51,7 @@ export default function CTASection() {
             href="https://www.youtube.com/@RadhaKrishnaTempleDallasTX"
             target="_blank"
             rel="noopener noreferrer"
-            className="group bg-white/95 hover:bg-white text-primary font-satoshi-bold px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-2xl inline-flex items-center gap-3 transform hover:-translate-y-1"
+            className="group bg-white/95 hover:bg-white text-primary font-satoshi-bold px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-2xl inline-flex items-center gap-3 transform hover:-translate-y-1 cursor-pointer"
           >
             <FontAwesomeIcon icon={faYoutube} className="text-xl group-hover:scale-110 transition-transform" />
             YouTube
@@ -60,7 +60,7 @@ export default function CTASection() {
             href="https://chat.whatsapp.com/Gfn8XjmvR9XJlhIxqFhRx9"
             target="_blank"
             rel="noopener noreferrer"
-            className="group bg-white/95 hover:bg-white text-primary font-satoshi-bold px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-2xl inline-flex items-center gap-3 transform hover:-translate-y-1"
+            className="group bg-white/95 hover:bg-white text-primary font-satoshi-bold px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-2xl inline-flex items-center gap-3 transform hover:-translate-y-1 cursor-pointer"
           >
             <FontAwesomeIcon icon={faWhatsapp} className="text-xl group-hover:scale-110 transition-transform" />
             WhatsApp

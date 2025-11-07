@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
@@ -165,12 +164,10 @@ export default function GallerySection() {
             >
               {/* Image */}
               <div className="relative aspect-square">
-                <Image
+                <img
                   src={`${IMAGE_BASE_PATH}${image.src}`}
                   alt={image.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
               </div>
 
@@ -196,14 +193,18 @@ export default function GallerySection() {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
-              href="#youtube"
-              className="font-satoshi-bold px-8 py-4 bg-gold text-white rounded-full hover:bg-gold/90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
+              href="https://www.youtube.com/@RadhaKrishnaTempleDallasTX"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-satoshi-bold px-8 py-4 bg-gold text-white rounded-full hover:bg-gold/90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer"
             >
               Watch Our Videos
             </a>
             <a
-              href="#instagram"
-              className="font-satoshi-bold px-8 py-4 bg-white text-gold border-2 border-gold rounded-full hover:bg-gold hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
+              href="https://www.instagram.com/rkt_dallas/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-satoshi-bold px-8 py-4 bg-white text-gold border-2 border-gold rounded-full hover:bg-gold hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer"
             >
               Follow on Instagram
             </a>
@@ -225,12 +226,10 @@ export default function GallerySection() {
             ×
           </button>
           <div className="relative max-w-5xl w-full h-[80vh]">
-            <Image
+            <img
               src={`${IMAGE_BASE_PATH}${filteredImages[selectedImage].src}`}
               alt={filteredImages[selectedImage].title}
-              fill
-              className="object-contain"
-              sizes="90vw"
+              className="absolute inset-0 w-full h-full object-contain"
             />
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-white">
               <h4 className="font-marcellus text-2xl md:text-3xl mb-2">{filteredImages[selectedImage].title}</h4>
