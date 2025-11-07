@@ -68,7 +68,7 @@ const Navbar = () => {
           href: 'https://www.radhakrishnatemple.net/sites/default/files/Documents/RKT-Calendar-2025.pdf',
         },
         {
-          title: 'Sudarsana Narasimha Homam',
+          title: 'Sudarsana Narasimha',
           href: 'https://www.radhakrishnatemple.net/sudarshan-narsimha-homam',
         },
         {
