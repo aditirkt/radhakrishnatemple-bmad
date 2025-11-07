@@ -41,12 +41,15 @@ export default function HeroSection() {
       ))}
 
       {/* Gradient Overlay for better text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/80"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/90"></div>
 
       <div className="container mx-auto px-4 text-center absolute bottom-0 left-0 right-0 pb-16 md:pb-20 z-10">
         {/* Main Title */}
         <h1
-          className="font-marcellus text-5xl md:text-6xl lg:text-8xl text-white mb-8 leading-tight drop-shadow-2xl"
+          className="font-marcellus text-5xl md:text-6xl lg:text-8xl text-white mb-8 leading-tight"
+          style={{
+            textShadow: '0 4px 8px rgba(0,0,0,0.8), 0 8px 16px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.9)',
+          }}
           data-aos="fade-up"
         >
           Experience Divine Celebrations
@@ -54,7 +57,10 @@ export default function HeroSection() {
 
         {/* Subtitle */}
         <p
-          className="font-satoshi-regular text-xl md:text-3xl text-white max-w-4xl mx-auto mb-12 leading-relaxed drop-shadow-lg"
+          className="font-satoshi-regular text-xl md:text-3xl text-white max-w-4xl mx-auto mb-12 leading-relaxed"
+          style={{
+            textShadow: '0 2px 8px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.9)',
+          }}
           data-aos="fade-up"
           data-aos-delay="100"
         >
@@ -63,7 +69,10 @@ export default function HeroSection() {
 
         {/* Description */}
         <p
-          className="font-satoshi-regular text-base md:text-xl text-white/90 max-w-3xl mx-auto mb-16 leading-relaxed"
+          className="font-satoshi-regular text-base md:text-xl text-white max-w-3xl mx-auto mb-16 leading-relaxed"
+          style={{
+            textShadow: '0 2px 6px rgba(0,0,0,0.8), 0 4px 10px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.9)',
+          }}
           data-aos="fade-up"
           data-aos-delay="200"
         >

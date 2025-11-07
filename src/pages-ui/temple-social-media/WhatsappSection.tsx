@@ -18,7 +18,7 @@ export default function WhatsappSection() {
             href="https://chat.whatsapp.com/Gfn8XjmvR9XJlhIxqFhRx9"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-green-600 hover:bg-green-700 text-white font-satoshi-bold px-10 py-4 rounded-full transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-3 bg-green-600 hover:bg-green-700 text-white font-satoshi-bold px-10 py-4 rounded-full transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cursor-pointer"
           >
             <FontAwesomeIcon icon={faWhatsapp} className="text-xl" />
             Join Community

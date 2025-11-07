@@ -18,11 +18,28 @@ export default function YoutubeSection() {
             href="https://www.youtube.com/@RadhaKrishnaTempleDallasTX"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white font-satoshi-bold px-10 py-4 rounded-full transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white font-satoshi-bold px-10 py-4 rounded-full transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cursor-pointer"
           >
             <FontAwesomeIcon icon={faYoutube} className="text-xl" />
             Subscribe Now
           </a>
+        </div>
+
+        <div className="flex justify-center items-center gap-8 mb-12" data-aos="fade-up" data-aos-delay="100">
+          <div className="flex items-center gap-2">
+            <span className="font-marcellus text-2xl text-gold">14.4K</span>
+            <span className="font-satoshi-regular text-sm text-primary-text">Subscribers</span>
+          </div>
+          <div className="w-px h-8 bg-gray-300"></div>
+          <div className="flex items-center gap-2">
+            <span className="font-marcellus text-2xl text-gold">100+</span>
+            <span className="font-satoshi-regular text-sm text-primary-text">Videos</span>
+          </div>
+          <div className="w-px h-8 bg-gray-300"></div>
+          <div className="flex items-center gap-2">
+            <span className="font-marcellus text-2xl text-gold">Live</span>
+            <span className="font-satoshi-regular text-sm text-primary-text">Darshan</span>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

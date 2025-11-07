@@ -18,7 +18,7 @@ export default function FacebookSection() {
             href="https://www.facebook.com/RadhaKrishnaTempleofDallas"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-satoshi-bold px-10 py-4 rounded-full transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-satoshi-bold px-10 py-4 rounded-full transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cursor-pointer"
           >
             <FontAwesomeIcon icon={faFacebookF} className="text-xl" />
             Like Our Page
@@ -37,7 +37,7 @@ export default function FacebookSection() {
                 />
               </svg>
             </div>
-            <p className="font-marcellus text-4xl text-gold mb-2">15K+</p>
+            <p className="font-marcellus text-4xl text-gold mb-2">69K</p>
             <p className="font-satoshi-medium text-primary-text">Followers</p>
           </div>
           <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-blue-50 to-white border border-blue-100">

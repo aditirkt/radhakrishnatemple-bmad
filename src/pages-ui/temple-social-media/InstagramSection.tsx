@@ -11,9 +11,35 @@ export default function InstagramSection() {
             <FontAwesomeIcon icon={faInstagram} className="text-white text-3xl" />
           </div>
           <h2 className="font-marcellus text-4xl md:text-5xl text-heading mb-6">Follow Our Journey</h2>
-          <p className="font-satoshi-regular text-lg md:text-xl text-primary-text max-w-2xl mx-auto leading-relaxed">
+          <p className="font-satoshi-regular text-lg md:text-xl text-primary-text max-w-2xl mx-auto leading-relaxed mb-8">
             Experience daily inspiration, beautiful moments from temple life, and community stories on Instagram
           </p>
+          <a
+            href="https://www.instagram.com/rkt_dallas/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-satoshi-bold px-10 py-4 rounded-full transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cursor-pointer"
+          >
+            <FontAwesomeIcon icon={faInstagram} className="text-xl" />
+            Follow @rkt_dallas
+          </a>
+        </div>
+
+        <div className="flex justify-center items-center gap-8 mb-12" data-aos="fade-up" data-aos-delay="100">
+          <div className="flex items-center gap-2">
+            <span className="font-marcellus text-2xl text-gold">7.7K</span>
+            <span className="font-satoshi-regular text-sm text-primary-text">Followers</span>
+          </div>
+          <div className="w-px h-8 bg-gray-300"></div>
+          <div className="flex items-center gap-2">
+            <span className="font-marcellus text-2xl text-gold">300+</span>
+            <span className="font-satoshi-regular text-sm text-primary-text">Posts</span>
+          </div>
+          <div className="w-px h-8 bg-gray-300"></div>
+          <div className="flex items-center gap-2">
+            <span className="font-marcellus text-2xl text-gold">Daily</span>
+            <span className="font-satoshi-regular text-sm text-primary-text">Stories</span>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
@@ -66,18 +92,6 @@ export default function InstagramSection() {
               <p className="font-satoshi-regular text-sm text-primary-text">Share your experiences with #RKTDallas</p>
             </div>
           </div>
-        </div>
-
-        <div className="text-center" data-aos="fade-up" data-aos-delay="400">
-          <a
-            href="https://www.instagram.com/rkt_dallas/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-satoshi-bold px-10 py-4 rounded-full transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
-          >
-            <FontAwesomeIcon icon={faInstagram} className="text-xl" />
-            Follow @rkt_dallas
-          </a>
         </div>
       </div>
     </section>
