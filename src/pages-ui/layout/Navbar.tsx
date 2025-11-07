@@ -68,12 +68,12 @@ const Navbar = () => {
           href: 'https://www.radhakrishnatemple.net/sites/default/files/Documents/RKT-Calendar-2025.pdf',
         },
         {
-          title: 'Tulsi Vivah',
-          href: 'https://www.radhakrishnatemple.net/tulsi-vivah/',
+          title: 'Sudarsana Narasimha Homam',
+          href: 'https://www.radhakrishnatemple.net/sudarshan-narsimha-homam',
         },
         {
-          title: 'Satyanarayan Pooja',
-          href: 'https://www.radhakrishnatemple.net/satyanarayan-pooja',
+          title: 'Sita Ram Abhishek',
+          href: 'https://www.radhakrishnatemple.net/sita-ram-abhishek',
         },
       ],
     },
