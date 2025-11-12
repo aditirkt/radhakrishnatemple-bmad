@@ -68,7 +68,7 @@ export const SuccessDonation: FC<SuccessDonationProps> = ({ email, amount, class
         type="button"
         variant="contained"
         color="primary"
-        text="Make Another Blessed Donation"
+        text="Make Another Payment"
         onClick={toFormStep}
         classes="mt-6"
       />
