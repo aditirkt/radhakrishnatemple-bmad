@@ -239,7 +239,7 @@ const Navbar = () => {
         const links = navbar?.Links;
 
         if (links) {
-          const transformedLinks = links.map((link: ApiLink) => ({
+          const transformedLinks: DynamicEvent[] = links.map((link: ApiLink) => ({
             id: link.id,
             label: link.Label,
             url: link.URL,
