@@ -31,7 +31,7 @@ export const SuccessDonation: FC<SuccessDonationProps> = ({ email, amount, class
       />
       <div className="mb-6 flex max-w-[560px] flex-col items-center justify-start gap-3">
         <h2 className="text-center font-ptserif text-[32px] font-bold leading-10 text-heading md:text-[40px] md:leading-[48px]">
-          Thank You for Your Generous Contribution!
+          Thank You for Your Payment!
         </h2>
         <p className="text-center text-base md:text-lg md:leading-6">
           <span className="font-satoshi-regular text-primary">
@@ -68,7 +68,7 @@ export const SuccessDonation: FC<SuccessDonationProps> = ({ email, amount, class
         type="button"
         variant="contained"
         color="primary"
-        text="Make Another Blessed Donation"
+        text="Make Another Payment"
         onClick={toFormStep}
         classes="mt-6"
       />
