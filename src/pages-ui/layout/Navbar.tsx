@@ -32,6 +32,12 @@ interface DynamicEvent {
   url: string;
 }
 
+interface ApiLink {
+  id: number;
+  Label: string;
+  URL: string;
+}
+
 const Navbar = () => {
   const [bgTransparent, setBgTransparent] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -233,7 +239,7 @@ const Navbar = () => {
         const links = navbar?.Links;
 
         if (links) {
-          const transformedLinks = links.map((link: any) => ({
+          const transformedLinks = links.map((link: ApiLink) => ({
             id: link.id,
             label: link.Label,
             url: link.URL,
@@ -245,7 +251,7 @@ const Navbar = () => {
       }
     };
 
-    fetchDynamicEvents();
+    void fetchDynamicEvents();
   }, []);
 
   const toggleMobileAccordion = (index: number) => {
