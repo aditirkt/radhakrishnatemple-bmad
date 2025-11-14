@@ -280,7 +280,7 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
 
   return (
     <section
-      className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-black md:h-[600px] rounded-b-[50px]"
+      className="relative flex min-h-screen w-full items-end justify-center overflow-hidden bg-black md:h-[600px] rounded-b-[50px]"
       style={{
         backgroundImage: `url('${bgImage}')`,
         backgroundPosition: bgPosition,
