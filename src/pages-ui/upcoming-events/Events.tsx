@@ -268,13 +268,6 @@ export const UpcomingEvents = () => {
                       {event.attributes.EventSubtitle}
                     </span>
                   )}
-
-                  {/* Weekly Puja Tag - Simple right corner placement  */}
-                  {isWeeklyPuja(event.attributes.StartTime, event.attributes.EndTime) && (
-                    <div className="absolute top-0 right-0">
-                      <WeeklyPujaTag />
-                    </div>
-                  )}
                 </h3>
 
                 {/* Date Display */}
@@ -386,6 +379,13 @@ export const UpcomingEvents = () => {
                       alt={event.attributes.EventTitle}
                       className="absolute inset-0 w-full h-full object-cover object-center"
                     />
+                    {/* Weekly Puja Tag - Overlapping on image */}
+                    {isWeeklyPuja(event.attributes.StartTime, event.attributes.EndTime) &&
+                      event.attributes.EventURLSlug !== 'yoga-teacher-training' && (
+                        <div className="absolute top-4 right-4 z-10">
+                          <WeeklyPujaTag />
+                        </div>
+                      )}
                   </div>
                 </div>
               </div>
