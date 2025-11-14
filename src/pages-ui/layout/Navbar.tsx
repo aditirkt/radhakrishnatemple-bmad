@@ -65,6 +65,10 @@ const Navbar = () => {
           title: 'New Visitors Info',
           href: 'https://www.radhakrishnatemple.net/first-time-visitors',
         },
+        {
+          title: 'Media',
+          href: '/media',
+        },
       ],
     },
     {
@@ -285,12 +289,9 @@ const Navbar = () => {
             <a href="https://www.radhakrishnatemple.net/blog/" className="hover:underline">
               Blog
             </a>
-            <Link href="/media" className="hover:underline">
-              Media
-            </Link>
           </div>
           <div className="flex items-center space-x-6">
-            {/* Events */}
+            {/* 
             {dynamicEvents.length > 0 && (
               <>
                 {dynamicEvents.map((event) => (
@@ -301,7 +302,7 @@ const Navbar = () => {
                 <span className="text-black">|</span>
               </>
             )}
-            {/* Event - end */}
+             Event - end */}
             <a href="https://www.radhakrishnatemple.net/temple-social-media" className="hover:underline">
               Contact Us
             </a>
