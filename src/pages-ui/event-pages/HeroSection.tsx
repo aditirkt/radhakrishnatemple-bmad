@@ -280,7 +280,7 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
 
   return (
     <section
-      className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-black md:h-[600px] rounded-b-[50px]"
+      className="relative flex min-h-screen w-full items-end justify-center overflow-hidden bg-black md:h-[600px] rounded-b-[50px]"
       style={{
         backgroundImage: `url('${bgImage}')`,
         backgroundPosition: bgPosition,
@@ -292,7 +292,7 @@ export default function HeroSection({ eventData }: HeroSectionProps) {
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70 rounded-b-[50px]"></div>
 
       {/* Content Container - Centered Both Vertically and Horizontally */}
-      <div className="text-white max-w-4xl px-6 sm:px-12 text-center z-10 relative">
+      <div className="text-white max-w-4xl px-6 sm:px-12 text-center z-10 relative mb-8">
         {/* Text with highlight/shadow effect */}
         <h1 className="text-3xl sm:text-5xl font-bold mb-4 leading-tight text-shadow-lg font-marcellus">{title}</h1>
         <p className="text-lg sm:text-xl mb-5 text-shadow-md opacity-90">{subtitle}</p>

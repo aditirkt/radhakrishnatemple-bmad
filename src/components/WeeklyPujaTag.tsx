@@ -11,7 +11,7 @@ interface WeeklyPujaTagProps {
 export const WeeklyPujaTag: React.FC<WeeklyPujaTagProps> = ({ className = '' }) => {
   return (
     <div
-      className={`inline-flex items-center gap-1.5 bg-primary text-white text-xs font-medium px-2 py-1 rounded-full shadow-md ${className}`}
+      className={`inline-flex items-center backdrop-blur-sm bg-white/90 text-[#2c2c2c] text-xs font-semibold tracking-wider uppercase px-4 py-1.5 rounded-full shadow-sm border border-gray-200/50 ${className}`}
       title="Weekly Puja"
     >
       <span>Weekly Puja</span>

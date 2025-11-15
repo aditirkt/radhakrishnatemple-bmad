@@ -26,12 +26,25 @@ interface MobileAccordionState {
   [key: number]: boolean;
 }
 
+interface DynamicEvent {
+  id: number;
+  label: string;
+  url: string;
+}
+
+interface ApiLink {
+  id: number;
+  Label: string;
+  URL: string;
+}
+
 const Navbar = () => {
   const [bgTransparent, setBgTransparent] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredDropdown, setHoveredDropdown] = useState<number | null>(null);
   const [mobileAccordion, setMobileAccordion] = useState<MobileAccordionState>({});
   const [activeAccordion, setActiveAccordion] = useState<number | null>(null);
+  const [dynamicEvents, setDynamicEvents] = useState<DynamicEvent[]>([]);
 
   const navItems: NavItem[] = [
     {
@@ -52,6 +65,10 @@ const Navbar = () => {
           title: 'New Visitors Info',
           href: 'https://www.radhakrishnatemple.net/first-time-visitors',
         },
+        {
+          title: 'Media',
+          href: '/media',
+        },
       ],
     },
     {
@@ -67,14 +84,10 @@ const Navbar = () => {
           title: 'RKT Calendar',
           href: 'https://www.radhakrishnatemple.net/sites/default/files/Documents/RKT-Calendar-2025.pdf',
         },
-        {
-          title: 'Sudarsana Narasimha',
-          href: 'https://www.radhakrishnatemple.net/sudarshan-narsimha-homam',
-        },
-        {
-          title: 'Sita Ram Abhishek',
-          href: 'https://www.radhakrishnatemple.net/sita-ram-abhishek',
-        },
+        ...dynamicEvents.map((event) => ({
+          title: event.label,
+          href: event.url,
+        })),
       ],
     },
     {
@@ -219,6 +232,32 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const fetchDynamicEvents = async () => {
+      try {
+        const API_URL = 'https://jkyog-strapi-staging.up.railway.app/api/navbars/1?populate=Links';
+        const response = await fetch(API_URL);
+        const data = await response.json();
+
+        const navbar = data?.data?.attributes;
+        const links = navbar?.Links;
+
+        if (links) {
+          const transformedLinks: DynamicEvent[] = links.map((link: ApiLink) => ({
+            id: link.id,
+            label: link.Label,
+            url: link.URL,
+          }));
+          setDynamicEvents(transformedLinks);
+        }
+      } catch (error) {
+        console.error('Error fetching dynamic events:', error);
+      }
+    };
+
+    void fetchDynamicEvents();
+  }, []);
+
   const toggleMobileAccordion = (index: number) => {
     setMobileAccordion((prev) => {
       const newState = {
@@ -250,11 +289,26 @@ const Navbar = () => {
             <a href="https://www.radhakrishnatemple.net/blog/" className="hover:underline">
               Blog
             </a>
-            <Link href="/media" className="hover:underline">
-              Media
-            </Link>
           </div>
           <div className="flex items-center space-x-6">
+            {/* 
+            {dynamicEvents.length > 0 && (
+              <>
+                {dynamicEvents.map((event) => (
+                  <a key={event.id} href={event.url} className="hover:underline">
+                    {event.label}
+                  </a>
+                ))}
+                <span className="text-black">|</span>
+              </>
+            )}
+             Event - end */}
+            <a href="https://www.radhakrishnatemple.net/temple-social-media" className="hover:underline">
+              Contact Us
+            </a>
+            <a href="https://www.radhakrishnatemple.net/events-photo-gallery/home" className="hover:underline">
+              Gallery
+            </a>
             <a href="https://www.jkyog.org/radha-krishna-bhakti-app" className="hover:underline">
               Get our App
             </a>
