@@ -23,10 +23,10 @@ export default function TC() {
             My children/wards are physically fit and have received medical clearance to participate in Sanskriti.
           </li>
           <li className="text-primary-text font-satoshi-regular leading-relaxed">
-            In consideration of my children's application to participate in Sanskriti being accepted, I, on behalf of
+            In consideration of my children&apos;s application to participate in Sanskriti being accepted, I, on behalf of
             myself, my children, heirs and assigns, and my estate, hereby waive and forever discharge
-            Bal-Mukund/Sanskriti/JKYog, its parent's organization, sponsors, organizers, affiliates, as well as all
-            their agents and employees from any and all claims that may accrue as a result of my and my children's
+            Bal-Mukund/Sanskriti/JKYog, its parent&apos;s organization, sponsors, organizers, affiliates, as well as all
+            their agents and employees from any and all claims that may accrue as a result of my and my children&apos;s
             participation.
           </li>
           <li className="text-primary-text font-satoshi-regular leading-relaxed">
@@ -75,11 +75,11 @@ export default function TC() {
             Winners are dependent on the number of entries in each contest category.
           </li>
           <li className="text-primary-text font-satoshi-regular leading-relaxed">
-            The organization reserves the right to disqualify an entry if it does not comply with the organization's
+            The organization reserves the right to disqualify an entry if it does not comply with the organization&apos;s
             mission and principles.
           </li>
-          <li className="text-primary-text font-satoshi-regular leading-relaxed">
-            The Judge's and/or Organizers decision is final and is irrevocable in all contests conducted during
+          <li className="leading-relaxed font-satoshi-regular text-primary-text">
+            The Judge&apos;s and/or Organizers decision is final and is irrevocable in all contests conducted during
             Sanskriti.
           </li>
         </ul>

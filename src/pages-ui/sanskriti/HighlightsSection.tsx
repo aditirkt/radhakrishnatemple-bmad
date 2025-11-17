@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
 import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card';
 
 if (typeof window !== 'undefined') {

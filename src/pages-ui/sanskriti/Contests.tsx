@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { X, ChevronRight } from 'lucide-react';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';

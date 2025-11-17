@@ -1,11 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { ShadButton } from '@/components/ui/shad-button';
 import { cn } from '@/utils/tailwind';
-
-const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
 const ticketDetails = [
   {
@@ -108,7 +107,7 @@ export default function Register() {
             { label: 'Hours', value: countdown.hours },
             { label: 'Minutes', value: countdown.minutes },
             { label: 'Seconds', value: countdown.seconds },
-          ].map((item, index) => (
+          ].map((item) => (
             <div key={item.label} className="text-center">
               <div className="flex gap-0.5 mb-2">
                 <div className="timer-card">
