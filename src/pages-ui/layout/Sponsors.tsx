@@ -109,7 +109,7 @@ const SponsorsSection: React.FC<SponsorsSectionProps> = ({ event }) => {
   );
 
   return (
-    <section className="bg-white50 py-16 overflow-hidden">
+    <section className="bg-white py-16 overflow-hidden">
       <div className="container mx-auto px-4 mb-12">
         <h2 className="text-4xl font-marcellus font-bold text-center mb-12 tracking-tight text-primaryDark">
           SPONSORS
