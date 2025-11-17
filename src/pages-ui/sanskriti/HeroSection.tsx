@@ -38,7 +38,7 @@ export default function HeroSection() {
 
           {/* Event Date */}
           <p className="text-lg md:text-xl lg:text-2xl font-satoshi-medium text-white mb-8 md:mb-12 drop-shadow-lg">
-            January 23rd - 25th, 2026
+            Jan 23rd - 25th
           </p>
 
           {/* Register Button - Styled like screenshot (light beige/gold background, dark text) */}
