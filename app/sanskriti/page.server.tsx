@@ -134,7 +134,7 @@ export const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'How can I get involved in Sanskriti 2026 if I'm not participating in the contests?',
+      name: "How can I get involved in Sanskriti 2026 if I'm not participating in the contests?",
       acceptedAnswer: {
         '@type': 'Answer',
         text: "If you're not participating in the contests, you can still get involved by volunteering, attending the event, or enjoying the cultural performances and food stalls. All proceeds from the event support the charitable activities of JKYog & Radha Krishna Temple.",
@@ -194,7 +194,8 @@ export const eventSchema = {
         availability: 'https://schema.org/InStock',
         validFrom: '2025-11-01T00:00:00',
         name: 'Entry Fee for Accompanying Guests',
-        description: 'Entry fee of $5 for each accompanying guest (children above 5, youth, and adults) for the Onstage contest.',
+        description:
+          'Entry fee of $5 for each accompanying guest (children above 5, youth, and adults) for the Onstage contest.',
       },
     },
     {
@@ -267,4 +268,3 @@ export const eventSchema = {
   ],
   inLanguage: 'en',
 };
-
