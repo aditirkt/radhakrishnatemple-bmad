@@ -142,16 +142,16 @@ export const SundayCalendarPicker = ({
   return (
     <div className="w-full bg-white border border-gray-300 rounded shadow-lg" style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       {/* Month/Year Selector - Native Style */}
-      <div className="flex items-center justify-center gap-2 p-3 border-b border-gray-200">
+      <div className="flex items-center justify-center gap-1.5 p-2 border-b border-gray-200">
         <button
           onClick={goToPreviousMonth}
-          className="p-1 hover:bg-gray-100 rounded"
+          className="p-0.5 hover:bg-gray-100 rounded"
           type="button"
           aria-label="Previous month"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className="size-4 text-gray-600"
+            className="size-3 text-gray-600"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -159,18 +159,18 @@ export const SundayCalendarPicker = ({
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
         </button>
-        <div className="flex items-center gap-1">
-          <span className="text-sm font-medium text-gray-900">{monthName}</span>
+        <div className="flex items-center gap-0.5">
+          <span className="text-xs font-medium text-gray-900">{monthName}</span>
           <div className="flex flex-col">
             <button
               onClick={goToNextYear}
-              className="p-0.5 hover:bg-gray-100 rounded"
+              className="p-0 hover:bg-gray-100 rounded"
               type="button"
               aria-label="Next year"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="size-3 text-gray-600"
+                className="size-2.5 text-gray-600"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -180,13 +180,13 @@ export const SundayCalendarPicker = ({
             </button>
             <button
               onClick={goToPreviousYear}
-              className="p-0.5 hover:bg-gray-100 rounded"
+              className="p-0 hover:bg-gray-100 rounded"
               type="button"
               aria-label="Previous year"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="size-3 text-gray-600"
+                className="size-2.5 text-gray-600"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -198,13 +198,13 @@ export const SundayCalendarPicker = ({
         </div>
         <button
           onClick={goToNextMonth}
-          className="p-1 hover:bg-gray-100 rounded"
+          className="p-0.5 hover:bg-gray-100 rounded"
           type="button"
           aria-label="Next month"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className="size-4 text-gray-600"
+            className="size-3 text-gray-600"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -217,7 +217,7 @@ export const SundayCalendarPicker = ({
       {/* Week Day Headers - Native Style */}
       <div className="grid grid-cols-7 border-b border-gray-200">
         {weekDays.map((day, idx) => (
-          <div key={idx} className="p-2 text-center text-xs font-normal text-gray-600">
+          <div key={idx} className="p-1 text-center text-[10px] font-normal text-gray-600">
             {day}
           </div>
         ))}
@@ -236,7 +236,7 @@ export const SundayCalendarPicker = ({
               onClick={() => handleDayClick(day)}
               disabled={!isClickable}
               className={cn(
-                'relative p-2 text-sm text-center transition-colors',
+                'relative p-1.5 text-xs text-center transition-colors',
                 !day.isCurrentMonth && 'text-gray-300',
                 day.isCurrentMonth && !day.isSunday && 'text-gray-300 cursor-not-allowed',
                 day.isCurrentMonth && day.isSunday && !day.isDisabled && 'text-gray-900 cursor-pointer hover:bg-blue-50',
@@ -254,20 +254,20 @@ export const SundayCalendarPicker = ({
       </div>
 
       {/* Clear and Today Buttons - Native Style */}
-      <div className="flex items-center justify-between p-2 border-t border-gray-200">
+      <div className="flex items-center justify-between p-1.5 border-t border-gray-200">
         <button
           onClick={handleClear}
-          className="px-3 py-1.5 text-xs text-gray-700 hover:bg-gray-100 rounded"
+          className="px-2 py-1 text-[10px] text-gray-700 hover:bg-gray-100 rounded"
           type="button"
         >
           Clear
         </button>
-        <p className="text-xs text-gray-500 px-2">
+        <p className="text-[10px] text-gray-500 px-1.5 text-center flex-1">
           Select any Sunday you wish to sponsor a Seva for
         </p>
         <button
           onClick={handleToday}
-          className="px-3 py-1.5 text-xs text-gray-700 hover:bg-gray-100 rounded"
+          className="px-2 py-1 text-[10px] text-gray-700 hover:bg-gray-100 rounded"
           type="button"
         >
           Today

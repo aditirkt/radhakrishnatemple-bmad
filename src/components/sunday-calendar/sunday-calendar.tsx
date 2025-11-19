@@ -321,7 +321,6 @@ export const SundayCalendar = ({
               value={tempCalendarDate || selectedSunday || ''}
               onChange={handleCalendarDateChange}
               min={getMinSundayDate()}
-              required={false}
               colorScheme="primary"
             />
           </div>
@@ -401,7 +400,6 @@ export const SundayCalendar = ({
               value={tempCalendarDate || selectedSunday || ''}
               onChange={handleCalendarDateChange}
               min={getMinSundayDate()}
-              required={false}
               colorScheme="primary"
             />
           </div>
