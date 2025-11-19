@@ -71,12 +71,12 @@ export default function PageClient() {
         <Register />
       </section>
 
-      <section id="testimonials">
-        <Testimonials />
-      </section>
-
       <section id="photo-gallery">
         <PhotoGallery />
+      </section>
+
+      <section id="testimonials">
+        <Testimonials />
       </section>
 
       <section id="faq">

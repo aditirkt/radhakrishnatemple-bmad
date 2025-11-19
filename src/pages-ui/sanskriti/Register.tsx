@@ -55,6 +55,7 @@ const bundlePackages = [
 ];
 
 export default function Register() {
+  const showBundlePackages = false; // Hidden for now
   const [countdown, setCountdown] = useState({
     days: 0,
     hours: 0,
@@ -168,62 +169,64 @@ export default function Register() {
           </CardContent>
         </Card>
 
-        {/* Bundle Packages Section */}
-        <div className="mb-10 md:mb-12">
-          <div className="text-center mb-8 md:mb-10">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-marcellus text-heading mb-2 tracking-tight">
-              Discounted Bundle Packages
-            </h2>
-            <p className="text-sm md:text-base text-primary-text/60 font-satoshi-regular max-w-2xl mx-auto">
-              Register under the specific Bundle package to get the discount.
-            </p>
+        {/* Bundle Packages Section - Hidden for now */}
+        {showBundlePackages && (
+          <div className="mb-10 md:mb-12">
+            <div className="text-center mb-8 md:mb-10">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-marcellus text-heading mb-2 tracking-tight">
+                Discounted Bundle Packages
+              </h2>
+              <p className="text-sm md:text-base text-primary-text/60 font-satoshi-regular max-w-2xl mx-auto">
+                Register under the specific Bundle package to get the discount.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 max-w-6xl mx-auto">
+              {bundlePackages.map((bundle, index) => (
+                <Card
+                  key={bundle.id}
+                  className={cn(
+                    'group relative overflow-hidden border-dark-beige/30 bg-white hover:shadow-xl transition-all duration-300 hover:-translate-y-1',
+                    index === 1 && 'md:scale-105 md:z-10 border-primary/30',
+                  )}
+                >
+                  {index === 1 && (
+                    <div className="absolute top-0 right-0 bg-primary text-white px-3 py-0.5 text-xs font-satoshi-bold uppercase tracking-wider">
+                      Popular
+                    </div>
+                  )}
+                  <CardHeader className="text-center pb-2 px-4 pt-4">
+                    <CardTitle className="text-base md:text-lg font-marcellus text-heading mb-2">
+                      {bundle.title}
+                    </CardTitle>
+                    <div className="text-3xl md:text-4xl font-marcellus text-primary mb-1">{bundle.discount}</div>
+                    <div className="text-xs uppercase tracking-wider text-primary-text/50 font-satoshi-medium mb-2">
+                      Discount
+                    </div>
+                  </CardHeader>
+                  <CardContent className="pb-2 px-4">
+                    <CardDescription className="text-xs md:text-sm text-primary-text/60 font-satoshi-regular text-center leading-relaxed">
+                      {bundle.detail}
+                    </CardDescription>
+                  </CardContent>
+                  <CardFooter className="pt-0 px-4 pb-4">
+                    <ShadButton
+                      onClick={handleRegisterClick}
+                      variant="default"
+                      className={cn(
+                        'w-full rounded-lg font-satoshi-bold py-3 text-sm transition-all duration-200',
+                        index === 1
+                          ? 'bg-primary hover:bg-primary/90 text-white'
+                          : 'bg-heading hover:bg-heading/90 text-white',
+                      )}
+                    >
+                      Register Now
+                    </ShadButton>
+                  </CardFooter>
+                </Card>
+              ))}
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 max-w-6xl mx-auto">
-            {bundlePackages.map((bundle, index) => (
-              <Card
-                key={bundle.id}
-                className={cn(
-                  'group relative overflow-hidden border-dark-beige/30 bg-white hover:shadow-xl transition-all duration-300 hover:-translate-y-1',
-                  index === 1 && 'md:scale-105 md:z-10 border-primary/30',
-                )}
-              >
-                {index === 1 && (
-                  <div className="absolute top-0 right-0 bg-primary text-white px-3 py-0.5 text-xs font-satoshi-bold uppercase tracking-wider">
-                    Popular
-                  </div>
-                )}
-                <CardHeader className="text-center pb-2 px-4 pt-4">
-                  <CardTitle className="text-base md:text-lg font-marcellus text-heading mb-2">
-                    {bundle.title}
-                  </CardTitle>
-                  <div className="text-3xl md:text-4xl font-marcellus text-primary mb-1">{bundle.discount}</div>
-                  <div className="text-xs uppercase tracking-wider text-primary-text/50 font-satoshi-medium mb-2">
-                    Discount
-                  </div>
-                </CardHeader>
-                <CardContent className="pb-2 px-4">
-                  <CardDescription className="text-xs md:text-sm text-primary-text/60 font-satoshi-regular text-center leading-relaxed">
-                    {bundle.detail}
-                  </CardDescription>
-                </CardContent>
-                <CardFooter className="pt-0 px-4 pb-4">
-                  <ShadButton
-                    onClick={handleRegisterClick}
-                    variant="default"
-                    className={cn(
-                      'w-full rounded-lg font-satoshi-bold py-3 text-sm transition-all duration-200',
-                      index === 1
-                        ? 'bg-primary hover:bg-primary/90 text-white'
-                        : 'bg-heading hover:bg-heading/90 text-white',
-                    )}
-                  >
-                    Register Now
-                  </ShadButton>
-                </CardFooter>
-              </Card>
-            ))}
-          </div>
-        </div>
+        )}
 
         {/* Deadlines Section */}
         <Card className="border-dark-beige/30 bg-white/50">

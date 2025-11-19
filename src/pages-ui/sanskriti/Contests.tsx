@@ -48,7 +48,7 @@ export const contestData = {
     },
     {
       id: 2,
-      name: 'Singing Contest',
+      name: 'Singing - Solo/Group (Classical)',
       image: `${IMAGE_BASE_PATH}/sanskriti/singing2.jpg`,
       rules: {
         groups: [
@@ -65,7 +65,7 @@ export const contestData = {
     },
     {
       id: 3,
-      name: 'Singing Contest',
+      name: 'Singing - Solo/Group (Lite Music)',
       image: `${IMAGE_BASE_PATH}/sanskriti/singing5.jpg`,
       rules: {
         groups: [
@@ -82,7 +82,7 @@ export const contestData = {
     },
     {
       id: 4,
-      name: 'Dance Contest',
+      name: 'Dance - Solo/Group (Classical)',
       image: `${IMAGE_BASE_PATH}/sanskriti/2.JPG`,
       rules: {
         groups: [
@@ -100,7 +100,7 @@ export const contestData = {
     },
     {
       id: 5,
-      name: 'Dance Contest',
+      name: 'Dance - Solo/Group (Folk)',
       image: `${IMAGE_BASE_PATH}/sanskriti/9.JPG`,
       rules: {
         groups: [
@@ -118,7 +118,7 @@ export const contestData = {
     },
     {
       id: 6,
-      name: 'Instrument Playing Contest',
+      name: 'Instrument Playing',
       image: `${IMAGE_BASE_PATH}/sanskriti/violin.jpg`,
       rules: {
         groups: [
@@ -134,7 +134,7 @@ export const contestData = {
     },
     {
       id: 7,
-      name: 'Shloka Recitation Contest',
+      name: 'Shloka Recitation',
       image: `${IMAGE_BASE_PATH}/sanskriti/speech4.jpg`,
       rules: {
         groups: [
@@ -143,7 +143,7 @@ export const contestData = {
           { group: '3', description: '11-14 yrs' },
           { group: '4', description: '15-18 yrs' },
         ],
-        theme: 'Any Sanskrit Shlokas or verses from Hindu Scriptures',
+        theme: 'Any Sanskrit Shlokas, Bhagavad Gita verses, or verses from Hindu Scriptures',
         timeLimit: '3 min',
         thingsToBring: 'Bring 3 printed copies of the shloka/verse that you are going to perform in the time limit',
         remarks:
@@ -152,7 +152,7 @@ export const contestData = {
     },
     {
       id: 8,
-      name: 'Yoga Contest',
+      name: 'Yoga',
       image: `${IMAGE_BASE_PATH}/sanskriti/yoga.JPG`,
       rules: {
         groups: [
@@ -187,7 +187,7 @@ export const contestData = {
     },
     {
       id: 10,
-      name: 'Speech Contest',
+      name: 'Speech',
       image: `${IMAGE_BASE_PATH}/sanskriti/speaking3.jpg`,
       rules: {
         groups: [
@@ -209,7 +209,7 @@ export const contestData = {
     },
     {
       id: 11,
-      name: 'Presentation Contest',
+      name: 'Presentation',
       image: `${IMAGE_BASE_PATH}/sanskriti/poster8.jpg`,
       rules: {
         groups: [
@@ -233,7 +233,7 @@ export const contestData = {
     },
     {
       id: 12,
-      name: 'Poster Making Contest',
+      name: 'Poster Making',
       image: `${IMAGE_BASE_PATH}/sanskriti/poster10.jpg`,
       rules: {
         groups: [
@@ -242,12 +242,7 @@ export const contestData = {
           { group: '3', description: '11-14 yrs' },
           { group: '4', description: '15-18 yrs' },
         ],
-        theme: [
-          { group: '1', topic: 'Communal Harmony' },
-          { group: '2', topic: 'United we Stand' },
-          { group: '3', topic: 'Communal Harmony' },
-          { group: '4', topic: 'United we Stand' },
-        ],
+        theme: 'Communal Harmony; United We Stand',
         timeLimit: '45 min to make the poster; 2-3 min to present; 1 min for Q&A',
         thingsToBring:
           'Poster board (22"X28"), Poster making material (markers, pencil, glue, scissors, construction papers, etc.',
@@ -308,12 +303,7 @@ export const contestData = {
           { group: '3', description: '11-14 yrs' },
           { group: '4', description: '15-18 yrs' },
         ],
-        theme: [
-          { group: '1', topic: 'Communal Harmony' },
-          { group: '2', topic: 'United we Stand' },
-          { group: '3', topic: 'Communal Harmony' },
-          { group: '4', topic: 'United we Stand' },
-        ],
+        theme: 'Communal Harmony; United We Stand',
         timeLimit: '60 min',
         thingsToBring: 'Washable Sidewalk Chalk (different colors), rag (to erase) etc.',
         remarks:
@@ -330,11 +320,7 @@ export const contestData = {
           { group: '3', description: '11-14 yrs' },
           { group: '4', description: '15-18 yrs' },
         ],
-        theme: [
-          { group: '2', topic: 'Communal Harmony' },
-          { group: '3', topic: 'United we Stand' },
-          { group: '4', topic: 'Communal Harmony' },
-        ],
+        theme: 'Communal Harmony; United We Stand',
         timeLimit: '60 min',
         thingsToBring:
           'All necessary supplies for creating the Rangoli (all material should be washable: rice powder, Rangoli powder, flowers, etc.), rag (to erase) etc.',
@@ -514,16 +500,33 @@ export default function Contests() {
             </CardHeader>
             <CardContent className="pt-0">
               <ul className="space-y-2">
-                {contestData.onstage.map((contest) => (
-                  <li
-                    key={contest.id}
-                    onClick={() => handleContestClick(contest)}
-                    className="cursor-pointer text-sm md:text-base text-primary-text font-satoshi-regular py-2.5 px-4 hover:text-heading hover:bg-white50/50 border border-dark-beige/20 rounded-lg transition-all duration-200 flex items-center justify-between group"
-                  >
-                    <span>{contest.name}</span>
-                    <ChevronRight className="w-4 h-4 text-heading opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
-                  </li>
-                ))}
+                {contestData.onstage.map((contest, index) => {
+                  const colors = [
+                    'bg-white50/60 hover:bg-white50/80 border-dark-beige/25 text-heading',
+                    'bg-primaryLight/40 hover:bg-primaryLight/60 border-primaryLight/30 text-heading',
+                    'bg-warm-gray/50 hover:bg-warm-gray/70 border-warm-gray/25 text-heading',
+                    'bg-light-beige/40 hover:bg-light-beige/60 border-light-beige/30 text-heading',
+                    'bg-cream-light/50 hover:bg-cream-light/70 border-cream-light/25 text-heading',
+                    'bg-light-green/30 hover:bg-light-green/50 border-light-green/25 text-heading',
+                    'bg-white50/55 hover:bg-white50/75 border-dark-beige/25 text-heading',
+                    'bg-primaryLight/35 hover:bg-primaryLight/55 border-primaryLight/30 text-heading',
+                    'bg-warm-gray/45 hover:bg-warm-gray/65 border-warm-gray/25 text-heading',
+                    'bg-light-beige/35 hover:bg-light-beige/55 border-light-beige/30 text-heading',
+                    'bg-cream-light/45 hover:bg-cream-light/65 border-cream-light/25 text-heading',
+                    'bg-light-green/25 hover:bg-light-green/45 border-light-green/25 text-heading',
+                  ];
+                  const colorClass = colors[index % colors.length];
+                  return (
+                    <li
+                      key={contest.id}
+                      onClick={() => handleContestClick(contest)}
+                      className={`cursor-pointer text-sm md:text-base font-satoshi-bold py-3 px-4 border-2 rounded-lg transition-all duration-200 flex items-center justify-between group shadow-sm hover:shadow-md ${colorClass}`}
+                    >
+                      <span>{contest.name}</span>
+                      <ChevronRight className="w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity duration-200" />
+                    </li>
+                  );
+                })}
               </ul>
             </CardContent>
           </Card>
@@ -540,16 +543,31 @@ export default function Contests() {
             </CardHeader>
             <CardContent className="pt-0">
               <ul className="space-y-2">
-                {contestData.offstage.map((contest) => (
-                  <li
-                    key={contest.id}
-                    onClick={() => handleContestClick(contest)}
-                    className="cursor-pointer text-sm md:text-base text-primary-text font-satoshi-regular py-2.5 px-4 hover:text-heading hover:bg-white50/50 border border-dark-beige/20 rounded-lg transition-all duration-200 flex items-center justify-between group"
-                  >
-                    <span>{contest.name}</span>
-                    <ChevronRight className="w-4 h-4 text-heading opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
-                  </li>
-                ))}
+                {contestData.offstage.map((contest, index) => {
+                  const colors = [
+                    'bg-white50/60 hover:bg-white50/80 border-dark-beige/25 text-heading',
+                    'bg-primaryLight/40 hover:bg-primaryLight/60 border-primaryLight/30 text-heading',
+                    'bg-warm-gray/50 hover:bg-warm-gray/70 border-warm-gray/25 text-heading',
+                    'bg-light-beige/40 hover:bg-light-beige/60 border-light-beige/30 text-heading',
+                    'bg-cream-light/50 hover:bg-cream-light/70 border-cream-light/25 text-heading',
+                    'bg-light-green/30 hover:bg-light-green/50 border-light-green/25 text-heading',
+                    'bg-white50/55 hover:bg-white50/75 border-dark-beige/25 text-heading',
+                    'bg-primaryLight/35 hover:bg-primaryLight/55 border-primaryLight/30 text-heading',
+                    'bg-warm-gray/45 hover:bg-warm-gray/65 border-warm-gray/25 text-heading',
+                    'bg-light-beige/35 hover:bg-light-beige/55 border-light-beige/30 text-heading',
+                  ];
+                  const colorClass = colors[index % colors.length];
+                  return (
+                    <li
+                      key={contest.id}
+                      onClick={() => handleContestClick(contest)}
+                      className={`cursor-pointer text-sm md:text-base font-satoshi-bold py-3 px-4 border-2 rounded-lg transition-all duration-200 flex items-center justify-between group shadow-sm hover:shadow-md ${colorClass}`}
+                    >
+                      <span>{contest.name}</span>
+                      <ChevronRight className="w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity duration-200" />
+                    </li>
+                  );
+                })}
               </ul>
             </CardContent>
           </Card>
@@ -659,12 +677,17 @@ export default function Contests() {
         )}
 
         <div className="text-center pt-6 border-t border-dark-beige/20">
-          <p className="text-xs md:text-sm text-primary-text/60 font-satoshi-regular">
-            Read the rules for the various contests{' '}
-            <Link href="/sanskriti/all-rules" className="text-heading hover:underline transition-colors duration-200">
-              here
-            </Link>
-            .
+          <p className="text-base md:text-lg lg:text-xl text-heading font-satoshi-bold">
+            <span className="bg-primary/10 px-3 py-1 rounded-md">
+              Read the rules for the various contests{' '}
+              <Link
+                href="/sanskriti/all-rules"
+                className="text-primary hover:underline transition-colors duration-200 font-bold"
+              >
+                here
+              </Link>
+              .
+            </span>
           </p>
         </div>
       </div>
