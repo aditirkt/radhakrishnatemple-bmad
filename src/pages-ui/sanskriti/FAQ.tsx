@@ -59,14 +59,9 @@ export default function FAQ() {
       answer: (
         <span>
           To get the access to the rules of the contests, kindly visit{' '}
-          <a
-            href="https://www.radhakrishnatemple.net/sanskriti-rules"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:underline"
-          >
+          <Link href="/sanskriti/all-rules" className="text-primary hover:underline">
             Sanskriti-Rules
-          </a>
+          </Link>
           .
         </span>
       ),
@@ -83,13 +78,16 @@ export default function FAQ() {
               <strong>All other contests</strong> – $15 per participant per contest
             </li>
             <li>
-              <strong>Entry Fee</strong>: $5 for each accompanying guest (children above 5 yrs, youth, and adults)
-              for Onstage contest
+              <strong>Entry Fee</strong>: $5 for each accompanying guest (children above 5 yrs, youth, and adults) for
+              Onstage contest
             </li>
             <li>
               <strong>Group Contest</strong> (Dance & Singing Contest) - $20 per participant in the Group
             </li>
           </ul>
+          <div className="mt-4 p-3 bg-primary/10 rounded-md">
+            <strong className="text-primary">20% Early Bird Discount until Dec 20, 2025</strong>
+          </div>
         </span>
       ),
     },
@@ -147,15 +145,10 @@ export default function FAQ() {
   return (
     <section id="faq" className="py-24 bg-white50">
       <div className="container mx-auto px-4 max-w-4xl">
-        <h1 className="text-5xl md:text-6xl font-marcellus text-heading text-center mb-16 tracking-tight">
-          FAQs
-        </h1>
+        <h1 className="text-5xl md:text-6xl font-marcellus text-heading text-center mb-16 tracking-tight">FAQs</h1>
         <div className="space-y-4">
           {faqData.map((faq, index) => (
-            <div
-              key={index}
-              className="border-b border-primary/10 pb-4"
-            >
+            <div key={index} className="border-b border-primary/10 pb-4">
               <button
                 onClick={() => handleToggle(index)}
                 className="w-full py-4 flex items-center justify-between text-left hover:text-primary transition-colors duration-300 group"
@@ -179,4 +172,3 @@ export default function FAQ() {
     </section>
   );
 }
-

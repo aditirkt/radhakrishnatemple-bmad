@@ -129,10 +129,54 @@ export default function ScheduleSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-6xl mx-auto mb-8">
-          {/* Deadline to Register Card */}
+          {/* Competition Days Card */}
           <Card
             ref={(el) => {
               cardsRef.current[0] = el;
+            }}
+            className="group border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] hover:shadow-[0_12px_48px_0_rgba(0,0,0,0.4)] transition-all duration-500 cursor-pointer"
+          >
+            <CardHeader className="pb-4 px-6 pt-6">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center shadow-[0_4px_12px_rgba(201,155,36,0.15)] group-hover:bg-primary/30 transition-colors duration-300">
+                  <Clock className="w-5 h-5 text-primary" />
+                </div>
+                <CardTitle className="text-lg font-marcellus text-white tracking-tight">Competition Days</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent className="px-6 pb-6">
+              <div className="space-y-2">
+                <div className="text-white font-satoshi-bold text-base">Friday, Jan 23</div>
+                <div className="text-white font-satoshi-bold text-base">Saturday, Jan 24</div>
+                <div className="text-white font-satoshi-bold text-base">Sunday, Jan 25</div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Award Ceremony Card */}
+          <Card
+            ref={(el) => {
+              cardsRef.current[1] = el;
+            }}
+            className="group border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] hover:shadow-[0_12px_48px_0_rgba(0,0,0,0.4)] transition-all duration-500 cursor-pointer"
+          >
+            <CardHeader className="pb-4 px-6 pt-6">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center shadow-[0_4px_12px_rgba(201,155,36,0.15)] group-hover:bg-primary/30 transition-colors duration-300">
+                  <Award className="w-5 h-5 text-primary" />
+                </div>
+                <CardTitle className="text-lg font-marcellus text-white tracking-tight">Award Ceremony</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent className="px-6 pb-6 flex flex-col gap-1">
+              <span className="text-white font-satoshi-bold text-base">31st Jan, 2026</span>
+            </CardContent>
+          </Card>
+
+          {/* Deadline to Register Card */}
+          <Card
+            ref={(el) => {
+              cardsRef.current[2] = el;
             }}
             className="group border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] hover:shadow-[0_12px_48px_0_rgba(0,0,0,0.4)] transition-all duration-500 cursor-pointer"
           >
@@ -157,46 +201,6 @@ export default function ScheduleSection() {
                   Walk-In/ Off-Stage Contests
                 </CardDescription>
               </div>
-            </CardContent>
-          </Card>
-
-          {/* Competition Days Card */}
-          <Card
-            ref={(el) => {
-              cardsRef.current[1] = el;
-            }}
-            className="group border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] hover:shadow-[0_12px_48px_0_rgba(0,0,0,0.4)] transition-all duration-500 cursor-pointer"
-          >
-            <CardHeader className="pb-4 px-6 pt-6">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center shadow-[0_4px_12px_rgba(201,155,36,0.15)] group-hover:bg-primary/30 transition-colors duration-300">
-                  <Clock className="w-5 h-5 text-primary" />
-                </div>
-                <CardTitle className="text-lg font-marcellus text-white tracking-tight">Competition Days</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent className="px-6 pb-6">
-              <span className="text-white font-satoshi-bold text-base">Friday, Saturday, Sunday</span>
-            </CardContent>
-          </Card>
-
-          {/* Award Ceremony Card */}
-          <Card
-            ref={(el) => {
-              cardsRef.current[2] = el;
-            }}
-            className="group border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] hover:shadow-[0_12px_48px_0_rgba(0,0,0,0.4)] transition-all duration-500 cursor-pointer"
-          >
-            <CardHeader className="pb-4 px-6 pt-6">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center shadow-[0_4px_12px_rgba(201,155,36,0.15)] group-hover:bg-primary/30 transition-colors duration-300">
-                  <Award className="w-5 h-5 text-primary" />
-                </div>
-                <CardTitle className="text-lg font-marcellus text-white tracking-tight">Award Ceremony</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent className="px-6 pb-6 flex flex-col gap-1">
-              <span className="text-white font-satoshi-bold text-base">31st Jan, 2026</span>
             </CardContent>
           </Card>
         </div>
