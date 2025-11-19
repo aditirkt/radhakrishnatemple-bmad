@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import Link from 'next/link';
 
 // Enhanced utility function to render list items with conditional formatting
 const renderList = (items: string[]) =>
@@ -115,6 +116,24 @@ export default function Chess() {
   return (
     <div className="min-h-screen pt-36 bg-white50">
       <div className="container mx-auto px-4 py-12 max-w-4xl">
+        {/* Back Button */}
+        <div className="mb-8">
+          <Link
+            href="/sanskriti"
+            className="inline-flex items-center text-primary hover:text-primary/80 transition-colors duration-300 group"
+          >
+            <svg
+              className="mr-2 h-5 w-5 group-hover:-translate-x-1 transition-transform duration-300"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            <span className="font-satoshi-medium">Back to Sanskriti</span>
+          </Link>
+        </div>
+
         <h1 className="text-4xl md:text-5xl font-marcellus text-heading text-center mb-12">
           Chess Rules & Regulations
         </h1>

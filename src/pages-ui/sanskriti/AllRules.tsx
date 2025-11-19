@@ -63,6 +63,24 @@ export default function AllRules() {
   return (
     <div className="min-h-screen pt-36 bg-white">
       <div className="container mx-auto px-4 md:px-6 py-12 md:py-16 max-w-6xl">
+        {/* Back Button */}
+        <div className="mb-8">
+          <Link
+            href="/sanskriti"
+            className="inline-flex items-center text-primary hover:text-primary/80 transition-colors duration-300 group"
+          >
+            <svg
+              className="mr-2 h-5 w-5 group-hover:-translate-x-1 transition-transform duration-300"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            <span className="font-satoshi-medium">Back to Sanskriti</span>
+          </Link>
+        </div>
+
         {/* Header */}
         <div className="text-center mb-12 md:mb-16">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-marcellus text-heading mb-4 tracking-tight">

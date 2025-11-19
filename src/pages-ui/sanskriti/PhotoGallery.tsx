@@ -31,7 +31,7 @@ export default function PhotoGallery() {
   const marqueeImages = [...images, ...images];
 
   return (
-    <section id="photo-gallery" className="py-12 px-4 md:px-8 bg-white relative overflow-hidden">
+    <section id="photo-gallery" className="py-12 px-4 md:px-8 bg-primaryLight relative overflow-hidden">
       <div className="relative z-[1] mb-12 md:mb-16">
         <div className="text-center">
           <h2 className="font-marcellus text-[32px] md:text-[40px] lg:text-[45px] text-heading leading-tight mb-4">
