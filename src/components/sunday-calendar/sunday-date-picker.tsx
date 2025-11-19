@@ -112,7 +112,7 @@ export const SundayDatePicker = ({
     <div className="flex flex-col gap-2">
       <div
         className={cn(
-          'relative w-full cursor-pointer rounded-xl border bg-white py-4 px-5 transition-all duration-200 ease-in-out flex items-center min-h-[56px]',
+          'relative flex min-h-[56px] w-full cursor-pointer items-center rounded-xl border bg-white px-5 py-4 transition-all duration-200 ease-in-out',
           error ? 'border-red-500' : 'border-gray-300 hover:border-gray-400',
           isFocused && !error && colorClasses[colorScheme].focus,
           isFocused && 'shadow-lg ring-2 ring-blue-500/20',
@@ -122,7 +122,7 @@ export const SundayDatePicker = ({
         {/* Calendar icon */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className={cn('h-5 w-5 mr-3', isFocused ? colorClasses[colorScheme].icon : 'text-gray-500')}
+          className={cn('mr-3 size-5', isFocused ? colorClasses[colorScheme].icon : 'text-gray-500')}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -144,7 +144,7 @@ export const SundayDatePicker = ({
         <input
           ref={inputRef}
           type="date"
-          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+          className="absolute inset-0 size-full cursor-pointer opacity-0"
           value={value || ''}
           onChange={handleChange}
           min={min}
@@ -161,7 +161,7 @@ export const SundayDatePicker = ({
         {/* Down arrow icon */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className={cn('h-5 w-5 ml-auto', isFocused ? colorClasses[colorScheme].icon : 'text-gray-400')}
+          className={cn('ml-auto size-5', isFocused ? colorClasses[colorScheme].icon : 'text-gray-400')}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -171,11 +171,11 @@ export const SundayDatePicker = ({
       </div>
 
       {/* Helper text */}
-      <p className="text-xs text-gray-500 ml-5 mt-1">
+      <p className="ml-5 mt-1 text-xs text-gray-500">
         <span className="inline-flex items-center gap-1">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className="h-3 w-3 text-gray-400"
+            className="size-3 text-gray-400"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -192,7 +192,7 @@ export const SundayDatePicker = ({
       </p>
 
       {/* Error message */}
-      {error && <span className="font-satoshi text-sm text-red-500 ml-5 mt-1">{error}</span>}
+      {error && <span className="ml-5 mt-1 font-satoshi text-sm text-red-500">{error}</span>}
     </div>
   );
 };

@@ -214,10 +214,10 @@ export const SundayCalendar = ({
                   {/* Selected Indicator */}
                   {isSelected && (
                     <div className="absolute right-2 top-2">
-                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary shadow-md">
+                    <div className="flex size-6 items-center justify-center rounded-full bg-primary shadow-md">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
-                          className="h-4 w-4 text-white"
+                        className="size-4 text-white"
                           viewBox="0 0 20 20"
                           fill="currentColor"
                         >
@@ -306,7 +306,7 @@ export const SundayCalendar = ({
                     {isSelected && (
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5 text-primary"
+                        className="size-5 text-primary"
                         viewBox="0 0 20 20"
                         fill="currentColor"
                       >
@@ -368,10 +368,10 @@ export const SundayCalendar = ({
                       {/* Selected Checkmark */}
                       {isSelected && (
                         <div className="absolute right-3 top-3">
-                          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary shadow-lg">
+                      <div className="flex size-7 items-center justify-center rounded-full bg-primary shadow-lg">
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
-                              className="h-5 w-5 text-white"
+                          className="size-5 text-white"
                               viewBox="0 0 20 20"
                               fill="currentColor"
                             >
@@ -420,10 +420,10 @@ export const SundayCalendar = ({
               <div className="mt-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
                 <div className="rounded-lg border border-primary/30 bg-primary/5 p-4">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary">
+                    <div className="flex size-10 items-center justify-center rounded-full bg-primary">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        className="h-6 w-6 text-white"
+                        className="size-6 text-white"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
