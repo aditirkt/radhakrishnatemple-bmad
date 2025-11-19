@@ -1,9 +1,11 @@
 'use client';
 
-import { ChangeEvent, useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect } from 'react';
 
 import { cn } from '@/utils/tailwind';
-import { isSunday, formatSundayDate } from '@/utils/sunday-date-helper';
+import { formatSundayDate } from '@/utils/sunday-date-helper';
+
+import { SundayCalendarPicker } from './sunday-calendar-picker';
 
 interface SundayDatePickerProps {
   value?: string;
@@ -28,64 +30,32 @@ export const SundayDatePicker = ({
   required = false,
   colorScheme = 'primary',
 }: SundayDatePickerProps) => {
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
   const [isFocused, setIsFocused] = useState(false);
-  const [displayValue, setDisplayValue] = useState<string>('');
 
-  // Update display value when value prop changes
+  // Close calendar when clicking outside
   useEffect(() => {
-    if (value && isSunday(value)) {
-      setDisplayValue(formatSundayDate(value));
-    } else if (value) {
-      // If value is not a Sunday, find next Sunday
-      const [year, month, day] = value.split('-').map(Number);
-      const selectedDate = new Date(year, month - 1, day);
-      const dayOfWeek = selectedDate.getDay();
-      const daysUntilSunday = dayOfWeek === 0 ? 0 : 7 - dayOfWeek;
-      
-      const nextSunday = new Date(selectedDate);
-      nextSunday.setDate(selectedDate.getDate() + daysUntilSunday);
-      const sundayString = nextSunday.toLocaleDateString('en-CA');
-      setDisplayValue(formatSundayDate(sundayString));
-    } else {
-      setDisplayValue('');
-    }
-  }, [value]);
+    const handleClickOutside = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+        setIsFocused(false);
+      }
+    };
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const selectedDate = e.target.value;
-    
-    if (!selectedDate) {
-      setDisplayValue('');
-      onChange('');
-      return;
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
     }
 
-    // Check if selected date is a Sunday
-    if (isSunday(selectedDate)) {
-      setDisplayValue(formatSundayDate(selectedDate));
-      onChange(selectedDate);
-    } else {
-      // Find next Sunday from selected date
-      const [year, month, day] = selectedDate.split('-').map(Number);
-      const date = new Date(year, month - 1, day);
-      const dayOfWeek = date.getDay();
-      const daysUntilSunday = dayOfWeek === 0 ? 0 : 7 - dayOfWeek;
-      
-      const nextSunday = new Date(date);
-      nextSunday.setDate(date.getDate() + daysUntilSunday);
-      const sundayString = nextSunday.toLocaleDateString('en-CA');
-      
-      setDisplayValue(formatSundayDate(sundayString));
-      onChange(sundayString);
-    }
-  };
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpen]);
 
-  const handleClick = () => {
-    if (inputRef.current) {
-      inputRef.current.focus();
-      inputRef.current.showPicker();
-    }
+  const handleCalendarChange = (dateString: string) => {
+    onChange(dateString);
+    setIsOpen(false);
+    setIsFocused(false);
   };
 
   // Color scheme classes
@@ -108,21 +78,26 @@ export const SundayDatePicker = ({
     },
   };
 
+  const displayValue = value ? formatSundayDate(value) : '';
+
   return (
-    <div className="flex flex-col gap-2">
+    <div ref={containerRef} className="relative flex flex-col gap-2">
       <div
         className={cn(
           'relative flex min-h-[56px] w-full cursor-pointer items-center rounded-xl border bg-white px-5 py-4 transition-all duration-200 ease-in-out',
           error ? 'border-red-500' : 'border-gray-300 hover:border-gray-400',
-          isFocused && !error && colorClasses[colorScheme].focus,
-          isFocused && 'shadow-lg ring-2 ring-blue-500/20',
+          (isOpen || isFocused) && !error && colorClasses[colorScheme].focus,
+          (isOpen || isFocused) && 'shadow-lg ring-2 ring-blue-500/20',
         )}
-        onClick={handleClick}
+        onClick={() => {
+          setIsOpen(!isOpen);
+          setIsFocused(true);
+        }}
       >
         {/* Calendar icon */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className={cn('mr-3 size-5', isFocused ? colorClasses[colorScheme].icon : 'text-gray-500')}
+          className={cn('mr-3 size-5', (isOpen || isFocused) ? colorClasses[colorScheme].icon : 'text-gray-500')}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -140,28 +115,10 @@ export const SundayDatePicker = ({
           {displayValue || 'Select a Sunday'}
         </div>
 
-        {/* Actual date input - hidden but functional */}
-        <input
-          ref={inputRef}
-          type="date"
-          className="absolute inset-0 size-full cursor-pointer opacity-0"
-          value={value || ''}
-          onChange={handleChange}
-          min={min}
-          max={max}
-          required={required}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-          style={{
-            WebkitAppearance: 'none',
-            MozAppearance: 'textfield',
-          }}
-        />
-
         {/* Down arrow icon */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className={cn('ml-auto size-5', isFocused ? colorClasses[colorScheme].icon : 'text-gray-400')}
+          className={cn('ml-auto size-5 transition-transform', (isOpen || isFocused) ? colorClasses[colorScheme].icon + ' rotate-180' : 'text-gray-400')}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -169,6 +126,19 @@ export const SundayDatePicker = ({
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
       </div>
+
+      {/* Custom Calendar Picker - Dropdown */}
+      {isOpen && (
+        <div className="absolute top-full z-50 mt-2 w-full">
+          <SundayCalendarPicker
+            value={value}
+            onChange={handleCalendarChange}
+            min={min}
+            max={max}
+            colorScheme={colorScheme}
+          />
+        </div>
+      )}
 
       {/* Helper text */}
       <p className="ml-5 mt-1 text-xs text-gray-500">
@@ -187,7 +157,7 @@ export const SundayDatePicker = ({
               d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
             />
           </svg>
-          Only Sundays are available. Other dates will auto-select the next Sunday.
+          Select any Sunday you wish to sponsor a Seva for
         </span>
       </p>
 

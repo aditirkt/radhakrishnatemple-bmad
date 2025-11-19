@@ -46,13 +46,8 @@ export const SundayCalendar = ({
 
   // Initialize upcoming Sundays
   useEffect(() => {
-    setUpcomingSundays(getNextSundays(12)); // Get next 12 Sundays
+    setUpcomingSundays(getNextSundays(4)); // Get next 4 Sundays
   }, []);
-
-  // Reset selected sevas when Sunday changes
-  useEffect(() => {
-    setSelectedSevas(new Set());
-  }, [selectedSunday]);
 
   // Get available sevas for Weekly Satsang (Mahaprasad, Fruits & Flowers, Aarti)
   // Ensure exactly one seva per category to prevent duplicates
@@ -183,6 +178,130 @@ export const SundayCalendar = ({
         )}
       </div>
 
+      {/* Sevas Selection - Shown at top */}
+      <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-lg">
+        <div className="mb-6">
+          <div className="mb-2 flex items-center justify-between">
+            <h4 className="font-marcellus text-xl font-semibold text-primaryDark md:text-2xl">
+              Available Sevas
+            </h4>
+          </div>
+          <p className="text-sm text-gray-600">
+            Select one or more sevas you&apos;d like to sponsor, then choose a Sunday below
+          </p>
+        </div>
+
+        {availableSevas.length > 0 ? (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+            {availableSevas.map((seva) => {
+              const isSelected = selectedSevas.has(seva.id);
+              const price = displayPrice(seva);
+
+              return (
+                <button
+                  key={seva.id}
+                  onClick={() => handleSevaToggle(seva.id)}
+                  className={cn(
+                    'group relative overflow-hidden rounded-xl border-2 p-5 text-left transition-all duration-300',
+                    'hover:scale-[1.02] hover:shadow-lg',
+                    isSelected
+                      ? 'border-primary bg-gradient-to-br from-primary/15 to-primary/5 shadow-md ring-2 ring-primary/20'
+                      : 'border-gray-200 bg-white hover:border-primary/50 hover:bg-primary/5',
+                  )}
+                >
+                  {/* Selected Checkmark */}
+                  {isSelected && (
+                    <div className="absolute right-3 top-3">
+                      <div className="flex size-7 items-center justify-center rounded-full bg-primary shadow-lg">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="size-5 text-white"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Seva Content */}
+                  <div className="pr-10">
+                    <h5 className={cn('mb-2 font-marcellus text-lg font-semibold', isSelected ? 'text-primary' : 'text-gray-800')}>
+                      {seva.Title}
+                    </h5>
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-marcellus text-2xl font-bold text-primary md:text-3xl">
+                        {currencySymbol}
+                        {price.toLocaleString()}
+                      </span>
+                      {selectedCurrency === 'usd' && seva.InrPrice > 0 && (
+                        <span className="text-sm text-gray-500">(₹{seva.InrPrice.toLocaleString()})</span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Hover Glow */}
+                  {!isSelected && (
+                    <div className="absolute inset-0 rounded-xl bg-primary/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-8 text-center">
+            <p className="text-gray-600">No sevas available.</p>
+          </div>
+        )}
+
+        {/* Selected Summary */}
+        {selectedSevas.size > 0 && (
+          <div className="mt-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
+            <div className="rounded-lg border border-primary/30 bg-primary/5 p-4">
+              <div className="flex items-center gap-3">
+                <div className="flex size-10 items-center justify-center rounded-full bg-primary">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="size-6 text-white"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-gray-600">
+                    {selectedSevas.size} seva{selectedSevas.size > 1 ? 's' : ''} selected
+                    {selectedSunday && ` for ${formatSundayDateShort(selectedSunday)}`}
+                    {!selectedSunday && ' - Please select a Sunday below'}
+                  </p>
+                  <p className="font-marcellus text-lg font-semibold text-primary">
+                    Total: {currencySymbol}
+                    {Array.from(selectedSevas)
+                      .reduce((sum, id) => {
+                        const seva = availableSevas.find((s) => s.id === id);
+                        return sum + (seva ? displayPrice(seva) : 0);
+                      }, 0)
+                      .toLocaleString()}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
       {/* Calendar Section */}
       <div className="rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-gray-50/50 p-6 shadow-lg">
         <div className="mb-4">
@@ -190,13 +309,25 @@ export const SundayCalendar = ({
             Select Sunday <span className="text-red-500">*</span>
           </label>
           <p className="mb-4 text-xs text-gray-500">
-            Only Sundays are available for selection. Other dates will automatically select the next available Sunday.
+            Select any Sunday from the options below.
           </p>
         </div>
 
-        {/* Desktop: Sunday Cards Grid */}
+        {/* Desktop: Calendar Picker First, Then Sunday Cards */}
         <div className="hidden md:block">
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {/* Calendar Picker */}
+          <div className="mb-6">
+            <SundayDatePicker
+              value={tempCalendarDate || selectedSunday || ''}
+              onChange={handleCalendarDateChange}
+              min={getMinSundayDate()}
+              required={false}
+              colorScheme="primary"
+            />
+          </div>
+
+          {/* Sunday Cards Grid - 4 Sundays in one row */}
+          <div className="grid grid-cols-4 gap-4">
             {upcomingSundays.map((sunday) => {
               const isSelected = selectedSunday === sunday;
               return (
@@ -214,10 +345,10 @@ export const SundayCalendar = ({
                   {/* Selected Indicator */}
                   {isSelected && (
                     <div className="absolute right-2 top-2">
-                    <div className="flex size-6 items-center justify-center rounded-full bg-primary shadow-md">
+                      <div className="flex size-6 items-center justify-center rounded-full bg-primary shadow-md">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
-                        className="size-4 text-white"
+                          className="size-4 text-white"
                           viewBox="0 0 20 20"
                           fill="currentColor"
                         >
@@ -260,30 +391,24 @@ export const SundayCalendar = ({
               );
             })}
           </div>
-
-          {/* Calendar Picker Alternative */}
-          <div className="mt-6 flex items-center justify-between rounded-lg border border-gray-200 bg-white p-4">
-            <div>
-              <p className="text-sm font-medium text-gray-700">Or use calendar:</p>
-              <p className="text-xs text-gray-500">Click any date - will auto-select next Sunday</p>
-            </div>
-            <div className="w-64">
-              <SundayDatePicker
-                value={tempCalendarDate || selectedSunday || ''}
-                onChange={handleCalendarDateChange}
-                min={getMinSundayDate()}
-                required={false}
-                colorScheme="primary"
-              />
-            </div>
-          </div>
         </div>
 
-        {/* Mobile: Compact Sunday List + Calendar */}
+        {/* Mobile: Calendar Picker First, Then Sunday Cards */}
         <div className="block md:hidden">
-          {/* Quick Select Sundays */}
-          <div className="mb-4 grid grid-cols-2 gap-2">
-            {upcomingSundays.slice(0, 4).map((sunday) => {
+          {/* Mobile Calendar */}
+          <div className="mb-4">
+            <SundayDatePicker
+              value={tempCalendarDate || selectedSunday || ''}
+              onChange={handleCalendarDateChange}
+              min={getMinSundayDate()}
+              required={false}
+              colorScheme="primary"
+            />
+          </div>
+
+          {/* Quick Select Sundays - 4 in a grid */}
+          <div className="grid grid-cols-2 gap-2">
+            {upcomingSundays.map((sunday) => {
               const isSelected = selectedSunday === sunday;
               return (
                 <button
@@ -322,152 +447,8 @@ export const SundayCalendar = ({
               );
             })}
           </div>
-
-          {/* Mobile Calendar */}
-          <SundayDatePicker
-            value={tempCalendarDate || selectedSunday || ''}
-            onChange={handleCalendarDateChange}
-            min={getMinSundayDate()}
-            required={false}
-            colorScheme="primary"
-          />
         </div>
       </div>
-
-      {/* Sevas Selection - Only show when Sunday is selected */}
-      {selectedSunday && (
-        <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-lg">
-            <div className="mb-6">
-              <div className="mb-2 flex items-center justify-between">
-                <h4 className="font-marcellus text-xl font-semibold text-primaryDark md:text-2xl">
-                  Available Sevas for {formatSundayDate(selectedSunday)}
-                </h4>
-              </div>
-              <p className="text-sm text-gray-600">Select one or more sevas to sponsor for this Sunday</p>
-            </div>
-
-            {availableSevas.length > 0 ? (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-                {availableSevas.map((seva) => {
-                  const isSelected = selectedSevas.has(seva.id);
-                  const price = displayPrice(seva);
-
-                  return (
-                    <button
-                      key={seva.id}
-                      onClick={() => handleSevaToggle(seva.id)}
-                      className={cn(
-                        'group relative overflow-hidden rounded-xl border-2 p-5 text-left transition-all duration-300',
-                        'hover:scale-[1.02] hover:shadow-lg',
-                        isSelected
-                          ? 'border-primary bg-gradient-to-br from-primary/15 to-primary/5 shadow-md ring-2 ring-primary/20'
-                          : 'border-gray-200 bg-white hover:border-primary/50 hover:bg-primary/5',
-                      )}
-                    >
-                      {/* Selected Checkmark */}
-                      {isSelected && (
-                        <div className="absolute right-3 top-3">
-                      <div className="flex size-7 items-center justify-center rounded-full bg-primary shadow-lg">
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                          className="size-5 text-white"
-                              viewBox="0 0 20 20"
-                              fill="currentColor"
-                            >
-                              <path
-                                fillRule="evenodd"
-                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                clipRule="evenodd"
-                              />
-                            </svg>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Seva Content */}
-                      <div className="pr-10">
-                        <h5 className={cn('mb-2 font-marcellus text-lg font-semibold', isSelected ? 'text-primary' : 'text-gray-800')}>
-                          {seva.Title}
-                        </h5>
-                        <div className="flex items-baseline gap-2">
-                          <span className="font-marcellus text-2xl font-bold text-primary md:text-3xl">
-                            {currencySymbol}
-                            {price.toLocaleString()}
-                          </span>
-                          {selectedCurrency === 'usd' && seva.InrPrice > 0 && (
-                            <span className="text-sm text-gray-500">(₹{seva.InrPrice.toLocaleString()})</span>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Hover Glow */}
-                      {!isSelected && (
-                        <div className="absolute inset-0 rounded-xl bg-primary/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="rounded-lg border border-gray-200 bg-gray-50 p-8 text-center">
-                <p className="text-gray-600">No sevas available for this Sunday.</p>
-              </div>
-            )}
-
-            {/* Selected Summary */}
-            {selectedSevas.size > 0 && (
-              <div className="mt-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
-                <div className="rounded-lg border border-primary/30 bg-primary/5 p-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex size-10 items-center justify-center rounded-full bg-primary">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="size-6 text-white"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-gray-600">
-                        {selectedSevas.size} seva{selectedSevas.size > 1 ? 's' : ''} selected for {formatSundayDateShort(selectedSunday)}
-                      </p>
-                      <p className="font-marcellus text-lg font-semibold text-primary">
-                        Total: {currencySymbol}
-                        {Array.from(selectedSevas)
-                          .reduce((sum, id) => {
-                            const seva = availableSevas.find((s) => s.id === id);
-                            return sum + (seva ? displayPrice(seva) : 0);
-                          }, 0)
-                          .toLocaleString()}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Selected Sunday Display (when no sevas selected yet) */}
-      {selectedSunday && selectedSevas.size === 0 && (
-        <div className="animate-in fade-in slide-in-from-top-2 duration-300">
-          <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 text-center">
-            <p className="text-sm font-medium text-gray-600">Selected Sunday:</p>
-            <p className="font-marcellus text-lg font-semibold text-primary">{formatSundayDate(selectedSunday)}</p>
-            <p className="mt-2 text-xs text-gray-500">Please select one or more sevas above</p>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
