@@ -4,11 +4,27 @@ import Image from 'next/image';
 
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
-// Generate image paths for images 1-19
-const images = Array.from({ length: 18 }, (_, i) => ({
-  src: `${IMAGE_BASE_PATH}/sanskriti/${i + 1}.JPG`,
-  alt: `Sanskriti Gallery Image ${i + 1}`,
-}));
+// Holistic images representing all contests (chess, painting, rangoli, singing, dance, etc.)
+const images = [
+  { src: `${IMAGE_BASE_PATH}/sanskriti/chess2.jpg`, alt: 'Chess Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/painting.jpg`, alt: 'Painting Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/rangoli6.jpg`, alt: 'Rangoli Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/chalkart.jpg`, alt: 'Chalk Art Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/singing2.jpg`, alt: 'Singing Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/2.JPG`, alt: 'Dance Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/fancydress.jpg`, alt: 'Fancy Dress Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/speech4.jpg`, alt: 'Shloka Recitation Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/speaking3.jpg`, alt: 'Speech Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/poster10.jpg`, alt: 'Poster Making Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/coloring3.jpg`, alt: 'Coloring Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/yoga.JPG`, alt: 'Yoga Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/carrom.jpg`, alt: 'Carrom Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/quiz.jpg`, alt: 'Quiz Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/violin.jpg`, alt: 'Instrument Playing Contest' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/1.JPG`, alt: 'Sanskriti Event' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/4.JPG`, alt: 'Sanskriti Event' },
+  { src: `${IMAGE_BASE_PATH}/sanskriti/5.JPG`, alt: 'Sanskriti Event' },
+];
 
 export default function PhotoGallery() {
   // Duplicate images for seamless marquee loop

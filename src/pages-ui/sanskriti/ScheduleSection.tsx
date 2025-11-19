@@ -160,30 +160,10 @@ export default function ScheduleSection() {
             </CardContent>
           </Card>
 
-          {/* Date Card */}
-          <Card
-            ref={(el) => {
-              cardsRef.current[1] = el;
-            }}
-            className="group border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] hover:shadow-[0_12px_48px_0_rgba(0,0,0,0.4)] transition-all duration-500 cursor-pointer"
-          >
-            <CardHeader className="pb-4 px-6 pt-6">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center shadow-[0_4px_12px_rgba(201,155,36,0.15)] group-hover:bg-primary/30 transition-colors duration-300">
-                  <Calendar className="w-5 h-5 text-primary" />
-                </div>
-                <CardTitle className="text-lg font-marcellus text-white tracking-tight">Date</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent className="px-6 pb-6">
-              <span className="text-white font-satoshi-bold text-base">23rd – 25th Jan, 2026</span>
-            </CardContent>
-          </Card>
-
           {/* Competition Days Card */}
           <Card
             ref={(el) => {
-              cardsRef.current[2] = el;
+              cardsRef.current[1] = el;
             }}
             className="group border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] hover:shadow-[0_12px_48px_0_rgba(0,0,0,0.4)] transition-all duration-500 cursor-pointer"
           >
@@ -195,23 +175,15 @@ export default function ScheduleSection() {
                 <CardTitle className="text-lg font-marcellus text-white tracking-tight">Competition Days</CardTitle>
               </div>
             </CardHeader>
-            <CardContent className="px-6 pb-6 space-y-2.5">
-              <div className="text-white/60 font-satoshi-regular text-sm">
-                23rd Jan: <span className="text-white font-satoshi-bold">5 pm - 9 pm</span>
-              </div>
-              <div className="text-white/60 font-satoshi-regular text-sm">
-                24th Jan: <span className="text-white font-satoshi-bold">9 am - 9 pm</span>
-              </div>
-              <div className="text-white/60 font-satoshi-regular text-sm">
-                25th Jan: <span className="text-white font-satoshi-bold">10 am - 7 pm</span>
-              </div>
+            <CardContent className="px-6 pb-6">
+              <span className="text-white font-satoshi-bold text-base">Friday, Saturday, Sunday</span>
             </CardContent>
           </Card>
 
           {/* Award Ceremony Card */}
           <Card
             ref={(el) => {
-              cardsRef.current[3] = el;
+              cardsRef.current[2] = el;
             }}
             className="group border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] hover:shadow-[0_12px_48px_0_rgba(0,0,0,0.4)] transition-all duration-500 cursor-pointer"
           >
@@ -225,7 +197,6 @@ export default function ScheduleSection() {
             </CardHeader>
             <CardContent className="px-6 pb-6 flex flex-col gap-1">
               <span className="text-white font-satoshi-bold text-base">31st Jan, 2026</span>
-              <CardDescription className="text-white/60 text-sm leading-relaxed">(evening)</CardDescription>
             </CardContent>
           </Card>
         </div>
