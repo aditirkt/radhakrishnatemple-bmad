@@ -10,8 +10,7 @@ export default function DescriptionSection() {
           </h2>
           <p className="text-base md:text-lg text-primary-text font-satoshi-regular leading-relaxed max-w-2xl mx-auto">
             A great platform for kids and youth to showcase their talents! Following the huge success of Sanskriti for
-            the past 8 years, we invite our community to participate once again in various IN-PERSON contests. Trophies
-            & Medals for winners and certificates for all participants!
+            the past 8 years, we invite our community to participate once again in various IN-PERSON contests.
           </p>
         </div>
       </div>

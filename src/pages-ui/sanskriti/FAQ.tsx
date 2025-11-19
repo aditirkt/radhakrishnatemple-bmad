@@ -22,7 +22,7 @@ export default function FAQ() {
             <strong>January 25th, 2026</strong> at the Radha Krishna Temple of Dallas, Allen, TX.
           </li>
           <li>
-            <strong>The award ceremony is on</strong> 31st Jan, 2026 (evening).
+            <strong>The award ceremony is on</strong> 31st Jan, 2026.
           </li>
           <li>The final schedule will be posted in the third week of January, 2026.</li>
         </ul>
@@ -75,7 +75,7 @@ export default function FAQ() {
       question: 'Where could we check for the registration fee for the different age groups?',
       answer: (
         <span>
-          <ul className="space-y-2 ml-4 list-disc mb-4">
+          <ul className="space-y-2 ml-4 list-disc">
             <li>
               <strong>Onstage Solo Contest</strong> – $25 per participant per contest
             </li>
@@ -90,21 +90,6 @@ export default function FAQ() {
               <strong>Group Contest</strong> (Dance & Singing Contest) - $20 per participant in the Group
             </li>
           </ul>
-          <p className="mb-2">Discounted Bundle Packages (Register under the specific Bundle Package to get the discount):</p>
-          <ul className="space-y-2 ml-4 list-disc">
-            <li>
-              <strong>Bundle Package 1</strong> – 10% discount if register for any 3 contests for the same
-              participant
-            </li>
-            <li>
-              <strong>Bundle Package 2</strong> – 15% discount if register for any 5 contests for the same
-              participant
-            </li>
-            <li>
-              <strong>Bundle Package 3</strong> – 25% discount if register for any 7 contests for the same
-              participant
-            </li>
-          </ul>
         </span>
       ),
     },
@@ -112,10 +97,16 @@ export default function FAQ() {
       question: 'What are the contact details that would help in getting further details about Sanskriti?',
       answer: (
         <span>
-          Call 469-795-9130 or Email{' '}
-          <a href="mailto:SanskritiRKT@jkyog.org" className="text-primary hover:underline">
-            SanskritiRKT@jkyog.org
+          Call 469-795-9130 or fill out the{' '}
+          <a
+            href="https://www.radhakrishnatemple.net/balmukund-questions"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:underline"
+          >
+            Bal-Mukund contact form
           </a>
+          .
         </span>
       ),
     },
