@@ -14,6 +14,7 @@ import Testimonials from '@/pages-ui/sanskriti/Testimonials';
 import Contact from '@/pages-ui/sanskriti/Contact';
 import FAQ from '@/pages-ui/sanskriti/FAQ';
 import PhotoGallery from '@/pages-ui/sanskriti/PhotoGallery';
+import VideoGallery from '@/pages-ui/sanskriti/VideoGallery';
 import Sponsors from '@/pages-ui/layout/Sponsors';
 
 export default function PageClient() {
@@ -73,6 +74,10 @@ export default function PageClient() {
 
       <section id="photo-gallery">
         <PhotoGallery />
+      </section>
+
+      <section id="video-gallery">
+        <VideoGallery />
       </section>
 
       <section id="testimonials">
