@@ -3,14 +3,13 @@
 import { useState, useMemo } from 'react';
 
 import { cn } from '@/utils/tailwind';
-import { isSunday, formatSundayDate, getNextSunday } from '@/utils/sunday-date-helper';
+import { getNextSunday } from '@/utils/sunday-date-helper';
 
 interface SundayCalendarPickerProps {
   value?: string;
   onChange: (value: string) => void;
   min?: string;
   max?: string;
-  colorScheme?: 'primary' | 'secondary' | 'success' | 'dark';
 }
 
 /**
@@ -22,7 +21,6 @@ export const SundayCalendarPicker = ({
   onChange,
   min,
   max,
-  colorScheme = 'primary',
 }: SundayCalendarPickerProps) => {
   const [currentMonth, setCurrentMonth] = useState(() => {
     if (value) {
