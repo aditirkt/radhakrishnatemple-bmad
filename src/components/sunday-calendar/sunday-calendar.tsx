@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 
 import { cn } from '@/utils/tailwind';
-import { getNextSundays, formatSundayDate, formatSundayDateShort, isSunday, getMinSundayDate } from '@/utils/sunday-date-helper';
+import { getNextSundays, formatSundayDateShort, isSunday, getMinSundayDate } from '@/utils/sunday-date-helper';
 
 import { SundayDatePicker } from './sunday-date-picker';
 
@@ -261,7 +261,7 @@ export const SundayCalendar = ({
 
         {/* Selected Summary */}
         {selectedSevas.size > 0 && (
-          <div className="mt-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
+          <div className="mt-6 duration-300 animate-in fade-in slide-in-from-bottom-2">
             <div className="rounded-lg border border-primary/30 bg-primary/5 p-4">
               <div className="flex items-center gap-3">
                 <div className="flex size-10 items-center justify-center rounded-full bg-primary">
