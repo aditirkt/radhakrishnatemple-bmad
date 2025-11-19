@@ -144,28 +144,6 @@ export const SundayCalendar = ({
   const displayPrice = (seva: Seva) => selectedCurrency === 'usd' ? seva.Price : seva.InrPrice;
   const currencySymbol = selectedCurrency === 'usd' ? '$' : '₹';
 
-  // Custom date input that only allows Sundays
-  const handleDateInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const date = e.target.value;
-    if (date && isSunday(date)) {
-      onSelectSunday(date);
-      setTempCalendarDate('');
-    } else if (date) {
-      // Find next Sunday from selected date
-      const [year, month, day] = date.split('-').map(Number);
-      const selectedDate = new Date(year, month - 1, day);
-      const dayOfWeek = selectedDate.getDay();
-      const daysUntilSunday = dayOfWeek === 0 ? 0 : 7 - dayOfWeek;
-      
-      const nextSunday = new Date(selectedDate);
-      nextSunday.setDate(selectedDate.getDate() + daysUntilSunday);
-      const sundayString = nextSunday.toLocaleDateString('en-CA');
-      
-      onSelectSunday(sundayString);
-      setTempCalendarDate('');
-    }
-  };
-
   return (
     <div className={cn('w-full space-y-8', className)}>
       {/* Header */}
@@ -174,7 +152,7 @@ export const SundayCalendar = ({
           Select Sunday & Sevas
         </h3>
         <p className="mb-4 text-sm text-gray-600 md:text-base">
-          Choose a Sunday and select which sevas you'd like to sponsor
+          Choose a Sunday and select which sevas you&apos;d like to sponsor
         </p>
         {/* Currency Selector - Centered below title */}
         {isInrAvailable && onCurrencyChange && (

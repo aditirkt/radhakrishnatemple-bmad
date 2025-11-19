@@ -3,7 +3,7 @@
 import { ChangeEvent, useRef, useState, useEffect } from 'react';
 
 import { cn } from '@/utils/tailwind';
-import { isSunday, getNextSunday, formatSundayDate } from '@/utils/sunday-date-helper';
+import { isSunday, formatSundayDate } from '@/utils/sunday-date-helper';
 
 interface SundayDatePickerProps {
   value?: string;

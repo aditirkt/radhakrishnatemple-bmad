@@ -402,7 +402,6 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
                       // For Weekly Satsang, add the selectedSunday date to sevas for display
                       if (isWeeklySatsang && selectedSunday) {
                         const [year, month, day] = selectedSunday.split('-').map(Number);
-                        const date = new Date(year, month - 1, day);
                         return {
                           ...eventSeva,
                           date: selectedSunday,
