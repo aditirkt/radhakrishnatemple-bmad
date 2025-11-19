@@ -55,6 +55,7 @@ const bundlePackages = [
 ];
 
 export default function Register() {
+  const showBundlePackages = false; // Hidden for now
   const [countdown, setCountdown] = useState({
     days: 0,
     hours: 0,
@@ -169,7 +170,7 @@ export default function Register() {
         </Card>
 
         {/* Bundle Packages Section - Hidden for now */}
-        {false && (
+        {showBundlePackages && (
           <div className="mb-10 md:mb-12">
             <div className="text-center mb-8 md:mb-10">
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-marcellus text-heading mb-2 tracking-tight">
