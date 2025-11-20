@@ -658,7 +658,11 @@ export default function Contests() {
                           {selectedContest.name === 'Chess Contest' ? (
                             <>
                               Chess Kit will be provided.{' '}
-                              <Link href="/sanskriti/chess-rules" className="text-primary hover:underline">
+                              <Link
+                                href="/sanskriti/chess-rules"
+                                prefetch={true}
+                                className="text-primary hover:underline"
+                              >
                                 Chess Rules and Regulations
                               </Link>{' '}
                               apply.
@@ -666,7 +670,11 @@ export default function Contests() {
                           ) : selectedContest.name === 'Carrom Contest' ? (
                             <>
                               Carrom Set will be provided.{' '}
-                              <Link href="/sanskriti/carrom-rules" className="text-primary hover:underline">
+                              <Link
+                                href="/sanskriti/carrom-rules"
+                                prefetch={true}
+                                className="text-primary hover:underline"
+                              >
                                 Carrom Rules and Regulations
                               </Link>{' '}
                               apply.
@@ -690,6 +698,7 @@ export default function Contests() {
               Read the rules for the various contests{' '}
               <Link
                 href="/sanskriti/all-rules"
+                prefetch={true}
                 className="text-primary hover:underline transition-colors duration-200 font-bold"
               >
                 here
