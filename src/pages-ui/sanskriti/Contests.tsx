@@ -453,7 +453,7 @@ export default function Contests() {
   const renderGroups = (groups?: ContestGroup[]) => {
     if (!groups) return null;
     return groups.map((group, index) => (
-      <li key={index} className="text-sm text-primary-text font-satoshi-regular">
+      <li key={index} className="text-sm sm:text-base text-primary-text font-satoshi-regular">
         <span className="font-satoshi-medium text-heading">Group {group.group}:</span>{' '}
         {group.description || group.topic}
       </li>
@@ -464,12 +464,12 @@ export default function Contests() {
     if (!theme) return null;
     if (Array.isArray(theme)) {
       return theme.map((t, index) => (
-        <li key={index} className="text-sm text-primary-text font-satoshi-regular">
+        <li key={index} className="text-sm sm:text-base text-primary-text font-satoshi-regular">
           <span className="font-satoshi-medium text-heading">Group {t.group}:</span> {t.topic || t.description}
         </li>
       ));
     }
-    return <li className="text-sm text-primary-text font-satoshi-regular">{theme}</li>;
+    return <li className="text-sm sm:text-base text-primary-text font-satoshi-regular">{theme}</li>;
   };
 
   return (
@@ -576,77 +576,85 @@ export default function Contests() {
         {/* Contest Modal */}
         {selectedContest && (
           <div
-            className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm"
             onClick={closeContestModal}
           >
             <Card
-              className="bg-white max-w-4xl w-full max-h-[90vh] overflow-y-auto relative border-dark-beige/30 shadow-xl"
+              className="bg-white max-w-3xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto relative border-dark-beige/20 shadow-2xl rounded-lg"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={closeContestModal}
-                className="absolute top-4 right-4 z-10 w-8 h-8 flex items-center justify-center text-primary-text hover:text-heading hover:bg-white50/50 rounded-full transition-all duration-200"
+                className="absolute top-3 right-3 sm:top-5 sm:right-5 z-20 w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center bg-white/95 text-heading hover:bg-white shadow-lg rounded-full transition-all duration-200 border border-dark-beige/20"
+                aria-label="Close modal"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5 sm:w-5 sm:h-5" />
               </button>
 
-              <CardHeader className="pb-4">
-                <CardTitle className="text-2xl md:text-3xl font-marcellus text-heading pr-8 tracking-tight">
+              {/* Image */}
+              <div className="w-full h-48 sm:h-64 md:h-80 lg:h-96 overflow-hidden">
+                <img
+                  src={selectedContest.image}
+                  alt={selectedContest.name}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+
+              <div className="px-4 sm:px-6 md:px-8 py-4 sm:py-6 md:py-8">
+                {/* Title */}
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-marcellus text-heading mb-6 sm:mb-8 pr-10 sm:pr-8 tracking-tight">
                   {selectedContest.name}
-                </CardTitle>
-              </CardHeader>
+                </h2>
 
-              <CardContent className="space-y-6">
-                {/* Image */}
-                <div className="rounded-lg overflow-hidden">
-                  <img
-                    src={selectedContest.image}
-                    alt={selectedContest.name}
-                    className="w-full h-48 md:h-64 object-cover"
-                  />
-                </div>
+                {/* Two Column Layout */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-12">
+                  {/* Left Column */}
+                  <div className="space-y-6 sm:space-y-8">
+                    {/* Groups Section */}
+                    {selectedContest.rules.groups && (
+                      <div>
+                        <h3 className="text-xs font-satoshi-bold text-heading mb-3 sm:mb-4 uppercase tracking-wider">
+                          Groups
+                        </h3>
+                        <ul className="space-y-2">{renderGroups(selectedContest.rules.groups)}</ul>
+                      </div>
+                    )}
 
-                <div className="space-y-6">
-                  {/* Groups Section */}
-                  {selectedContest.rules.groups && (
+                    {/* Theme Section */}
+                    {selectedContest.rules.theme && (
+                      <div className="bg-primary/5 border-l-4 border-primary rounded-r-lg p-4 sm:p-5">
+                        <h3 className="text-xs font-satoshi-bold text-primary mb-3 sm:mb-4 uppercase tracking-wider">
+                          Theme
+                        </h3>
+                        <ul className="space-y-2">{renderTheme(selectedContest.rules.theme)}</ul>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Right Column */}
+                  <div className="space-y-5 sm:space-y-6">
                     <div>
-                      <h3 className="text-xs font-satoshi-bold text-heading mb-3 uppercase tracking-wider">Groups</h3>
-                      <ul className="space-y-1.5 pl-4">{renderGroups(selectedContest.rules.groups)}</ul>
-                    </div>
-                  )}
-
-                  {/* Theme Section */}
-                  {selectedContest.rules.theme && (
-                    <div>
-                      <h3 className="text-xs font-satoshi-bold text-heading mb-3 uppercase tracking-wider">Theme</h3>
-                      <ul className="space-y-1.5 pl-4">{renderTheme(selectedContest.rules.theme)}</ul>
-                    </div>
-                  )}
-
-                  {/* Contest Details */}
-                  <div className="space-y-4 pt-2 border-t border-dark-beige/20">
-                    <div>
-                      <span className="text-xs font-satoshi-bold text-primary-text/60 uppercase tracking-wider block mb-1.5">
+                      <h3 className="text-xs font-satoshi-bold text-primary-text/60 uppercase tracking-wider mb-2">
                         Time Limit
-                      </span>
-                      <p className="text-sm text-primary-text font-satoshi-regular">
+                      </h3>
+                      <p className="text-sm sm:text-base text-primary-text font-satoshi-regular">
                         {selectedContest.rules.timeLimit}
                       </p>
                     </div>
                     <div>
-                      <span className="text-xs font-satoshi-bold text-primary-text/60 uppercase tracking-wider block mb-1.5">
+                      <h3 className="text-xs font-satoshi-bold text-primary-text/60 uppercase tracking-wider mb-2">
                         Things to Bring
-                      </span>
-                      <p className="text-sm text-primary-text font-satoshi-regular">
+                      </h3>
+                      <p className="text-sm sm:text-base text-primary-text font-satoshi-regular">
                         {selectedContest.rules.thingsToBring}
                       </p>
                     </div>
                     {selectedContest.rules.remarks && (
                       <div>
-                        <span className="text-xs font-satoshi-bold text-primary-text/60 uppercase tracking-wider block mb-1.5">
+                        <h3 className="text-xs font-satoshi-bold text-primary-text/60 uppercase tracking-wider mb-2">
                           Additional Remarks
-                        </span>
-                        <p className="text-sm text-primary-text font-satoshi-regular leading-relaxed">
+                        </h3>
+                        <p className="text-sm sm:text-base text-primary-text font-satoshi-regular leading-relaxed">
                           {selectedContest.name === 'Chess Contest' ? (
                             <>
                               Chess Kit will be provided.{' '}
@@ -671,7 +679,7 @@ export default function Contests() {
                     )}
                   </div>
                 </div>
-              </CardContent>
+              </div>
             </Card>
           </div>
         )}
