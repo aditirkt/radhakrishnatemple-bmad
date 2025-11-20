@@ -38,6 +38,7 @@ export default {
         'primary-text': '#645743',
         'primary-light': '#948C80',
         primaryDark: '#2c2c2c',
+        primaryBlack: '#000000',
         primary: '#c99b24',
         primaryLight: '#edf3ed',
         gold: '#bc9226',
