@@ -196,6 +196,7 @@ export default function AllRules() {
                                 Chess Kit will be provided.{' '}
                                 <Link
                                   href="/sanskriti/chess-rules"
+                                  prefetch={true}
                                   className="text-primary hover:underline font-satoshi-medium"
                                 >
                                   Chess Rules and Regulations
@@ -207,6 +208,7 @@ export default function AllRules() {
                                 Carrom Set will be provided.{' '}
                                 <Link
                                   href="/sanskriti/carrom-rules"
+                                  prefetch={true}
                                   className="text-primary hover:underline font-satoshi-medium"
                                 >
                                   Carrom Rules and Regulations
@@ -317,6 +319,7 @@ export default function AllRules() {
                                 Chess Kit will be provided.{' '}
                                 <Link
                                   href="/sanskriti/chess-rules"
+                                  prefetch={true}
                                   className="text-primary hover:underline font-satoshi-medium"
                                 >
                                   Chess Rules and Regulations
@@ -328,6 +331,7 @@ export default function AllRules() {
                                 Carrom Set will be provided.{' '}
                                 <Link
                                   href="/sanskriti/carrom-rules"
+                                  prefetch={true}
                                   className="text-primary hover:underline font-satoshi-medium"
                                 >
                                   Carrom Rules and Regulations

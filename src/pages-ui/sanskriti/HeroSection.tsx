@@ -8,46 +8,42 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-[90vh] w-full overflow-hidden bg-white pt-48 md:pt-56 lg:pt-64">
-      {/* Banner Image Background */}
-      <div className="absolute inset-0 w-full h-full">
-        <img
-          src={`${IMAGE_BASE_PATH}/sanskriti/HeroBanner.jpg`}
-          alt="Sanskriti Hero Banner"
-          className="w-full h-full object-contain md:object-cover"
-        />
-        {/* Overlay for better text readability */}
-        <div className="absolute inset-0 bg-black/30" />
-      </div>
+    <section
+      className="relative min-h-screen flex flex-col justify-center bg-cover bg-center rounded-b-[50px] px-4 sm:px-12"
+      style={{
+        backgroundImage: `url(${IMAGE_BASE_PATH}/sanskriti/HeroBanner.jpg)`,
+      }}
+    >
+      {/* Overlay Filter */}
+      <div className="absolute inset-0 bg-black/30 rounded-b-[50px]"></div>
 
-      <div className="relative z-20 min-h-[90vh] flex flex-col justify-center items-center px-4">
-        <div
-          className="text-center px-6 md:px-10 py-10 md:py-14 max-w-4xl w-full bg-white50/40 backdrop-blur-sm animate-fadeIn"
-          style={{ borderRadius: '50px' }}
-        >
+      {/* Content Container */}
+      <div className="relative text-white max-w-4xl mx-auto px-4 sm:px-6 md:px-12 pb-20 sm:pb-24 lg:pb-0 text-center flex flex-col items-center justify-center">
+        {/* Background Card */}
+        <div className="bg-white50/40 backdrop-blur-sm rounded-xl sm:rounded-2xl md:rounded-3xl lg:rounded-[50px] px-4 sm:px-6 md:px-10 py-6 sm:py-8 md:py-14 w-full">
           {/* Logo */}
-          <div className="mb-10 md:mb-14">
+          <div className="mb-4 sm:mb-6 md:mb-14 flex justify-center">
             <img
               src={`${IMAGE_BASE_PATH}/sanskriti/Sanskriti-RKT.png`}
               alt="Sanskriti RKT Logo"
-              className="h-28 md:h-36 lg:h-44 object-contain mx-auto drop-shadow-2xl"
+              className="h-20 sm:h-24 md:h-36 lg:h-44 object-contain drop-shadow-2xl mx-auto"
             />
           </div>
 
           {/* Hero Title */}
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-marcellus font-normal text-white mb-6 md:mb-8 tracking-wide leading-[1.1] drop-shadow-2xl">
+          <h1 className="text-3xl sm:text-4xl md:text-7xl lg:text-8xl font-marcellus font-normal text-white mb-4 sm:mb-6 md:mb-8 tracking-wide leading-tight sm:leading-[1.1] drop-shadow-2xl">
             Sanskriti RKT 2026
           </h1>
 
           {/* Event Date */}
-          <p className="text-xl md:text-2xl lg:text-3xl font-satoshi-light text-white/95 mb-10 md:mb-14 tracking-wider drop-shadow-xl">
+          <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-satoshi-light text-white/95 mb-6 sm:mb-8 md:mb-14 tracking-wider drop-shadow-xl">
             Jan 23rd - 25th
           </p>
 
           {/* Register Button - Styled like screenshot (light beige/gold background, dark text) */}
           <button
             onClick={handleButtonClick}
-            className="bg-white50 text-heading px-12 py-5 md:px-16 md:py-6 font-satoshi-medium text-lg md:text-xl tracking-wide hover:bg-white50/90 transition-all duration-300 shadow-xl hover:shadow-2xl rounded-lg hover:scale-105"
+            className="bg-white50 text-heading px-8 py-4 sm:px-10 sm:py-5 md:px-16 md:py-6 font-satoshi-medium text-base sm:text-lg md:text-xl tracking-wide hover:bg-white50/90 transition-all duration-300 shadow-xl hover:shadow-2xl rounded-lg hover:scale-105"
           >
             Register Now
           </button>
