@@ -43,25 +43,25 @@ export default function Testimonials() {
   };
 
   return (
-    <section id="testimonials" className="py-24 bg-primaryDark">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <h1 className="text-5xl md:text-6xl font-marcellus text-white text-center mb-16 tracking-tight">
+    <section id="testimonials" className="py-12 md:py-24 bg-primaryDark">
+      <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+        <h1 className="text-3xl md:text-5xl lg:text-6xl font-marcellus text-white text-center mb-8 md:mb-16 tracking-tight">
           Testimonials
         </h1>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center mb-8 md:mb-12">
           {/* Static Image on Left */}
           <div className="order-2 md:order-1">
-            <img src={testimonialImg} alt="Testimonial" className="w-full h-auto object-cover" />
+            <img src={testimonialImg} alt="Testimonial" className="w-full h-auto object-cover rounded-lg shadow-lg" />
           </div>
 
           {/* Testimonial Card on Right */}
           <div className="order-1 md:order-2">
-            <div className="border-b border-white/20 pb-8">
-              <p className="text-2xl md:text-3xl font-marcellus text-white mb-8 leading-relaxed">
+            <div className="border-b border-white/20 pb-6 md:pb-8">
+              <p className="text-lg md:text-2xl lg:text-3xl font-marcellus text-white mb-6 md:mb-8 leading-relaxed">
                 &ldquo;{testimonials[currentIndex].message}&rdquo;
               </p>
-              <p className="text-lg text-white/80 font-satoshi-medium">
+              <p className="text-base md:text-lg text-white/80 font-satoshi-medium">
                 - {testimonials[currentIndex].author}
               </p>
             </div>
@@ -69,13 +69,13 @@ export default function Testimonials() {
         </div>
 
         {/* Dots for Navigation */}
-        <div className="flex justify-center gap-3">
+        <div className="flex justify-center gap-2 md:gap-3">
           {testimonials.map((_, index) => (
             <button
               key={index}
               onClick={() => handleDotClick(index)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                currentIndex === index ? 'bg-white w-8' : 'bg-white/30 hover:bg-white/50'
+              className={`h-2 rounded-full transition-all duration-300 ${
+                currentIndex === index ? 'bg-white w-6 md:w-8' : 'bg-white/30 hover:bg-white/50 w-2'
               }`}
               aria-label={`Go to testimonial ${index + 1}`}
             />
@@ -85,4 +85,3 @@ export default function Testimonials() {
     </section>
   );
 }
-

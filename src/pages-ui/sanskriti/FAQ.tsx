@@ -59,7 +59,7 @@ export default function FAQ() {
       answer: (
         <span>
           To get the access to the rules of the contests, kindly visit{' '}
-          <Link href="/sanskriti/all-rules" className="text-primary hover:underline">
+          <Link href="/sanskriti/all-rules" prefetch={true} className="text-primary hover:underline">
             Sanskriti-Rules
           </Link>
           .
@@ -113,7 +113,7 @@ export default function FAQ() {
       answer: (
         <span>
           To get access to the terms and conditions of the contests, kindly visit{' '}
-          <Link href="/sanskriti/terms-and-conditions" className="text-primary hover:underline">
+          <Link href="/sanskriti/terms-and-conditions" prefetch={true} className="text-primary hover:underline">
             Terms And Conditions
           </Link>
           .

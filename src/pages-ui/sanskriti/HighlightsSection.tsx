@@ -213,7 +213,7 @@ export default function HighlightsSection() {
           </div>
 
           {/* Bottom Row - 2 cards (centered) */}
-          <div className="flex justify-center items-center gap-5 md:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 max-w-4xl mx-auto">
             {cardData.slice(3, 5).map((card, index) => {
               return (
                 <Card
@@ -221,7 +221,7 @@ export default function HighlightsSection() {
                   ref={(el) => {
                     cardsRef.current[index + 3] = el;
                   }}
-                  className="border-0 shadow-none bg-transparent cursor-pointer overflow-hidden w-full max-w-sm"
+                  className="border-0 shadow-none bg-transparent cursor-pointer overflow-hidden"
                 >
                   <CardContent className="p-6 md:p-8 flex flex-col items-center text-center">
                     <div className="mb-4 flex justify-center items-center">
