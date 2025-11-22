@@ -697,7 +697,7 @@ export default function Contests() {
             <span className="bg-primary/10 px-3 py-1 rounded-md">
               Read the rules for the various contests{' '}
               <Link
-                href="/sanskriti/all-rules"
+                href="https://www.radhakrishnatemple.net/sanskriti-all-rules"
                 prefetch={true}
                 className="text-primary hover:underline transition-colors duration-200 font-bold"
               >
