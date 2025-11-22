@@ -91,7 +91,7 @@ const Navbar = () => {
       ],
     },
     {
-      title: 'Poojas & Services',
+      title: 'All Poojas',
       href: '#',
       dropdown: true,
       items: [
@@ -112,18 +112,29 @@ const Navbar = () => {
           href: 'https://www.radhakrishnatemple.net/griha-pravesh',
         },
         {
-          title: 'Hall Rentals',
-          href: 'https://www.radhakrishnatemple.net/event-venue',
-        },
-        {
-          title: 'Yugal Kunj / Cafeteria',
-          href: 'https://www.radhakrishnatemple.net/tiffin',
+          title: 'Astrology Services',
+          href: 'https://www.radhakrishnatemple.net/astrology-services',
         },
       ],
     },
   ];
 
   const rightNavItems: NavItem[] = [
+        {
+      title: 'Services',
+      href: '#',
+      dropdown: true,
+      items: [
+        {
+          title: 'Hall Rental',
+          href: 'https://www.radhakrishnatemple.net/dallas-wedding-venue',
+        },
+        {
+          title: 'Yugal Kunj/Cafeteria',
+          href: 'https://www.radhakrishnatemple.net/tiffin',
+        },
+      ],
+    },
     {
       title: 'Offerings',
       href: '#',
@@ -193,10 +204,18 @@ const Navbar = () => {
           title: 'Gujarati Classes',
           href: 'https://www.radhakrishnatemple.net/gujarati-classes-in-dallas',
         },
+                {
+          title: 'Bhagavad Gita for Youth',
+          href: 'https://www.radhakrishnatemple.net/bhagavad-gita-youth',
+        },
+                {
+          title: 'Sri Vishnu Sahasranama Stotram',
+          href: 'https://www.radhakrishnatemple.net/vishnu-sahasranamam',
+        },
       ],
     },
     {
-      title: 'Seva',
+      title: 'Donate/Seva',
       href: '#',
       dropdown: true,
       items: [
