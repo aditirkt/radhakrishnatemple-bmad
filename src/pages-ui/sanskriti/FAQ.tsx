@@ -58,13 +58,13 @@ export default function FAQ() {
       question: 'Where could we get access to the rules of the contests?',
       answer: (
         <span>
-          To get the access to the rules of the contests, kindly visit{' '}
+          To get the access to the rules of the contests, kindly visit the{' '}
           <Link
             href="https://www.radhakrishnatemple.net/sanskriti-all-rules"
             prefetch={true}
             className="text-primary hover:underline"
           >
-            Sanskriti-Rules
+            Sanskriti contest rules page
           </Link>
           .
         </span>

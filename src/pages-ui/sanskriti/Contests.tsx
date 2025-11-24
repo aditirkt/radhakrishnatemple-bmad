@@ -695,13 +695,13 @@ export default function Contests() {
         <div className="text-center pt-6 border-t border-dark-beige/20">
           <p className="text-base md:text-lg lg:text-xl text-heading font-satoshi-bold">
             <span className="bg-primary/10 px-3 py-1 rounded-md">
-              Read the rules for the various contests{' '}
+              Read the{' '}
               <Link
                 href="https://www.radhakrishnatemple.net/sanskriti-all-rules"
                 prefetch={true}
                 className="text-primary hover:underline transition-colors duration-200 font-bold"
               >
-                here
+                rules for all Sanskriti contests
               </Link>
               .
             </span>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${process.env.NEXT_PUBLIC_IMAGE_URL}/sanskriti/HeroBanner.jpg`,
+        url: `${process.env.NEXT_PUBLIC_IMAGE_URL}/sanskriti/banner.jpg`,
         width: 1200,
         height: 630,
         alt: 'Sanskriti RKT 2026 at Radha Krishna Temple of Dallas',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: 'Sanskriti 2026 at Radha Krishna Temple of Dallas',
     description:
       'Join us at Sanskriti RKT 2026! Participate in solo contests for $25, group contests for $20, and more. Entry fee for guests is $5. Register now!',
-    images: [`${process.env.NEXT_PUBLIC_IMAGE_URL}/sanskriti/HeroBanner.jpg`],
+    images: [`${process.env.NEXT_PUBLIC_IMAGE_URL}/sanskriti/banner.jpg`],
   },
   alternates: {
     canonical: 'https://www.radhakrishnatemple.net/sanskriti',
@@ -256,6 +256,18 @@ export const eventSchema = {
       endDate: '2026-01-31',
       description:
         'Join us for the **Sanskriti 2026 Award Ceremony** at Radha Krishna Temple Dallas, where we will honor the winners and participants of the contests.',
+      location: {
+        '@type': 'Place',
+        name: 'Radha Krishna Temple of Dallas',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: '1450 N Watters Rd',
+          addressLocality: 'Allen',
+          addressRegion: 'TX',
+          postalCode: '75013',
+          addressCountry: 'US',
+        },
+      },
     },
   ],
   keywords:
