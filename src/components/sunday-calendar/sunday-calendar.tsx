@@ -10,9 +10,9 @@ import {
   isSunday,
   getMinSundayDate,
 } from '@/utils/sunday-date-helper';
+import { LiveStreamScheduleItem } from '@/types/event';
 
 import { SundayDatePicker } from './sunday-date-picker';
-import { LiveStreamScheduleItem } from '@/types/event';
 
 interface Seva {
   id: number;
