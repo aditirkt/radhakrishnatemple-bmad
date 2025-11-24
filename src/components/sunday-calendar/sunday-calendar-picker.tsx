@@ -10,6 +10,7 @@ interface SundayCalendarPickerProps {
   onChange: (value: string) => void;
   min?: string;
   max?: string;
+  allowedDates?: string[];
 }
 
 /**
@@ -21,6 +22,7 @@ export const SundayCalendarPicker = ({
   onChange,
   min,
   max,
+  allowedDates,
 }: SundayCalendarPickerProps) => {
   const [currentMonth, setCurrentMonth] = useState(() => {
     if (value) {
@@ -60,7 +62,7 @@ export const SundayCalendarPicker = ({
       const isSundayDay = date.getDay() === 0;
       const isSelected = value === dateString;
       
-      // Check if date is disabled (before min or after max)
+      // Check if date is disabled (before min or after max, or not in allowedDates)
       let isDisabled = !isSundayDay;
       if (min) {
         const minDate = new Date(min);
@@ -73,6 +75,17 @@ export const SundayCalendarPicker = ({
         const maxDate = new Date(max);
         maxDate.setHours(23, 59, 59, 999);
         if (date > maxDate) {
+          isDisabled = true;
+        }
+      }
+      // If allowedDates is provided, only allow dates in that list
+      if (allowedDates && allowedDates.length > 0 && isSundayDay && !isDisabled) {
+        const normalizedDateString = dateString.split('T')[0];
+        const isAllowed = allowedDates.some((allowedDate) => {
+          const normalizedAllowed = allowedDate.split('T')[0];
+          return normalizedAllowed === normalizedDateString;
+        });
+        if (!isAllowed) {
           isDisabled = true;
         }
       }
@@ -99,7 +112,7 @@ export const SundayCalendarPicker = ({
     }
 
     return days;
-  }, [currentMonth, value, min, max]);
+  }, [currentMonth, value, min, max, allowedDates]);
 
   const handleDayClick = (day: { date: Date; isSunday: boolean; isDisabled: boolean }) => {
     if (!day.isDisabled && day.isSunday) {

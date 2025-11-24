@@ -13,6 +13,7 @@ interface SundayDatePickerProps {
   error?: string;
   min?: string;
   max?: string;
+  allowedDates?: string[];
   colorScheme?: 'primary' | 'secondary' | 'success' | 'dark';
 }
 
@@ -26,6 +27,7 @@ export const SundayDatePicker = ({
   error,
   min,
   max,
+  allowedDates,
   colorScheme = 'primary',
 }: SundayDatePickerProps) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -133,6 +135,7 @@ export const SundayDatePicker = ({
             onChange={handleCalendarChange}
             min={min}
             max={max}
+            allowedDates={allowedDates}
           />
         </div>
       )}
