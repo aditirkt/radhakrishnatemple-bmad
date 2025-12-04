@@ -1,13 +1,13 @@
 export default function HeroSection() {
   return (
-    <section className="relative w-full h-[70vh] min-h-[500px] overflow-hidden">
+    <section className="relative w-full h-[85vh] min-h-[600px] overflow-hidden">
       <img
         src="https://d11n2py6p6cfxh.cloudfront.net/DSC_08908_d12d19b066.JPG"
         alt="Sacred Temple Atmosphere - Divine Blessings"
         className="w-full h-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-primaryDark/90 via-primaryDark/60 to-primaryDark/40"></div>
-      <div className="absolute inset-0 flex items-end justify-center pb-20">
+      <div className="absolute inset-0 flex items-end justify-center pb-6">
         <div className="text-center max-w-4xl mx-auto px-6">
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 text-marcellus leading-tight">
             Sacred Puja Services
