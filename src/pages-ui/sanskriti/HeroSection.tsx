@@ -14,6 +14,21 @@ export default function HeroSection() {
         backgroundImage: `url(${IMAGE_BASE_PATH}/sanskriti/HeroBanner.jpg)`,
       }}
     >
+      {/* Need Help Banner */}
+      <div className="absolute top-0 left-0 right-0 z-10 bg-primary/95 backdrop-blur-sm py-2 px-4 text-center">
+        <p className="text-sm md:text-base text-white font-satoshi-medium">
+          Need Help?{' '}
+          <a
+            href="https://www.radhakrishnatemple.net/balmukund-questions"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-primary/80 font-satoshi-bold"
+          >
+            Contact Us
+          </a>
+        </p>
+      </div>
+
       {/* Overlay Filter */}
       <div className="absolute inset-0 bg-black/30 rounded-b-[50px]"></div>
 

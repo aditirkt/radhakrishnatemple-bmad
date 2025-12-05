@@ -1,11 +1,14 @@
 'use client';
 
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import { useState } from 'react';
 import Link from 'next/link';
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 export default function FAQ() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false);
 
   const faqData = [
     {
@@ -16,16 +19,45 @@ export default function FAQ() {
     {
       question: 'When and how will Sanskriti RKT 2026 be conducted?',
       answer: (
-        <ul className="space-y-2 ml-4 list-disc">
-          <li>
-            Sanskriti 2026 will be conducted in person, from <strong>January 23rd, 2026</strong> to{' '}
-            <strong>January 25th, 2026</strong> at the Radha Krishna Temple of Dallas, Allen, TX.
-          </li>
-          <li>
-            <strong>The award ceremony is on</strong> 31st Jan, 2026.
-          </li>
-          <li>The final schedule will be posted in the third week of January, 2026.</li>
-        </ul>
+        <div className="space-y-4">
+          <ul className="space-y-2 ml-4 list-disc">
+            <li>
+              Sanskriti 2026 will be conducted in person, from <strong>January 23rd, 2026</strong> to{' '}
+              <strong>January 25th, 2026</strong> at the Radha Krishna Temple of Dallas, Allen, TX.
+            </li>
+            <li>
+              <strong>The award ceremony is on</strong> 31st Jan, 2026.
+            </li>
+            <li>
+              View the{' '}
+              <button
+                onClick={() => setIsScheduleModalOpen(true)}
+                className="text-primary hover:underline cursor-pointer font-satoshi-medium"
+              >
+                schedule
+              </button>
+              . The final schedule will be posted in the third week of January, 2026.
+            </li>
+          </ul>
+          <div className="mt-6">
+            <button
+              onClick={() => setIsScheduleModalOpen(true)}
+              className="w-full cursor-pointer group relative overflow-hidden rounded-xl"
+            >
+              <img
+                src={`${IMAGE_BASE_PATH}/sanskriti/Sanskriti2026-schedule.jpg`}
+                alt="Sanskriti 2026 Schedule"
+                className="w-full h-auto rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 object-contain max-h-[400px] mx-auto group-hover:scale-[1.02]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl"></div>
+              <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <span className="text-white text-sm font-satoshi-medium bg-black/60 px-4 py-2 rounded-full backdrop-blur-sm">
+                  Click to view full size
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
       ),
     },
     {
@@ -173,6 +205,36 @@ export default function FAQ() {
           ))}
         </div>
       </div>
+
+      {/* Schedule Modal */}
+      {isScheduleModalOpen && (
+        <div
+          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm"
+          onClick={() => setIsScheduleModalOpen(false)}
+        >
+          <div
+            className="relative bg-white max-w-5xl w-full max-h-[95vh] overflow-hidden rounded-lg shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setIsScheduleModalOpen(false)}
+              className="absolute top-3 right-3 sm:top-5 sm:right-5 z-20 w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center bg-white/95 text-heading hover:bg-white shadow-lg rounded-full transition-all duration-200 border border-dark-beige/20"
+              aria-label="Close modal"
+            >
+              <X className="w-5 h-5 sm:w-5 sm:h-5" />
+            </button>
+
+            {/* Image Container */}
+            <div className="w-full max-h-[95vh] overflow-auto">
+              <img
+                src={`${IMAGE_BASE_PATH}/sanskriti/Sanskriti2026-schedule.jpg`}
+                alt="Sanskriti 2026 Schedule"
+                className="w-full h-auto object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
