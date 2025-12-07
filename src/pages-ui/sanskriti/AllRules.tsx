@@ -63,7 +63,7 @@ export default function AllRules() {
   return (
     <div className="min-h-screen pt-36 bg-white">
       <div className="container mx-auto px-4 md:px-6 py-12 md:py-16 max-w-6xl">
-        {/* Back Button */}
+        {/* Back Button with Arrow Icon */}
         <div className="mb-8">
           <Link
             href="/sanskriti"
