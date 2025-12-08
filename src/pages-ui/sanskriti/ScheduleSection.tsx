@@ -218,14 +218,14 @@ export default function ScheduleSection() {
                 <AlertCircle className="w-3.5 h-3.5 text-primary" />
               </div>
               <p className="text-white/70 font-satoshi-regular text-sm leading-relaxed">
-                <strong className="font-satoshi-bold text-white">Schedule:</strong> View the{' '}
+                <strong className="font-satoshi-bold text-white">TENTATIVE SCHEDULE:</strong>{' '}
                 <button
                   onClick={() => setIsScheduleModalOpen(true)}
                   className="text-primary hover:text-primary/80 underline font-satoshi-medium cursor-pointer"
                 >
-                  schedule
+                  View here
                 </button>
-                . The final Schedule will be posted on Third week of January, 2026.
+                . The final schedule will be posted in the third week of January, 2026.
               </p>
             </div>
           </CardContent>
@@ -253,8 +253,8 @@ export default function ScheduleSection() {
             {/* Image Container */}
             <div className="w-full max-h-[95vh] overflow-auto">
               <img
-                src={`${IMAGE_BASE_PATH}/sanskriti/Sanskriti2026-schedule.jpg`}
-                alt="Sanskriti 2026 Schedule"
+                src={`${IMAGE_BASE_PATH}/sanskriti/schedule.png`}
+                alt="TENTATIVE SCHEDULE"
                 className="w-full h-auto object-contain"
               />
             </div>

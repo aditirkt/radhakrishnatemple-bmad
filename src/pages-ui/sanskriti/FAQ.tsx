@@ -34,7 +34,7 @@ export default function FAQ() {
                 onClick={() => setIsScheduleModalOpen(true)}
                 className="text-primary hover:underline cursor-pointer font-satoshi-medium"
               >
-                schedule
+                tentative schedule
               </button>
               . The final schedule will be posted in the third week of January, 2026.
             </li>
@@ -42,12 +42,15 @@ export default function FAQ() {
           <div className="mt-6">
             <button
               onClick={() => setIsScheduleModalOpen(true)}
-              className="w-full cursor-pointer group relative overflow-hidden rounded-xl"
+              className="w-full cursor-pointer group relative overflow-hidden rounded-xl p-4"
             >
+              <div className="text-center mb-2">
+                <span className="text-heading text-lg md:text-xl font-satoshi-bold">TENTATIVE SCHEDULE</span>
+              </div>
               <img
-                src={`${IMAGE_BASE_PATH}/sanskriti/Sanskriti2026-schedule.jpg`}
-                alt="Sanskriti 2026 Schedule"
-                className="w-full h-auto rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 object-contain max-h-[400px] mx-auto group-hover:scale-[1.02]"
+                src={`${IMAGE_BASE_PATH}/sanskriti/schedule.png`}
+                alt="TENTATIVE SCHEDULE"
+                className="w-full h-auto rounded-xl transition-all duration-300 object-contain max-h-[400px] mx-auto group-hover:scale-[1.02]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl"></div>
               <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -227,8 +230,8 @@ export default function FAQ() {
             {/* Image Container */}
             <div className="w-full max-h-[95vh] overflow-auto">
               <img
-                src={`${IMAGE_BASE_PATH}/sanskriti/Sanskriti2026-schedule.jpg`}
-                alt="Sanskriti 2026 Schedule"
+                src={`${IMAGE_BASE_PATH}/sanskriti/schedule.png`}
+                alt="TENTATIVE SCHEDULE"
                 className="w-full h-auto object-contain"
               />
             </div>

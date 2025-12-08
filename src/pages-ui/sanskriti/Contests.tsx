@@ -226,7 +226,7 @@ export const contestData = {
         ],
         timeLimit: '2-4 mins',
         thingsToBring: 'NA',
-        remarks: 'Available in English, Hindi, Gujarati, and Telugu',
+        remarks: 'Available in English',
       },
     },
     {
@@ -248,7 +248,7 @@ export const contestData = {
         ],
         timeLimit: '2-4 mins',
         thingsToBring: 'NA',
-        remarks: 'Available in English, Hindi, Gujarati, and Telugu',
+        remarks: 'Available in Hindi',
       },
     },
     {
@@ -270,7 +270,7 @@ export const contestData = {
         ],
         timeLimit: '2-4 mins',
         thingsToBring: 'NA',
-        remarks: 'Available in English, Hindi, Gujarati, and Telugu',
+        remarks: 'Available in Gujarati',
       },
     },
     {
@@ -292,7 +292,7 @@ export const contestData = {
         ],
         timeLimit: '2-4 mins',
         thingsToBring: 'NA',
-        remarks: 'Available in English, Hindi, Gujarati, and Telugu',
+        remarks: 'Available in Telugu',
       },
     },
     {
