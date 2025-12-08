@@ -55,13 +55,26 @@ export default function HeroSection() {
             Jan 23rd - 25th
           </p>
 
-          {/* Register Button - Styled like screenshot (light beige/gold background, dark text) */}
-          <button
-            onClick={handleButtonClick}
-            className="bg-white50 text-heading px-8 py-4 sm:px-10 sm:py-5 md:px-16 md:py-6 font-satoshi-medium text-base sm:text-lg md:text-xl tracking-wide hover:bg-white50/90 transition-all duration-300 shadow-xl hover:shadow-2xl rounded-lg hover:scale-105"
-          >
-            Register Now
-          </button>
+          {/* Action Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-center justify-center">
+            {/* Register Button - Styled like screenshot (light beige/gold background, dark text) */}
+            <button
+              onClick={handleButtonClick}
+              className="bg-white50 text-heading px-8 py-4 sm:px-10 sm:py-5 md:px-16 md:py-6 font-satoshi-medium text-base sm:text-lg md:text-xl tracking-wide hover:bg-white50/90 transition-all duration-300 shadow-xl hover:shadow-2xl rounded-lg hover:scale-105"
+            >
+              Register Now
+            </button>
+
+            {/* Contact Us Button */}
+            <a
+              href="https://www.radhakrishnatemple.net/balmukund-questions"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-transparent border-2 border-white50 text-white px-8 py-4 sm:px-10 sm:py-5 md:px-16 md:py-6 font-satoshi-medium text-base sm:text-lg md:text-xl tracking-wide hover:bg-white50/20 transition-all duration-300 shadow-xl hover:shadow-2xl rounded-lg hover:scale-105"
+            >
+              Contact Us
+            </a>
+          </div>
         </div>
       </div>
     </section>
