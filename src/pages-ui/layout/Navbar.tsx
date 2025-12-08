@@ -120,7 +120,7 @@ const Navbar = () => {
   ];
 
   const rightNavItems: NavItem[] = [
-        {
+    {
       title: 'Services',
       href: '#',
       dropdown: true,
@@ -204,11 +204,11 @@ const Navbar = () => {
           title: 'Gujarati Classes',
           href: 'https://www.radhakrishnatemple.net/gujarati-classes-in-dallas',
         },
-                {
+        {
           title: 'Bhagavad Gita for Youth',
           href: 'https://www.radhakrishnatemple.net/bhagavad-gita-youth',
         },
-                {
+        {
           title: 'Sri Vishnu Sahasranama Stotram',
           href: 'https://www.radhakrishnatemple.net/vishnu-sahasranamam',
         },
@@ -254,7 +254,8 @@ const Navbar = () => {
   useEffect(() => {
     const fetchDynamicEvents = async () => {
       try {
-        const API_URL = 'https://jkyog-strapi-staging.up.railway.app/api/navbars/1?populate=Links';
+        const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'https://prod-strapi.jkyog.org';
+        const API_URL = `${STRAPI_URL}/navbars/1?populate=Links`;
         const response = await fetch(API_URL);
         const data = await response.json();
 
