@@ -14,6 +14,21 @@ export default function HeroSection() {
         backgroundImage: `url(${IMAGE_BASE_PATH}/sanskriti/HeroBanner.jpg)`,
       }}
     >
+      {/* Need Help Banner */}
+      <div className="absolute top-0 left-0 right-0 z-10 bg-primary/95 backdrop-blur-sm py-2 px-4 text-center">
+        <p className="text-sm md:text-base text-white font-satoshi-medium">
+          Need Help?{' '}
+          <a
+            href="https://www.radhakrishnatemple.net/balmukund-questions"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-primary/80 font-satoshi-bold"
+          >
+            Contact Us
+          </a>
+        </p>
+      </div>
+
       {/* Overlay Filter */}
       <div className="absolute inset-0 bg-black/30 rounded-b-[50px]"></div>
 
@@ -40,13 +55,26 @@ export default function HeroSection() {
             Jan 23rd - 25th
           </p>
 
-          {/* Register Button - Styled like screenshot (light beige/gold background, dark text) */}
-          <button
-            onClick={handleButtonClick}
-            className="bg-white50 text-heading px-8 py-4 sm:px-10 sm:py-5 md:px-16 md:py-6 font-satoshi-medium text-base sm:text-lg md:text-xl tracking-wide hover:bg-white50/90 transition-all duration-300 shadow-xl hover:shadow-2xl rounded-lg hover:scale-105"
-          >
-            Register Now
-          </button>
+          {/* Action Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-center justify-center">
+            {/* Register Button - Styled like screenshot (light beige/gold background, dark text) */}
+            <button
+              onClick={handleButtonClick}
+              className="bg-white50 text-heading px-8 py-4 sm:px-10 sm:py-5 md:px-16 md:py-6 font-satoshi-medium text-base sm:text-lg md:text-xl tracking-wide hover:bg-white50/90 transition-all duration-300 shadow-xl hover:shadow-2xl rounded-lg hover:scale-105"
+            >
+              Register Now
+            </button>
+
+            {/* Contact Us Button */}
+            <a
+              href="https://www.radhakrishnatemple.net/balmukund-questions"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-transparent border-2 border-white50 text-white px-8 py-4 sm:px-10 sm:py-5 md:px-16 md:py-6 font-satoshi-medium text-base sm:text-lg md:text-xl tracking-wide hover:bg-white50/20 transition-all duration-300 shadow-xl hover:shadow-2xl rounded-lg hover:scale-105"
+            >
+              Contact Us
+            </a>
+          </div>
         </div>
       </div>
     </section>

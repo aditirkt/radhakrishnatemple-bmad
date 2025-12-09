@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Calendar, Clock, Award, AlertCircle } from 'lucide-react';
+import { Calendar, Clock, Award, AlertCircle, X } from 'lucide-react';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -11,11 +11,14 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
+
 export default function ScheduleSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const noticeRef = useRef<HTMLDivElement>(null);
+  const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false);
 
   useEffect(() => {
     if (!sectionRef.current || !titleRef.current) return;
@@ -215,13 +218,49 @@ export default function ScheduleSection() {
                 <AlertCircle className="w-3.5 h-3.5 text-primary" />
               </div>
               <p className="text-white/70 font-satoshi-regular text-sm leading-relaxed">
-                <strong className="font-satoshi-bold text-white">Schedule:</strong> The final Schedule will be posted on
-                Third week of January, 2026.
+                <strong className="font-satoshi-bold text-white">TENTATIVE SCHEDULE:</strong>{' '}
+                <button
+                  onClick={() => setIsScheduleModalOpen(true)}
+                  className="text-primary hover:text-primary/80 underline font-satoshi-medium cursor-pointer"
+                >
+                  View here
+                </button>
+                . The final schedule will be posted in the third week of January, 2026.
               </p>
             </div>
           </CardContent>
         </Card>
       </div>
+
+      {/* Schedule Modal */}
+      {isScheduleModalOpen && (
+        <div
+          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm"
+          onClick={() => setIsScheduleModalOpen(false)}
+        >
+          <div
+            className="relative bg-white max-w-5xl w-full max-h-[95vh] overflow-hidden rounded-lg shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setIsScheduleModalOpen(false)}
+              className="absolute top-3 right-3 sm:top-5 sm:right-5 z-20 w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center bg-white/95 text-heading hover:bg-white shadow-lg rounded-full transition-all duration-200 border border-dark-beige/20"
+              aria-label="Close modal"
+            >
+              <X className="w-5 h-5 sm:w-5 sm:h-5" />
+            </button>
+
+            {/* Image Container */}
+            <div className="w-full max-h-[95vh] overflow-auto">
+              <img
+                src={`${IMAGE_BASE_PATH}/sanskriti/schedule.png`}
+                alt="TENTATIVE SCHEDULE"
+                className="w-full h-auto object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

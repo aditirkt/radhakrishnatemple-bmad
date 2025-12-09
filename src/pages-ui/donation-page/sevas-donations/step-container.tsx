@@ -3,6 +3,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 
 import { useAuthStore } from '@/zustand/auth-store';
+import { formatSundayDate } from '@/utils/sunday-date-helper';
+import { useEventData } from '@/modules/events/context/EventContext';
+
+import { SundayCalendar } from '@/components/sunday-calendar/sunday-calendar';
 
 import { SevaTable } from './Cards';
 import {
@@ -33,6 +37,7 @@ export enum CurrencyCode {
 
 export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepContainerProps) => {
   const { accessToken } = useAuthStore();
+  const { liveStreamSchedule } = useEventData();
   const successRef = useRef<null | HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(1);
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
@@ -45,11 +50,33 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
   const [isDataLoaded, setIsDataLoaded] = useState(false);
   const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>(CurrencyCode.USD);
   const [quantities, setQuantities] = useState<Map<number, number>>(new Map());
+  const [selectedSunday, setSelectedSunday] = useState<string | null>(null);
+  const [sundaySelectedSevas, setSundaySelectedSevas] = useState<Set<number>>(new Set());
 
   // Helper function to check if a seva is a diya seva
   const isDiyaSeva = (sevaTitle: string) => {
     const isDiya = sevaTitle?.toLowerCase().includes('offer a diya') || sevaTitle?.toLowerCase().includes('diya');
     return isDiya;
+  };
+
+  // Check if this is a Weekly Satsang page
+  const isWeeklySatsang = useMemo(() => {
+    return slug === 'sunday-satsang' || slug === 'RKT-Weekly-Satsang';
+  }, [slug]);
+
+  // Handle Sunday calendar seva selection updates
+  const handleSundaySevasChange = (sevas: Set<number>) => {
+    setSundaySelectedSevas(sevas);
+    // Also update the main selectedItems to include these sevas
+    setSelectedItems(sevas);
+  };
+
+  // Handle seva deselection in step 3 for Weekly Satsang
+  const handleStep3SevasChange = (sevas: Set<number>) => {
+    if (isWeeklySatsang) {
+      setSundaySelectedSevas(sevas);
+    }
+    setSelectedItems(sevas);
   };
 
   // Check if INR is available
@@ -72,8 +99,13 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
   }, [isInrAvailable, selectedCurrency]);
 
   const amount = useMemo(() => {
+    // For Weekly Satsang, use sundaySelectedSevas; otherwise use selectedItems
+    const itemsToCalculate = isWeeklySatsang && sundaySelectedSevas.size > 0 
+      ? sundaySelectedSevas 
+      : selectedItems;
+
     return eventSevas.reduce((amount, eventSeva) => {
-      if (selectedItems.has(eventSeva.id)) {
+      if (itemsToCalculate.has(eventSeva.id)) {
         const quantity = quantities.get(eventSeva.id) || 1;
         const multiplier = isDiyaSeva(eventSeva.Title) ? quantity : 1;
         return amount + eventSeva.Price * multiplier;
@@ -81,11 +113,16 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
 
       return amount;
     }, 0);
-  }, [selectedItems, quantities, eventSevas]);
+  }, [selectedItems, sundaySelectedSevas, quantities, eventSevas, isWeeklySatsang]);
 
   const inrAmount = useMemo(() => {
+    // For Weekly Satsang, use sundaySelectedSevas; otherwise use selectedItems
+    const itemsToCalculate = isWeeklySatsang && sundaySelectedSevas.size > 0 
+      ? sundaySelectedSevas 
+      : selectedItems;
+
     return eventSevas.reduce((amount, eventSeva) => {
-      if (selectedItems.has(eventSeva.id)) {
+      if (itemsToCalculate.has(eventSeva.id)) {
         const quantity = quantities.get(eventSeva.id) || 1;
         const multiplier = isDiyaSeva(eventSeva.Title) ? quantity : 1;
         return amount + eventSeva.InrPrice * multiplier;
@@ -93,7 +130,7 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
 
       return amount;
     }, 0);
-  }, [selectedItems, quantities, eventSevas]);
+  }, [selectedItems, sundaySelectedSevas, quantities, eventSevas, isWeeklySatsang]);
 
   const amounts = useMemo(
     () => ({
@@ -118,11 +155,34 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
   };
 
   const nextStep = async () => {
+    // Validate Sunday and seva selection for Weekly Satsang
+    if (activeStep === 1 && isWeeklySatsang) {
+      if (!selectedSunday) {
+        toast.error('Please select a Sunday');
+        return;
+      }
+      if (sundaySelectedSevas.size === 0) {
+        toast.error('Please select at least one seva for the chosen Sunday');
+        return;
+      }
+    }
+
     if (activeStep === 2) {
       // no-op: selections are read directly from selectedItems
     }
 
+    // Validate seva selection for all steps that need it
     if (activeStep >= 2) {
+      // Check if sevas are still selected (user might have deselected in step 2/3)
+      const hasSevas = isWeeklySatsang 
+        ? (sundaySelectedSevas.size > 0 && selectedSunday)
+        : selectedItems.size > 0;
+      
+      if (!hasSevas) {
+        toast.error('Please select at least one seva');
+        return;
+      }
+
       const { passed, errors } = validatePersonalInformation(
         {
           ...formValues,
@@ -140,6 +200,16 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
     }
 
     if (activeStep === 3) {
+      // Re-validate seva selection before proceeding to payment
+      const hasSevas = isWeeklySatsang 
+        ? (sundaySelectedSevas.size > 0 && selectedSunday)
+        : selectedItems.size > 0;
+      
+      if (!hasSevas) {
+        toast.error('Please select at least one seva');
+        return;
+      }
+
       setLoading(true);
 
       // Extract only the basic contact details, excluding puja services fields
@@ -162,13 +232,32 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
         ).substring(0, 100);
       }
 
+      // Add Sunday date and selected sevas for Weekly Satsang pages
+      if (isWeeklySatsang && selectedSunday) {
+        const selectedSevasNames = Array.from(sundaySelectedSevas)
+          .map((id) => {
+            const seva = eventSevas.find((s) => s.id === id);
+            return seva?.Title;
+          })
+          .filter(Boolean)
+          .join(', ');
+
+        const sundayInfo = `Sunday: ${selectedSunday} | Selected Sevas: ${selectedSevasNames || 'None'}`;
+        enhancedComment = enhancedComment ? `${sundayInfo}\n${enhancedComment}` : sundayInfo;
+      }
+
       // Debug: Log current quantities state
+
+      // Use Sunday selected sevas for Weekly Satsang, otherwise use regular selectedItems
+      const sevasToSubmit = isWeeklySatsang && sundaySelectedSevas.size > 0 
+        ? sundaySelectedSevas 
+        : selectedItems;
 
       const params: SevaOpportunitiesParams = {
         contactDetails,
         comment: enhancedComment,
         paymentType: paymentService,
-        selectedSevaOpportunities: Array.from(selectedItems).map((id) => {
+        selectedSevaOpportunities: Array.from(sevasToSubmit).map((id) => {
           const seva = eventSevas.find((seva) => seva.id === id);
           const isDiya = seva && isDiyaSeva(seva.Title);
           const quantity = isDiya ? quantities.get(id) || 1 : 1;
@@ -207,6 +296,10 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
   };
 
   const previousStep = () => {
+    // Reset clientSecret when going back so a new payment intent is created with updated selections
+    if (activeStep === 4) {
+      setClientSecret(null);
+    }
     setActiveStep(activeStep - 1);
   };
 
@@ -215,6 +308,7 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
     setSelectedItems(new Set());
     setPaymentService(PaymentService.STRIPE);
     setQuantities(new Map());
+    setSelectedSunday(null); // Reset selected Sunday when event sevas change
     if (eventSevas && eventSevas.length > 0) {
       setIsDataLoaded(true);
     }
@@ -246,7 +340,20 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
       <hr className="mb-8 border-primaryLight" />
       <div className="flex flex-col items-center p-6 pt-0">
         <div ref={successRef} className="w-full max-w-[668px] lg:max-w-7xl">
-          {activeStep === 1 && (
+          {/* Sunday Calendar for Weekly Satsang pages */}
+          {activeStep === 1 && isWeeklySatsang && (
+            <SundayCalendar
+              selectedSunday={selectedSunday}
+              onSelectSunday={setSelectedSunday}
+              eventSevas={eventSevas}
+              schedule={liveStreamSchedule || undefined}
+              selectedCurrency={selectedCurrency}
+              onCurrencyChange={(currency) => setSelectedCurrency(currency as CurrencyCode)}
+              onSevasChange={handleSundaySevasChange}
+            />
+          )}
+          {/* Regular Seva Table - Hide for Weekly Satsang since calendar handles it */}
+          {activeStep === 1 && !isWeeklySatsang && (
             <SevaTable
               eventSevas={eventSevas}
               selectedItems={selectedItems}
@@ -287,9 +394,26 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
               <Heading variant="h5" title="Your choice" classes="mb-2 text-start" />
               <div className="mb-5">
                 <SevaTable
-                  eventSevas={eventSevas.filter((eventSeva) => selectedItems.has(eventSeva.id))}
-                  selectedItems={selectedItems}
-                  setSelectedItems={setSelectedItems}
+                  eventSevas={eventSevas
+                    .filter((eventSeva) => {
+                      // For Weekly Satsang, use sundaySelectedSevas; otherwise use selectedItems
+                      return isWeeklySatsang 
+                        ? sundaySelectedSevas.has(eventSeva.id)
+                        : selectedItems.has(eventSeva.id);
+                    })
+                    .map((eventSeva) => {
+                      // For Weekly Satsang, add the selectedSunday date to sevas for display
+                      if (isWeeklySatsang && selectedSunday) {
+                        return {
+                          ...eventSeva,
+                          date: selectedSunday,
+                          formattedDate: formatSundayDate(selectedSunday),
+                        } as typeof eventSeva & { date: string; formattedDate: string };
+                      }
+                      return eventSeva;
+                    })}
+                  selectedItems={isWeeklySatsang ? sundaySelectedSevas : selectedItems}
+                  setSelectedItems={handleStep3SevasChange}
                   amounts={amounts}
                   selectedCurrency={selectedCurrency}
                   onCurrencyChange={handleCurrencyChange}
@@ -349,7 +473,13 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
                 text={activeStep === 3 ? (loading ? 'Processing...' : 'Go to payment') : 'Pay Now'}
                 type="button"
                 classes="px-10"
-                disabled={selectedItems.size === 0 || activeStep === 4 || loading}
+                disabled={
+                  (isWeeklySatsang 
+                    ? (sundaySelectedSevas.size === 0 || !selectedSunday)
+                    : selectedItems.size === 0) 
+                  || activeStep === 4 
+                  || loading
+                }
                 onClick={nextStep}
               />
             </div>

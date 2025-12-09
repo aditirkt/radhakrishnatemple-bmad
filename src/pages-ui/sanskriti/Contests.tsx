@@ -126,7 +126,7 @@ export const contestData = {
           { group: '3', description: '11-14 yrs' },
           { group: '4', description: '15-18 yrs' },
         ],
-        theme: 'Classical/Bhajans',
+        theme: 'Classical/Bhajans/Patriotic',
         timeLimit: '3 min',
         thingsToBring: 'Respective instrument',
         remarks: 'Any musical instrument like veena, sitar, tabla, violin etc.',
@@ -204,7 +204,95 @@ export const contestData = {
         ],
         timeLimit: '2-4 mins',
         thingsToBring: 'NA',
-        remarks: 'NA',
+        remarks: 'Available in English, Hindi, Gujarati, and Telugu',
+      },
+    },
+    {
+      id: 23,
+      name: 'Prepared Speech - English',
+      image: `${IMAGE_BASE_PATH}/sanskriti/speaking3.jpg`,
+      rules: {
+        groups: [
+          { group: '1', description: '5-7 yrs' },
+          { group: '2', description: '8-10 yrs' },
+          { group: '3', description: '11-14 yrs' },
+          { group: '4', description: '15-18 yrs' },
+        ],
+        theme: [
+          { group: '1', topic: 'My Favorite Indian Festival' },
+          { group: '2', topic: 'Humility is the gateway to all virtues' },
+          { group: '3', topic: "Indian Culture in Today's Global Lifestyle" },
+          { group: '4', topic: 'Importance of Dharma in Everyday Life' },
+        ],
+        timeLimit: '2-4 mins',
+        thingsToBring: 'NA',
+        remarks: 'Available in English',
+      },
+    },
+    {
+      id: 24,
+      name: 'Prepared Speech - Hindi',
+      image: `${IMAGE_BASE_PATH}/sanskriti/speaking3.jpg`,
+      rules: {
+        groups: [
+          { group: '1', description: '5-7 yrs' },
+          { group: '2', description: '8-10 yrs' },
+          { group: '3', description: '11-14 yrs' },
+          { group: '4', description: '15-18 yrs' },
+        ],
+        theme: [
+          { group: '1', topic: 'मेरा पसंदीदा भारतीय त्योहार' },
+          { group: '2', topic: 'विनम्रता सभी सद्गुणों का द्वार है' },
+          { group: '3', topic: 'आज की वैश्विक जीवनशैली में भारतीय संस्कृति' },
+          { group: '4', topic: 'दैनिक जीवन में धर्म का महत्व' },
+        ],
+        timeLimit: '2-4 mins',
+        thingsToBring: 'NA',
+        remarks: 'Available in Hindi',
+      },
+    },
+    {
+      id: 25,
+      name: 'Prepared Speech - Gujarati',
+      image: `${IMAGE_BASE_PATH}/sanskriti/speaking3.jpg`,
+      rules: {
+        groups: [
+          { group: '1', description: '5-7 yrs' },
+          { group: '2', description: '8-10 yrs' },
+          { group: '3', description: '11-14 yrs' },
+          { group: '4', description: '15-18 yrs' },
+        ],
+        theme: [
+          { group: '1', topic: 'મારો પ્રિય ભારતીય તહેવાર' },
+          { group: '2', topic: 'નમ્રતા દરેક ગુણોનું પ્રવેશદ્વાર છે!' },
+          { group: '3', topic: 'વૈશ્વિક જીવનશૈલીમાં ભારતીય સંસ્કૃતિ' },
+          { group: '4', topic: 'રોજિંદા જીવનમાં ધર્મનું મહત્વ' },
+        ],
+        timeLimit: '2-4 mins',
+        thingsToBring: 'NA',
+        remarks: 'Available in Gujarati',
+      },
+    },
+    {
+      id: 26,
+      name: 'Prepared Speech - Telugu',
+      image: `${IMAGE_BASE_PATH}/sanskriti/speaking3.jpg`,
+      rules: {
+        groups: [
+          { group: '1', description: '5-7 yrs' },
+          { group: '2', description: '8-10 yrs' },
+          { group: '3', description: '11-14 yrs' },
+          { group: '4', description: '15-18 yrs' },
+        ],
+        theme: [
+          { group: '1', topic: 'నా ఇష్టమైన భారతీయ పండుగ' },
+          { group: '2', topic: 'వినయం అన్నది అన్ని సద్గుణాలకు ద్వారము' },
+          { group: '3', topic: 'నేటి గ్లోబల్ జీవనశైలిలో భారతీయ సంస్కృతి' },
+          { group: '4', topic: 'నిత్యజీవితంలో ధర్మం యొక్క ప్రాముఖ్యత' },
+        ],
+        timeLimit: '2-4 mins',
+        thingsToBring: 'NA',
+        remarks: 'Available in Telugu',
       },
     },
     {
@@ -695,13 +783,13 @@ export default function Contests() {
         <div className="text-center pt-6 border-t border-dark-beige/20">
           <p className="text-base md:text-lg lg:text-xl text-heading font-satoshi-bold">
             <span className="bg-primary/10 px-3 py-1 rounded-md">
-              Read the rules for the various contests{' '}
+              Read the{' '}
               <Link
                 href="https://www.radhakrishnatemple.net/sanskriti-all-rules"
                 prefetch={true}
                 className="text-primary hover:underline transition-colors duration-200 font-bold"
               >
-                here
+                rules for all Sanskriti contests
               </Link>
               .
             </span>
