@@ -44,9 +44,26 @@ export const SundayCalendar = ({
   const [selectedSevas, setSelectedSevas] = useState<Set<number>>(new Set());
   const [tempCalendarDate, setTempCalendarDate] = useState<string>('');
 
-  // Initialize upcoming Sundays
+  // Helper function to check if a date is in the past
+  const isDateInPast = (dateString: string): boolean => {
+    try {
+      const [year, month, day] = dateString.split('-').map(Number);
+      const date = new Date(year, month - 1, day);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      date.setHours(0, 0, 0, 0);
+      return date < today;
+    } catch {
+      return false;
+    }
+  };
+
+  // Initialize upcoming Sundays and filter out past ones
   useEffect(() => {
-    setUpcomingSundays(getNextSundays(4)); // Get next 4 Sundays
+    const allSundays = getNextSundays(4);
+    // Filter out any Sundays that are in the past
+    const futureSundays = allSundays.filter((sunday) => !isDateInPast(sunday));
+    setUpcomingSundays(futureSundays);
   }, []);
 
   // Get available sevas for Weekly Satsang (Mahaprasad, Fruits & Flowers, Aarti)
@@ -108,6 +125,10 @@ export const SundayCalendar = ({
   }, [availableSevas]);
 
   const handleSundayClick = (sunday: string) => {
+    // Prevent selecting past Sundays
+    if (isDateInPast(sunday)) {
+      return;
+    }
     onSelectSunday(sunday);
     setTempCalendarDate('');
   };
@@ -178,7 +199,162 @@ export const SundayCalendar = ({
         )}
       </div>
 
-      {/* Sevas Selection - Shown at top */}
+      {/* Calendar Section */}
+      <div className="rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-gray-50/50 p-6 shadow-lg">
+        <div className="mb-4">
+          <label className="mb-2 block text-sm font-semibold text-gray-700">
+            Select Sunday <span className="text-red-500">*</span>
+          </label>
+          <p className="mb-4 text-xs text-gray-500">
+            Select any Sunday from the options below.
+          </p>
+        </div>
+
+        {/* Desktop: Calendar Picker First, Then Sunday Cards */}
+        <div className="hidden md:block">
+          {/* Calendar Picker */}
+          <div className="mb-6">
+            <SundayDatePicker
+              value={tempCalendarDate || selectedSunday || ''}
+              onChange={handleCalendarDateChange}
+              min={getMinSundayDate()}
+              colorScheme="primary"
+            />
+          </div>
+
+          {/* Sunday Cards Grid - 4 Sundays in one row */}
+          <div className="grid grid-cols-4 gap-4">
+            {upcomingSundays.map((sunday) => {
+              const isSelected = selectedSunday === sunday;
+              const isPast = isDateInPast(sunday);
+              return (
+                <button
+                  key={sunday}
+                  onClick={() => handleSundayClick(sunday)}
+                  disabled={isPast}
+                  className={cn(
+                    'group relative overflow-hidden rounded-xl border-2 p-4 text-left transition-all duration-300',
+                    isPast
+                      ? 'cursor-not-allowed border-gray-200 bg-gray-100 opacity-50'
+                      : 'hover:scale-105 hover:shadow-lg',
+                    isSelected && !isPast
+                      ? 'border-primary bg-gradient-to-br from-primary/20 to-primary/10 shadow-lg ring-2 ring-primary/30'
+                      : !isPast && 'border-gray-200 bg-white hover:border-primary/50 hover:bg-primary/5',
+                  )}
+                >
+                  {/* Selected Indicator */}
+                  {isSelected && (
+                    <div className="absolute right-2 top-2">
+                      <div className="flex size-6 items-center justify-center rounded-full bg-primary shadow-md">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="size-4 text-white"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Date Content */}
+                  <div className="pr-8">
+                    <p className={cn('mb-1 text-xs font-bold uppercase tracking-wider', isSelected ? 'text-primary' : 'text-gray-400')}>
+                      Sunday
+                    </p>
+                    <p className={cn('mb-1 font-marcellus text-2xl font-bold', isSelected ? 'text-primary' : 'text-gray-800')}>
+                      {formatSundayDateShort(sunday)}
+                    </p>
+                    <p className={cn('text-xs', isSelected ? 'text-primary/80' : 'text-gray-500')}>
+                      {(() => {
+                        try {
+                          const [year, month, day] = sunday.split('-').map(Number);
+                          const date = new Date(year, month - 1, day);
+                          return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+                        } catch {
+                          return '';
+                        }
+                      })()}
+                    </p>
+                  </div>
+
+                  {/* Hover Glow Effect */}
+                  {!isSelected && (
+                    <div className="absolute inset-0 rounded-xl bg-primary/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Mobile: Calendar Picker First, Then Sunday Cards */}
+        <div className="block md:hidden">
+          {/* Mobile Calendar */}
+          <div className="mb-4">
+            <SundayDatePicker
+              value={tempCalendarDate || selectedSunday || ''}
+              onChange={handleCalendarDateChange}
+              min={getMinSundayDate()}
+              colorScheme="primary"
+            />
+          </div>
+
+          {/* Quick Select Sundays - 4 in a grid */}
+          <div className="grid grid-cols-2 gap-2">
+            {upcomingSundays.map((sunday) => {
+              const isSelected = selectedSunday === sunday;
+              const isPast = isDateInPast(sunday);
+              return (
+                <button
+                  key={sunday}
+                  onClick={() => handleSundayClick(sunday)}
+                  disabled={isPast}
+                  className={cn(
+                    'rounded-lg border-2 p-3 text-left transition-all',
+                    isPast
+                      ? 'cursor-not-allowed border-gray-200 bg-gray-100 opacity-50'
+                      : '',
+                    isSelected && !isPast
+                      ? 'border-primary bg-primary/10 shadow-md'
+                      : !isPast && 'border-gray-200 bg-white',
+                  )}
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className={cn('text-xs font-medium', isSelected ? 'text-primary' : 'text-gray-500')}>Sun</p>
+                      <p className={cn('font-semibold', isSelected ? 'text-primary' : 'text-gray-800')}>
+                        {formatSundayDateShort(sunday)}
+                      </p>
+                    </div>
+                    {isSelected && (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="size-5 text-primary"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Sevas Selection */}
       <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-lg">
         <div className="mb-6">
           <div className="mb-2 flex items-center justify-between">
@@ -187,7 +363,7 @@ export const SundayCalendar = ({
             </h4>
           </div>
           <p className="text-sm text-gray-600">
-            Select one or more sevas you&apos;d like to sponsor, then choose a Sunday below
+            Select one or more sevas you&apos;d like to sponsor
           </p>
         </div>
 
@@ -284,7 +460,7 @@ export const SundayCalendar = ({
                   <p className="text-sm font-medium text-gray-600">
                     {selectedSevas.size} seva{selectedSevas.size > 1 ? 's' : ''} selected
                     {selectedSunday && ` for ${formatSundayDateShort(selectedSunday)}`}
-                    {!selectedSunday && ' - Please select a Sunday below'}
+                    {!selectedSunday && ' - Please select a Sunday above'}
                   </p>
                   <p className="font-marcellus text-lg font-semibold text-primary">
                     Total: {currencySymbol}
@@ -300,152 +476,6 @@ export const SundayCalendar = ({
             </div>
           </div>
         )}
-      </div>
-
-      {/* Calendar Section */}
-      <div className="rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-gray-50/50 p-6 shadow-lg">
-        <div className="mb-4">
-          <label className="mb-2 block text-sm font-semibold text-gray-700">
-            Select Sunday <span className="text-red-500">*</span>
-          </label>
-          <p className="mb-4 text-xs text-gray-500">
-            Select any Sunday from the options below.
-          </p>
-        </div>
-
-        {/* Desktop: Calendar Picker First, Then Sunday Cards */}
-        <div className="hidden md:block">
-          {/* Calendar Picker */}
-          <div className="mb-6">
-            <SundayDatePicker
-              value={tempCalendarDate || selectedSunday || ''}
-              onChange={handleCalendarDateChange}
-              min={getMinSundayDate()}
-              colorScheme="primary"
-            />
-          </div>
-
-          {/* Sunday Cards Grid - 4 Sundays in one row */}
-          <div className="grid grid-cols-4 gap-4">
-            {upcomingSundays.map((sunday) => {
-              const isSelected = selectedSunday === sunday;
-              return (
-                <button
-                  key={sunday}
-                  onClick={() => handleSundayClick(sunday)}
-                  className={cn(
-                    'group relative overflow-hidden rounded-xl border-2 p-4 text-left transition-all duration-300',
-                    'hover:scale-105 hover:shadow-lg',
-                    isSelected
-                      ? 'border-primary bg-gradient-to-br from-primary/20 to-primary/10 shadow-lg ring-2 ring-primary/30'
-                      : 'border-gray-200 bg-white hover:border-primary/50 hover:bg-primary/5',
-                  )}
-                >
-                  {/* Selected Indicator */}
-                  {isSelected && (
-                    <div className="absolute right-2 top-2">
-                      <div className="flex size-6 items-center justify-center rounded-full bg-primary shadow-md">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="size-4 text-white"
-                          viewBox="0 0 20 20"
-                          fill="currentColor"
-                        >
-                          <path
-                            fillRule="evenodd"
-                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Date Content */}
-                  <div className="pr-8">
-                    <p className={cn('mb-1 text-xs font-bold uppercase tracking-wider', isSelected ? 'text-primary' : 'text-gray-400')}>
-                      Sunday
-                    </p>
-                    <p className={cn('mb-1 font-marcellus text-2xl font-bold', isSelected ? 'text-primary' : 'text-gray-800')}>
-                      {formatSundayDateShort(sunday)}
-                    </p>
-                    <p className={cn('text-xs', isSelected ? 'text-primary/80' : 'text-gray-500')}>
-                      {(() => {
-                        try {
-                          const [year, month, day] = sunday.split('-').map(Number);
-                          const date = new Date(year, month - 1, day);
-                          return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
-                        } catch {
-                          return '';
-                        }
-                      })()}
-                    </p>
-                  </div>
-
-                  {/* Hover Glow Effect */}
-                  {!isSelected && (
-                    <div className="absolute inset-0 rounded-xl bg-primary/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Mobile: Calendar Picker First, Then Sunday Cards */}
-        <div className="block md:hidden">
-          {/* Mobile Calendar */}
-          <div className="mb-4">
-            <SundayDatePicker
-              value={tempCalendarDate || selectedSunday || ''}
-              onChange={handleCalendarDateChange}
-              min={getMinSundayDate()}
-              colorScheme="primary"
-            />
-          </div>
-
-          {/* Quick Select Sundays - 4 in a grid */}
-          <div className="grid grid-cols-2 gap-2">
-            {upcomingSundays.map((sunday) => {
-              const isSelected = selectedSunday === sunday;
-              return (
-                <button
-                  key={sunday}
-                  onClick={() => handleSundayClick(sunday)}
-                  className={cn(
-                    'rounded-lg border-2 p-3 text-left transition-all',
-                    isSelected
-                      ? 'border-primary bg-primary/10 shadow-md'
-                      : 'border-gray-200 bg-white',
-                  )}
-                >
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className={cn('text-xs font-medium', isSelected ? 'text-primary' : 'text-gray-500')}>Sun</p>
-                      <p className={cn('font-semibold', isSelected ? 'text-primary' : 'text-gray-800')}>
-                        {formatSundayDateShort(sunday)}
-                      </p>
-                    </div>
-                    {isSelected && (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="size-5 text-primary"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
       </div>
     </div>
   );

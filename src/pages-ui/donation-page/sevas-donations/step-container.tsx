@@ -326,12 +326,17 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
     }
   }, [preselectedSeva, eventSevas]);
 
+  // Define step labels based on page type
+  const stepLabels = isWeeklySatsang
+    ? ['Choose a Sunday', 'Select a Seva', 'Fill in information about yourself', 'Check information', 'Payment']
+    : ['Choose a seva', 'Fill in information about yourself', 'Check information', 'Payment'];
+
   return (
     <>
       <div className="p-6">
         <Stepper
           activeStep={activeStep}
-          steps={['Choose a seva', 'Fill in information about yourself', 'Check information', 'Payment']}
+          steps={stepLabels}
           id={id}
         />
       </div>
