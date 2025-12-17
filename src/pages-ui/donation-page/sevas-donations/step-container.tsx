@@ -4,7 +4,6 @@ import { toast } from 'react-toastify';
 
 import { useAuthStore } from '@/zustand/auth-store';
 import { formatSundayDate } from '@/utils/sunday-date-helper';
-import { useEventData } from '@/modules/events/context/EventContext';
 
 import { SundayCalendar } from '@/components/sunday-calendar/sunday-calendar';
 
@@ -37,7 +36,6 @@ export enum CurrencyCode {
 
 export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepContainerProps) => {
   const { accessToken } = useAuthStore();
-  const { liveStreamSchedule } = useEventData();
   const successRef = useRef<null | HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(1);
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
@@ -328,12 +326,17 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
     }
   }, [preselectedSeva, eventSevas]);
 
+  // Define step labels based on page type
+  const stepLabels = isWeeklySatsang
+    ? ['Choose a Sunday', 'Select a Seva', 'Fill in information about yourself', 'Check information', 'Payment']
+    : ['Choose a seva', 'Fill in information about yourself', 'Check information', 'Payment'];
+
   return (
     <>
       <div className="p-6">
         <Stepper
           activeStep={activeStep}
-          steps={['Choose a seva', 'Fill in information about yourself', 'Check information', 'Payment']}
+          steps={stepLabels}
           id={id}
         />
       </div>
@@ -346,7 +349,6 @@ export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepCon
               selectedSunday={selectedSunday}
               onSelectSunday={setSelectedSunday}
               eventSevas={eventSevas}
-              schedule={liveStreamSchedule || undefined}
               selectedCurrency={selectedCurrency}
               onCurrencyChange={(currency) => setSelectedCurrency(currency as CurrencyCode)}
               onSevasChange={handleSundaySevasChange}
