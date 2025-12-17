@@ -36,7 +36,6 @@ export enum CurrencyCode {
 
 export const StepContainer = ({ eventSevas, id, slug, preselectedSeva }: StepContainerProps) => {
   const { accessToken } = useAuthStore();
-  const { liveStreamSchedule } = useEventData();
   const successRef = useRef<null | HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(1);
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
