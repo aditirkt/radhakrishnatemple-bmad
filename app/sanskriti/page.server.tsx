@@ -49,7 +49,7 @@ export const faqSchema = {
       name: 'How can I register for Sanskriti RKT 2026?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'To register for Sanskriti RKT 2026, visit the official registration page: [Sanskriti RKT 2026 Registration](https://buytickets.at/sanskritirkt2024/1434827). The registration deadline for on-stage and off-stage contests is January 10, 2026. Early bird discounts are available until December 20, 2025, with 20% off the contest fees.',
+        text: 'To register for Sanskriti RKT 2026, visit the official registration page: [Sanskriti RKT 2026 Registration](https://buytickets.at/sanskritirkt2024/1434827). The registration deadline for on-stage and off-stage contests is January 10, 2026. Bundle packages are available with discounts: 10% for 3 contests, 15% for 5 contests, and 20% for 7 contests for the same participant.',
       },
     },
     {
@@ -65,7 +65,7 @@ export const faqSchema = {
       name: 'What is the registration fee for Sanskriti RKT 2026?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The registration fees for Sanskriti RKT 2026 are as follows: Onstage Solo Contest: $25 per participant per contest, Group Contest (Dance & Singing): $20 per participant, Other Contests: $15 per participant per contest, Entry Fee for accompanying guests: $5 (children above 5 years, youth, and adults). Early Bird Discount (until December 20, 2025): 20% off on contest fees.',
+        text: 'The registration fees for Sanskriti RKT 2026 are as follows: Onstage Solo Contest: $25 per participant per contest, Group Contest (Dance & Singing): $20 per participant, Other Contests: $15 per participant per contest, Entry Fee for accompanying guests: $5 (children above 5 years, youth, and adults). Discounted Bundle Packages are available: BUNDLE PACKAGE 1 - 10% discount for any 3 contests for the same participant, BUNDLE PACKAGE 2 - 15% discount for any 5 contests for the same participant, BUNDLE PACKAGE 3 - 20% discount for any 7 contests for the same participant.',
       },
     },
     {
@@ -89,7 +89,7 @@ export const faqSchema = {
       name: 'Are there discounts for early registration?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes! We offer a 20% Early Bird Discount for registrations completed by December 20, 2025. This discount is available on the contest registration fees for all participants.',
+        text: 'Yes! We offer Discounted Bundle Packages: BUNDLE PACKAGE 1 - 10% discount if you register for any 3 contests for the same participant, BUNDLE PACKAGE 2 - 15% discount if you register for any 5 contests for the same participant, BUNDLE PACKAGE 3 - 20% discount if you register for any 7 contests for the same participant. Register under the specific Bundle Package to get the discount.',
       },
     },
     {
@@ -121,7 +121,7 @@ export const faqSchema = {
       name: 'What happens if I miss the registration deadline for Sanskriti 2026?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The registration deadline for on-stage and off-stage contests is January 10, 2026. If you miss the deadline, you will not be able to participate in the contests. We recommend registering early to secure your spot and take advantage of the early bird discount.',
+        text: 'The registration deadline for on-stage and off-stage contests is January 10, 2026. If you miss the deadline, you will not be able to participate in the contests. We recommend registering early to secure your spot and take advantage of the bundle package discounts.',
       },
     },
     {

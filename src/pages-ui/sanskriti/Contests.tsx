@@ -186,28 +186,6 @@ export const contestData = {
       },
     },
     {
-      id: 10,
-      name: 'Speech',
-      image: `${IMAGE_BASE_PATH}/sanskriti/speaking3.jpg`,
-      rules: {
-        groups: [
-          { group: '1', description: '5-7 yrs' },
-          { group: '2', description: '8-10 yrs' },
-          { group: '3', description: '11-14 yrs' },
-          { group: '4', description: '15-18 yrs' },
-        ],
-        theme: [
-          { group: '1', topic: 'My Favorite Indian Festival' },
-          { group: '2', topic: 'Humility is the gateway to all virtues' },
-          { group: '3', topic: "Indian Culture in Today's Global Lifestyle" },
-          { group: '4', topic: 'Importance of Dharma in Everyday Life' },
-        ],
-        timeLimit: '2-4 mins',
-        thingsToBring: 'NA',
-        remarks: 'Available in English, Hindi, Gujarati, and Telugu',
-      },
-    },
-    {
       id: 23,
       name: 'Prepared Speech - English',
       image: `${IMAGE_BASE_PATH}/sanskriti/speaking3.jpg`,
