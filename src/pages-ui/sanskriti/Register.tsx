@@ -49,13 +49,13 @@ const bundlePackages = [
   {
     id: 3,
     title: 'BUNDLE PACKAGE 3',
-    discount: '25%',
+    discount: '20%',
     detail: 'Register for any 7 contests for the same participant',
   },
 ];
 
 export default function Register() {
-  const showBundlePackages = false; // Hidden for now
+  const showBundlePackages = true;
   const [countdown, setCountdown] = useState({
     days: 0,
     hours: 0,
@@ -156,20 +156,7 @@ export default function Register() {
           ))}
         </div>
 
-        {/* Early Bird Discount Section */}
-        <Card className="mb-10 md:mb-12 border-primary/20 bg-gradient-to-br from-primary/5 to-white">
-          <CardContent className="pt-8 pb-8 text-center">
-            <div className="inline-block px-3 py-1.5 bg-primary/10 rounded-full mb-4">
-              <span className="text-xs font-satoshi-bold text-primary uppercase tracking-wider">Limited Time</span>
-            </div>
-            <h2 className="text-2xl md:text-3xl font-marcellus text-heading mb-2">Early Bird Discount</h2>
-            <p className="text-base md:text-lg text-primary-text font-satoshi-regular">
-              20% Off (until December 20th, 2025)
-            </p>
-          </CardContent>
-        </Card>
-
-        {/* Bundle Packages Section - Hidden for now */}
+        {/* Bundle Packages Section */}
         {showBundlePackages && (
           <div className="mb-10 md:mb-12">
             <div className="text-center mb-8 md:mb-10">
