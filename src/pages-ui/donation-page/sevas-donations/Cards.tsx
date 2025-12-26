@@ -269,6 +269,7 @@ export const SevaTable = ({
                           text={
                             <div className="flex flex-col">
                               <span className="font-cinzel !font-bold text-primaryDark">{eventSeva?.Title}</span>
+                              <p className="mt-1 text-sm text-gray-600">{eventSeva?.Description}</p>
                               {/* Show date and schedule title for daily schedule sevas */}
                               {(eventSeva as SevaWithDate).date && (
                                 <span className="text-xs text-blue-600 font-semibold">
@@ -288,6 +289,7 @@ export const SevaTable = ({
                           text={
                             <div className="flex flex-col">
                               <span className="font-cinzel !font-bold text-primaryDark">{eventSeva?.Title}</span>
+                              <p className="mt-1 text-sm text-gray-600">{eventSeva?.Description}</p>
                               {/* Show date and schedule title for daily schedule sevas */}
                               {(eventSeva as SevaWithDate).date && (
                                 <span className="text-xs text-blue-600 font-semibold">

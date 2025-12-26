@@ -28,7 +28,7 @@ function PujaPaymentContent() {
       <section className="bg-primaryLight py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center" data-aos="fade-up">
-            <div className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-primaryDark/30 to-primary/30 rounded-full border border-primaryDaark/40 mb-8">
+            <div className="inline-flex items-center px-6 py-3 bg-primaryDark/20 rounded-full border border-primaryDaark/40 mb-8">
               <span className="text-black text-sm font-medium">Essential Information</span>
             </div>
             <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold text-primary mb-6 text-marcellus">Pooja Items</h2>
