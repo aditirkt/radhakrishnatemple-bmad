@@ -58,6 +58,13 @@ export default function RegistrationSection() {
                           Applies once classes have started or after the registration deadline, Aug 15th
                         </p>
                       </div>
+
+                      <div className="bg-blue-50 border-2 border-blue-200 rounded-[20px] p-4">
+                        <h4 className="font-satoshi-bold text-lg text-blue-700 mb-2">Mid-Year Rate – $250</h4>
+                        <p className="text-sm text-primary-text font-satoshi-regular">
+                          Reduced rate for mid-year enrollment; Available for registrations from January through May 2026
+                        </p>
+                      </div>
                     </div>
                   </div>
 

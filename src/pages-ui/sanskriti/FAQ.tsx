@@ -124,8 +124,21 @@ export default function FAQ() {
               <strong>Group Contest</strong> (Dance & Singing Contest) - $20 per participant in the Group
             </li>
           </ul>
-          <div className="mt-4 p-3 bg-primary/10 rounded-md">
-            <strong className="text-primary">20% Early Bird Discount until Dec 20, 2025</strong>
+          <div className="mt-4 p-4 bg-primary/10 rounded-md">
+            <h4 className="font-satoshi-bold text-heading mb-3">
+              Discounted Bundle Packages (Register under the specific Bundle Package to get the discount)
+            </h4>
+            <ul className="space-y-2 ml-4 list-disc">
+              <li>
+                <strong>BUNDLE PACKAGE 1:</strong> 10% discount if register for any 3 contests for the same participant
+              </li>
+              <li>
+                <strong>BUNDLE PACKAGE 2:</strong> 15% discount if register for any 5 contests for the same participant
+              </li>
+              <li>
+                <strong>BUNDLE PACKAGE 3:</strong> 20% discount if register for any 7 contests for the same participant
+              </li>
+            </ul>
           </div>
         </span>
       ),
