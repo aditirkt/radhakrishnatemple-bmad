@@ -162,26 +162,6 @@ export default function RegistrationSection() {
                     </div>
                   </div>
 
-                  {/* Promo Code Section */}
-                  <motion.div
-                    className="mt-8 bg-gradient-to-r from-yellow-50 to-orange-50/50 p-6 rounded-[25px] border border-yellow-200/50"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
-                  >
-                    <h5 className="font-satoshi-bold text-heading mb-4 flex items-center gap-2">
-                      <Star className="w-5 h-5 text-yellow-600" />
-                      Limited Time Offer
-                    </h5>
-                    <p className="text-sm text-primary-text/80 mb-3">
-                      Use promo code{' '}
-                      <span className="font-satoshi-bold text-yellow-600 bg-yellow-100 px-2 py-1 rounded">25OFF</span>{' '}
-                      to save $25 on early bird registrations!
-                    </p>
-                    <p className="text-xs text-primary-text/60">Valid for Saturday and Friday batch registrations</p>
-                  </motion.div>
-
                   {/* Important Information */}
                   <motion.div
                     className="mt-8 bg-gradient-to-r from-slate-50 to-blue-50/50 p-6 rounded-[25px] border border-slate-200/50"
