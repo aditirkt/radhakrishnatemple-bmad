@@ -115,6 +115,10 @@ const Navbar = () => {
           title: 'Astrology Services',
           href: 'https://www.radhakrishnatemple.net/astrology-services',
         },
+        {
+          title: 'Wedding Services',
+          href: 'https://www.radhakrishnatemple.net/book-wedding-puja-dallas',
+        },
       ],
     },
   ];
