@@ -126,6 +126,14 @@ const Navbar = () => {
       dropdown: true,
       items: [
         {
+          title: 'Wedding Pujas',
+          href: 'https://www.radhakrishnatemple.net/book-wedding-puja-dallas',
+        },
+        {
+          title: 'Pooja Services',
+          href: 'https://www.radhakrishnatemple.net/puja-services',
+        },
+        {
           title: 'Hall Rental',
           href: 'https://www.radhakrishnatemple.net/dallas-wedding-venue',
         },
@@ -169,15 +177,15 @@ const Navbar = () => {
       dropdown: true,
       items: [
         {
+          title: 'Youth and Kids Classes',
+          href: 'https://www.radhakrishnatemple.net/youth-kids-classes',
+        },
+        {
           title: 'Online Classes',
           href: 'https://www.jkyog.org/online-classes',
         },
         {
-          title: 'Art Classes',
-          href: 'https://www.radhakrishnatemple.net/art-classes',
-        },
-        {
-          title: 'Kids Bhajans Class',
+          title: 'Kids Bhajans Classes',
           href: 'https://www.radhakrishnatemple.net/Kids-Bhajan',
         },
         {
@@ -193,16 +201,24 @@ const Navbar = () => {
           href: 'https://www.radhakrishnatemple.net/toastmasters-youth',
         },
         {
-          title: 'Carnatic Music Classes',
-          href: 'https://www.radhakrishnatemple.net/carnatic-music',
+          title: 'Hindi Classes',
+          href: 'https://www.radhakrishnatemple.net/hindi-classes-in-dallas-radha-krishna-temple',
         },
         {
-          title: 'Hindi Classes',
-          href: 'https://www.radhakrishnatemple.net/balmukund#hindi-class',
+          title: 'Marathi Classes',
+          href: 'https://www.radhakrishnatemple.net/learn-marathi-language-dallas',
         },
         {
           title: 'Gujarati Classes',
           href: 'https://www.radhakrishnatemple.net/gujarati-classes-in-dallas',
+        },
+        {
+          title: 'Telugu Classes',
+          href: 'https://www.radhakrishnatemple.net/telugu-classes',
+        },
+        {
+          title: "Krishna's Little Stars Program",
+          href: 'https://www.radhakrishnatemple.net/preschool-kids-program-dallas',
         },
         {
           title: 'Bhagavad Gita for Youth',
@@ -211,6 +227,10 @@ const Navbar = () => {
         {
           title: 'Sri Vishnu Sahasranama Stotram',
           href: 'https://www.radhakrishnatemple.net/vishnu-sahasranamam',
+        },
+        {
+          title: 'Summer Camp 2026',
+          href: 'https://www.radhakrishnatemple.net/dallas-summer-camp',
         },
       ],
     },
