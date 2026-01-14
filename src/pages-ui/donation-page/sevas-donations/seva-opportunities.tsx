@@ -104,6 +104,8 @@ export const SevaOpportunities = ({
             <StepContainer eventSevas={filteredSevas} id="eventSevas" slug={slug} preselectedSeva={preselectedSeva} />
           </div>
         )}
+
+        {/* hide seva and sponsor names */}
         {slug !== 'puja-services' && slug !== 'astrology-services' && allSponsors.length > 0 && (
           <Table className="mt-6 w-full border border-accent">
             <TableHead className="bg-primary text-black">
