@@ -1,7 +1,7 @@
 import { additionalSponsors, mergeSevaSponsors, SevaOpportunitiesPaymentHistory } from '@/utils/helpers';
 
 import { StepContainer } from './step-container';
-import { Seva } from './types';
+import { Seva, SevaWithDate } from './types';
 import { Table } from './ui/table/table';
 import { TableHead } from './ui/table/table-head';
 import { TableRow } from './ui/table/table-row';
@@ -68,15 +68,40 @@ export const SevaOpportunities = ({
   slug,
   preselectedSeva,
 }: SevaOpportunitiesProps) => {
-  const anotherSponsors = additionalSponsors(eventSevas);
+  // Helper function to check if a date is in the past
+  const isDateInPast = (dateString: string): boolean => {
+    try {
+      const [year, month, day] = dateString.split('-').map(Number);
+      const date = new Date(year, month - 1, day);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      date.setHours(0, 0, 0, 0);
+      return date < today;
+    } catch {
+      return false;
+    }
+  };
+
+  // Filter out sevas with past dates
+  const filteredSevas = eventSevas.filter((seva) => {
+    const sevaWithDate = seva as SevaWithDate;
+    // If seva has a date, only include if it's not in the past
+    if (sevaWithDate.date) {
+      return !isDateInPast(sevaWithDate.date);
+    }
+    // If no date, include the seva
+    return true;
+  });
+
+  const anotherSponsors = additionalSponsors(filteredSevas);
   const allSponsors = mergeSevaSponsors(anotherSponsors, sevaOpportunitiesPaymentHistory);
 
   return (
     <section className="px-4 sm:px-2 md:px-8 md:max-w-full sm:max-w-[470px] text-start" id="sevas">
       <div className="centered flex flex-col items-center">
-        {eventSevas && eventSevas.length > 0 && (
+        {filteredSevas && filteredSevas.length > 0 && (
           <div className="my-6 md:my-8 flex flex-col justify-center">
-            <StepContainer eventSevas={eventSevas} id="eventSevas" slug={slug} preselectedSeva={preselectedSeva} />
+            <StepContainer eventSevas={filteredSevas} id="eventSevas" slug={slug} preselectedSeva={preselectedSeva} />
           </div>
         )}
         {slug !== 'puja-services' && slug !== 'astrology-services' && allSponsors.length > 0 && (

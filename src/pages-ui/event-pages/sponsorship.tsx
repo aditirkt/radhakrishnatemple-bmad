@@ -36,6 +36,20 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
     return typeof obj === 'object' && obj !== null && 'id' in obj;
   }
 
+  // Helper function to check if a date is in the past
+  const isDateInPast = (dateString: string): boolean => {
+    try {
+      const [year, month, day] = dateString.split('-').map(Number);
+      const date = new Date(year, month - 1, day);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      date.setHours(0, 0, 0, 0);
+      return date < today;
+    } catch {
+      return false;
+    }
+  };
+
   // Initialize sevas from context data if available
   useEffect(() => {
     if (contextEventData) {
@@ -48,11 +62,16 @@ export default function Sponsorship({ eventSlug }: SponsorshipProps) {
         allSevas = [...allSevas, ...generalSevas];
       }
 
-      // Add schedule-specific sevas from liveStreamSchedule
+      // Add schedule-specific sevas from liveStreamSchedule (only upcoming dates)
       if (contextEventData.liveStreamSchedule) {
         const scheduleSevas: Seva[] = [];
 
         contextEventData.liveStreamSchedule.forEach((scheduleItem) => {
+          // Filter out past dates - only process schedule items with future dates
+          if (isDateInPast(scheduleItem.Date)) {
+            return;
+          }
+
           if (scheduleItem.Sevas && Array.isArray(scheduleItem.Sevas)) {
             scheduleItem.Sevas.forEach((seva) => {
               if (isSeva(seva)) {
