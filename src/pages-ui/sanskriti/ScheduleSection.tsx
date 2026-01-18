@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Calendar, Clock, Award, AlertCircle, X } from 'lucide-react';
+import { Calendar, Clock, Award } from 'lucide-react';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -13,24 +13,28 @@ if (typeof window !== 'undefined') {
 
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
+// PDF file paths
+const schedulePdf1 = encodeURIComponent("Schedule of Sanskriti RKT'26 -1.pdf");
+const schedulePdf2 = encodeURIComponent("Schedule of Sanskriti RKT'26 -2.pdf");
+const schedulePdf3 = encodeURIComponent("Schedule of Sanskriti RKT'26 -3.pdf");
+
 export default function ScheduleSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const noticeRef = useRef<HTMLDivElement>(null);
-  const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false);
+  const pdfsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     if (!sectionRef.current || !titleRef.current) return;
 
     const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
 
+    const pdfs = pdfsRef.current.filter(Boolean) as HTMLDivElement[];
+
     // Set initial states
     gsap.set(titleRef.current, { opacity: 0, y: 30 });
     gsap.set(cards, { opacity: 0, y: 30 });
-    if (noticeRef.current) {
-      gsap.set(noticeRef.current, { opacity: 0, y: 30 });
-    }
+    gsap.set(pdfs, { opacity: 0, y: 30 });
 
     // Create timeline with ScrollTrigger
     const tl = gsap.timeline({
@@ -62,19 +66,18 @@ export default function ScheduleSection() {
       '-=0.4',
     );
 
-    // Animate notice
-    if (noticeRef.current) {
-      tl.to(
-        noticeRef.current,
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: 'power3.out',
-        },
-        '-=0.3',
-      );
-    }
+    // Animate PDFs
+    tl.to(
+      pdfs,
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: 'power3.out',
+      },
+      '-=0.3',
+    );
 
     // Hover animations for cards
     const cleanupFunctions: (() => void)[] = [];
@@ -208,59 +211,84 @@ export default function ScheduleSection() {
           </Card>
         </div>
 
-        <Card
-          ref={noticeRef}
-          className="max-w-4xl mx-auto border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_8px_32px_0_rgba(0,0,0,0.3)]"
-        >
-          <CardContent className="p-6">
-            <div className="flex items-start gap-3">
-              <div className="w-6 h-6 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 shadow-[0_4px_12px_rgba(201,155,36,0.15)]">
-                <AlertCircle className="w-3.5 h-3.5 text-primary" />
-              </div>
-              <p className="text-white/70 font-satoshi-regular text-sm leading-relaxed">
-                <strong className="font-satoshi-bold text-white">TENTATIVE SCHEDULE:</strong>{' '}
-                <button
-                  onClick={() => setIsScheduleModalOpen(true)}
-                  className="text-primary hover:text-primary/80 underline font-satoshi-medium cursor-pointer"
-                >
-                  View here
-                </button>
-                . The final schedule will be posted in the third week of January, 2026.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Schedule Modal */}
-      {isScheduleModalOpen && (
-        <div
-          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm"
-          onClick={() => setIsScheduleModalOpen(false)}
-        >
-          <div
-            className="relative bg-white max-w-5xl w-full max-h-[95vh] overflow-hidden rounded-lg shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setIsScheduleModalOpen(false)}
-              className="absolute top-3 right-3 sm:top-5 sm:right-5 z-20 w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center bg-white/95 text-heading hover:bg-white shadow-lg rounded-full transition-all duration-200 border border-dark-beige/20"
-              aria-label="Close modal"
+        {/* Finalized Schedule PDFs */}
+        <div className="mt-12 md:mt-16">
+          <h3 className="text-2xl md:text-3xl font-marcellus text-white text-center mb-8 tracking-tight">
+            Finalized Schedule
+          </h3>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 w-full lg:max-w-7xl mx-auto">
+            <div
+              ref={(el) => {
+                pdfsRef.current[0] = el;
+              }}
+              className="w-full"
             >
-              <X className="w-5 h-5 sm:w-5 sm:h-5" />
-            </button>
-
-            {/* Image Container */}
-            <div className="w-full max-h-[95vh] overflow-auto">
-              <img
-                src={`${IMAGE_BASE_PATH}/sanskriti/schedule.png`}
-                alt="TENTATIVE SCHEDULE"
-                className="w-full h-auto object-contain"
-              />
+              <h4 className="text-white font-satoshi-bold text-base md:text-lg mb-3 text-center">Jan 23</h4>
+              <div className="bg-white/5 backdrop-blur-md rounded-lg lg:rounded-l-lg lg:rounded-r-none p-2 md:p-3 border border-white/10 lg:border-r-0 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)]">
+                <iframe
+                  src={`/sanskriti/${schedulePdf1}#toolbar=1&navpanes=1&scrollbar=1`}
+                  className="w-full h-[400px] md:h-[500px] lg:h-[600px] border border-white/20 rounded-lg"
+                  title="Sanskriti RKT 2026 Schedule - Part 1"
+                />
+                <a
+                  href={`/sanskriti/${schedulePdf1}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-primary hover:text-primary/80 underline text-sm font-satoshi-medium text-center"
+                >
+                  Open in new tab / Download
+                </a>
+              </div>
+            </div>
+            <div
+              ref={(el) => {
+                pdfsRef.current[1] = el;
+              }}
+              className="w-full"
+            >
+              <h4 className="text-white font-satoshi-bold text-base md:text-lg mb-3 text-center">Jan 24</h4>
+              <div className="bg-white/5 backdrop-blur-md rounded-lg lg:rounded-none p-2 md:p-3 border border-white/10 lg:border-l-0 lg:border-r-0 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)]">
+                <iframe
+                  src={`/sanskriti/${schedulePdf2}#toolbar=1&navpanes=1&scrollbar=1`}
+                  className="w-full h-[400px] md:h-[500px] lg:h-[600px] border border-white/20 rounded-lg"
+                  title="Sanskriti RKT 2026 Schedule - Part 2"
+                />
+                <a
+                  href={`/sanskriti/${schedulePdf2}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-primary hover:text-primary/80 underline text-sm font-satoshi-medium text-center"
+                >
+                  Open in new tab / Download
+                </a>
+              </div>
+            </div>
+            <div
+              ref={(el) => {
+                pdfsRef.current[2] = el;
+              }}
+              className="w-full"
+            >
+              <h4 className="text-white font-satoshi-bold text-base md:text-lg mb-3 text-center">Jan 25</h4>
+              <div className="bg-white/5 backdrop-blur-md rounded-lg lg:rounded-r-lg lg:rounded-l-none p-2 md:p-3 border border-white/10 lg:border-l-0 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)]">
+                <iframe
+                  src={`/sanskriti/${schedulePdf3}#toolbar=1&navpanes=1&scrollbar=1`}
+                  className="w-full h-[400px] md:h-[500px] lg:h-[600px] border border-white/20 rounded-lg"
+                  title="Sanskriti RKT 2026 Schedule - Part 3"
+                />
+                <a
+                  href={`/sanskriti/${schedulePdf3}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-primary hover:text-primary/80 underline text-sm font-satoshi-medium text-center"
+                >
+                  Open in new tab / Download
+                </a>
+              </div>
             </div>
           </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }

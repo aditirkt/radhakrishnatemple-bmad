@@ -6,6 +6,11 @@ import Link from 'next/link';
 
 const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
 
+// PDF file paths
+const schedulePdf1 = encodeURIComponent("Schedule of Sanskriti RKT'26 -1.pdf");
+const schedulePdf2 = encodeURIComponent("Schedule of Sanskriti RKT'26 -2.pdf");
+const schedulePdf3 = encodeURIComponent("Schedule of Sanskriti RKT'26 -3.pdf");
+
 export default function FAQ() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false);
@@ -28,35 +33,17 @@ export default function FAQ() {
             <li>
               <strong>The award ceremony is on</strong> 31st Jan, 2026.
             </li>
-            <li>
-              View the{' '}
-              <button
-                onClick={() => setIsScheduleModalOpen(true)}
-                className="text-primary hover:underline cursor-pointer font-satoshi-medium"
-              >
-                tentative schedule
-              </button>
-              . The final schedule will be posted in the third week of January, 2026.
-            </li>
           </ul>
           <div className="mt-6">
             <button
               onClick={() => setIsScheduleModalOpen(true)}
-              className="w-full cursor-pointer group relative overflow-hidden rounded-xl p-4"
+              className="w-full cursor-pointer group relative overflow-hidden rounded-xl p-4 bg-gradient-to-br from-primary/10 to-primary/5 border-2 border-primary/20 hover:border-primary/40 transition-all duration-300"
             >
-              <div className="text-center mb-2">
-                <span className="text-heading text-lg md:text-xl font-satoshi-bold">TENTATIVE SCHEDULE</span>
+              <div className="text-center mb-4">
+                <span className="text-heading text-lg md:text-xl font-satoshi-bold">FINALIZED SCHEDULE</span>
               </div>
-              <img
-                src={`${IMAGE_BASE_PATH}/sanskriti/schedule.png`}
-                alt="TENTATIVE SCHEDULE"
-                className="w-full h-auto rounded-xl transition-all duration-300 object-contain max-h-[400px] mx-auto group-hover:scale-[1.02]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl"></div>
-              <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="text-white text-sm font-satoshi-medium bg-black/60 px-4 py-2 rounded-full backdrop-blur-sm">
-                  Click to view full size
-                </span>
+              <div className="flex items-center justify-center gap-2 text-primary">
+                <span className="text-sm md:text-base font-satoshi-medium">Click to view schedule PDFs</span>
               </div>
             </button>
           </div>
@@ -240,13 +227,58 @@ export default function FAQ() {
               <X className="w-5 h-5 sm:w-5 sm:h-5" />
             </button>
 
-            {/* Image Container */}
-            <div className="w-full max-h-[95vh] overflow-auto">
-              <img
-                src={`${IMAGE_BASE_PATH}/sanskriti/schedule.png`}
-                alt="TENTATIVE SCHEDULE"
-                className="w-full h-auto object-contain"
-              />
+            {/* PDF Container */}
+            <div className="w-full max-h-[95vh] overflow-auto p-2 sm:p-4">
+              <div className="space-y-4">
+                <div className="w-full">
+                  <h3 className="text-heading font-satoshi-bold text-lg mb-2 px-2">Schedule - Part 1</h3>
+                  <iframe
+                    src={`/sanskriti/${schedulePdf1}#toolbar=1&navpanes=1&scrollbar=1`}
+                    className="w-full h-[500px] sm:h-[600px] md:h-[800px] border border-gray-200 rounded-lg shadow-sm"
+                    title="Sanskriti RKT 2026 Schedule - Part 1"
+                  />
+                  <a
+                    href={`/sanskriti/${schedulePdf1}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block mt-2 text-primary hover:underline text-sm font-satoshi-medium text-center"
+                  >
+                    Open in new tab / Download
+                  </a>
+                </div>
+                <div className="w-full">
+                  <h3 className="text-heading font-satoshi-bold text-lg mb-2 px-2">Schedule - Part 2</h3>
+                  <iframe
+                    src={`/sanskriti/${schedulePdf2}#toolbar=1&navpanes=1&scrollbar=1`}
+                    className="w-full h-[500px] sm:h-[600px] md:h-[800px] border border-gray-200 rounded-lg shadow-sm"
+                    title="Sanskriti RKT 2026 Schedule - Part 2"
+                  />
+                  <a
+                    href={`/sanskriti/${schedulePdf2}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block mt-2 text-primary hover:underline text-sm font-satoshi-medium text-center"
+                  >
+                    Open in new tab / Download
+                  </a>
+                </div>
+                <div className="w-full">
+                  <h3 className="text-heading font-satoshi-bold text-lg mb-2 px-2">Schedule - Part 3</h3>
+                  <iframe
+                    src={`/sanskriti/${schedulePdf3}#toolbar=1&navpanes=1&scrollbar=1`}
+                    className="w-full h-[500px] sm:h-[600px] md:h-[800px] border border-gray-200 rounded-lg shadow-sm"
+                    title="Sanskriti RKT 2026 Schedule - Part 3"
+                  />
+                  <a
+                    href={`/sanskriti/${schedulePdf3}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block mt-2 text-primary hover:underline text-sm font-satoshi-medium text-center"
+                  >
+                    Open in new tab / Download
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>

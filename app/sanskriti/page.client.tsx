@@ -9,6 +9,7 @@ import DescriptionSection from '@/pages-ui/sanskriti/DescriptionSection';
 import ScheduleSection from '@/pages-ui/sanskriti/ScheduleSection';
 import HighlightsSection from '@/pages-ui/sanskriti/HighlightsSection';
 import Contests from '@/pages-ui/sanskriti/Contests';
+import VenueMapSection from '@/pages-ui/sanskriti/VenueMapSection';
 import Register from '@/pages-ui/sanskriti/Register';
 import Testimonials from '@/pages-ui/sanskriti/Testimonials';
 import Contact from '@/pages-ui/sanskriti/Contact';
@@ -66,6 +67,10 @@ export default function PageClient() {
 
       <section id="contests">
         <Contests />
+      </section>
+
+      <section id="venue-map">
+        <VenueMapSection />
       </section>
 
       <section id="register">
