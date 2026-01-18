@@ -69,9 +69,7 @@ export default function PageClient() {
         <Contests />
       </section>
 
-      <section id="venue-map">
-        <VenueMapSection />
-      </section>
+      <VenueMapSection />
 
       <section id="register">
         <Register />

@@ -227,6 +227,7 @@ export default function ScheduleSection() {
                   src={`/sanskriti/${schedulePdf1}#toolbar=1&navpanes=1&scrollbar=1`}
                   className="w-full h-[400px] md:h-[500px] lg:h-[600px] border border-white/20 rounded-lg"
                   title="Sanskriti RKT 2026 Schedule - Part 1"
+                  loading="lazy"
                 />
                 <a
                   href={`/sanskriti/${schedulePdf1}`}
@@ -250,6 +251,7 @@ export default function ScheduleSection() {
                   src={`/sanskriti/${schedulePdf2}#toolbar=1&navpanes=1&scrollbar=1`}
                   className="w-full h-[400px] md:h-[500px] lg:h-[600px] border border-white/20 rounded-lg"
                   title="Sanskriti RKT 2026 Schedule - Part 2"
+                  loading="lazy"
                 />
                 <a
                   href={`/sanskriti/${schedulePdf2}`}
@@ -273,6 +275,7 @@ export default function ScheduleSection() {
                   src={`/sanskriti/${schedulePdf3}#toolbar=1&navpanes=1&scrollbar=1`}
                   className="w-full h-[400px] md:h-[500px] lg:h-[600px] border border-white/20 rounded-lg"
                   title="Sanskriti RKT 2026 Schedule - Part 3"
+                  loading="lazy"
                 />
                 <a
                   href={`/sanskriti/${schedulePdf3}`}
