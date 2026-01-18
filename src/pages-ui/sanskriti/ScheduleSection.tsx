@@ -11,8 +11,6 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const IMAGE_BASE_PATH = process.env.NEXT_PUBLIC_IMAGE_URL || '';
-
 // PDF file paths
 const schedulePdf1 = encodeURIComponent("Schedule of Sanskriti RKT'26 -1.pdf");
 const schedulePdf2 = encodeURIComponent("Schedule of Sanskriti RKT'26 -2.pdf");
