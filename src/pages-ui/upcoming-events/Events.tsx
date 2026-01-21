@@ -23,6 +23,7 @@ interface EventVenue {
 interface EventAttributes {
   HomepageImage: string | null;
   WebsiteURL: string;
+  RktdWebsiteURL: string | null;
   ImageURL: string | null;
   BannerURL: string | null;
   EventTitle: string;
@@ -339,9 +340,13 @@ export const UpcomingEvents = () => {
                 {/* Registration Button */}
                 <div className="mt-4">
                   {event.attributes.IsEvent && event.attributes.IsRegistration ? (
-                    event.attributes.WebsiteURL || event.attributes.EventURLSlug ? (
+                    event.attributes.RktdWebsiteURL || event.attributes.WebsiteURL || event.attributes.EventURLSlug ? (
                       <Link
-                        href={event.attributes.WebsiteURL || `/${event.attributes.EventURLSlug || event.id}`}
+                        href={
+                          event.attributes.RktdWebsiteURL ||
+                          event.attributes.WebsiteURL ||
+                          `/${event.attributes.EventURLSlug || event.id}`
+                        }
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-block bg-primary text-white py-2 px-6 rounded-md hover:bg-[#2c2c2] transition-colors duration-300 font-medium"
