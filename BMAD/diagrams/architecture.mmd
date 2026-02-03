@@ -1,0 +1,72 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e8f4f8', 'primaryTextColor': '#1a365d', 'primaryBorderColor': '#2c5282', 'lineColor': '#4a5568', 'secondaryColor': '#f7fafc', 'tertiaryColor': '#edf2f7'}}}%%
+
+flowchart TB
+    subgraph User["👤 User Browser"]
+        Browser[Browser Request<br/>radhakrishnatemple.net/*]
+    end
+
+    subgraph Cloudflare["☁️ Cloudflare CDN"]
+        Router[Traffic Router<br/>Routes based on URL path]
+    end
+
+    subgraph Webflow["📄 Webflow"]
+        Marketing[Static Marketing Pages<br/>• Home page<br/>• About Us<br/>• Contact<br/>• Blog/News]
+    end
+
+    subgraph Vercel["⚡ Vercel - This Repository"]
+        NextJS[Next.js 15 App<br/>App Router]
+        
+        subgraph Features["Application Features"]
+            Donations[💰 Donation Forms<br/>/donation]
+            Events[📅 Event Pages<br/>/upcoming-events<br/>/eventSlug]
+            Profile[👤 User Profile<br/>/profile]
+            Booking[🎫 Ticket Booking<br/>/book-tickets]
+            Puja[🙏 Puja Services<br/>/puja-services]
+        end
+
+        subgraph State["State Management"]
+            Zustand[Zustand Stores<br/>• auth-store<br/>• user-store<br/>• modal-store<br/>• loading-store]
+        end
+    end
+
+    subgraph External["External Services"]
+        subgraph Auth["🔐 Authentication"]
+            Supabase[(Supabase<br/>Session Management)]
+            JKYog[JKYog SSO<br/>OAuth Provider]
+        end
+
+        subgraph Content["📚 Content"]
+            Strapi[(Strapi CMS<br/>Events, FAQs, Schedules)]
+        end
+
+        subgraph Backend["🖥️ Backend API"]
+            API[External Backend<br/>• Payment processing<br/>• User accounts<br/>• Registrations]
+        end
+
+        subgraph Payments["💳 Payments"]
+            Stripe[Stripe<br/>Card Payments]
+            PayPal[PayPal<br/>Redirect Flow]
+        end
+    end
+
+    Browser --> Router
+    Router -->|Marketing URLs<br/>/, /about, /contact| Marketing
+    Router -->|App URLs<br/>/donation, /profile, etc.| NextJS
+
+    NextJS --> Features
+    NextJS --> State
+
+    Features -->|Auth Flow| Supabase
+    Supabase <-->|OAuth| JKYog
+    
+    Features -->|Fetch Events| Strapi
+    Features -->|API Calls| API
+    
+    API --> Stripe
+    API --> PayPal
+
+    style User fill:#e8f4f8,stroke:#2c5282
+    style Cloudflare fill:#fef3c7,stroke:#d97706
+    style Webflow fill:#f3e8ff,stroke:#7c3aed
+    style Vercel fill:#dcfce7,stroke:#16a34a
+    style External fill:#f1f5f9,stroke:#64748b

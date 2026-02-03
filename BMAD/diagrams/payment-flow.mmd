@@ -1,0 +1,43 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#dbeafe', 'primaryTextColor': '#1e3a8a'}}}%%
+
+sequenceDiagram
+    participant User as 👤 User
+    participant Form as 📝 Donation Form<br/>(Next.js)
+    participant API as 🖥️ Backend API
+    participant Stripe as 💳 Stripe
+    participant Email as 📧 Email Service
+
+    Note over User,Email: STRIPE PAYMENT FLOW
+
+    rect rgb(240, 253, 244)
+        Note right of User: Step 1: Form Completion
+        User->>Form: Select seva/amount
+        User->>Form: Enter personal details
+        User->>Form: Choose "Pay with Card"
+    end
+
+    rect rgb(254, 249, 195)
+        Note right of Form: Step 2: Create PaymentIntent
+        Form->>API: POST /payment/create-donation-payment
+        activate API
+        API->>Stripe: Create PaymentIntent
+        Stripe-->>API: Return PaymentIntent
+        API-->>Form: { clientSecret: "pi_..." }
+        deactivate API
+    end
+
+    rect rgb(219, 234, 254)
+        Note right of Form: Step 3: Card Payment
+        Form->>Form: Display Stripe Elements
+        User->>Form: Enter card details
+        Form->>Stripe: stripe.confirmPayment(clientSecret)
+        Stripe->>Stripe: Process payment
+        Stripe-->>Form: PaymentIntent succeeded
+    end
+
+    rect rgb(220, 252, 231)
+        Note right of Form: Step 4: Confirmation
+        Form->>User: Show success screen ✅
+        API->>Email: Send confirmation email
+        Email-->>User: Receipt email delivered 📧
+    end
